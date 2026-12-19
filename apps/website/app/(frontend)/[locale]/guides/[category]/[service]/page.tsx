@@ -1,3 +1,4 @@
+import { routing } from "@switch-to-eu/i18n/routing";
 import { getAllGuides } from "@/lib/content/loader";
 import { RichText } from "@/components/rich-text";
 import type { Metadata, ResolvingMetadata } from "next";
@@ -26,7 +27,7 @@ import {
 // Generate static params for all guide pages
 export function generateStaticParams() {
   const docs = getAllGuides("en");
-  const locales = ["en", "nl"];
+  const locales = routing.locales;
   return locales.flatMap((locale) =>
     docs.map((g: Guide) => ({
       locale,

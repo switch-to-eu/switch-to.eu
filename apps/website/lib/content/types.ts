@@ -6,7 +6,7 @@
  * files and resolved to objects by the loader. Rich text is a markdown string.
  */
 
-export type Locale = "en" | "nl";
+export type Locale = "en" | "nl" | "pt";
 
 export type Region = "eu" | "non-eu" | "eu-friendly";
 
@@ -223,7 +223,7 @@ export interface Page extends BaseDoc {
   content?: string | null;
 }
 
-export type ArticleLocale = "en" | "nl" | "fr";
+export type ArticleLocale = "en" | "nl" | "pt" | "fr";
 
 export interface ArticleSource {
   title: string;

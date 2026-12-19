@@ -14,7 +14,7 @@ async function expectPageOk(
   await expect(page.locator("body")).toBeVisible();
 }
 
-const locales = ["en", "nl"];
+const locales = ["en", "nl", "pt"];
 
 for (const locale of locales) {
   test(`${locale}: home page`, async ({ page }) => {

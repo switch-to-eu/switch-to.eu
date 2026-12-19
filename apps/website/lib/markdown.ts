@@ -35,7 +35,7 @@ type InlineParser = { parser: { parseInline: (tokens: Tokens.Generic[]) => strin
 
 // Name for the scrollable table region. Screen readers announce it when the
 // region takes keyboard focus.
-const TABLE_LABEL: Record<string, string> = { en: "Table", nl: "Tabel" };
+const TABLE_LABEL: Record<string, string> = { en: "Table", nl: "Tabel", pt: "Tabela" };
 
 /**
  * Wrap tables in a focusable region so they can scroll sideways on narrow

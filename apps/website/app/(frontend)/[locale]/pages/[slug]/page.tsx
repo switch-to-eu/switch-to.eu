@@ -1,10 +1,11 @@
 import { findLandingPage, getAllLandingPages } from "@/lib/content/loader";
 import { RichText } from "@/components/rich-text";
 import { notFound } from "next/navigation";
+import { routing } from "@switch-to-eu/i18n/routing";
 
 export function generateStaticParams() {
   const docs = getAllLandingPages("en");
-  const locales: Array<"en" | "nl"> = ["en", "nl"];
+  const locales = routing.locales;
   return locales.flatMap((locale) =>
     docs.map((p) => ({ locale, slug: p.slug }))
   );
