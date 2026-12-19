@@ -9,7 +9,7 @@ Plotty lets you create polls and find the best time to meet. Poll data is encryp
 - **Part of**: [switch-to.eu](https://www.switch-to.eu) — European alternatives to Big Tech
 - **Privacy**: End-to-end encrypted. Encryption key stays in the URL fragment (never sent to the server). No accounts, no tracking.
 - **Data storage**: Redis with configurable expiration. All poll data is encrypted at rest.
-- **Locales**: English (en), Dutch (nl)
+- **Locales**: English (en), Dutch (nl), European Portuguese (pt)
 
 ## Features
 

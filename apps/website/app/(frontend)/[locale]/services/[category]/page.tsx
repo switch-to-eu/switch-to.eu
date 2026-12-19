@@ -1,3 +1,4 @@
+import { routing } from "@switch-to-eu/i18n/routing";
 import { getAllCategories, getAllGuides } from "@/lib/content/loader";
 import { CategoryHeader } from "@/components/category/CategoryHeader";
 import { CategoryPicks } from "@/components/category/CategoryPicks";
@@ -77,7 +78,7 @@ export async function generateMetadata(
 
 export function generateStaticParams() {
   const docs = getAllCategories("en");
-  const locales = ["en", "nl"];
+  const locales = routing.locales;
   return locales.flatMap((locale) =>
     docs.map((cat) => ({ locale, category: cat.slug }))
   );

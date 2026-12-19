@@ -1,0 +1,324 @@
+{
+    "layout": {
+        "metadata": {
+            "title": "Quiz: cria quizzes ao vivo com pontuação | switch-to.eu",
+            "description": "Organiza quizzes ao vivo para turmas e equipas, com pontuação em tempo real. Encriptação ponta a ponta, e os jogadores entram sem conta nem registo."
+        },
+        "header": {
+            "createQuiz": "Criar quiz",
+            "about": "Sobre",
+            "mcp": "MCP"
+        },
+        "nav": {
+            "about": "Sobre",
+            "mcp": "MCP",
+            "tools": "Ferramentas"
+        },
+        "footer": {
+            "about": "Sobre",
+            "privacy": "Política de privacidade",
+            "mcp": "Integração MCP",
+            "copyright": "{year} <link>switch-to.eu</link>, um projecto de"
+        }
+    },
+    "ErrorStates": {
+        "missingKey": {
+            "title": "Falta a chave de encriptação",
+            "message": "Este quiz precisa de uma chave de encriptação para ser aberto. A chave vem no URL, depois do símbolo #.",
+            "urlFormat": "Formato de URL esperado:",
+            "urlExample": "/quiz/[id]#key=[encryption-key]"
+        },
+        "quizNotFound": {
+            "title": "Quiz não encontrado",
+            "titleAdmin": "Quiz não encontrado ou acesso negado",
+            "message": "Este quiz não existe ou foi apagado.",
+            "messageAdmin": "Este quiz não existe, expirou ou não tens acesso de administrador.",
+            "returnHome": "Voltar ao início"
+        },
+        "decryption": {
+            "title": "Falha na desencriptação",
+            "message": "Não foi possível desencriptar os dados do quiz. A chave de encriptação pode estar errada ou os dados podem estar corrompidos.",
+            "technicalDetails": "Detalhes técnicos:",
+            "returnHome": "Voltar ao início"
+        }
+    },
+    "home": {
+        "hero": {
+            "title": "Quizzes ao vivo,",
+            "titleHighlight": "sem registo",
+            "badge": "Ao vivo e interactivo",
+            "subtitle": "Cria quizzes interactivos em segundos. Os participantes entram com um link ou um código QR e competem numa classificação em tempo real. Tudo encriptado.",
+            "createQuiz": "Criar um quiz"
+        },
+        "features": {
+            "title": "Como funciona",
+            "create": {
+                "title": "Cria o teu quiz",
+                "description": "Adiciona perguntas de escolha múltipla com temporizador. Define as respostas certas e ajusta o quiz ao teu gosto."
+            },
+            "share": {
+                "title": "Partilha o link",
+                "description": "Partilha um link ou mostra um código QR. Os participantes entram logo, sem contas nem nada para instalar."
+            },
+            "play": {
+                "title": "Joga ao vivo",
+                "description": "Controlas o ritmo do quiz. Os participantes respondem em tempo real e quem responde mais depressa ganha mais pontos."
+            },
+            "results": {
+                "title": "Vê os resultados",
+                "description": "Vê como se distribuíram as respostas, as pontuações e o pódio final. Tudo é calculado no teu browser, para proteger a privacidade."
+            }
+        },
+        "privacy": {
+            "title": "Privacidade primeiro",
+            "description": "Todo o conteúdo do quiz tem encriptação ponta a ponta. O servidor nunca vê as tuas perguntas nem as respostas. Os quizzes são apagados automaticamente ao fim do prazo que escolheres."
+        },
+        "trust": {
+            "badges": {
+                "encrypted": "Encriptação ponta a ponta",
+                "realtime": "Jogo em tempo real",
+                "european": "Alojado na Europa"
+            }
+        },
+        "mcp": {
+            "title": "Integração MCP",
+            "description": "Cria e gere quizzes a partir de assistentes de IA, através do Model Context Protocol."
+        },
+        "cta": {
+            "title": "Pronto para jogar?",
+            "description": "Cria um quiz ao vivo em segundos. Sem registo.",
+            "button": "Criar o teu quiz"
+        }
+    },
+    "create": {
+        "title": "Criar um quiz",
+        "subtitle": "Adiciona perguntas e escolhe as definições do quiz",
+        "quizTitle": "Título do quiz",
+        "quizTitlePlaceholder": "ex.: Desafio de Geografia",
+        "quizDescription": "Descrição (opcional)",
+        "quizDescriptionPlaceholder": "ex.: Quantas capitais do mundo sabes?",
+        "questions": "Perguntas",
+        "addQuestion": "Adicionar pergunta",
+        "duplicateQuestion": "Duplicar pergunta",
+        "questionPlaceholder": "Escreve a tua pergunta",
+        "optionPlaceholder": "Opção {number}",
+        "correctAnswer": "Resposta certa",
+        "removeQuestion": "Remover pergunta",
+        "addOption": "Adicionar opção",
+        "removeOption": "Remover opção",
+        "settings": "Definições",
+        "timerPerQuestion": "Temporizador por pergunta",
+        "noTimer": "Sem temporizador",
+        "seconds": "{count} segundos",
+        "expiration": "O quiz expira ao fim de",
+        "noExpiration": "Nunca",
+        "hours": "{count} horas",
+        "days": "{count} dias",
+        "scoring": "Pontuação",
+        "scoringDescription": "Mostra os pontos e se cada resposta está certa ou errada",
+        "leaderboard": "Classificação",
+        "leaderboardDescription": "Mostra a classificação e o pódio aos participantes",
+        "createQuiz": "Criar quiz",
+        "creating": "A criar...",
+        "needAtLeastOneQuestion": "Adiciona pelo menos uma pergunta",
+        "fillAllOptions": "Preenche todas as opções de cada pergunta",
+        "fillQuestionText": "Escreve o texto de cada pergunta"
+    },
+    "quiz": {
+        "missingEncryptionKey": "Link inválido. Pede a quem organiza o quiz o link completo, com a chave de encriptação.",
+        "draft": {
+            "notOpenYet": "O quiz ainda não abriu",
+            "waitingForLobby": "Quem organiza ainda não abriu a sala de espera. Aguarda um pouco."
+        },
+        "join": {
+            "title": "Entrar num quiz",
+            "subtitle": "Escreve a tua alcunha para entrar",
+            "nickname": "A tua alcunha",
+            "nicknamePlaceholder": "ex.: Rita",
+            "joinButton": "Entrar no quiz",
+            "joining": "A entrar...",
+            "quizAlreadyStarted": "Este quiz já começou.",
+            "error": "Não foi possível entrar no quiz. Tenta outra vez."
+        },
+        "lobby": {
+            "title": "À espera que o quiz comece...",
+            "participants": "Participantes",
+            "noParticipants": "Ainda não há participantes",
+            "waitingForHost": "À espera que quem organiza comece o quiz",
+            "shareLink": "Partilha este link para entrarem:",
+            "copyLink": "Copiar link",
+            "linkCopied": "Link copiado",
+            "startQuiz": "Começar quiz",
+            "needParticipants": "Precisas de pelo menos 1 participante para começar",
+            "needQuestions": "Precisas de pelo menos 1 pergunta para começar"
+        },
+        "active": {
+            "question": "Pergunta {current} de {total}",
+            "timeLeft": "Tempo restante",
+            "answered": "Resposta enviada",
+            "waitingForResults": "À espera dos resultados..."
+        },
+        "results": {
+            "title": "Resultados",
+            "correct": "Certo",
+            "incorrect": "Errado",
+            "yourAnswer": "A tua resposta",
+            "correctAnswer": "Resposta certa",
+            "points": "{points} pontos",
+            "position": "#{position}",
+            "nextQuestion": "Pergunta seguinte",
+            "showResults": "Mostrar resultados",
+            "finishQuiz": "Terminar quiz",
+            "waitingForNext": "À espera que quem organiza continue..."
+        },
+        "leaderboard": {
+            "title": "Classificação",
+            "rank": "Posição",
+            "player": "Jogador",
+            "score": "Pontuação",
+            "points": "pts"
+        },
+        "finished": {
+            "title": "Quiz terminado",
+            "podium": "Resultados finais",
+            "first": "1.º",
+            "second": "2.º",
+            "third": "3.º",
+            "yourScore": "A tua pontuação",
+            "totalPoints": "{points} pontos",
+            "playAgain": "Criar outro quiz",
+            "backHome": "Voltar ao início"
+        }
+    },
+    "admin": {
+        "title": "Administração do quiz",
+        "controlPanel": "Painel de controlo",
+        "editQuestions": "Perguntas",
+        "editButton": "Editar",
+        "doneButton": "Concluído",
+        "addQuestionLobby": "Adicionar pergunta",
+        "saving": "A guardar...",
+        "openLobby": "Abrir sala de espera",
+        "backToDraft": "Voltar à edição",
+        "resetQuiz": "Jogar outra vez",
+        "resetTitle": "Repor o quiz?",
+        "resetConfirm": "O quiz volta ao modo de edição. Todas as respostas e participantes são apagados.",
+        "deleteQuiz": "Apagar quiz",
+        "deleteTitle": "Apagar o quiz?",
+        "deleteConfirm": "Tens a certeza de que queres apagar este quiz? Não é possível desfazer.",
+        "quizDeleted": "Quiz apagado",
+        "cancel": "Cancelar",
+        "confirm": "Confirmar"
+    },
+    "about": {
+        "title": "Sobre o Quiz",
+        "description": "O Quiz é uma ferramenta gratuita de quizzes ao vivo que protege a tua privacidade. Cria quizzes interactivos, partilha um link e joga em tempo real, sem contas nem rastreio.",
+        "howItWorks": "Como funciona",
+        "step1Title": "Cria",
+        "step1": "Cria um quiz com perguntas de escolha múltipla",
+        "step2Title": "Partilha",
+        "step2": "Partilha o link ou o código QR com os participantes",
+        "step3Title": "Joga",
+        "step3": "Controla o ritmo do quiz como apresentador",
+        "step4Title": "Resultados",
+        "step4": "Os participantes respondem em tempo real e vêem a classificação",
+        "privacy": "Privacidade e segurança",
+        "privacyEncryptionTitle": "Encriptação ponta a ponta",
+        "privacyEncryption": "Todo o conteúdo do quiz é encriptado no teu browser. O servidor nunca vê as tuas perguntas nem as respostas.",
+        "privacyNoTrackingTitle": "Sem rastreio",
+        "privacyNoTracking": "Sem cookies, sem estatísticas de visitas, sem contas. Os quizzes são apagados automaticamente ao fim do prazo que escolheres.",
+        "openSource": "Código aberto",
+        "openSourceText": "O Quiz faz parte da plataforma switch-to.eu, que ajuda as pessoas a encontrar e usar ferramentas digitais da UE.",
+        "ctaButton": "Criar um quiz"
+    },
+    "privacy": {
+        "title": "Política de privacidade",
+        "intro": "O Quiz foi feito a pensar na privacidade. Vê como tratamos os teus dados.",
+        "encryption": {
+            "title": "Encriptação ponta a ponta",
+            "description": "Todo o conteúdo do quiz (perguntas, respostas, opções) é encriptado no teu browser antes de ser enviado para os nossos servidores. Nunca vemos nem guardamos o conteúdo do teu quiz numa forma legível."
+        },
+        "data": {
+            "title": "O que guardamos",
+            "description": "Guardamos os dados do quiz encriptados, as alcunhas dos participantes e a hora de cada resposta. Tudo é apagado automaticamente quando o quiz expira."
+        },
+        "noTracking": {
+            "title": "Sem rastreio",
+            "description": "Não usamos cookies, estatísticas de visitas nem qualquer forma de rastreio. Não precisas de conta."
+        },
+        "expiration": {
+            "title": "Expiração automática",
+            "description": "Todos os quizzes são apagados automaticamente ao fim do prazo que escolheres (de 1 hora a 7 dias)."
+        }
+    },
+    "McpPage": {
+        "hero": {
+            "title": "Integração MCP",
+            "subtitle": "Cria e gere quizzes directamente a partir de qualquer assistente de IA ou ferramenta compatível com MCP.",
+            "badges": {
+                "aiPowered": "Com IA",
+                "encrypted": "Encriptação ponta a ponta",
+                "open": "Protocolo aberto"
+            }
+        },
+        "whatIsMcp": {
+            "title": "O que é o MCP?",
+            "description": "O Model Context Protocol (MCP) é uma norma aberta que permite a assistentes de IA usar ferramentas e serviços externos. O Quiz disponibiliza um endpoint MCP com o qual agentes de IA podem criar quizzes, adicionar e editar perguntas e gerir o quiz do início ao fim, sem saíres do teu fluxo de trabalho com IA."
+        },
+        "tools": {
+            "title": "Ferramentas disponíveis",
+            "createQuiz": {
+                "description": "Cria um quiz novo com perguntas. Devolve um URL de administração (com a chave de encriptação e o token de administração) e um URL para os participantes."
+            },
+            "getQuiz": {
+                "description": "Obtém todos os detalhes de um quiz, incluindo as perguntas desencriptadas, os participantes e o estado. Requer o URL de administração."
+            },
+            "addQuestion": {
+                "description": "Adiciona uma pergunta nova a um quiz existente (tem de estar em rascunho). Requer o URL de administração."
+            },
+            "updateQuestion": {
+                "description": "Actualiza uma pergunta de um quiz (tem de estar em rascunho). Requer o URL de administração."
+            },
+            "removeQuestion": {
+                "description": "Remove uma pergunta de um quiz (tem de estar em rascunho). As restantes perguntas são renumeradas. Requer o URL de administração."
+            },
+            "deleteQuiz": {
+                "description": "Apaga de vez um quiz e todos os seus dados. Não é possível desfazer. Requer o URL de administração."
+            },
+            "params": {
+                "title": "(obrigatório): o título do quiz",
+                "description": "(opcional): a descrição do quiz",
+                "questions": "(obrigatório): lista de perguntas com text, options, correctIndex e, opcionalmente, timerOverride",
+                "timerSeconds": "(opcional, por omissão: 0): temporizador por pergunta, em segundos (0 = sem temporizador)",
+                "expirationHours": "(opcional, por omissão: 0): horas até o quiz expirar (0 = não expira, 1–168)",
+                "adminUrl": "(obrigatório): o URL de administração devolvido quando o quiz foi criado",
+                "text": "(obrigatório): o texto da pergunta",
+                "options": "(obrigatório): 2–4 opções de resposta",
+                "correctIndex": "(obrigatório): índice da resposta certa, a contar de 0",
+                "timerOverride": "(opcional): temporizador próprio desta pergunta, em segundos (5–120)",
+                "index": "(obrigatório): índice da pergunta, a contar de 0"
+            }
+        },
+        "adminKey": {
+            "title": "Sobre o URL de administração",
+            "description": "Quando crias um quiz através do MCP, o assistente de IA recebe o URL de administração, que contém a chave de encriptação e o token de administração. Este URL não fica guardado no servidor. Existe apenas na memória da conversa com a IA. Conforme a ferramenta que usares, o URL de administração pode ficar no teu histórico de conversas. Cria quizzes só através de ferramentas de confiança e trata o URL de administração como uma palavra-passe."
+        },
+        "setup": {
+            "title": "Instruções de configuração",
+            "streamableHttp": {
+                "title": "Streamable HTTP (recomendado)",
+                "description": "Se o teu cliente MCP suporta streamable HTTP, adiciona o URL do servidor directamente ao ficheiro de configuração MCP."
+            },
+            "stdio": {
+                "title": "Ponte stdio",
+                "description": "Para clientes MCP que só suportam transporte stdio, usa a ponte mcp-remote para ligar por HTTP.",
+                "note": "Requer o mcp-remote (instalado automaticamente pelo npx) para fazer a ponte entre stdio e HTTP."
+            }
+        },
+        "security": {
+            "title": "Nota de segurança",
+            "description": "Todo o conteúdo do quiz é encriptado com AES-256-GCM antes de ser guardado. O servidor nunca vê o texto original. Quando crias ou geres quizzes através do MCP, a chave de encriptação e o token de administração passam pelo protocolo MCP. Usa isto só com ferramentas de confiança e partilha com os participantes os links para entrar no quiz, não os links de administração."
+        },
+        "cta": "Criar um quiz"
+    }
+}

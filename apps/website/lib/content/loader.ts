@@ -24,11 +24,15 @@ import { slugify } from "@/lib/markdown";
  * split into `<!-- section:name -->` blocks and Dutch sections fall back to
  * English one by one.
  *
+ * A translation file with `draft: true` is a translation under review: it is
+ * used in `next dev` and skipped in production builds, where that locale falls
+ * back to English. The `draft` key itself never overrides en.md's.
+ *
  * Everything is parsed once per process. In development the cache is skipped
  * so edits show up on refresh.
  */
 
-export const LOCALES: Locale[] = ["en", "nl"];
+export const LOCALES: Locale[] = ["en", "nl", "pt"];
 
 type Raw = Record<string, unknown>;
 interface RawDoc {
@@ -105,7 +109,12 @@ function readCollection(collection: string): RawDoc[] {
         if (!fs.existsSync(file)) continue;
         const parsed = parseFile(file);
         if (!parsed) continue;
-        doc.data[locale] = normalize(parsed.data) as Raw;
+        const data = normalize(parsed.data) as Raw;
+        if (locale !== "en") {
+          if (!includeDrafts && data.draft === true) continue;
+          delete data.draft;
+        }
+        doc.data[locale] = data;
         doc.body[locale] = parsed.content.trim();
       }
       return doc;
@@ -119,7 +128,6 @@ function readCollection(collection: string): RawDoc[] {
     });
 }
 
-/** English data with the locale's overrides applied. */
 /** Coerce a frontmatter scalar to string (YAML may parse numbers/booleans). */
 function str(value: unknown, fallback = ""): string {
   if (typeof value === "string") return value;
@@ -127,6 +135,7 @@ function str(value: unknown, fallback = ""): string {
   return fallback;
 }
 
+/** English data with the locale's overrides applied. */
 function localized(doc: RawDoc, locale: Locale): Raw {
   const en = doc.data.en ?? {};
   if (locale === "en") return { ...en };
@@ -332,7 +341,7 @@ export const findPage = (slug: string, locale: string) =>
 // (date, story, relations, sources) lives only in en.md.
 // ---------------------------------------------------------------------------
 
-export const ARTICLE_LOCALES: ArticleLocale[] = ["en", "nl", "fr"];
+export const ARTICLE_LOCALES: ArticleLocale[] = ["en", "nl", "pt", "fr"];
 
 interface RawArticle {
   slug: string;

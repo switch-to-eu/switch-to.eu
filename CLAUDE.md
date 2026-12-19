@@ -117,7 +117,7 @@ All internal packages use the `@switch-to-eu/` scope. Shared dependency versions
 
 **Middleware file is `proxy.ts`**, not `middleware.ts`. The next-intl middleware entry point for both apps is named `proxy.ts`.
 
-**Content lives in markdown files in `content/`** at the repo root (no CMS, no database). Layout: `content/<collection>/<slug>/en.md` (all fields in YAML frontmatter, body = main content) plus an optional `nl.md` holding only the localized fields that differ and the translated body. Collections: `services`, `guides`, `categories`, `landing-pages`, `pages`. Relations are slugs (`category: email`, `recommendedAlternative: proton-mail`). Guide bodies use `<!-- section:name -->` / `<!-- step-start -->` markers. Services have a `region` field: `"eu"` (head office in an EU member state), `"eu-friendly"` (recommended, head office outside the EU: Switzerland, UK, EEA, or a non-European organisation we still recommend), or `"non-eu"` (a service people leave). `recommendedAlternative` picks an `eu` service where a good one exists. Full format reference: `.claude/skills/_shared/content-files.md`.
+**Content lives in markdown files in `content/`** at the repo root (no CMS, no database). Layout: `content/<collection>/<slug>/en.md` (all fields in YAML frontmatter, body = main content) plus optional `nl.md` / `pt.md` files holding only the localized fields that differ and the translated body. A translation file with `draft: true` is skipped in production (that locale falls back to English). Collections: `services`, `guides`, `categories`, `landing-pages`, `pages`. Relations are slugs (`category: email`, `recommendedAlternative: proton-mail`). Guide bodies use `<!-- section:name -->` / `<!-- step-start -->` markers. Services have a `region` field: `"eu"` (head office in an EU member state), `"eu-friendly"` (recommended, head office outside the EU: Switzerland, UK, EEA, or a non-European organisation we still recommend), or `"non-eu"` (a service people leave). `recommendedAlternative` picks an `eu` service where a good one exists. Full format reference: `.claude/skills/_shared/content-files.md`.
 
 **Content loader** is `apps/website/lib/content/loader.ts` (types in `lib/content/types.ts`). It parses everything once per process (re-reads on every request in `next dev`) and resolves relations to objects. `lib/services.ts` wraps it with the query helpers pages use. Markdown is rendered by `components/rich-text.tsx` via `marked` (`lib/markdown.ts`). Service screenshots live in `apps/website/public/images/services/`. Guide videos are too big for git and stay on Vercel Blob (absolute URLs in step meta).
 
@@ -131,7 +131,7 @@ All internal packages use the `@switch-to-eu/` scope. Shared dependency versions
 
 ## i18n
 
-Locales: `en` (default), `nl`. Managed by `@switch-to-eu/i18n` package using next-intl v4.
+Locales: `en` (default), `nl`, `pt` (European Portuguese, pre-AO90 spelling, "tu": `.claude/skills/_shared/pt-pt.md`). Managed by `@switch-to-eu/i18n` package using next-intl v4.
 
 - **Routing/navigation:** Import `Link`, `redirect`, `usePathname`, `useRouter` from `@switch-to-eu/i18n/navigation` (not from `next/link`)
 - **Messages:** Located in `packages/i18n/messages/{appName}/{locale}.json` merged with `shared/{locale}.json`

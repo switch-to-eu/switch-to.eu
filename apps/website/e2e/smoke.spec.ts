@@ -13,6 +13,7 @@ async function expectPageOk(page: Page, urlPath: string) {
 const extraRoutes = [
   "/en/news/feed.xml",
   "/nl/news/feed.xml",
+  "/pt/news/feed.xml",
 ];
 
 test("all routes from sitemap.xml return 200", async ({ page, request }) => {

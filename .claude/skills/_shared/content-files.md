@@ -10,11 +10,12 @@ All site content lives as markdown files in `content/` at the repo root. Skills 
 content/
   services/<slug>/en.md        # all fields in YAML frontmatter, body = main markdown content
   services/<slug>/nl.md        # optional: only localized fields that differ from en + translated body
+  services/<slug>/pt.md        # optional: same as nl.md, European Portuguese, `draft: true` until reviewed
   categories/<slug>/{en,nl}.md
   guides/<slug>/{en,nl}.md     # body uses section markers (see below)
   landing-pages/<slug>/{en,nl}.md
   pages/<slug>/{en,nl}.md
-  articles/<slug>/{en,nl,fr}.md  # news articles, see "Articles" below (different locale rules)
+  articles/<slug>/{en,nl,pt,fr}.md  # news articles, see "Articles" below (different locale rules)
 ```
 
 - The directory name is the slug. There is no `slug` key in frontmatter.
@@ -202,6 +203,8 @@ uv run .claude/skills/_shared/check-frontmatter.py content/services/<slug>/en.md
 `uv` gets PyYAML by itself. Without `uv`, run the script with a `python3` that has PyYAML installed.
 
 ## Localized fields and nl.md
+
+Everything here applies to `pt.md` too, with one exception: `pt.md` may carry `draft: true` (last key) while the owner hasn't reviewed the Portuguese. In production a draft translation file is skipped and the page falls back to English. Style: `_shared/pt-pt.md`.
 
 Only these fields may appear in `nl.md`. Everything else lives only in `en.md`.
 

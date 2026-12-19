@@ -9,7 +9,7 @@ PrivNote lets you send private notes that self-destruct after reading. Notes are
 - **Part of**: [switch-to.eu](https://www.switch-to.eu) — European alternatives to Big Tech
 - **Privacy**: End-to-end encrypted. Encryption key stays in the URL fragment (never sent to the server). No accounts, no tracking.
 - **Data storage**: Redis with configurable TTL (5 minutes to 30 days). All note data is encrypted at rest.
-- **Locales**: English (en), Dutch (nl)
+- **Locales**: English (en), Dutch (nl), European Portuguese (pt)
 
 ## Features
 
