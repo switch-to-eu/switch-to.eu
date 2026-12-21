@@ -1,5 +1,4 @@
 ---
-startingPrice: 9,99 $/mês
 description: Motor de busca de privacidade com sede nos EUA. Não regista as tuas pesquisas nem cria perfis. Gratuito, com uma opção de 9,99 $/mês que junta VPN e protecção de identidade.
 features:
 - Não guarda histórico de pesquisa
@@ -27,7 +26,6 @@ keywords:
 ogTitle: 'DuckDuckGo: motor de busca de privacidade sediado nos EUA'
 ogDescription: O DuckDuckGo promete não te rastrear nem criar perfis. Mas, como empresa americana que depende da Microsoft, os teus dados ficam fora da jurisdição da UE. Vê o quadro completo.
 gdprNotes: O DuckDuckGo diz que não guarda endereços IP nem históricos de pesquisa. Mas é uma empresa americana sem escritório na UE, por isso o RGPD não se aplica directamente. As pesquisas feitas na UE passam por servidores nos EUA. Um incidente em 2022, em que rastreadores da Microsoft contornavam o próprio bloqueio do DuckDuckGo, mostrou que os acordos comerciais podem chocar com as promessas de privacidade.
-draft: true
 ---
 
 O DuckDuckGo não regista as tuas pesquisas nem cria um perfil sobre ti. É essa a promessa principal. Fundado em 2008 na Pensilvânia, trata cerca de 3 mil milhões de pesquisas por mês. Os resultados vêm sobretudo do Microsoft Bing, completados pelo crawler do próprio DuckDuckGo e por mais de 400 outras fontes.

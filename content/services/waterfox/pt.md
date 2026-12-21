@@ -25,7 +25,6 @@ keywords:
 ogTitle: 'Waterfox: navegação privada sem telemetria'
 ogDescription: Um fork do Firefox gratuito e de código aberto, do Reino Unido, que retira toda a telemetria e junta DNS encriptado, bloqueio de anúncios e separadores contentores.
 gdprNotes: O Waterfox está sujeito ao RGPD do Reino Unido. O navegador não recolhe telemetria. As verificações de actualizações enviam apenas a versão do navegador, o idioma e o sistema operativo. Nenhum dado de navegação é recolhido ou guardado nos servidores do Waterfox. Se usares o Waterfox Sync através de uma conta Mozilla, esses dados ficam guardados encriptados pela Mozilla. A BrowserWorks Ltd diz que só recolhe o mínimo necessário para entregar as actualizações do navegador.
-draft: true
 ---
 
 O Waterfox é um fork do Firefox feito em Londres pelo programador Alex Kontos desde 2011. Retira a telemetria, o conteúdo patrocinado e a recolha de dados que o Firefox traz, e junta funcionalidades de privacidade por cima. O resultado é um navegador que funciona como o Firefox, mas não envia nada sobre a forma como o usas.

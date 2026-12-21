@@ -1,5 +1,4 @@
 ---
-startingPrice: Gratuito
 description: Browser da Microsoft baseado no Chromium, com o Copilot AI, protecção contra rastreio e uma integração profunda com o Windows. Gratuito em todas as plataformas.
 features:
 - Motor Chromium
@@ -29,7 +28,6 @@ keywords:
 ogTitle: 'Microsoft Edge: análise de privacidade e browsers europeus'
 ogDescription: O Microsoft Edge recolhe telemetria de diagnóstico por omissão e partilha dados entre produtos da Microsoft através do Copilot AI. Vê como se compara com as alternativas europeias.
 gdprNotes: Desde a versão 122, a Microsoft tem controlos próprios de dados de diagnóstico do Edge para utilizadores no EEE, mas a recolha de telemetria continua activa por omissão. A partilha de dados entre produtos através do Copilot usa consentimento por recusa activa (opt-out). Os teus dados de navegação são tratados em servidores nos EUA, sob jurisdição americana, o que os deixa fora do controlo directo dos reguladores da UE. As definições de privacidade existem, mas tens de ser tu a encontrá-las e a alterá-las.
-draft: true
 ---
 
 O Microsoft Edge vem pré-instalado em todos os dispositivos Windows. Foi reconstruído sobre o motor Chromium em 2020, por isso aceita a maioria das extensões do Chrome. Por cima disso, a Microsoft junta funções próprias: o Copilot AI para resumos e chat, separadores verticais e as Colecções, para guardar conteúdo da web em grupos.

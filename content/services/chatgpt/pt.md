@@ -1,5 +1,4 @@
 ---
-startingPrice: 20 $/mês
 description: O chatbot de IA da OpenAI para conversar, escrever, programar, gerar imagens e pesquisar na web. Tem plano gratuito, e o Plus custa a partir de 20 $/mês.
 features:
 - Geração de texto e conversa
@@ -10,43 +9,32 @@ features:
 - Análise de ficheiros e dados
 pricingTiers:
 - name: Gratuito
-  price: 0 $/mês
   features:
   - Acesso limitado ao GPT-5.3
   - Geração de imagens básica
   - Pesquisa na web limitada
   - Anúncios (EUA)
-- name: Go
-  price: 8 $/mês
-  features:
+- features:
   - Mais mensagens do que no Gratuito
   - Acesso alargado a modelos
   - Anúncios
-- name: Plus
-  price: 20 $/mês
-  features:
+- features:
   - Limites de mensagens mais altos
   - Geração de imagens com DALL-E
   - Modo de voz avançado
   - Sem anúncios
-- name: Pro
-  price: 200 $/mês
-  features:
+- features:
   - Mensagens ilimitadas
   - Modelo de raciocínio o1-pro
   - Acesso prioritário a novas funcionalidades
   - Deep Research alargado
-- name: Business
-  price: 25 $/utilizador/mês
-  billingNote: 30 $/utilizador/mês com pagamento mensal
+- billingNote: 30 $/utilizador/mês com pagamento mensal
   features:
   - Consola de administração e espaço de trabalho
   - Dados não usados para treino
   - SSO e verificação de domínio
   - Estatísticas de utilização
-- name: Enterprise
-  price: Preço sob consulta
-  billingNote: Mínimo de 150 licenças, contrato anual
+- billingNote: 'Mínimo de 150 licenças, contrato anual'
   features:
   - Opção de residência de dados na UE
   - Retenção zero de dados disponível
@@ -74,7 +62,6 @@ keywords:
 ogTitle: 'ChatGPT: privacidade, preços e dados na UE'
 ogDescription: O ChatGPT da OpenAI treina com as tuas conversas por omissão e guarda os dados dos consumidores nos EUA. Compara os planos e encontra alternativas europeias.
 gdprNotes: 'A OpenAI guarda os dados dos planos para consumidores nos EUA. Não há residência de dados na UE para utilizadores individuais. As conversas nos planos Gratuito, Go, Plus e Pro treinam modelos de IA por omissão. Podes desactivar isto nas Definições, mas a opção por omissão apanha a maioria das pessoas desprevenida. Os planos Business e Enterprise ficam fora do treino. Em 2024, a Itália multou a OpenAI em 15 milhões de euros por não ter base legal válida para tratar dados pessoais, mas um tribunal de Roma anulou essa multa em Março de 2026. A DPC irlandesa supervisiona agora a OpenAI, ao abrigo do mecanismo de balcão único do RGPD. As investigações na Áustria e na Polónia continuam abertas.'
-draft: true
 ---
 
 O ChatGPT foi lançado em Novembro de 2022 e depressa se tornou a ferramenta de IA mais usada no mundo. Gera texto, escreve código, cria imagens, pesquisa na web e analisa os ficheiros que carregas. O plano gratuito usa o GPT-5.3, com limites de utilização. Os planos pagos sobem esses limites e juntam funcionalidades como conversas por voz e raciocínio avançado.

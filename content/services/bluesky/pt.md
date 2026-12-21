@@ -1,5 +1,4 @@
 ---
-startingPrice: Gratuito
 description: Controla o teu feed social numa rede aberta e descentralizada onde és tu quem escolhe o algoritmo.
 features:
 - Protocolo aberto (AT Protocol)
@@ -26,7 +25,6 @@ keywords:
 ogTitle: 'Bluesky: rede social descentralizada no AT Protocol'
 ogDescription: Uma rede social gratuita e open source onde escolhes o teu algoritmo e controlas a tua moderação. Mais de 40 milhões de utilizadores e a crescer.
 gdprNotes: 'O Bluesky nomeou representantes de protecção de dados na UE e no Reino Unido (UE: Ametros Ltd, Cork, Irlanda). Registou-se na Bélgica para cumprir o Digital Services Act. Os teus dados ficam guardados em servidores nos EUA. O Bluesky tem um aviso complementar sobre o RGPD para utilizadores da UE e do Reino Unido e trata os dados como responsável pelo tratamento. Ainda não existe opção de armazenamento na UE.'
-draft: true
 ---
 
 O Bluesky funciona sobre o AT Protocol, uma norma aberta para redes sociais que nenhuma empresa controla sozinha. Podes publicar texto (até 300 caracteres), imagens e vídeo (até 25 clipes ou 10 GB por dia). Mais de 40 milhões de pessoas criaram conta desde que a plataforma abriu a toda a gente, em 2024.

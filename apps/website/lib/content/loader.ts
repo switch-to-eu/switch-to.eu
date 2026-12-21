@@ -18,15 +18,23 @@ import { slugify } from "@/lib/markdown";
 /**
  * Markdown content loader.
  *
- * Layout: `content/<collection>/<slug>/en.md` holds every field (YAML
- * frontmatter) plus the main body. An optional `nl.md` overrides localized
- * fields; any key it leaves out falls back to English. For guides the body is
- * split into `<!-- section:name -->` blocks and Dutch sections fall back to
- * English one by one.
+ * Layout of `content/<collection>/<slug>/`:
+ * - `data.yml`: the facts that are the same in every language (numbers, enums,
+ *   slugs, URLs, structured prices, research, workflow).
+ * - `en.md`: the English words (YAML frontmatter) plus the main body.
+ * - `nl.md`, `pt.md` (optional): the translated words; any key they leave out
+ *   falls back to English.
+ *
+ * The locale file overrides en.md key by key, and the result lies over
+ * data.yml. A list of objects that is in data.yml and in a locale file
+ * (`pricingTiers`) merges item by item, so data.yml holds a tier's price and
+ * the locale file holds its features. For guides the body is split into
+ * `<!-- section:name -->` blocks and translated sections fall back to English
+ * one by one.
  *
  * A translation file with `draft: true` is a translation under review: it is
  * used in `next dev` and skipped in production builds, where that locale falls
- * back to English. The `draft` key itself never overrides en.md's.
+ * back to English. The `draft` key itself never overrides the one in data.yml.
  *
  * Everything is parsed once per process. In development the cache is skipped
  * so edits show up on refresh.
@@ -37,6 +45,9 @@ export const LOCALES: Locale[] = ["en", "nl", "pt"];
 type Raw = Record<string, unknown>;
 interface RawDoc {
   slug: string;
+  /** data.yml */
+  facts: Raw;
+  /** Frontmatter of each locale file. */
   data: Partial<Record<Locale, Raw>>;
   body: Partial<Record<Locale, string>>;
 }
@@ -95,6 +106,44 @@ function parseFile(file: string): matter.GrayMatterFile<string> | null {
   }
 }
 
+/** Parse a data.yml file. A missing file is an empty object. */
+function readFacts(file: string): Raw {
+  if (!fs.existsSync(file)) return {};
+  try {
+    const text = fs.readFileSync(file, "utf8");
+    const data = matter(`---\n${text}\n---\n`).data;
+    return (normalize(data) ?? {}) as Raw;
+  } catch (error) {
+    console.error(`[content] skipping ${path.relative(CONTENT_ROOT, file)}: ${(error as Error).message.split("\n")[0]}`);
+    return {};
+  }
+}
+
+const isRecord = (value: unknown): value is Raw =>
+  !!value && typeof value === "object" && !Array.isArray(value);
+
+/**
+ * Lay the words (`over`) on top of the facts (`base`). A list of objects that
+ * both have, such as `pricingTiers`, merges item by item: data.yml holds each
+ * tier's price, the locale file its features. Anything else in `over`
+ * replaces the value in `base`.
+ */
+function merge(base: Raw, over: Raw): Raw {
+  const out: Raw = { ...base };
+  for (const [key, value] of Object.entries(over)) {
+    const current = out[key];
+    if (
+      Array.isArray(current) && Array.isArray(value) &&
+      current.length > 0 && current.every(isRecord) && value.every(isRecord)
+    ) {
+      out[key] = current.map((item, i) => ({ ...item, ...(value[i] ?? {}) }));
+    } else {
+      out[key] = value;
+    }
+  }
+  return out;
+}
+
 function readCollection(collection: string): RawDoc[] {
   const dir = path.join(CONTENT_ROOT, collection);
   if (!fs.existsSync(dir)) return [];
@@ -103,7 +152,12 @@ function readCollection(collection: string): RawDoc[] {
     .readdirSync(dir, { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && !entry.name.startsWith("."))
     .map((entry) => {
-      const doc: RawDoc = { slug: entry.name, data: {}, body: {} };
+      const doc: RawDoc = {
+        slug: entry.name,
+        facts: readFacts(path.join(dir, entry.name, "data.yml")),
+        data: {},
+        body: {},
+      };
       for (const locale of LOCALES) {
         const file = path.join(dir, entry.name, `${locale}.md`);
         if (!fs.existsSync(file)) continue;
@@ -124,7 +178,7 @@ function readCollection(collection: string): RawDoc[] {
         console.warn(`[content] ${collection}/${doc.slug} has no en.md, skipping`);
         return false;
       }
-      return includeDrafts || doc.data.en.draft !== true;
+      return includeDrafts || (doc.facts.draft ?? doc.data.en.draft) !== true;
     });
 }
 
@@ -135,11 +189,14 @@ function str(value: unknown, fallback = ""): string {
   return fallback;
 }
 
-/** English data with the locale's overrides applied. */
+/**
+ * The words (en.md, with the locale's file on top, key by key) laid over the
+ * facts from data.yml.
+ */
 function localized(doc: RawDoc, locale: Locale): Raw {
   const en = doc.data.en ?? {};
-  if (locale === "en") return { ...en };
-  return { ...en, ...(doc.data[locale] ?? {}) };
+  const words = locale === "en" ? en : { ...en, ...(doc.data[locale] ?? {}) };
+  return merge(doc.facts, words);
 }
 
 function localizedBody(doc: RawDoc, locale: Locale): string {
@@ -152,6 +209,7 @@ function base(doc: RawDoc, data: Raw) {
     id: doc.slug,
     slug: doc.slug,
     updatedAt: (data.updatedAt as string | undefined) ?? "",
+    locales: LOCALES.filter((l) => doc.data[l]),
   };
 }
 
@@ -227,7 +285,7 @@ function buildStore(locale: Locale): Store {
   }
   // Second pass once every service exists.
   for (const doc of serviceDocs) {
-    const alt = doc.data.en?.recommendedAlternative;
+    const alt = doc.facts.recommendedAlternative ?? doc.data.en?.recommendedAlternative;
     if (typeof alt === "string") {
       services.get(doc.slug)!.recommendedAlternative = services.get(alt) ?? null;
     }

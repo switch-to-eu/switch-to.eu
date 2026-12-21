@@ -28,7 +28,7 @@ Read `content/categories/CATEGORY_SLUG/en.md`. If it doesn't exist, check `ls co
 
 See what services exist in this category. This gives you context for what to write about.
 ```bash
-grep -l '^category: CATEGORY_SLUG$' content/services/*/en.md | xargs -r grep -H '^name:\|^region:\|^description:'
+for f in $(grep -l '^category: CATEGORY_SLUG$' content/services/*/data.yml); do grep -H '^name:\|^region:' "$f"; grep -H '^description:' "${f%data.yml}en.md"; done
 ```
 
 ### Step 3: Write the content
@@ -51,9 +51,9 @@ Example for email:
 
 ### Step 4: Save
 
-Edit `content/categories/CATEGORY_SLUG/en.md`: `description` in the frontmatter, body below the closing `---`. Keep the other keys and the group comments as they are, bump `updatedAt`, run the validation snippet from `_shared/content-files.md`.
+Edit `content/categories/CATEGORY_SLUG/en.md`: `description` in the frontmatter, body below the closing `---`. Keep the other keys and the group comments as they are, bump `updatedAt` in `content/categories/CATEGORY_SLUG/data.yml`, run the validation snippet from `_shared/content-files.md` on both files.
 
-Existing categories have no `draft` key. Don't add one. A brand-new category file gets `draft: true` as the first key of `# Workflow`. Don't touch `nl.md`.
+Existing categories have no `draft` key. Don't add one. A brand-new category gets a `data.yml` with `draft: true` as the first key of `# Workflow`. Don't touch `nl.md`.
 
 ## Self-check before saving
 

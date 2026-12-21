@@ -1,5 +1,4 @@
 ---
-startingPrice: 6 € (pagamento único)
 description: Troca mensagens privadas sem partilhar o teu número de telemóvel. Feito na Suíça, open source e pensado para recolher o mínimo de dados possível.
 features:
 - Encriptação ponta a ponta
@@ -13,31 +12,23 @@ specs:
   calls: Sim, grupos até 16
   serverLocation: Suíça
 pricingTiers:
-- name: Threema Private
-  price: 6 € (pagamento único)
-  billingNote: depende da loja de apps e do país
+- billingNote: depende da loja de apps e do país
   features:
   - Conversas e chamadas com encriptação ponta a ponta
   - Usa-se sem número de telemóvel
   - Chamadas de grupo até 16 pessoas
   - Apps para todas as plataformas
-- name: Threema Work Core
-  price: 3 €/utilizador/mês
-  billingNote: facturado anualmente
+- billingNote: facturado anualmente
   features:
   - Gestão central dos funcionários
   - Feito para equipas pequenas
-- name: Threema Work Professional
-  price: 5 €/utilizador/mês
-  billingNote: facturado anualmente
+- billingNote: facturado anualmente
   features:
   - Tudo o que o Core inclui
   - Threema Broadcast para mensagens de um para muitos
   - Automatização e acesso à API
   - Suporte premium
-- name: Threema OnPrem
-  price: Preço à medida
-  features:
+- features:
   - Tudo o que o Professional inclui
   - Corre na tua própria infra-estrutura
   - Apps com a tua própria marca
@@ -54,7 +45,6 @@ keywords:
 ogTitle: 'Threema: mensagens privadas sem número de telemóvel'
 ogDescription: Mensageiro seguro feito na Suíça, com encriptação ponta a ponta. Não precisa de número de telemóvel. Open source. Pagamento único de 6 €, sem subscrições.
 gdprNotes: A Threema diz que cumpre os requisitos do RGPD e está sujeita à lei suíça de protecção de dados, que a UE reconhece como equivalente. Todos os dados são processados em servidores na Suíça. A app foi concebida para recolher o mínimo de dados possível, e as mensagens são apagadas dos servidores depois de entregues.
-draft: true
 ---
 
 O Threema trata as mensagens de outra forma. Em vez de associar a tua conta a um número de telemóvel, gera um ID aleatório. Podes começar a conversar sem entregar nenhuma informação pessoal.

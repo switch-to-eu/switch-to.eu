@@ -26,7 +26,6 @@ compare:
   label: Domínio próprio
 metaTitle: 'Email europeu e seguro: alternativas ao Gmail comparadas'
 metaDescription: Tuta, Proton Mail, mailbox e Infomaniak comparados em plano gratuito, preço, encriptação e domínio próprio. Três escolhas nossas, cada uma com os seus senões.
-draft: true
 ---
 
 ### Quem tem acesso ao teu email?

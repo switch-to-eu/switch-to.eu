@@ -1,5 +1,4 @@
 ---
-startingPrice: Grátis
 description: Navega sem ligação à internet e sem rastreio. O Organic Maps dá-te indicações para conduzir, caminhar e andar de bicicleta com base no OpenStreetMap, sem recolher dados.
 features:
 - Mapas totalmente offline
@@ -27,7 +26,6 @@ keywords:
 ogTitle: 'Organic Maps: mapas offline sem rastreio'
 ogDescription: App de navegação grátis e open source, com mapas offline, indicações curva a curva e trilhos para caminhadas. Baseada no OpenStreetMap. Nenhuma recolha de dados.
 gdprNotes: O Organic Maps guarda tudo no teu dispositivo. A app não recolhe dados pessoais, histórico de localização, estatísticas de utilização nem telemetria. Nunca contacta servidores externos, a não ser quando descarregas uma actualização de mapas. Não precisas de conta. Todo o código-fonte é público, por isso podes verificar cada afirmação por ti.
-draft: true
 ---
 
 O Organic Maps põe um sistema completo de navegação offline no teu telemóvel sem te pedir nada em troca. Sem conta, sem anúncios, sem rastreio. Descarrega os mapas de que precisas por Wi-Fi e, a partir daí, a app funciona sem qualquer ligação à internet.

@@ -1,5 +1,4 @@
 ---
-startingPrice: Grátis
 description: Um assistente de IA grátis que, segundo a Infomaniak, nunca treina com as tuas conversas e guarda os teus dados na Suíça. Funciona no browser, no iPhone e no Android, com um limite diário de mensagens.
 features:
 - Grátis
@@ -15,16 +14,13 @@ specs:
   dataStored: Suíça, segundo a Infomaniak
 pricingTiers:
 - name: Grátis
-  price: Grátis
   billingNote: incluído no plano grátis my kSuite
   features:
-  - Limite diário de mensagens, número não publicado
-  - 2 projectos, 5 conversas cada
+  - 'Limite diário de mensagens, número não publicado'
+  - '2 projectos, 5 conversas cada'
   - 10 conversas partilhadas
   - Transcrição ilimitada
-- name: my kSuite+
-  price: 1,58 €/mês
-  billingNote: 19 € por ano, ou 1,90 € com pagamento mensal, sem IVA
+- billingNote: '19 € por ano, ou 1,90 € com pagamento mensal, sem IVA'
   features:
   - Euria para uso diário intensivo
   - Projectos e conversas ilimitados
@@ -43,7 +39,6 @@ keywords:
 ogTitle: 'Euria: assistente de IA suíço e grátis da Infomaniak'
 ogDescription: A Infomaniak diz que o Euria nunca treina com as tuas conversas e guarda os dados na Suíça. Não diz que modelo te responde, e o limite grátis de mensagens não tem número publicado.
 gdprNotes: A Infomaniak diz que o Euria cumpre o RGPD e a lei suíça de protecção de dados. A empresa diz que os teus dados, ficheiros e conversas ficam guardados na Suíça, em centros de dados geridos por ela, nunca são usados para treinar os seus modelos e não são partilhados com terceiros. São afirmações da própria Infomaniak. A sede fica em Genebra, fora da UE.
-draft: true
 ---
 
 O Euria é um assistente de IA grátis da Infomaniak, uma empresa suíça com sede em Genebra. Fazes perguntas, pedes para reescrever ou traduzir textos, resumes PDF e imagens e transformas gravações em texto. Quando uma resposta precisa de informação actual, o Euria pesquisa na web. Usas o Euria no browser e nas apps para iPhone e Android. A Infomaniak também o integra no Mail, no kDrive e no kChat. No my kSuite, o Euria no Mail exige o plano pago my kSuite+.

@@ -36,7 +36,7 @@ done
 ```
 The "stale" check is a hint, not proof: en.md also changes for research or SEO-only edits. Show the user which is which. Same pattern for `guide untranslated nl` with `content/guides/*/`.
 
-**For `service all nl`:** every `content/services/*/en.md`, regardless of translation status.
+**For `service all nl`:** every `content/services/*/` folder, regardless of translation status.
 
 ### Step 2: Confirm with user
 
@@ -53,9 +53,13 @@ Use the /translate skill. Process:
 
 Read .claude/skills/translate/SKILL.md and .claude/skills/_shared/content-files.md first.
 
-1. Read content/services/{SLUG}/en.md in full, and content/services/{SLUG}/{LOCALE}.md if it exists.
-   Localized fields: name, startingPrice, description, features, angle, issues, oneLineProblem,
-   whatYoudGain, whatYoudLose, faqs, gdprNotes, userSentiment, recentNews, pricingTiers + SEO fields + body.
+1. Read content/services/{SLUG}/en.md in full, content/services/{SLUG}/data.yml (facts, for context
+   and the pricingTiers count), and content/services/{SLUG}/{LOCALE}.md if it exists.
+   Localized fields: name (only if it changes), startingPriceNote, description, features, specs, angle, issues,
+   oneLineProblem, whatYoudGain, whatYoudLose, faqs, gdprNotes, userSentiment, recentNews,
+   pricingTiers (words only: priceNote, billingNote, features, + name if it changes; one entry per
+   data.yml tier, same order) + SEO fields + body. Never translate or copy a data.yml fact
+   (startingPrice, tier amounts/currency/period, URLs, research facts, workflow fields).
 
 2. Translate all localized fields to {LOCALE}:
    - Translate meaning, not words. Read naturally in the target language.
@@ -67,8 +71,9 @@ Read .claude/skills/translate/SKILL.md and .claude/skills/_shared/content-files.
 
 3. Write content/services/{SLUG}/{LOCALE}.md: frontmatter with only the localized fields whose
    translation differs from English (same key order as en.md, no group comments), then the full
-   translated body. Bump updatedAt in en.md. Don't add or remove `draft`.
-   Run the validation snippet on both files. Only edit these two files. Don't touch git.
+   translated body. Bump updatedAt in data.yml. Don't add or remove `draft`.
+   Run the validation snippet on data.yml, en.md and {LOCALE}.md. Only write {LOCALE}.md and updatedAt
+   in data.yml. Don't touch git.
 
 Return: service name, locale, fields translated, any issues.
 ```
@@ -88,7 +93,7 @@ Read .claude/skills/translate/SKILL.md and .claude/skills/_shared/content-files.
 3. Write content/guides/{GUIDE_SLUG}/{LOCALE}.md: differing localized frontmatter fields + full translated body.
    Keep every section/step marker exactly and the same number of steps. In each step-meta, translate
    `title` and copy video/videoOrientation/complete from en.md (keep a Dutch-specific video URL if the
-   existing {LOCALE}.md had one). Bump updatedAt in en.md. Run the validation snippet on both files.
+   existing {LOCALE}.md had one). Bump updatedAt in data.yml. Run the validation snippet on data.yml, en.md and {LOCALE}.md.
 
 Return: guide slug, locale, fields translated, any issues.
 ```
@@ -118,5 +123,5 @@ Next steps:
 
 - **Max parallel agents:** 10 at a time. Translation agents use LLM heavily, so keep batches reasonable.
 - **Locale validation:** Only proceed with supported locales (currently: nl, pt). Reject unsupported locales.
-- **One locale file per agent:** each agent writes only its own `<locale>.md` (and bumps `updatedAt` in its own `en.md`). No file conflicts.
+- **One locale file per agent:** each agent writes only its own `<locale>.md` (and bumps `updatedAt` in its own `data.yml`). No file conflicts.
 - **No auto-publish.** Agents never add or remove `draft`. Nothing goes live until the PR is merged. Don't commit unless the user asks.

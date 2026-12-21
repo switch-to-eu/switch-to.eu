@@ -1,5 +1,4 @@
 ---
-startingPrice: Gratuito
 description: App de mensagens gratuita com mais de 2 mil milhões de utilizadores. Conversas com encriptação ponta a ponta, mas a Meta recolhe muitos metadados para o seu negócio de anúncios.
 features:
 - Mensagens com encriptação ponta a ponta
@@ -10,23 +9,18 @@ features:
 - WhatsApp Business para empresas
 pricingTiers:
 - name: Pessoal
-  price: Grátis
   features:
   - Mensagens ilimitadas
   - Chamadas de voz e vídeo
   - Grupos até 1 024 membros
   - Partilha de ficheiros até 2 GB
   - Encriptação ponta a ponta
-- name: Business App
-  price: Grátis
-  features:
+- features:
   - Perfil e catálogo da empresa
   - Respostas rápidas e etiquetas
   - Mensagens de boas-vindas e de ausência
   - Até 5 dispositivos ligados
-- name: Business Platform (API)
-  price: Por mensagem
-  billingNote: O preço varia conforme o país e o tipo de mensagem (marketing, utilidade, autenticação, serviço). 1 000 conversas de serviço gratuitas por mês.
+- billingNote: 'O preço varia conforme o país e o tipo de mensagem (marketing, utilidade, autenticação, serviço). 1 000 conversas de serviço gratuitas por mês.'
   features:
   - Mensagens automáticas em grande escala
   - Integração com CRM e chatbots
@@ -53,7 +47,6 @@ keywords:
 ogTitle: 'WhatsApp: problemas de privacidade e alternativas na UE'
 ogDescription: O WhatsApp encripta as mensagens, mas partilha metadados com a Meta. Multado em 230 M€ por violar o RGPD. Compara alternativas europeias focadas na privacidade.
 gdprNotes: O WhatsApp foi multado em 230,5 milhões de euros no total pela Comissão de Protecção de Dados da Irlanda (DPC) por violações do RGPD. A app recolhe metadados sobre os teus contactos, padrões de utilização e informação do dispositivo, e partilha-os com as empresas da Meta. A Meta trata estes dados com base no «interesse legítimo», em vez de te pedir consentimento explícito. As cópias de segurança na nuvem não têm encriptação ponta a ponta por omissão.
-draft: true
 ---
 
 O WhatsApp é a app de mensagens mais popular do mundo, usada por mais de 2 mil milhões de pessoas em mais de 180 países. Serve para mensagens de texto, chamadas de voz e vídeo e partilha de ficheiros. As mensagens usam o Signal Protocol para a encriptação ponta a ponta, por isso só tu e a pessoa com quem falas as conseguem ler.

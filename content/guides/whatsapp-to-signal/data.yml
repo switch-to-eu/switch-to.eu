@@ -1,0 +1,10 @@
+category: messaging
+sourceService: whatsapp
+targetService: signal
+difficulty: beginner
+timeRequired: 30 minutes
+date: '2025-04-08'
+author: Switch-to.EU Team
+# Workflow
+contentPipelineStatus: not-started
+updatedAt: '2026-04-20'

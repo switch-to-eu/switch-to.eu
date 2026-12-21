@@ -7,7 +7,6 @@ missingFeatures:
 - 'Formato Google Docs: os documentos do Google Docs têm de ser convertidos para outros formatos, como Word ou PDF'
 metaTitle: 'Google Drive para pCloud: muda os ficheiros passo a passo'
 metaDescription: Muda do Google Drive para o pCloud passo a passo. Transfere os teus ficheiros com o MultCloud, vê o que acontece aos Google Docs e resolve problemas comuns.
-draft: true
 ---
 
 <!-- section:intro -->

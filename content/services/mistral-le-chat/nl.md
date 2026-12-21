@@ -1,6 +1,6 @@
 ---
 name: Mistral Vibe (voorheen Le Chat)
-startingPrice: €14,99/maand excl. btw
+startingPriceNote: excl. btw
 description: AI-chat, zoeken op het web, afbeeldingen en spraakinvoer van een Parijs bedrijf dat je data standaard in de EU host. Mistral traint op je chats tenzij je dat uitzet.
 features:
 - Gratis abonnement
@@ -16,15 +16,12 @@ specs:
   dataStored: Standaard in de EU, volgens Mistral
 pricingTiers:
 - name: Gratis
-  price: Gratis
   features:
   - Beperkt aantal berichten en zoekopdrachten
   - Eenvoudige beeldgeneratie en -bewerking
   - Spraakinvoer
   - 100+ connectoren
-- name: Pro
-  price: €14,99/maand
-  billingNote: excl. btw, €18,14 met Nederlandse btw
+- billingNote: 'excl. btw, €18,14 met Nederlandse btw'
   features:
   - Tot 6x de berichten van Gratis
   - Tot 5x de webzoekopdrachten
@@ -32,23 +29,17 @@ pricingTiers:
   - 150 Flash Answers/dag
   - Tot 15 GB aan uploads
   - Code Interpreter
-- name: Student
-  price: €5,99/maand
-  billingNote: excl. btw, maximaal 12 maanden
+- billingNote: 'excl. btw, maximaal 12 maanden'
   features:
   - Pro voor geverifieerde studenten
   - Alleen nieuwe Vibe-gebruikers
-- name: Team
-  price: €24,99/gebruiker/maand
-  billingNote: excl. btw, €30,24 met Nederlandse btw
+- billingNote: 'excl. btw, €30,24 met Nederlandse btw'
   features:
   - 200 Flash Answers/dag
   - Tot 30 GB aan uploads per gebruiker
   - Beheerders zetten training uit
   - Data-export
-- name: Enterprise
-  price: Prijs op aanvraag
-  features:
+- features:
   - Standaard geen training
   - On-premises of private cloud
   - Auditlogs en SAML SSO

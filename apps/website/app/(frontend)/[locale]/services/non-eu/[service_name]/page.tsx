@@ -122,6 +122,7 @@ export async function generateMetadata(
       locale,
       title,
       description,
+      locales: service.locales,
     })),
     keywords: [
       service.name,
@@ -317,7 +318,7 @@ export default async function ServiceDetailPage({
                     )}
                     {service.content && (
                       <div className="mdx-content prose prose-sm sm:prose max-w-[38rem]">
-                        <RichText data={service.content} />
+                        <RichText data={service.content} locales={service.locales} />
                       </div>
                     )}
                   </section>

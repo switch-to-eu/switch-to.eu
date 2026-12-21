@@ -1,5 +1,5 @@
 ---
-startingPrice: Gratuito (Premium 14,99 €/ano)
+startingPriceNote: 'Premium 14,99 €/ano'
 description: Navega com total privacidade. O Magic Earth dá-te indicações curva a curva, mapas offline e rotas de transportes públicos sem rastrear a tua localização nem mostrar anúncios.
 features:
 - Navegação curva a curva
@@ -15,15 +15,12 @@ specs:
   publicTransport: Centenas de regiões, com horários
 pricingTiers:
 - name: Gratuito
-  price: Gratuito
   features:
   - Consultar mapas e pesquisar
   - Navegação curva a curva
   - Rotas de transportes públicos
   - Favoritos e locais guardados
-- name: Premium
-  price: 14,99 €/ano
-  billingNote: Na App Store. 14 dias de experiência grátis.
+- billingNote: Na App Store. 14 dias de experiência grátis.
   features:
   - Navegação com informação de trânsito
   - Transferência de mapas offline
@@ -44,7 +41,6 @@ keywords:
 ogTitle: 'Magic Earth: app de navegação privada da UE'
 ogDescription: Navegação curva a curva, mapas offline e rotas de transportes públicos sem rastrear a tua localização. Feito por uma empresa da UE.
 gdprNotes: O Magic Earth é feito pela Magic Lane Ltd., uma empresa da UE com sede em Amesterdão. A política de privacidade diz que a empresa não rastreia utilizadores, não cria perfis e não vende dados pessoais. Os dados de navegação ficam no teu dispositivo. A empresa ganha dinheiro com subscrições e licenças de SDK para empresas, não com dados dos utilizadores. Como empresa da UE, está sujeita ao RGPD.
-draft: true
 ---
 
 O Magic Earth é uma app de navegação feita pela Magic Lane, uma empresa da UE com escritórios em Amesterdão e em Brasov, na Roménia. Usa dados do OpenStreetMap e cobre 233 países e regiões. Tens navegação por voz curva a curva, indicações de transportes públicos e avisos de radares de velocidade. Os teus dados de localização ficam no teu dispositivo.

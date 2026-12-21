@@ -1,5 +1,4 @@
 ---
-startingPrice: 7 $/utilizador/mês
 description: Email grátis da Google com 15 GB de armazenamento. Processa os teus emails para as suas funcionalidades e usa os teus dados para construir perfis de publicidade em todos os serviços Google.
 features:
 - 15 GB de armazenamento grátis
@@ -9,39 +8,30 @@ features:
 - Smart Compose e funcionalidades de IA
 pricingTiers:
 - name: Grátis
-  price: 0 $
   features:
   - 15 GB de armazenamento partilhado
   - Protecção contra spam e phishing
   - Smart Compose
   - Com anúncios
-- name: Business Starter
-  price: 7 $/utilizador/mês
-  billingNote: Facturação anual, 8,40 $ com pagamento mensal
+- billingNote: 'Facturação anual, 8,40 $ com pagamento mensal'
   features:
   - 30 GB de armazenamento por utilizador
   - Email profissional com domínio próprio
   - Videochamadas até 100 pessoas
   - Funcionalidades de IA do Gemini
-- name: Business Standard
-  price: 14 $/utilizador/mês
-  billingNote: Facturação anual, 16,80 $ com pagamento mensal
+- billingNote: 'Facturação anual, 16,80 $ com pagamento mensal'
   features:
   - 2 TB de armazenamento por utilizador
-  - Videochamadas até 150 pessoas, com gravação
+  - 'Videochamadas até 150 pessoas, com gravação'
   - Assinaturas electrónicas
   - Gemini IA em todas as apps
-- name: Business Plus
-  price: 22 $/utilizador/mês
-  billingNote: Facturação anual, 26,40 $ com pagamento mensal
+- billingNote: 'Facturação anual, 26,40 $ com pagamento mensal'
   features:
   - 5 TB de armazenamento por utilizador
   - Videochamadas até 500 pessoas
   - Controlos de segurança reforçados
   - Vault para eDiscovery
-- name: Enterprise
-  price: Preço sob consulta
-  features:
+- features:
   - Armazenamento ilimitado
   - Segurança e conformidade avançadas
   - Retenção de dados personalizada
@@ -65,7 +55,6 @@ keywords:
 ogTitle: 'Gmail: privacidade, preços e riscos para os dados na UE'
 ogDescription: O Gmail tem 1,8 mil milhões de utilizadores e 15 GB grátis, mas o teu email alimenta o perfil de anúncios da Google. Vê preços, RGPD e desvantagens.
 gdprNotes: Os planos empresariais do Google Workspace incluem acordos de tratamento de dados ao abrigo do RGPD e as Cláusulas Contratuais-Tipo da UE. As contas Gmail grátis ficam sujeitas à política de privacidade geral da Google, com menos protecções. A Google participa no EU-US Data Privacy Framework, mas continua sujeita ao CLOUD Act, que permite às autoridades americanas pedir dados guardados em qualquer lugar. A CNIL francesa multou a Google em 325 milhões de euros em 2025 por mostrar anúncios no Gmail sem o consentimento adequado dos utilizadores.
-draft: true
 ---
 
 O Gmail é o serviço de email grátis da Google, lançado em 2004 e hoje usado por cerca de 1,8 mil milhões de pessoas. Funciona na infra-estrutura da Alphabet e trata à volta de 121 mil milhões de emails por dia. O plano grátis dá-te 15 GB de armazenamento, partilhados entre o Gmail, o Google Drive e o Google Fotos.

@@ -9,7 +9,7 @@ import { Marked, type Tokens } from "marked";
  * links open in a new tab.
  */
 
-const LOCALE_PREFIX = /^\/(en|nl)(\/|$|#|\?)/;
+const LOCALE_PREFIX = /^\/(en|nl|pt)(\/|$|#|\?)/;
 
 function escapeAttr(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;");

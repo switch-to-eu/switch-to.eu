@@ -1,5 +1,5 @@
 ---
-startingPrice: 1,99 €/mês por 100 GB
+startingPriceNote: 100 GB
 description: Armazenamento na nuvem da Google com 15 GB grátis. Faz parte do Google Workspace, com Documentos, Folhas de Cálculo e Apresentações incluídos. Sujeito às leis de dados dos EUA.
 features:
 - 15 GB de armazenamento grátis
@@ -9,29 +9,22 @@ features:
 - Sincronização no computador e no telemóvel
 pricingTiers:
 - name: Grátis
-  price: 0 €
   billingNote: Sem cartão de crédito
   features:
   - 15 GB de armazenamento (partilhado com o Gmail e o Google Fotos)
   - Ferramentas básicas de colaboração
-  - Acesso a Documentos, Folhas de Cálculo e Apresentações Google
-- name: Google One Basic
-  price: 1,99 €/mês
-  billingNote: Pagamento mensal ou 19,99 €/ano
+  - 'Acesso a Documentos, Folhas de Cálculo e Apresentações Google'
+- billingNote: 'Pagamento mensal ou 19,99 €/ano'
   features:
   - 100 GB de armazenamento
   - Partilha do armazenamento com até 5 pessoas
   - Acesso ao suporte da Google
-- name: Google One Standard
-  price: 2,99 €/mês
-  billingNote: Pagamento mensal ou 29,99 €/ano
+- billingNote: 'Pagamento mensal ou 29,99 €/ano'
   features:
   - 200 GB de armazenamento
   - Partilha do armazenamento com até 5 pessoas
   - Acesso ao suporte da Google
-- name: Google One Premium
-  price: 9,99 €/mês
-  billingNote: Pagamento mensal ou 99,99 €/ano
+- billingNote: 'Pagamento mensal ou 99,99 €/ano'
   features:
   - 2 TB de armazenamento
   - Partilha do armazenamento com até 5 pessoas
@@ -56,7 +49,6 @@ keywords:
 ogTitle: 'Google Drive: o que deves saber sobre privacidade e dados na UE'
 ogDescription: O Google Drive dá-te 15 GB grátis e uma integração apertada com o Workspace. Mas os teus ficheiros ficam em servidores nos EUA, sob o CLOUD Act. Eis o que isso significa.
 gdprNotes: A Google oferece Cláusulas Contratuais-Tipo para transferências de dados da UE e tem várias certificações de privacidade. Mas, como empresa americana, está sujeita ao CLOUD Act. A residência de dados na UE só existe nos planos empresariais pagos do Workspace, não nas contas grátis de consumidor.
-draft: true
 ---
 
 O Google Drive guarda os teus ficheiros na nuvem e sincroniza-os em todos os teus dispositivos. Vem com qualquer conta Google e dá-te 15 GB de armazenamento grátis, partilhados entre o Drive, o Gmail e o Google Fotos.

@@ -5,7 +5,6 @@ description: 45 criadores de apps querem que a UE te dê o direito de levar os t
 metaTitle: 'Leva os teus seguidores: criadores de apps pedem à UE'
 keywords: [Digital Fairness Act, portabilidade redes sociais, levar seguidores para outra rede, sair do Instagram, sair do X, alternativa ao Instagram, Mastodon, Bluesky]
 # Workflow
-draft: true
 ---
 
 Mudas de operador móvel e ficas com o teu número. Sais do Instagram e perdes toda a gente que te segue.

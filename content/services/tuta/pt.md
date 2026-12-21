@@ -1,5 +1,4 @@
 ---
-startingPrice: 3 €/mês
 description: Email que só tu consegues ler. O Tuta encripta tudo, dos assuntos aos contactos, e guarda tudo na Alemanha.
 features:
 - Email totalmente encriptado
@@ -14,24 +13,19 @@ specs:
   customDomain: A partir de 3 €/mês, até 3 domínios
 pricingTiers:
 - name: Gratuito
-  price: Grátis
   features:
   - 1 GB de armazenamento
   - 1 calendário
   - 3 etiquetas
   - Só endereços normais
-- name: Revolutionary
-  price: 3 €/mês
-  billingNote: Pago anualmente
+- billingNote: Pago anualmente
   features:
   - 20 GB de armazenamento
   - Calendários ilimitados
   - 15 endereços extra
   - 3 domínios próprios
   - Partilha de calendários
-- name: Legend
-  price: 8 €/mês
-  billingNote: Pago anualmente
+- billingNote: Pago anualmente
   features:
   - 500 GB de armazenamento
   - 30 endereços extra
@@ -51,7 +45,6 @@ keywords:
 ogTitle: Tuta - Email encriptado da Alemanha
 ogDescription: O Tuta encripta os teus emails, contactos e calendário. Ninguém os consegue ler, nem o próprio Tuta. Tem plano gratuito. Sediado em Hanôver, Alemanha.
 gdprNotes: O Tuta segue as regras de privacidade da UE e guarda todos os teus dados em servidores próprios na Alemanha. A empresa não regista o teu endereço IP por omissão, por isso tem muito poucos dados sobre ti. O conteúdo dos teus emails, os assuntos, os contactos e o calendário são todos encriptados, para que ninguém os consiga ler. Os metadados, como os endereços do remetente e do destinatário, não são encriptados porque o protocolo de email precisa deles para entregar as mensagens. O Tuta oferece um acordo de tratamento de dados para empresas.
-draft: true
 ---
 
 O Tuta é um serviço de email encriptado da Tutao GmbH, uma empresa de Hanôver, na Alemanha, detida pelos fundadores e com cerca de 41 trabalhadores. Encripta os teus emails, contactos e calendário para que ninguém os consiga ler. Nem a empresa, nem mais ninguém. Mais de 10 milhões de pessoas usam-no, incluindo instituições financeiras e organizações de direitos humanos.

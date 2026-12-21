@@ -1,5 +1,4 @@
 ---
-startingPrice: Gratis
 description: Een gratis AI-chat in de zoekmachine Ecosia, van een Berlijns bedrijf dat zegt al zijn winst aan klimaatactie te geven. Een bèta voor een deel van de gebruikers, en je chats gaan vooral naar Mistral.
 features:
 - Gratis bèta
@@ -14,11 +13,10 @@ specs:
   dataStored: Je browser, plus uploads en steekproeven. Geschiedenis als je dat kiest
 pricingTiers:
 - name: Gratis
-  price: Gratis
-  billingNote: bèta, voor een deel van de gebruikers
+  billingNote: 'bèta, voor een deel van de gebruikers'
   features:
-  - Daglimiet op uploads, denkmodus (pagina over VS-test)
-  - 5 bestanden per gesprek, elk 5 MB
+  - 'Daglimiet op uploads, denkmodus (pagina over VS-test)'
+  - '5 bestanden per gesprek, elk 5 MB'
   - Chatgeschiedenis met Ecosia-account
   - Afbeeldingen maken met Ecosia-account
 metaTitle: 'Ecosia AI Chat review: gratis bèta die op Mistral draait'

@@ -26,7 +26,6 @@ keywords:
 ogTitle: 'Mastodon: rede social descentralizada e gratuita da Alemanha'
 ogDescription: Controla o teu feed nas redes sociais. O Mastodon é uma rede gratuita e de código aberto da Alemanha, sem anúncios, sem algoritmos e sem uma empresa a controlar os teus dados.
 gdprNotes: O Mastodon é desenvolvido por uma organização alemã sem fins lucrativos e está sujeito às leis de privacidade da UE. O software inclui ferramentas para exportar dados, apagar a conta e gerir consentimentos. Cada servidor define a sua própria política de privacidade, mas a configuração por omissão segue os princípios do RGPD. A Comissão Europeia e a Autoridade Europeia para a Protecção de Dados têm as suas próprias instâncias do Mastodon. Tem em conta que o cumprimento do RGPD depende do servidor que escolheres. Os servidores na UE têm de cumprir o RGPD, mas os servidores fora da UE podem não oferecer a mesma protecção.
-draft: true
 ---
 
 O Mastodon funciona de forma diferente das redes sociais que conheces. Em vez de uma empresa gerir tudo, milhares de servidores independentes comunicam entre si através de um protocolo aberto chamado ActivityPub. Escolhes um servidor, crias uma conta e segues pessoas em qualquer outro servidor da rede. Pensa no email: a tua conta do Gmail consegue enviar mensagens a alguém no Outlook. A ideia é a mesma.

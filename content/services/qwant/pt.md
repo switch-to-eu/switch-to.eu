@@ -27,7 +27,6 @@ keywords:
 ogTitle: 'Qwant: motor de pesquisa privado francês'
 ogDescription: Pesquisa na web sem seres seguido. O Qwant é um motor de pesquisa francês que não cria perfis nem guarda o histórico de pesquisa. Grátis, cumpre o RGPD, alojado na UE.
 gdprNotes: O Qwant cumpre totalmente o RGPD e está sediado em Paris, França. Não guarda históricos de pesquisa, não cria perfis de utilizadores nem usa cookies de rastreio. Todos os dados ficam em servidores na UE. Os anúncios são contextuais, baseados no que pesquisas naquele momento, não no teu histórico de navegação. Em 2025, a autoridade francesa de protecção de dados (CNIL) lembrou ao Qwant que certos dados partilhados com a Microsoft para mostrar anúncios contavam como dados pessoais. O Qwant actualizou as suas práticas em resposta. A empresa está a reduzir activamente a dependência de infra-estrutura de fora da UE com o projecto de índice de pesquisa Staan, feito com o Ecosia.
-draft: true
 ---
 
 O Qwant deixa-te pesquisar na web sem abdicares da tua privacidade. Sediado em Paris e fundado em 2013, segue um caminho diferente: sem rastreio, sem perfis, sem bolhas de filtro. Toda a gente recebe os mesmos resultados para a mesma pesquisa.

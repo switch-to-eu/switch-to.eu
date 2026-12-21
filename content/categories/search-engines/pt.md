@@ -27,7 +27,6 @@ compare:
   label: Modelo de negócio
 metaTitle: 'Motores de pesquisa europeus: alternativas ao Google'
 metaDescription: Qwant, Ecosia e Startpage comparados quanto à origem dos resultados, ao que o Google ou o Bing vêem e ao Safari. As nossas escolhas, com os contras de cada um.
-draft: true
 ---
 
 ### Quem vê as tuas pesquisas?

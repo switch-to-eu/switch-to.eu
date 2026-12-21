@@ -22,7 +22,7 @@ Rewrite URLs inside the markdown content files. Content lives in `content/` (see
 grep -rnF "<old-url>" content/
 ```
 
-`-F` matches the URL literally. Group the hits by file. Check both `en.md` and `nl.md`, and both frontmatter (e.g. `url`, `affiliateUrl`, `privacyPolicyUrl`, `sourceUrls`, `step-meta video`) and body.
+`-F` matches the URL literally. Group the hits by file. Check `data.yml` (e.g. `url`, `affiliateUrl`, `privacyPolicyUrl`, `pricingUrl`, `sourceUrls`, `sourceCodeUrl`, `redditMentions`), and both `en.md` and `nl.md`, frontmatter (e.g. `recentNews`) and body (including `step-meta video`).
 
 Watch for near-misses: trailing slash, `http` vs `https`, `www.` or not, query strings, anchors. Run a looser grep (e.g. on the path only) before concluding there are no other hits.
 
@@ -44,7 +44,7 @@ Show the user the planned list (`file:line old → new`) before editing when the
 
 Use the Edit tool per occurrence (or `replace_all` within one file when every occurrence in that file should change the same way). Don't use a blind `sed -i` across `content/`. It can't tell `en` from `nl` or a prefix from a full URL.
 
-Frontmatter URLs follow the quoting rules in `_shared/content-files.md`. Bump `updatedAt` in the item's `en.md`.
+Frontmatter and `data.yml` URLs follow the quoting rules in `_shared/content-files.md`. Bump `updatedAt` in the item's `data.yml` (articles: in the article file itself).
 
 ### Step 5: Verify
 

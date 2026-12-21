@@ -1,5 +1,4 @@
 ---
-startingPrice: Grátis
 description: Navega na web e financia a reflorestação. O navegador Chromium gratuito do Ecosia bloqueia rastreadores por omissão e planta árvores com cada pesquisa que fazes.
 features:
 - Bloqueio de anúncios e rastreadores incluído
@@ -26,7 +25,6 @@ keywords:
 ogTitle: 'Ecosia Browser: navegador europeu grátis que planta árvores'
 ogDescription: Um navegador Chromium gratuito de Berlim com bloqueio de rastreadores incluído. Cada pesquisa que fazes financia a plantação de árvores. Mais de 230 milhões de árvores, e a conta continua.
 gdprNotes: 'O Ecosia cumpre o RGPD e tem sede em Berlim, na Alemanha. O teu endereço IP e os dados de utilização são anonimizados em 7 dias. A empresa não cria perfis pessoais a partir das tuas pesquisas e não vende os teus dados. Todas as ligações usam encriptação HTTPS, e a ferramenta de estatísticas é alojada pela própria empresa, sem rastreio pessoal. Uma coisa a saber: as pesquisas passam pelo Microsoft Bing para gerar os resultados, por isso o Bing recebe alguns dados nesse processo.'
-draft: true
 ---
 
 O Ecosia Browser é um navegador gratuito, baseado no Chromium, feito em Berlim, que transforma a tua navegação diária em acção climática. Cada pesquisa gera receitas de publicidade, e o Ecosia usa esse dinheiro para plantar árvores. Até agora, mais de 230 milhões de árvores financiadas.

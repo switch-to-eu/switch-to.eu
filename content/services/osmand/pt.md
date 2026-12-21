@@ -1,5 +1,5 @@
 ---
-startingPrice: Grátis (5 a 7 mapas para descarregar)
+startingPriceNote: 5 a 7 mapas para descarregar
 description: Navega offline com mapas detalhados do OpenStreetMap, registo de percursos GPS e nenhuma recolha de dados, numa app open source dos Países Baixos.
 features:
 - Mapas e navegação offline
@@ -13,23 +13,18 @@ specs:
   publicTransport: Em testes, sem indicações curva a curva
 pricingTiers:
 - name: Grátis
-  price: Grátis
   features:
-  - 7 mapas para descarregar no Android, 5 no iOS
+  - '7 mapas para descarregar no Android, 5 no iOS'
   - Ilimitados no F-Droid
   - Navegação básica e pontos de interesse
   - Gravação de trajectos GPX
-- name: Maps+
-  price: 14,99 €/ano
-  billingNote: Ou compra única por 69,99 €
+- billingNote: 'Ou compra única por 69,99 €'
   features:
   - Mapas ilimitados para descarregar
   - Wikipedia e Wikivoyage offline
   - Plugins de cartas náuticas e mapas de esqui
   - Curvas de nível e relevo
-- name: OsmAnd Pro
-  price: 39,99 €/ano
-  billingNote: Ou 5,99 €/mês
+- billingNote: 'Ou 5,99 €/mês'
   features:
   - Tudo o que o Maps+ tem
   - Cópia de segurança e sincronização na nuvem
@@ -50,7 +45,6 @@ keywords:
 ogTitle: 'OsmAnd: mapas offline privados dos Países Baixos'
 ogDescription: Navega offline com dados do OpenStreetMap, trajectos GPX e mapas topográficos. Sem rastreio, sem anúncios. Feito por uma equipa neerlandesa desde 2010.
 gdprNotes: A OsmAnd B.V. tem sede nos Países Baixos e está sujeita à lei da UE. A app não recolhe dados de localização, não mostra anúncios e não rastreia os utilizadores. Todos os dados dos mapas ficam guardados no teu dispositivo. Não precisas de conta. A app gera um UUID rotativo por instalação para as estatísticas de descargas, mas podes desligá-lo nas definições. Os pagamentos são processados pela FastSpring, que pode transferir dados de pagamento para servidores nos EUA ao abrigo de Cláusulas Contratuais-Tipo.
-draft: true
 ---
 
 O OsmAnd dá-te mapas e navegação completamente offline sem enviar os teus dados de localização para lado nenhum. A app usa dados do OpenStreetMap e guarda tudo no teu dispositivo. Sem conta, sem anúncios, sem rastreio. É feito por uma pequena equipa neerlandesa desde 2010, e todo o código é público para quem o quiser verificar.

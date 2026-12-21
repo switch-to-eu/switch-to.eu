@@ -3,7 +3,6 @@ title: Email Services
 shortTitle: email
 headline: European email providers compared
 description: Email from companies in Germany and Switzerland, compared on free storage, price, encryption and where your mail is kept.
-icon: mail
 picks:
 - label: Best overall
   service: tuta
@@ -29,8 +28,6 @@ compare:
 # SEO
 metaTitle: 'European email providers: Gmail alternatives compared'
 metaDescription: Tuta, Proton Mail, mailbox and Infomaniak compared on free plans, price, encryption and using your own domain. Our three picks, each with its trade-offs.
-# Workflow
-updatedAt: '2026-11-03'
 ---
 
 ### Who has access to your email?

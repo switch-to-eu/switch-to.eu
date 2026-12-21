@@ -6,7 +6,7 @@ argument-hint: "'<source> to <target>'"
 
 # Write Guide Content
 
-Write a migration guide for switch-to.eu using the research data in `content/services/<slug>/en.md`. The guide lives in `content/guides/<slug>/en.md`.
+Write a migration guide for switch-to.eu using the research data in `content/services/<slug>/` (`data.yml` facts, `en.md` words). The guide lives in `content/guides/<slug>/` (`data.yml` + `en.md`).
 
 **Before writing, read:** `.claude/skills/_shared/voice.md` for tone and writing rules, `.claude/skills/_shared/content-files.md` for the file layout, guide section/step markers, frontmatter editing rules and draft handling, `.claude/skills/_shared/evidence.md` for what counts as proof.
 
@@ -22,15 +22,15 @@ A short, cited brief: the guides that already use the service, its alternatives,
 
 ### Step 1: Pull research for both services
 
-Find and read the source (non-EU) and target (EU) service files (`grep -il '^name: .*NAME' content/services/*/en.md`). Note both slugs.
+Find and read the source (non-EU) and target (EU) service files (`grep -il '^name: .*NAME' content/services/*/data.yml`, then read `data.yml` and `en.md`). Note both slugs.
 
 ### Step 2: Check if guide exists
 
 ```bash
-grep -l '^sourceService: SOURCE_SLUG$' content/guides/*/en.md | xargs -r grep -l '^targetService: TARGET_SLUG$'
+grep -l '^sourceService: SOURCE_SLUG$' content/guides/*/data.yml | xargs -r grep -l '^targetService: TARGET_SLUG$'
 ```
 
-If it exists, read the whole `en.md`. If not, the new guide goes to `content/guides/<source-slug>-to-<target-slug>/en.md`.
+If it exists, read its whole `data.yml` and `en.md`. If not, the new guide goes to `content/guides/<source-slug>-to-<target-slug>/` (`data.yml` + `en.md`).
 
 ### Step 3: Write the guide sections
 
@@ -68,13 +68,14 @@ Import limits, menu paths and export formats change. Take them from the vendors'
 
 ### Step 4: Save
 
-Write `content/guides/<slug>/en.md`:
-- Frontmatter: `title`, `description`, `category` (category slug), `sourceService`, `targetService` (service slugs), `difficulty`, `timeRequired`, `missingFeatures`, then the `# Workflow` group with `updatedAt`.
+Write `content/guides/<slug>/data.yml` and `content/guides/<slug>/en.md`:
+- data.yml: `category` (category slug), `sourceService`, `targetService` (service slugs), `difficulty`, `timeRequired`, then the `# Workflow` group with `updatedAt`.
+- en.md frontmatter: `title`, `description`, `missingFeatures`.
 - Body: the five sections with the exact markers from `_shared/content-files.md` (intro, beforeYouStart, steps, troubleshooting, outro).
-- Run the validation snippet.
+- Run the validation snippet on both files.
 
 - **Existing guide:** edit in place, no `draft` key. Keep frontmatter keys you didn't change.
-- **New guide:** add `draft: true` as the first key of `# Workflow`. Also set `date: '<today>'` and `author: Switch-to.EU Team`.
+- **New guide:** add `draft: true` as the first key of the data.yml `# Workflow`. Also set `date: '<today>'` and `author: Switch-to.EU Team` in data.yml.
 
 Don't touch `nl.md`. `/translate` updates it.
 

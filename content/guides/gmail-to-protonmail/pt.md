@@ -7,7 +7,6 @@ missingFeatures:
 - 'Menos integrações: o ProtonMail tem menos integrações com outros serviços do que a Google'
 metaTitle: 'Gmail para Proton Mail: muda o teu email com o Easy Switch'
 metaDescription: Muda do Gmail para o Proton Mail (ProtonMail) com o Easy Switch. Importa os teus emails, contactos e calendários e reencaminha o correio novo para o novo endereço.
-draft: true
 ---
 
 <!-- section:intro -->

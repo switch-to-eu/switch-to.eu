@@ -27,7 +27,6 @@ compare:
   label: Conversas guardadas em
 metaTitle: Assistentes de IA europeus e alternativas ao ChatGPT
 metaDescription: 'Assistentes de IA europeus e alternativas ao ChatGPT: Mistral Vibe, Proton Lumo, Euria e Ecosia AI Chat comparados por preço, plano gratuito e treino de IA.'
-draft: true
 ---
 
 ### As tuas conversas vão treinar os modelos?

@@ -28,7 +28,6 @@ keywords:
 ogTitle: 'Yahoo Search: privacidade e recolha de dados'
 ogDescription: Conhece a recolha de dados do Yahoo Search, as multas ao abrigo do RGPD e porque vale a pena considerar alternativas na UE. Usa o Bing e guarda os dados nos EUA.
 gdprNotes: O Yahoo foi multado em 10 milhões de euros pela CNIL francesa por colocar cookies de rastreio depois de os utilizadores dizerem que não. O Microsoft Bing, que fornece os resultados de pesquisa do Yahoo, recebeu uma multa separada de 60 milhões de euros pelo mesmo tipo de violação. Os dados de pesquisa vão parar a servidores nos EUA, onde as agências do governo norte-americano podem pedir acesso. O Yahoo guarda os registos de pesquisa durante 18 meses e os endereços IP durante 6 meses. Uma acção judicial de 2025 alega que o Yahoo segue mais de 300 milhões de utilizadores entre sites através de um identificador escondido chamado ConnectID, ligado aos endereços de email.
-draft: true
 ---
 
 O Yahoo Search foi lançado em 1994 e mudou de dono várias vezes até a Apollo Global Management o comprar à Verizon em 2021, por cerca de 5 mil milhões de dólares. Os resultados de pesquisa vêm do Microsoft Bing. O Yahoo junta-lhes funcionalidades próprias: o Yahoo Scout, com respostas geradas por IA, e notícias, finanças e desporto integrados.

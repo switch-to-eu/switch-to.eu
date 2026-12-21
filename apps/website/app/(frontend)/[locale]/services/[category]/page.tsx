@@ -65,6 +65,7 @@ export async function generateMetadata(
       locale,
       title,
       description,
+      locales: categoryData?.locales,
     })),
     keywords: [
       capitalizedCategory,
@@ -183,6 +184,7 @@ export default async function ServicesCategoryPage({
                   </h2>
                   <RichText
                     data={categoryData.content}
+                    locales={categoryData.locales}
                     className="mdx-content text-[#1a1a1a] [&_h3]:text-brand-green"
                   />
                 </div>
@@ -239,7 +241,7 @@ export default async function ServicesCategoryPage({
               {/* Right: Description */}
               {categoryData.content && (
                 <div className="text-[#1a1a1a] text-sm sm:text-base leading-relaxed [&>p+p]:mt-3">
-                  <RichText data={categoryData.content} />
+                  <RichText data={categoryData.content} locales={categoryData.locales} />
                 </div>
               )}
             </div>

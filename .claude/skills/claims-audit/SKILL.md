@@ -20,7 +20,7 @@ Read these first:
 - `stale`: the 10 published services with the oldest evidence (newest `checkedAt` in `sourceUrls`, else `lastResearchedAt`):
 
   ```bash
-  for f in content/services/*/en.md; do
+  for f in content/services/*/data.yml; do
     grep -q '^draft: true' "$f" && continue
     d=$(grep -oE "^  checkedAt: '[0-9]{4}-[0-9]{2}-[0-9]{2}'" "$f" | grep -oE "[0-9]{4}-[0-9]{2}-[0-9]{2}" | sort | tail -1)
     [ -n "$d" ] || d=$(grep -oE "^lastResearchedAt: '[0-9]{4}-[0-9]{2}-[0-9]{2}" "$f" | grep -oE "[0-9]{4}-[0-9]{2}-[0-9]{2}")
@@ -35,7 +35,7 @@ More than 3 items: dispatch one subagent per item with the Agent tool (`run_in_b
 
 ## Step 1: List the claims
 
-Read the item's `en.md` in full. For a guide, also read the `en.md` of its `sourceService` and `targetService`.
+Read the item's `data.yml` and `en.md` in full. For a guide, also read the `data.yml` and `en.md` of its `sourceService` and `targetService`.
 
 List every checkable claim and where it lives:
 
@@ -44,7 +44,7 @@ List every checkable claim and where it lives:
 | `description`, body, `faqs`, `gdprNotes` | Numbers, prices, limits, locations, ownership, incidents, comparisons ("cheaper than Gmail"), absences ("no ads", "doesn't scan") |
 | `metaTitle`, `metaDescription`, `ogTitle`, `ogDescription` | The same kinds of fact. Search results show these fields. |
 | `features` | Each tag ("End-to-end encrypted", "Free tier available") |
-| `pricingTiers`, `pricingDetails` | Each tier's name, price, billing note and feature lines |
+| `pricingTiers` (prices in data.yml, notes and features in en.md), `startingPriceNote`, `pricingDetails` | Each tier's name, price (`amount`, `currency`, `period`, `per`, `from`, `model`), billing note and feature lines |
 | `freeOption`, `startingPrice`, `location`, `headquarters`, `parentCompany`, `dataStorageLocations`, `certifications`, `openSource`, `gdprCompliance` | The value. The service page shows all of these. |
 | `issues`, `oneLineProblem`, `whatYoudGain`, `whatYoudLose` (non-EU pages) | Each item |
 | Guide `missingFeatures`, `timeRequired`, steps | Each missing feature. Each menu path, import limit or export format in the steps. |
@@ -93,7 +93,7 @@ The example rows below use a made-up service. Never copy their values.
 ```markdown
 # Claims audit: <name> (<YYYY-MM-DD>)
 
-Item: content/services/<slug>/en.md
+Item: content/services/<slug>/
 Claims: <n> · current <n> · changed <n> · unverifiable <n> · overclaimed <n>
 Sources read: <n> (<n> failed: <urls>). Reader keyless: yes/no. Search: yes/no.
 Knowledge: <open flags, entity fact lines used, or "none">
@@ -102,7 +102,7 @@ Knowledge: <open flags, entity fact lines used, or "none">
 
 | Id | Where | Claim | State | Evidence | Fix |
 |---|---|---|---|---|---|
-| k4 | pricingTiers[1].price, pricingDetails | €5/month | changed | examplemail.eu/plans: "€6/month billed yearly" (2026-01-15) | €6/month, billed annually |
+| k4 | pricingTiers[1].amount, pricingDetails | €5/month | changed | examplemail.eu/plans: "€6/month billed yearly" (2026-01-15) | €6/month, billed annually |
 | k9 | body (Worth knowing) | "No desktop app" | overclaimed | Not on the plans page. No help page found. | Remove, or "check that the apps cover what you need" in Worth knowing |
 
 ## Wording fixes
@@ -127,13 +127,13 @@ Order "Needs a fix" by reach: public text first (`description`, meta and OG fiel
 
 ## Step 5: Apply the fixes (`--fix` only)
 
-- **changed**: write the new value. Update the matching `sourceUrls` entry with `checkedAt: '<today>'`, or add one. A price change updates `pricingTiers`, `startingPrice`, `freeOption` and `pricingDetails` together.
+- **changed**: write the new value. Update the matching `sourceUrls` entry with `checkedAt: '<today>'`, or add one. A price change updates `pricingTiers`, `startingPrice`, `freeOption` and `pricingDetails` in `data.yml` together. Prices stay structured (`amount: 6`, `currency: EUR`, `period: month`), never text like "€6/month".
 - **unverifiable**: remove it from public text. In research fields, soften it to "not listed (as of <Month YYYY>)". Don't replace it with a different guess.
 - **overclaimed**: rewrite it to what the evidence supports, or remove it.
 - **current**: set `checkedAt: '<today>'` on the source entry that confirmed it. Apply its wording fix, if it has one.
 - A primary source that confirmed a claim but isn't in `sourceUrls` yet: add it with `checkedAt: '<today>'`.
 - Fix a shared fact everywhere it appears. `grep -rl "<slug>" content/` finds the guides, the category page and the non-EU page with `recommendedAlternative: <slug>`.
-- Follow `_shared/content-files.md`: targeted Edit calls, bump `updatedAt`, run the validation snippet. Don't touch `nl.md`. List the changed localized fields for `/translate`.
+- Follow `_shared/content-files.md`: facts in `data.yml`, words in `en.md`, targeted Edit calls, bump `updatedAt` in `data.yml`, run the validation snippet on every file you changed. Don't touch `nl.md`. List the changed localized fields for `/translate`.
 - Don't add or remove `draft`. Don't commit. The review is the `git diff`.
 - If more than half of the claims are **changed**, don't patch them one by one. Stop, and recommend `/research <slug>` followed by `/write service <slug>`. The profile is out of date, not one claim.
 
@@ -145,7 +145,7 @@ Per item:
 ✓ claims-audit: example-mail
   Claims: 40 · current 30 · changed 4 · unverifiable 2 · overclaimed 4 · wording fixes 3
   Changed: Plus €5 → €6/month (billed annually) · free storage 1 GB → 2 GB
-  Fixed: 11 claims in content/services/example-mail/en.md        (--fix only)
+  Fixed: 11 claims in content/services/example-mail/{data.yml,en.md}   (--fix only)
   Needs Dutch update: description, faqs[2]
   Report: docs/claims-audits/2026-01-15-example-mail.md
 ```

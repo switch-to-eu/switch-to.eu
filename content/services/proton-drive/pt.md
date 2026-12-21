@@ -1,5 +1,5 @@
 ---
-startingPrice: Grátis (até 5 GB)
+startingPriceNote: até 5 GB
 description: Guarda e partilha ficheiros com encriptação ponta a ponta, de uma empresa suíça. A Proton diz que nem ela tem acesso aos teus ficheiros.
 features:
 - Armazenamento com encriptação ponta a ponta
@@ -15,36 +15,27 @@ specs:
   storageLocation: Suíça, Alemanha
 pricingTiers:
 - name: Grátis
-  price: Grátis
   features:
-  - 2 GB de armazenamento, 5 GB depois dos passos de configuração
+  - '2 GB de armazenamento, 5 GB depois dos passos de configuração'
   - Acesso ao Proton Docs
   - Partilha de ficheiros básica
   - 10 versões de cada ficheiro durante 7 dias
-- name: Drive Plus
-  price: 3,99 €/mês
-  billingNote: facturado anualmente
+- billingNote: facturado anualmente
   features:
   - 200 GB de armazenamento
   - 200 versões de cada ficheiro durante 10 anos
-- name: Proton Unlimited
-  price: 9,99 €/mês
-  billingNote: facturado anualmente
+- billingNote: facturado anualmente
   features:
   - 500 GB de armazenamento
-  - Todas as apps da Proton incluídas (Mail, VPN, Calendar, Pass)
+  - 'Todas as apps da Proton incluídas (Mail, VPN, Calendar, Pass)'
   - Suporte prioritário
   - Tudo o que o Drive Plus inclui
-- name: Proton Duo
-  price: 14,99 €/mês
-  billingNote: facturado anualmente
+- billingNote: facturado anualmente
   features:
   - 2 TB de armazenamento partilhado
   - Até 2 utilizadores
   - Tudo o que o Unlimited inclui
-- name: Proton Family
-  price: 23,99 €/mês
-  billingNote: facturado anualmente
+- billingNote: facturado anualmente
   features:
   - 3 TB de armazenamento partilhado
   - Até 6 utilizadores
@@ -66,7 +57,6 @@ keywords:
 ogTitle: 'Proton Drive: preço, plano grátis e pontos fracos'
 ogDescription: 'O Proton Drive encripta os ficheiros no teu dispositivo. Grátis: 2 GB, ou 5 GB após três passos. 200 GB custam 3,99 €/mês no plano anual. Prós e contras.'
 gdprNotes: A Proton diz que cumpre o RGPD e a lei suíça de protecção de dados. Os teus ficheiros são encriptados ponta a ponta antes de saírem do teu dispositivo, e a Proton diz que, por isso, não tem acesso a eles. A Proton oferece um acordo de tratamento de dados aos clientes empresariais. A Securitum, uma empresa de segurança independente, auditou as apps do Drive. A Proton diz que os servidores estão na Suíça e na Alemanha, dois países com leis de privacidade fortes.
-draft: true
 ---
 
 O Proton Drive encripta os teus ficheiros no teu dispositivo antes de chegarem à cloud. A Proton diz que, assim, nem ela tem acesso ao que guardas. O serviço vem da Proton AG, a empresa suíça por trás do Proton Mail. Foi fundada em 2014 por cientistas que se conheceram no CERN. Desde Junho de 2024, a Proton Foundation, uma organização sem fins lucrativos, é a principal accionista.

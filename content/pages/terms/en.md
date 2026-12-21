@@ -1,7 +1,5 @@
 ---
 title: Terms
-# Workflow
-updatedAt: '2026-04-27'
 ---
 
 # Terms of Service

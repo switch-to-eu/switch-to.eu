@@ -1,0 +1,11 @@
+category: email
+sourceService: gmail
+targetService: proton-mail
+difficulty: beginner
+timeRequired: 45 minutes
+date: '2025-03-22'
+author: Switch-to.EU Team
+featuredOnHomepage: true
+# Workflow
+contentPipelineStatus: not-started
+updatedAt: '2026-04-27'

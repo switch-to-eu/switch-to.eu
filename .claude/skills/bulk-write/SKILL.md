@@ -24,24 +24,25 @@ Write content for multiple services, guides, or categories in parallel by dispat
 
 ### Step 1: Build the item list
 
-Grep the frontmatter of the content files (format: `../_shared/content-files.md`). The slug is the directory name.
+Grep the facts in the content files' `data.yml` (format: `../_shared/content-files.md`). The slug is the directory name.
 
 **For `service all`** — every service with research complete:
 ```bash
-grep -l '^researchStatus: complete$' content/services/*/en.md
+grep -l '^researchStatus: complete$' content/services/*/data.yml
 ```
 
 **For `service unwritten`** — research complete but no body content yet:
 ```bash
-for f in $(grep -l '^researchStatus: complete$' content/services/*/en.md); do
-  words=$(awk 'BEGIN{n=0} /^---$/{n++; next} n>=2' "$f" | wc -w)
-  [ "$words" -lt 20 ] && echo "$f"
+for f in $(grep -l '^researchStatus: complete$' content/services/*/data.yml); do
+  en="${f%data.yml}en.md"
+  words=$(awk 'BEGIN{n=0} /^---$/{n++; next} n>=2' "$en" | wc -w)
+  [ "$words" -lt 20 ] && echo "$en"
 done
 ```
 
-**For `service category Email`:** `grep -l '^category: email$' content/services/*/en.md`, then keep the researched ones.
+**For `service category Email`:** `grep -l '^category: email$' content/services/*/data.yml`, then keep the researched ones.
 
-**For `guide all`:** list `content/guides/*/en.md`, read each `sourceService` / `targetService`, and keep guides where both `content/services/<slug>/en.md` files have `researchStatus: complete`.
+**For `guide all`:** list `content/guides/*/data.yml`, read each `sourceService` / `targetService`, and keep guides where both `content/services/<slug>/data.yml` files have `researchStatus: complete`.
 
 **For `category all`:** `ls content/categories`.
 
@@ -62,7 +63,7 @@ Use the /write skill for service content. Here is the process:
 
 Read .claude/skills/write-service/SKILL.md, .claude/skills/_shared/voice.md, .claude/skills/_shared/evidence.md and .claude/skills/_shared/content-files.md first.
 
-1. Read content/services/{SLUG}/en.md in full (frontmatter with research fields + body).
+1. Read content/services/{SLUG}/data.yml (facts, research fields) and en.md (words + body) in full.
 
 2. Check that researchStatus is "complete". If not, return "SKIPPED: research not complete".
 
@@ -70,17 +71,20 @@ Read .claude/skills/write-service/SKILL.md, .claude/skills/_shared/voice.md, .cl
    - description: 1-2 sentences, under 200 chars. What it is, where it's based, what matters.
    - features: 4-6 short tags, 2-4 words each (pills on overview page)
    - body (markdown below the frontmatter): 150-250 words. Opening → what's different → optional extras → `## Worth knowing`
-   - pricingTiers: structured array from research pricing data
+   - pricingTiers: prices as structured facts in data.yml ({name, amount, currency, period, per, from, model},
+     amount: 0 = free, never text like "Free" or "€3.99/month"); the words (priceNote, billingNote, features)
+     in en.md, one entry per data.yml tier in the same order
    - For non-EU services: issues array with factual privacy concerns
 
    Voice: knowledgeable friend, not marketing. Short sentences. Active voice. No em dashes, semicolons, jargon.
    Consumer-friendly language: "only you can read your emails" not "zero-access encryption".
    Always include "Worth knowing" section with honest trade-offs.
 
-4. Save by editing content/services/{SLUG}/en.md: listing fields in `# Listing`, issues in `# Non-EU page`,
-   body below the closing `---`. Keep group comments, key order and quoting rules. Bump updatedAt.
-   Don't add `draft: true` to an existing service. Run the validation snippet from content-files.md.
-   Only edit this one file. Don't touch nl.md, other files, or git.
+4. Save by editing content/services/{SLUG}/en.md: listing words in `# Listing`, issues in `# Non-EU page`,
+   body below the closing `---`. Price facts go in data.yml. Keep group comments, key order and quoting
+   rules. Bump updatedAt in data.yml. Don't add `draft: true` to an existing service. Run the validation
+   snippet from content-files.md on data.yml and en.md.
+   Only edit this service's data.yml and en.md. Don't touch nl.md, other files, or git.
 
 Return: service name, word count, number of pricing tiers written, any issues.
 ```
@@ -94,14 +98,14 @@ Use the /write skill for guide content. Process:
 
 Read .claude/skills/write-guide/SKILL.md, .claude/skills/_shared/voice.md, .claude/skills/_shared/evidence.md and .claude/skills/_shared/content-files.md first.
 
-1. Read both service files (content/services/{SOURCE_SLUG}/en.md, content/services/{TARGET_SLUG}/en.md)
-   and the guide file content/guides/{GUIDE_SLUG}/en.md if it exists.
-2. Write: title, description, difficulty, timeRequired, missingFeatures (frontmatter), and the body sections
+1. Read both services' files (content/services/{SOURCE_SLUG}/ and content/services/{TARGET_SLUG}/: data.yml and en.md)
+   and the guide's content/guides/{GUIDE_SLUG}/data.yml and en.md if they exist.
+2. Write: difficulty, timeRequired (data.yml), title, description, missingFeatures (en.md frontmatter), and the body sections
    intro, beforeYouStart, steps (4-8 steps, each with step-start/step-meta title/step-end markers),
    troubleshooting, outro, using the exact markers from content-files.md.
-3. Save content/guides/{GUIDE_SLUG}/en.md. New guide: add `draft: true` as the first key of `# Workflow`.
-   Existing guide: no draft key, keep existing step-meta video keys. Bump updatedAt. Run the validation snippet.
-   Only edit this one file.
+3. Save content/guides/{GUIDE_SLUG}/data.yml and en.md. New guide: add `draft: true` as the first key of the data.yml `# Workflow`.
+   Existing guide: no draft key, keep existing step-meta video keys. Bump updatedAt in data.yml. Run the validation snippet on both files.
+   Only edit this guide's data.yml and en.md.
 
 Return: guide title, step count, difficulty, any issues.
 ```

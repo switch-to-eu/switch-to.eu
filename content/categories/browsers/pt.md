@@ -27,7 +27,6 @@ compare:
   label: Financiado por
 metaTitle: 'Navegadores europeus: alternativas ao Chrome comparadas'
 metaDescription: Vivaldi, Ecosia Browser, Waterfox e Brave comparados em bloqueio de anúncios, plataformas e quem paga. Três escolhas para deixar o Chrome, com os seus senões.
-draft: true
 ---
 
 ### Onde fica a empresa?

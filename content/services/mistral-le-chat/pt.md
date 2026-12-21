@@ -1,6 +1,6 @@
 ---
 name: Mistral Vibe (antigo Le Chat)
-startingPrice: 14,99 €/mês sem IVA
+startingPriceNote: sem IVA
 description: Conversa com IA, pesquisa na web, imagens e entrada por voz de uma empresa de Paris que, por omissão, aloja os teus dados na UE. A Mistral treina com as tuas conversas, a não ser que desligues essa opção.
 features:
 - Plano grátis
@@ -16,15 +16,12 @@ specs:
   dataStored: Na UE por omissão, segundo a Mistral
 pricingTiers:
 - name: Grátis
-  price: Grátis
   features:
   - Mensagens e pesquisas na web limitadas
   - Geração e edição básica de imagens
   - Entrada por voz
   - Mais de 100 conectores
-- name: Pro
-  price: 14,99 €/mês
-  billingNote: sem IVA, 18,14 € com o IVA dos Países Baixos
+- billingNote: 'sem IVA, 18,14 € com o IVA dos Países Baixos'
   features:
   - Até 6x as mensagens do plano Grátis
   - Até 5x as pesquisas na web
@@ -33,22 +30,17 @@ pricingTiers:
   - Até 15 GB de carregamentos
   - Code Interpreter
 - name: Estudante
-  price: 5,99 €/mês
-  billingNote: sem IVA, durante 12 meses no máximo
+  billingNote: 'sem IVA, durante 12 meses no máximo'
   features:
   - Pro para estudantes verificados
   - Só para novos utilizadores do Vibe
-- name: Team
-  price: 24,99 €/utilizador/mês
-  billingNote: sem IVA, 30,24 € com o IVA dos Países Baixos
+- billingNote: 'sem IVA, 30,24 € com o IVA dos Países Baixos'
   features:
   - 200 Flash Answers por dia
   - Até 30 GB de carregamentos por utilizador
   - Os administradores podem desligar o treino
   - Exportação de dados
-- name: Enterprise
-  price: Sob consulta
-  features:
+- features:
   - Fora do treino por omissão
   - Nos teus servidores ou em cloud privada
   - Registos de auditoria e SAML SSO
@@ -67,7 +59,6 @@ keywords:
 ogTitle: 'Mistral Vibe (antigo Le Chat): IA europeia com plano grátis'
 ogDescription: Conversa com IA, pesquisa e imagens de uma empresa de Paris, alojadas na UE por omissão. As tuas conversas treinam os modelos se não desligares essa opção. Planos Grátis e Pro.
 gdprNotes: A Mistral AI é uma empresa francesa, e a sua política de privacidade indica a CNIL, a autoridade francesa de protecção de dados, como um dos sítios onde podes apresentar queixa. A Mistral diz que, por omissão, os dados ficam alojados na UE, mas a sua lista de fornecedores põe a pesquisa na web (Brave) e a geração de imagens (Black Forest Labs) nos EUA. As tuas conversas treinam os modelos da empresa por omissão, em todos os planos excepto o Enterprise, até desligares essa opção nas definições. A Conversa Temporária não fica guardada nem é usada para treino. Na tua conta podes apagar os teus dados, exportar uma cópia ou opor-te ao treino. Em Fevereiro de 2025, um advogado apresentou uma queixa à CNIL porque os utilizadores grátis não tinham, nessa altura, forma de recusar o treino. Uma pesquisa feita a 3 de Novembro de 2026 não encontrou nenhuma decisão pública.
-draft: true
 ---
 
 O Mistral Vibe é o assistente de IA da Mistral AI, uma empresa de Paris fundada em 2023. Antes chamava-se Le Chat. O endereço continua a ser chat.mistral.ai, e a tua conta, o teu plano e as tuas conversas passaram para o novo nome. O Vibe responde a perguntas, escreve e reescreve textos, pesquisa na web, lê os teus documentos e cria imagens. Usas o Vibe no browser ou nas apps para iOS e Android, com entrada por voz em todos os planos. Há também um modo Code para programadores.

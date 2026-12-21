@@ -1,5 +1,4 @@
 ---
-startingPrice: Grátis
 description: Conversa em segurança, nas tuas condições, com mensagens encriptadas que podes alojar tu mesmo ou usar na cloud.
 features:
 - Encriptação ponta a ponta
@@ -15,30 +14,23 @@ specs:
   serverLocation: Depende do servidor que escolheres
 pricingTiers:
 - name: Pessoal
-  price: Grátis
   features:
   - App Element para uso pessoal
   - Conta no matrix.org ou noutro servidor Matrix
   - Encriptação ponta a ponta por omissão
   - Chamadas de voz e vídeo individuais e de grupo
-- name: Community
-  price: Grátis
-  billingNote: alojamento próprio
+- billingNote: alojamento próprio
   features:
   - Corre o Element no teu próprio servidor
   - Uso não profissional e testes
   - 1 a 100 utilizadores
-- name: Enterprise
-  price: Preço por utilizador
-  billingNote: preço não indicado, a partir de 100 utilizadores
+- billingNote: 'preço não indicado, a partir de 100 utilizadores'
   features:
   - Element Server Suite Pro em alojamento próprio
   - App Element Pro
-  - Single sign-on, auditoria e políticas de retenção
+  - 'Single sign-on, auditoria e políticas de retenção'
   - Suporte com resposta em 4 horas úteis
-- name: Sovereign
-  price: Preço por instalação
-  features:
+- features:
   - Tudo o que o Enterprise inclui
   - Funciona sem ligação à internet
 metaTitle: 'Element: mensagens encriptadas com alojamento próprio'
@@ -54,7 +46,6 @@ keywords:
 ogTitle: 'Element: mensagens seguras e descentralizadas no Matrix'
 ogDescription: Mensagens de grupo encriptadas que controlas tu. Escolhe um servidor Matrix ou corre o teu. Grátis para uso pessoal. Open source e usado por mais de 25 governos.
 gdprNotes: O Element cumpre o RGPD e deixa-te escolher onde ficam guardadas as tuas mensagens. A encriptação ponta a ponta vem ligada por omissão, por isso nem o Element consegue ler as tuas conversas. A empresa não cria perfis dos utilizadores nem vende dados. Se alojares o serviço tu mesmo, controlas por completo onde ficam os teus dados.
-draft: true
 ---
 
 O Element dá-te mensagens de grupo encriptadas sem entregares o controlo a uma única empresa. Funciona sobre o protocolo Matrix, uma norma aberta que permite que servidores diferentes comuniquem entre si. Isto quer dizer que podes escolher quem aloja os teus dados ou correr um servidor teu.
