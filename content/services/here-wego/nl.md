@@ -1,5 +1,4 @@
 ---
-startingPrice: Gratis
 description: Navigeer per auto, fiets, ov of te voet, met offline kaarten die je per regio, land of continent downloadt. Gratis, van een Nederlands bedrijf.
 features:
 - Offline kaarten per regio, land of continent

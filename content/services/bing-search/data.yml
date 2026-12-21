@@ -1,0 +1,69 @@
+# Listing
+name: Bing Search
+region: non-eu
+category: search-engines
+location: United States
+url: https://www.bing.com/
+freeOption: true
+tags:
+- search
+- microsoft
+- internet
+# Non-EU page (only used when region is non-eu)
+recommendedAlternative: qwant
+# Research (filled by /research)
+researchStatus: complete
+lastResearchedAt: '2026-04-09T00:00:00.000Z'
+gdprCompliance: partial
+privacyPolicyUrl: https://www.microsoft.com/en-us/privacy/privacystatement
+pricingUrl: https://www.bing.com/
+headquarters: Redmond, Washington, United States
+parentCompany: Microsoft Corporation
+foundedYear: 2009
+employeeCount: Part of Microsoft (228,000+ employees)
+dataStorageLocations:
+- United States
+- European Union (partial)
+certifications:
+- ISO 27001
+- SOC 2
+- ISO 42001 (AI Management)
+sourceUrls:
+- url: https://www.schneider.im/microsoft-bing-searches-not-dpa-protected-protect-sensitive-data/
+  label: Bing searches not DPA protected
+- url: https://www.infosecurity-magazine.com/news/france-fines-microsoft-64m-dollars/
+  label: France fines Microsoft EUR 60M over Bing cookies
+- url: https://learn.microsoft.com/en-us/microsoft-365/copilot/manage-public-web-access
+  label: 'Microsoft: web search data privacy in Copilot'
+- url: https://nerdynav.com/bing-statistics/
+  label: Bing statistics 2025
+- url: https://www.microsoft.com/en-us/privacy/privacystatement
+  label: Microsoft Privacy Statement
+- url: https://windowsnews.ai/article/microsoft-bing-search-history-how-data-collection-works-retention-policies-and-privacy-controls.407903
+  label: Bing data retention policies
+researchNotes: |-
+  ## Overview
+
+  Bing is Microsoft's search engine, launched in 2009 as a successor to Live Search. It holds 3.9% global market share (second largest after Google) with 450+ million daily searches. Desktop share is 12.2%, but mobile is under 1%. The US market share reached 7.5% in April 2025. Bing-powered ad revenue is projected to reach $19.5 billion by 2026.
+
+  ## AI Integration
+
+  Bing integrated OpenAI's GPT-4 technology through Copilot (formerly Bing Chat), which has driven a 4x increase in active users since 2023. Over 89 million users visited Copilot in April 2025. Bing Chat showed 81.8% accuracy in tests. AI features are deeply embedded in search results, image generation, and conversational search.
+
+  ## Privacy and Data Collection
+
+  Bing collects search queries, IP addresses, location data, and device identifiers. IP addresses are stripped after 6 months. Cookie IDs and cross-session identifiers are de-identified after 18 months. Search history is kept indefinitely unless manually deleted. Consumer data is used for ad targeting and personalization. Enterprise Entra ID users get stronger protections: queries not used for ads or AI training.
+
+  ## GDPR and EU Compliance
+
+  France's CNIL fined Microsoft EUR 60 million in December 2022 for Bing advertising cookies that lacked a clear reject button. Web search queries through Copilot are NOT covered by the EU Data Boundary or Microsoft's DPA. Data is stored primarily in US data centers with partial EU storage. As of August 2025, Microsoft explicitly clarified that Bing Grounding in Azure AI Foundry/Copilot Studio is not DPA-protected. Consumer Bing users face weaker privacy protections than enterprise users.
+
+  ## User Sentiment
+
+  AI integration has improved perception. 23% of business executives prefer Bing over Google. 81% of enterprise IT managers say Bing is easier to configure for compliance. However, privacy advocates remain critical of default data collection. The consumer version collects data for advertising by default, with privacy settings buried in account dashboards.
+# Workflow
+contentPipelineStatus: translated
+updatedAt: '2026-04-20'
+seoScore: 82
+seoNotes: 'Strong content with specific facts (EUR 60M fine, 18-month retention, $19.5B ad revenue). Good keyword coverage for privacy-focused queries. Meta title at 53 chars (good). Meta description at 158 chars (good). Content has clear structure with Worth knowing section. Issues array is well populated with factual, specific concerns. Areas for improvement: could add more internal linking context once comparison pages exist. The description is strong and factual. Features list is concise at 5 items. Content word count is approximately 230 words, within target range.'
+lastSeoReviewAt: '2026-04-09T00:00:00.000Z'

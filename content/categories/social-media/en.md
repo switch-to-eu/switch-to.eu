@@ -3,7 +3,6 @@ title: Social Media
 shortTitle: social media
 headline: Alternatives to X compared
 description: Social networks that respect your attention. Less data collection, more control over what you see.
-icon: users
 picks:
 - label: Best overall
   service: mastodon
@@ -25,8 +24,6 @@ compare:
 # SEO
 metaTitle: 'X and Twitter alternatives: Mastodon vs Bluesky compared'
 metaDescription: Mastodon and Bluesky compared on feeds, where your data sits, moving your followers and private messages. Our two picks for leaving X, with their trade-offs.
-# Workflow
-updatedAt: '2026-11-03'
 ---
 
 ### Where is the company, and where does your data sit?

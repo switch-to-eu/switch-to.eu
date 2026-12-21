@@ -63,8 +63,13 @@ export type Fm = Record<string, unknown>;
 export interface ParsedFile {
   id: string;
   path: string;
+  /** For a site content en.md: data.yml with the en.md words laid on top. */
   data: Fm;
   body: string;
+  /** Site content only: data.yml (facts that are the same in every language). */
+  facts?: Fm;
+  /** Site content only: the en.md frontmatter alone. */
+  words?: Fm;
 }
 
 export const CONTENT_COLLECTIONS: Record<string, NodeType> = {
@@ -118,6 +123,75 @@ export function parse(file: string, root: string, id: string): ParsedFile {
   return { id, path: path.relative(root, file), data: parsed.data as Fm, body: parsed.content };
 }
 
+const isRecord = (value: unknown): value is Fm =>
+  !!value && typeof value === "object" && !Array.isArray(value) && !(value instanceof Date);
+
+/** Parse a site content data.yml. A missing file is an empty object. Throws on bad YAML. */
+export function readFacts(file: string): Fm {
+  if (!fs.existsSync(file)) return {};
+  return (matter(`---\n${fs.readFileSync(file, "utf8")}\n---\n`).data ?? {});
+}
+
+/**
+ * Lay the words of a locale file over the facts from data.yml, the same way
+ * the website loader does: a list of objects that both have (`pricingTiers`)
+ * merges item by item, anything else in `words` replaces the fact.
+ */
+export function mergeFacts(facts: Fm, words: Fm): Fm {
+  const out: Fm = { ...facts };
+  for (const [key, value] of Object.entries(words)) {
+    const current = out[key];
+    if (
+      Array.isArray(current) && Array.isArray(value) &&
+      current.length > 0 && current.every(isRecord) && value.every(isRecord)
+    ) {
+      out[key] = current.map((item, i) => ({ ...item, ...(value[i] ?? {}) }));
+    } else {
+      out[key] = value;
+    }
+  }
+  return out;
+}
+
+/** Parse a site content en.md together with its data.yml. */
+export function parseContent(file: string, root: string, id: string): ParsedFile {
+  const words = parse(file, root, id);
+  const facts = readFacts(path.join(path.dirname(file), "data.yml"));
+  return { ...words, data: mergeFacts(facts, words.data), facts, words: words.data };
+}
+
+const SYMBOL: Record<string, string> = { EUR: "€", USD: "$", GBP: "£" };
+const PERIOD: Record<string, string> = { month: "/month", year: "/year", once: " one-time" };
+const MODEL: Record<string, string> = {
+  custom: "Custom pricing",
+  "per-seat": "Priced per seat",
+  "per-deployment": "Priced per deployment",
+  "per-message": "Per message",
+};
+
+/**
+ * A structured price (data.yml) as short English text for the index, e.g.
+ * "€3.99/month", "$20/seat/month", "Free". The website formats prices per
+ * locale itself (apps/website/lib/pricing.ts).
+ */
+export function priceText(price: unknown, note?: unknown): string | undefined {
+  if (typeof price === "string") return price;
+  if (!isRecord(price)) return str(note);
+  let text: string | undefined;
+  const amount = price.amount;
+  if (amount === 0) text = "Free";
+  else if (typeof amount === "number") {
+    const currency = str(price.currency) ?? "EUR";
+    const value = Number.isInteger(amount) ? String(amount) : amount.toFixed(2);
+    text = SYMBOL[currency] ? `${SYMBOL[currency]}${value}` : `${currency} ${value}`;
+    if (price.per) text += `/${str(price.per)}`;
+    if (price.period) text += PERIOD[str(price.period) ?? ""] ?? "";
+    if (price.from === true) text = `From ${text}`;
+  } else if (price.model) text = MODEL[str(price.model) ?? ""];
+  const extra = str(note) ?? str(price.priceNote);
+  return text && extra ? `${text} (${extra})` : text ?? extra;
+}
+
 function daysBetween(from: string, to: string): number {
   return (Date.parse(to) - Date.parse(from)) / 86_400_000;
 }
@@ -161,16 +235,22 @@ export function buildGraph(root: string, today = new Date().toISOString().slice(
       if (!fs.existsSync(file)) continue;
       // Translations aren't graph nodes, but a broken one breaks the site.
       for (const other of fs.readdirSync(path.join(dir, slug))) {
-        if (other === "en.md" || !other.endsWith(".md")) continue;
+        if (other === "en.md" || other === "data.yml" || !other.endsWith(".md")) continue;
         try {
           matter(fs.readFileSync(path.join(dir, slug, other), "utf8"));
         } catch (e) {
           error("bad-yaml", `${collection}/${slug}`, `${other}: ${(e as Error).message.split("\n")[0]}`);
         }
       }
+      try {
+        readFacts(path.join(dir, slug, "data.yml"));
+      } catch (e) {
+        error("bad-yaml", `${collection}/${slug}`, `data.yml: ${(e as Error).message.split("\n")[0]}`);
+        continue;
+      }
       let f: ParsedFile;
       try {
-        f = parse(file, root, `${collection}/${slug}`);
+        f = type === "article" ? parse(file, root, `${collection}/${slug}`) : parseContent(file, root, `${collection}/${slug}`);
       } catch (e) {
         error("bad-yaml", `${collection}/${slug}`, `en.md: ${(e as Error).message.split("\n")[0]}`);
         continue;

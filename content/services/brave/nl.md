@@ -1,5 +1,4 @@
 ---
-startingPrice: Gratis
 description: Browse het web zonder advertenties of trackers die je volgen. Brave blokkeert ze standaard, geen instellingen nodig.
 features:
 - Ingebouwde advertentie- en trackerblokkering
@@ -14,9 +13,7 @@ specs:
   platforms: Windows, macOS, Linux, Android, iOS
   revenue: Advertenties en abonnementen
 pricingTiers:
-- name: Brave Browser
-  price: Gratis
-  features:
+- features:
   - Blokkeert advertenties en trackers
   - Anti-fingerprinting
   - Privévenster met Tor

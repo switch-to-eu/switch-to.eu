@@ -24,7 +24,7 @@ If `knowledge/inbox/<today>.md` already exists, read it and add to it (new candi
 
 - Watchlist: publishers + feeds, search queries, subreddits.
 - Active stories with their entities: `rg -l "^status: active" knowledge/stories`, then read each one's frontmatter (`title`, `entities`, `services`, `categories`, `last_event`).
-- Listed services: `grep -H '^name:' content/services/*/en.md` (names to match against).
+- Listed services: `grep -H '^name:' content/services/*/data.yml` (names to match against).
 - Entity names and aliases: `rg -H "^(name|aliases):" knowledge/entities`.
 
 ## Step 2: Gather candidates (in parallel)

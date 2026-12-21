@@ -3,7 +3,6 @@ title: Search Engines
 shortTitle: search
 headline: European search engines compared
 description: Search engines with their head office in the EU, compared on where the results come from and what Google or Bing gets to see.
-icon: search
 picks:
 - label: Best overall
   service: ecosia
@@ -29,8 +28,6 @@ compare:
 # SEO
 metaTitle: 'European search engines: Google alternatives compared'
 metaDescription: Qwant, Ecosia and Startpage compared on where their results come from, what Google or Bing gets to see, and Safari support. Our picks, with their trade-offs.
-# Workflow
-updatedAt: '2026-11-03'
 ---
 
 ### Who sees your searches?

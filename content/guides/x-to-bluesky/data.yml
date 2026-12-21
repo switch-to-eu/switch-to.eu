@@ -1,0 +1,10 @@
+category: social-media
+sourceService: x-twitter
+targetService: bluesky
+difficulty: beginner
+timeRequired: 45 minutes
+date: '2025-04-15'
+author: Switch-to.EU Team
+# Workflow
+contentPipelineStatus: not-started
+updatedAt: '2026-04-23'

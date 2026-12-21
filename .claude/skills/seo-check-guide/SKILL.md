@@ -1,12 +1,12 @@
 ---
 name: seo-check-guide
-description: Run an SEO audit on a migration guide in content/ and store the score in its frontmatter. Use when asked to "SEO check guide", "audit guide SEO", "score guide gmail-to-protonmail".
+description: Run an SEO audit on a migration guide in content/ and store the score in its data.yml. Use when asked to "SEO check guide", "audit guide SEO", "score guide gmail-to-protonmail".
 argument-hint: "'<guide slug>'"
 ---
 
 # SEO Check Guide
 
-Audit a migration guide against a 10-point SEO checklist. Store score and notes in `content/guides/GUIDE_SLUG/en.md`.
+Audit a migration guide against a 10-point SEO checklist. Store score and notes in `content/guides/GUIDE_SLUG/data.yml`.
 
 **Before starting, read:** `.claude/skills/_shared/seo-checklist.md` for the scoring system and note format, and `.claude/skills/_shared/content-files.md` for the file format.
 
@@ -29,7 +29,7 @@ Audit a migration guide against a 10-point SEO checklist. Store score and notes 
 
 ### Step 1: Fetch the guide
 
-Read `content/guides/GUIDE_SLUG/en.md` in full, including the `# SEO` group if present.
+Read `content/guides/GUIDE_SLUG/data.yml` and `en.md` in full, including the `# SEO` group if present.
 
 ### Step 2: Run the 10-point checklist
 
@@ -43,11 +43,11 @@ Run the evidence check from `_shared/seo-checklist.md` against the research fiel
 
 ### Step 4: Save
 
-Edit `content/guides/GUIDE_SLUG/en.md` (see `_shared/content-files.md`):
-- `seoScore`, `seoNotes` (`|-` block scalar), `lastSeoReviewAt` (quoted date) in the `# Workflow` group
-- Auto-populate empty `metaTitle` / `metaDescription` in the `# SEO` group (add the group comment above `# Workflow` if missing)
+Edit `content/guides/GUIDE_SLUG/` (see `_shared/content-files.md`):
+- `seoScore`, `seoNotes` (`|-` block scalar), `lastSeoReviewAt` (quoted date) in the `# Workflow` group of `data.yml`
+- Auto-populate empty `metaTitle` / `metaDescription` in the `# SEO` group of `en.md` (add the group comment if missing)
 
-Don't add or remove `draft`. Run the validation snippet.
+Don't add or remove `draft`. Run the validation snippet on every file you changed.
 
 ### Step 5: Report
 

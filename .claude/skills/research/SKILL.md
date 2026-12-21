@@ -1,12 +1,12 @@
 ---
 name: research
-description: Research a digital service and store structured findings in its content file (content/services/<slug>/en.md). Gathers company basics, pricing, privacy posture, Reddit sentiment, and recent news via Jina Reader/Search and the Reddit MCP. Use when asked to research a service, investigate a company, gather pricing/privacy/compliance data, or populate the research fields on a service. Also refreshes services flagged by news in knowledge/flags.md ("research flagged"). Trigger phrases include "research this service", "investigate", "gather data on", "fill in research for", "research flagged services".
+description: Research a digital service and store structured findings in its content files (content/services/<slug>/data.yml and en.md). Gathers company basics, pricing, privacy posture, Reddit sentiment, and recent news via Jina Reader/Search and the Reddit MCP. Use when asked to research a service, investigate a company, gather pricing/privacy/compliance data, or populate the research fields on a service. Also refreshes services flagged by news in knowledge/flags.md ("research flagged"). Trigger phrases include "research this service", "investigate", "gather data on", "fill in research for", "research flagged services".
 argument-hint: "service name (e.g. 'ProtonMail'); comma-separate for multiple; 'flagged' (or no argument) for services flagged by news in knowledge/flags.md; add --dry-run to gather without writing"
 ---
 
 # Service Research Skill
 
-Research a digital service and store structured findings in the `# Research` group of `content/services/<slug>/en.md`. Populates both the pre-existing research fields (GDPR, pricing, headquarters, certifications) AND the newer structured fields (`userSentiment`, `redditMentions`, `recentNews`) that render on the public service page.
+Research a digital service and store structured findings in the `# Research` group of `content/services/<slug>/data.yml` (facts) and `content/services/<slug>/en.md` (the words: `gdprNotes`, `userSentiment`, `recentNews`). Populates both the pre-existing research fields (GDPR, pricing, headquarters, certifications) AND the newer structured fields (`userSentiment`, `redditMentions`, `recentNews`) that render on the public service page.
 
 Read these helpers first:
 - `../_shared/jina.md` — Reader + Search
@@ -19,19 +19,19 @@ Read these helpers first:
 
 - Argument: service name, or comma-separated list of service names.
 - `flagged`, or no argument: the services listed in `knowledge/flags.md`, oldest flag first (see **Flagged services** below). With no argument and no flags, ask which service to research.
-- Flags: `--dry-run` — gather and print the would-be frontmatter changes, don't edit the file.
+- Flags: `--dry-run` — gather and print the would-be data.yml and en.md changes, don't edit the files.
 
 ## Per-service flow
 
 ### Step 1: Resolve the service
 
-Find the file: `grep -il '^name: .*<name>' content/services/*/en.md`, or match the slug with `ls content/services | grep -i <stem>`. Read the whole `en.md`.
+Find the files: `grep -il '^name: .*<name>' content/services/*/data.yml`, or match the slug with `ls content/services | grep -i <stem>`. Read the whole `data.yml` and `en.md`.
 
-If none found, ask the user whether to create a new service or correct the name. A new service gets a new `content/services/<slug>/en.md` (lowercase, hyphenated slug) with at least `name`, `region`, `category` in `# Listing`, the research fields, and `draft: true` in `# Workflow` (see `_shared/content-files.md`).
+If none found, ask the user whether to create a new service or correct the name. A new service gets a new `content/services/<slug>/` folder (lowercase, hyphenated slug): `data.yml` with at least `name`, `region`, `category` in `# Listing`, the research facts, and `draft: true` in `# Workflow`, plus `en.md` with the English research words (see `_shared/content-files.md`).
 
 If found, check what the knowledge base already knows: `pnpm -s knowledge node services/<slug> 2>/dev/null`. If it says there is no store, run `pnpm knowledge:index` once. A store a few hours old is fine here. It shows open flags and news under Events, the check date of every source, and the owner under Links (the line ending `provides → this`). `pnpm -s knowledge node <company-id> 2>/dev/null` gives the owner's dated fact lines, if it has a knowledge page. A fact or flag newer than the research is a lead: confirm it on the vendor's pages in Step 2 before it goes in a field.
 
-Then set `researchStatus: in-progress` and `lastResearchedAt: '<today>'` in the file so parallel runs don't collide.
+Then set `researchStatus: in-progress` and `lastResearchedAt: '<today>'` in `data.yml` so parallel runs don't collide.
 
 ### Step 2: Gather data in parallel
 
@@ -84,12 +84,12 @@ Populate `recentNews[]`. If empty, leave it as `[]`.
 
 ### Step 5: Populate existing research fields
 
-Same mapping as the previous version of this skill. Key fields:
+Same mapping as the previous version of this skill. Key fields (all in `data.yml`, except `gdprNotes`, which is a word and goes in `en.md`):
 
 | Finding | Field |
 |---|---|
 | GDPR posture | `gdprCompliance` (compliant / partial / non-compliant / unknown) |
-| GDPR summary | `gdprNotes` (localized, EN here) |
+| GDPR summary | `gdprNotes` (localized, EN here, in `en.md`) |
 | Privacy policy URL | `privacyPolicyUrl` |
 | Pricing narrative | `pricingDetails` |
 | Pricing page URL | `pricingUrl` |
@@ -102,7 +102,7 @@ Same mapping as the previous version of this skill. Key fields:
 | Open source | `openSource`, `sourceCodeUrl` |
 | All source URLs | `sourceUrls[]`, each page read in this run with `checkedAt: '<today>'` |
 
-Also update `# Listing` fields if empty or clearly outdated: `location`, `url`, `freeOption`, `startingPrice`.
+Also update `# Listing` fields in `data.yml` if empty or clearly outdated: `location`, `url`, `freeOption`, `startingPrice`, `pricingTiers`. Prices are structured (`amount`, `currency`, `period`, `per`, `from`, `model`; `amount: 0` = free), never text like "Free" or "€3.99/month". If you add, remove or reorder a data.yml tier, keep the `pricingTiers` words list in `en.md` (and any `nl.md`) at the same length and order. See "Prices" in `_shared/content-files.md`.
 
 Apply `_shared/evidence.md` to every value:
 - A feature that the pricing or feature page doesn't mention is "not listed", not missing. Record it as "not listed on the <page> (as of <Month YYYY>)" or leave it out.
@@ -136,11 +136,11 @@ Before editing the file:
 
 ### Step 8: Write to the content file
 
-Edit `content/services/<slug>/en.md` with the merged values, including `researchStatus: complete` and `lastResearchedAt: '<today>'`. Follow `_shared/content-files.md`: targeted Edit calls, keep the `# Research (filled by /research)` group comment and key order, quote where needed, `researchNotes` stays the last key of the group. Run the validation snippet afterwards.
+Edit `content/services/<slug>/data.yml` with the merged facts, including `researchStatus: complete`, `lastResearchedAt: '<today>'` and `updatedAt: '<today>'`, and `content/services/<slug>/en.md` with the words (`gdprNotes`, `userSentiment`, `recentNews` in its `# Research` group). Follow `_shared/content-files.md`: targeted Edit calls, keep the group comments and key order, quote where needed, `researchNotes` stays the last key of the data.yml `# Research` group. Run the validation snippet afterwards on both files.
 
-Don't touch `nl.md`. Most research fields aren't localized. The localized ones (`gdprNotes`, `userSentiment`, `recentNews`) are written in English here, and `/translate` adds the Dutch versions later.
+Don't touch `nl.md` (except to keep a `pricingTiers` words list in step with data.yml). Most research fields are facts in data.yml. The localized ones (`gdprNotes`, `userSentiment`, `recentNews`) are written in English here, and `/translate` adds the Dutch versions later.
 
-Skip if `--dry-run`; print the would-be frontmatter changes as a YAML block instead.
+Skip if `--dry-run`; print the would-be data.yml and en.md changes as YAML blocks instead.
 
 ## Flagged services
 
@@ -152,7 +152,7 @@ Skip if `--dry-run`; print the would-be frontmatter changes as a YAML block inst
 
 In `flagged` mode:
 
-1. Collect the flagged slugs: `rg -o "· services/([a-z0-9-]+) ·" -r '$1' knowledge/flags.md | awk '!seen[$0]++'` (keeps file order, oldest first). Skip and report any slug without `content/services/<slug>/en.md`.
+1. Collect the flagged slugs: `rg -o "· services/([a-z0-9-]+) ·" -r '$1' knowledge/flags.md | awk '!seen[$0]++'` (keeps file order, oldest first). Skip and report any slug without `content/services/<slug>/data.yml`.
 2. For each service, read the cited claim(s) first: `pnpm -s knowledge node <source-slug> 2>/dev/null` lists the source's claims and its file path. That's what changed. Check that specific point on the vendor's own pages in Step 2, and make sure the fields it affects (`startingPrice`, `pricingTiers`, `pricingDetails`, `parentCompany`, `dataStorageLocations`, `headquarters`, `recentNews`, `researchNotes`) end up correct. Add the news item to `recentNews`.
 3. Run the normal per-service flow.
 4. When the service file is updated and validated, delete that service's lines from `knowledge/flags.md` (all of them, if the research covered every flagged issue; otherwise only the ones it covered, and say which remain). Leave the header untouched.
@@ -185,12 +185,12 @@ Per service:
   Reddit: <N> mentions (<P>/<N>/<M> positive/negative/mixed)
   News: <N> items in last 12 months
   Updated: <list of fields written>
-  → Updated content/services/<slug>/en.md
+  → Updated content/services/<slug>/data.yml, en.md
 ```
 
 Batch: `N researched • M errors`.
 
-`--dry-run`: print the would-be frontmatter changes instead of the summary.
+`--dry-run`: print the would-be data.yml and en.md changes instead of the summary.
 
 ## Cost per service
 

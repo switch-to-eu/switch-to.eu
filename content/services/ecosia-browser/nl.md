@@ -1,5 +1,4 @@
 ---
-startingPrice: Gratis
 description: Browse het web en plant bomen. Ecosia's gratis Chromium-browser blokkeert standaard trackers en plant bomen met elke zoekopdracht die je doet.
 features:
 - Ingebouwde advertentie- en trackerblokkering

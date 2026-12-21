@@ -1,7 +1,5 @@
 ---
 title: Privacy
-# Workflow
-updatedAt: '2026-11-03'
 ---
 
 # Privacy Policy
