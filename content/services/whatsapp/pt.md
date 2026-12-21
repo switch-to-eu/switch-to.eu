@@ -47,7 +47,6 @@ keywords:
 ogTitle: 'WhatsApp: problemas de privacidade e alternativas na UE'
 ogDescription: O WhatsApp encripta as mensagens, mas partilha metadados com a Meta. Multado em 230 M€ por violar o RGPD. Compara alternativas europeias focadas na privacidade.
 gdprNotes: O WhatsApp foi multado em 230,5 milhões de euros no total pela Comissão de Protecção de Dados da Irlanda (DPC) por violações do RGPD. A app recolhe metadados sobre os teus contactos, padrões de utilização e informação do dispositivo, e partilha-os com as empresas da Meta. A Meta trata estes dados com base no «interesse legítimo», em vez de te pedir consentimento explícito. As cópias de segurança na nuvem não têm encriptação ponta a ponta por omissão.
-draft: true
 ---
 
 O WhatsApp é a app de mensagens mais popular do mundo, usada por mais de 2 mil milhões de pessoas em mais de 180 países. Serve para mensagens de texto, chamadas de voz e vídeo e partilha de ficheiros. As mensagens usam o Signal Protocol para a encriptação ponta a ponta, por isso só tu e a pessoa com quem falas as conseguem ler.

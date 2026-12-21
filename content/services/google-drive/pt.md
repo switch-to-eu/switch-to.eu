@@ -49,7 +49,6 @@ keywords:
 ogTitle: 'Google Drive: o que deves saber sobre privacidade e dados na UE'
 ogDescription: O Google Drive dá-te 15 GB grátis e uma integração apertada com o Workspace. Mas os teus ficheiros ficam em servidores nos EUA, sob o CLOUD Act. Eis o que isso significa.
 gdprNotes: A Google oferece Cláusulas Contratuais-Tipo para transferências de dados da UE e tem várias certificações de privacidade. Mas, como empresa americana, está sujeita ao CLOUD Act. A residência de dados na UE só existe nos planos empresariais pagos do Workspace, não nas contas grátis de consumidor.
-draft: true
 ---
 
 O Google Drive guarda os teus ficheiros na nuvem e sincroniza-os em todos os teus dispositivos. Vem com qualquer conta Google e dá-te 15 GB de armazenamento grátis, partilhados entre o Drive, o Gmail e o Google Fotos.

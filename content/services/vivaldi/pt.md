@@ -24,7 +24,6 @@ keywords:
 ogTitle: 'Vivaldi: navegador privado e personalizável da Noruega'
 ogDescription: Navegador norueguês gratuito e personalizável, com email, calendário, bloqueador de anúncios e Proton VPN. Sincronização encriptada guardada na Islândia.
 gdprNotes: A Vivaldi Technologies está sediada em Oslo, na Noruega, e está sujeita ao RGPD por ser uma empresa do EEE. A autoridade norueguesa de protecção de dados (Datatilsynet) fiscaliza o cumprimento. A Vivaldi não rastreia, não cria perfis e não vende dados dos utilizadores. Os dados de sincronização ficam guardados nos servidores da própria Vivaldi na Islândia, com encriptação ponta a ponta. Cada instalação do navegador envia um ping diário com dados técnicos anonimizados (versão, resolução do ecrã) para contar os utilizadores activos. Os endereços IP são truncados. Algumas funcionalidades da Google herdadas do Chromium (como as sugestões de pesquisa) vêm ligadas por omissão, mas podes desligá-las nas definições.
-draft: true
 ---
 
 O Vivaldi é um navegador norueguês feito para quem quer mais controlo sobre a forma como navega. Foi fundado em 2013 por Jon von Tetzchner, antigo CEO da Opera, e a empresa quis construir o navegador que o Opera deixou de ser: personalizável até ao pixel, cheio de ferramentas integradas e respeitador da tua privacidade.

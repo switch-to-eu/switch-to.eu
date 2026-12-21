@@ -47,7 +47,6 @@ keywords:
 ogTitle: 'Google Gemini: privacidade, preços e alternativas europeias'
 ogDescription: O Google Gemini usa por omissão as conversas dos consumidores para treinar IA. Sem residência de dados na UE nos planos gratuitos. Vê os preços e alternativas europeias.
 gdprNotes: Os planos empresariais (Workspace, Vertex AI) mantêm os dados na UE e não treinam com eles. Os planos de consumidor (Gratuito, AI Pro, AI Ultra) podem usar as tuas conversas para treinar modelos, a menos que recuses. Revisores humanos da Google lêem amostras de conversas. O nível gratuito da API está vedado a apps que servem utilizadores da UE/EEE. As tuas conversas ficam nos servidores da Google pelo menos 72 horas, mesmo depois de desligares o registo de actividade. A Google assinou o Código de Conduta do AI Act da UE.
-draft: true
 ---
 
 O Gemini é o assistente de IA da Google, metido em quase tudo o que a Google faz. Podes dar-lhe texto, imagens, áudio ou vídeo através de uma única interface. A versão gratuita corre no Gemini Flash e fica mais lenta nas horas de maior uso. Por 19,99 $/mês, o plano Pro dá-te o Gemini 3 Pro, uma ferramenta Deep Research que junta relatórios a partir de várias fontes e funcionalidades de IA dentro do Gmail, Docs, Sheets e Slides.

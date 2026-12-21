@@ -7,7 +7,6 @@ missingFeatures:
 - 'Descoberta de contactos: no Signal, as duas pessoas têm de ter a app instalada para poderem falar uma com a outra'
 metaTitle: 'Do WhatsApp para o Signal: leva contactos e grupos'
 metaDescription: Muda do WhatsApp para o Signal em cerca de 30 minutos. Instala a app, encontra os teus contactos, recria os teus grupos e avisa as pessoas de que mudaste.
-draft: true
 ---
 
 <!-- section:intro -->

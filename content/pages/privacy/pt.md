@@ -1,6 +1,5 @@
 ---
 title: Privacidade
-draft: true
 ---
 
 # Política de Privacidade

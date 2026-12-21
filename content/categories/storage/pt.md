@@ -27,7 +27,6 @@ compare:
   label: Ficheiros guardados em
 metaTitle: 'Nuvem europeia: alternativas ao Google Drive comparadas'
 metaDescription: Proton Drive, pCloud, Tresorit e Nextcloud comparados em armazenamento gratuito, preço, encriptação e onde ficam os teus ficheiros. As nossas três escolhas.
-draft: true
 ---
 
 ### Quem tem acesso aos teus ficheiros?

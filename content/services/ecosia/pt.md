@@ -26,7 +26,6 @@ keywords:
 ogTitle: 'Ecosia: pesquisa na web e planta árvores'
 ogDescription: Um motor de busca europeu e gratuito de Berlim que transforma as receitas de publicidade em 230 milhões de árvores. Cumpre o RGPD, é carbono negativo e está a construir um índice de pesquisa europeu próprio.
 gdprNotes: 'O Ecosia é uma empresa alemã, por isso os teus dados ficam sob a lei de privacidade da UE e da Alemanha. O teu endereço IP é anonimizado em 7 dias. O Ecosia não cria perfis pessoais a partir das tuas pesquisas e não vende os teus dados. Uma contrapartida: as pesquisas passam pelo Microsoft Bing para gerar os resultados, e o Bing guarda os endereços IP até 6 meses. O Ecosia está a construir com o Qwant um índice de pesquisa europeu próprio para reduzir aos poucos esta dependência.'
-draft: true
 ---
 
 O Ecosia transforma as tuas pesquisas na web em árvores. Este motor de busca de Berlim dá 100 % dos lucros a projectos climáticos, sobretudo de reflorestação. A conta até agora: mais de 230 milhões de árvores em 35 países.

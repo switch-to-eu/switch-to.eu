@@ -27,7 +27,6 @@ compare:
   label: Servidores em
 metaTitle: 'Apps de mensagens privadas: alternativas ao WhatsApp'
 metaDescription: Signal, Threema, Element e Session comparados em preço, registo, chamadas e localização dos servidores. Três escolhas para sair do WhatsApp, com os seus senões.
-draft: true
 ---
 
 ### As pessoas com quem falas vão contigo?

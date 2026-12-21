@@ -27,7 +27,6 @@ keywords:
 ogTitle: 'Waze: o que a Google recolhe e alternativas na UE'
 ogDescription: O Waze regista a tua localização, velocidade, percursos e destinos para a rede de anúncios da Google. Descobre alternativas de navegação europeias que respeitam a privacidade.
 gdprNotes: O Waze diz cumprir o RGPD para os utilizadores da UE e oferece os direitos de acesso, rectificação e apagamento dos dados. Na prática, os teus dados de localização e de condução vão para a Google e para os seus parceiros de publicidade. A actualização da política de privacidade de Março de 2026 acrescentou a recolha dos números de telefone dos contactos e das ligações às redes sociais. Não há forma de usar o Waze sem partilhar dados de localização com os servidores da Google. O rastreio da localização em segundo plano funciona mesmo quando não estás a navegar.
-draft: true
 ---
 
 O Waze é uma app de navegação gratuita assente em dados de trânsito comunicados pelos próprios condutores. Milhões de condutores assinalam acidentes, estradas cortadas, radares e perigos em tempo real, e a app usa esses dados para te desviar dos problemas. A Google comprou o Waze em 2013 por 1,3 mil milhões de dólares e, em 2022, integrou a equipa na sua divisão Geo, ao lado do Google Maps.

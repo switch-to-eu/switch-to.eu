@@ -29,7 +29,6 @@ keywords:
 ogTitle: 'TikTok: 875 milhões de euros em multas na UE por dados enviados para a China'
 ogDescription: O TikTok recolhe dados biométricos, padrões de escrita no teclado e localização GPS. Multado em 875 milhões de euros pelos reguladores europeus. Encontra alternativas europeias que respeitam a privacidade.
 gdprNotes: O TikTok foi multado duas vezes pela autoridade irlandesa de protecção de dados (Data Protection Commission). A primeira multa, de 345 milhões de euros (Setembro de 2023), deveu-se a tornar públicas por omissão as contas de crianças e a não verificar bem as idades. A segunda, de 530 milhões de euros (Maio de 2025), deveu-se ao envio de dados de utilizadores europeus para servidores na China sem protecção adequada. O TikTok começou por negar que guardava dados europeus na China, mas mais tarde admitiu que o tinha feito. A empresa recebeu ordem para parar todas as transferências de dados para a China no prazo de seis meses. O TikTok está a investir 12 mil milhões de euros no Project Clover para construir centros de dados na Irlanda, na Noruega e na Finlândia para os utilizadores europeus, mas as multas mostram que esse trabalho ainda não está concluído.
-draft: true
 ---
 
 O TikTok deixa-te criar e partilhar vídeos curtos com ferramentas de edição integradas, efeitos e uma biblioteca de música licenciada. O algoritmo de recomendação é notavelmente preciso. Percebe do que gostas em poucos minutos e monta um feed Para Ti que mantém o utilizador médio a fazer scroll 95 minutos por dia.

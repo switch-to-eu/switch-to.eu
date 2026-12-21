@@ -25,7 +25,6 @@ keywords:
 ogTitle: 'Chrome: o que o navegador da Google recolhe sobre ti'
 ogDescription: O Chrome recolhe 20 tipos de dados dos utilizadores. Descobre o que isso significa para a tua privacidade e conhece alternativas sediadas na UE.
 gdprNotes: 'A Google cumpre o RGPD apenas em parte. A empresa tem sofrido multas repetidas na UE, incluindo uma de 325 milhões de euros da CNIL francesa em Setembro de 2025, por empurrar os utilizadores para anúncios personalizados através de ecrãs de consentimento com padrões enganadores. O Chrome recolhe 20 tipos de dados dos utilizadores por omissão. Os dados sincronizados guardados nos servidores da Google não têm encriptação ponta a ponta, a menos que o utilizador active à mão uma frase de acesso personalizada. As definições de privacidade reduzem a partilha de dados entre plataformas da Google, mas não param a recolha.'
-draft: true
 ---
 
 O Chrome é o navegador da Google e o mais usado do planeta, com cerca de 3,8 mil milhões de utilizadores. Usa o motor de renderização Blink e suporta mais de 200 000 extensões através da Chrome Web Store. Para a maioria das pessoas, o Chrome é o navegador que veio com o dispositivo ou com a conta Google.

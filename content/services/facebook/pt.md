@@ -26,7 +26,6 @@ keywords:
 ogTitle: 'Facebook da Meta: historial de privacidade e alternativas na UE'
 ogDescription: O Facebook segue a tua actividade na web e já foi multado em mais de 2,5 mil milhões de euros por violar o RGPD. Encontra alternativas europeias para as redes sociais.
 gdprNotes: A Meta já recebeu mais de 2,5 mil milhões de euros em multas na UE por violações do RGPD. A maior foi de 1,2 mil milhões de euros, em 2023, por transferir dados de utilizadores da UE para os EUA sem as garantias adequadas. Em 2024 seguiu-se outra multa de 91 milhões de euros por guardar palavras-passe em texto simples. A Meta trata os dados dos utilizadores da UE através da sua filial irlandesa, mas guarda-os sobretudo em servidores nos EUA. Desde Janeiro de 2026, depois da pressão dos reguladores, a empresa oferece aos utilizadores da UE uma opção com menos partilha de dados. As definições de privacidade por omissão favorecem a recolha de dados e a segmentação de anúncios. Tens de mudar várias definições tu mesmo para limitar o rastreio.
-draft: true
 ---
 
 O Facebook tem mais de 3 mil milhões de utilizadores activos por mês. A Meta Platforms, a empresa-mãe desde a mudança de nome em 2021, gere a plataforma com um modelo de publicidade. Os teus dados pessoais, os teus hábitos de navegação e as tuas ligações sociais alimentam anúncios segmentados. A Meta declarou 201 mil milhões de dólares de receitas em 2025. Quase tudo veio da publicidade.

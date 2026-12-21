@@ -27,7 +27,6 @@ compare:
   label: Transportes públicos
 metaTitle: Alternativas europeias ao Google Maps comparadas
 metaDescription: Organic Maps, HERE WeGo, OsmAnd e Magic Earth comparados em preço, mapas offline, trânsito em tempo real e transportes públicos. As nossas três escolhas.
-draft: true
 ---
 
 ### Precisas de trânsito em tempo real?

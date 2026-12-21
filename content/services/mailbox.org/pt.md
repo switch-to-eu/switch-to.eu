@@ -50,7 +50,6 @@ keywords:
 ogTitle: 'mailbox (antes mailbox.org): email alemão em análise'
 ogDescription: Email, calendário e contactos alemães a partir de 1 € por mês. As ferramentas de escritório e o armazenamento na nuvem começam no plano Standard. Os teus dados ficam em servidores na Alemanha.
 gdprNotes: Os teus dados ficam na Alemanha. O mailbox diz que todos os seus servidores estão em centros de dados em Berlim, por isso aplicam-se a lei alemã de protecção de dados e o RGPD. Um encarregado de protecção de dados certificado pela TÜV verifica o cumprimento. Os clientes empresariais têm um acordo de tratamento de dados em todos os planos. Os clientes particulares têm-no no Standard e no Premium.
-draft: true
 ---
 
 O mailbox, que se chamava mailbox.org até ao relançamento de 2025, é um fornecedor de email alemão com sede em Berlim. Quem gere o serviço é o Heinlein Group, uma empresa alemã especializada em Linux e email, com mais de 30 anos de experiência. O mailbox diz que todos os seus servidores estão em centros de dados em Berlim, por isso os teus dados ficam sujeitos à lei alemã de protecção de dados e ao RGPD.

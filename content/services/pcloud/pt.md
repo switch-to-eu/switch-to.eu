@@ -59,7 +59,6 @@ keywords:
 ogTitle: 'pCloud: nuvem com centro de dados na UE e planos vitalícios'
 ogDescription: Armazenamento na nuvem suíço, com opção de centro de dados no Luxemburgo. Até 10 GB grátis, planos pagos até 10 TB, preços vitalícios e encriptação de conhecimento zero opcional.
 gdprNotes: A pCloud cumpre totalmente o RGPD e está sujeita à lei suíça de privacidade. Podes escolher guardar todos os teus dados no centro de dados da empresa no Luxemburgo, o que os mantém sob a jurisdição da UE. Há um acordo de tratamento de dados disponível a pedido. O extra opcional Crypto dá-te encriptação de conhecimento zero, em que só tu tens a chave.
-draft: true
 ---
 
 O pCloud dá-te armazenamento na nuvem de uma empresa suíça, com uma escolha clara: guardas os teus ficheiros na UE (Luxemburgo) ou nos EUA. Escolhes a região quando crias a conta, e os teus dados ficam lá. O plano grátis dá-te até 10 GB, os planos pagos vão até 10 TB e há opções vitalícias, se preferires pagar uma vez e não pensar mais nisso.

@@ -1,6 +1,5 @@
 ---
 title: Termos
-draft: true
 ---
 
 # Termos de Serviço

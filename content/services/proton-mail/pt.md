@@ -52,7 +52,6 @@ keywords:
 ogTitle: 'Proton Mail: email encriptado suíço da Proton AG'
 ogDescription: O Proton Mail é um email encriptado ponta a ponta, vindo da Suíça. Plano grátis, apps open source e uma fundação sem fins lucrativos. Compara alternativas.
 gdprNotes: A Proton segue as regras europeias de privacidade. Os teus emails ficam guardados encriptados em servidores na Suíça, na Alemanha e na Noruega. A Proton diz que nem a sua própria equipa os consegue ler. A empresa oferece um acordo de tratamento de dados para empresas. Ao abrigo da lei suíça, a Proton pode ser obrigada a entregar metadados, como endereços IP e datas de criação de conta, quando um tribunal o ordena. Isto já aconteceu em casos que envolviam activistas. O conteúdo dos teus emails continua encriptado e ilegível, mas os metadados não estão protegidos pela encriptação.
-draft: true
 ---
 
 O Proton Mail é um serviço de email encriptado sediado em Genebra, na Suíça. Foi fundado em 2014 por cientistas que se conheceram no CERN, e a Proton passou os 100 milhões de contas nos seus serviços em 2023. A empresa por trás dele, a Proton AG, é supervisionada pela Proton Foundation, uma organização suíça sem fins lucrativos e a sua maior accionista. Não há investidores de capital de risco. A Proton diz que são os planos pagos que financiam a empresa e que não vende os teus dados.

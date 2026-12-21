@@ -47,7 +47,6 @@ keywords:
 ogTitle: 'Proton Lumo: IA que encripta as conversas guardadas'
 ogDescription: Um assistente de IA da Proton AG com encriptação de acesso zero nas conversas guardadas. A Proton diz que não guarda registos, não treina com as tuas conversas e corre o Lumo nos seus servidores na Europa.
 gdprNotes: A Proton diz que o Lumo cumpre o RGPD e que as conversas guardadas têm encriptação de acesso zero, o que não deixa à empresa nenhuma forma de as ler. A Proton diz que não guarda registos e que apaga a tua pergunta assim que o Lumo responde. A Proton diz também que as conversas não treinam os seus modelos, com excepção do feedback que decidas enviar sobre uma resposta do Apertus 1.5, que segue anonimizado para a Proton e para as equipas de investigação do Apertus. A Proton diz que os modelos correm em servidores que controla na Europa, sem indicar os países. A sede da Proton fica em Genebra, fora da UE.
-draft: true
 ---
 
 O Proton Lumo é o assistente de IA da Proton AG, a empresa suíça por trás do Proton Mail. A Proton diz que o Lumo corre em modelos open source, em servidores que controla na Europa, por isso nenhuma empresa de IA externa vê as tuas perguntas. A Proton indica os modelos: Qwen 3.5, GLM 5.3 e Apertus 1.5 para texto, e Image-Turbo e FireRed-Image-Edit-1.1 para imagens.

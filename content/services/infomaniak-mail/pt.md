@@ -62,7 +62,6 @@ keywords:
 ogTitle: 'Infomaniak Mail e ik.me: email suíço grátis, analisado'
 ogDescription: 'ik.me é o endereço grátis do Infomaniak Mail: 20 GB, sem anúncios, dados na Suíça. O que inclui o plano gratuito, o que os planos pagos acrescentam e os limites.'
 gdprNotes: A Infomaniak diz que guarda os teus dados só nos seus próprios centros de dados na Suíça e que nunca os transfere para fora da sua infra-estrutura. Diz que não mostra anúncios e que nunca revende os dados que aloja. A Infomaniak publica um acordo de tratamento de dados (DPA) e tem um encarregado da protecção de dados.
-draft: true
 ---
 
 O Infomaniak Mail é o serviço de email da Infomaniak, uma empresa de Genebra que gere os seus próprios centros de dados desde 1994. Se já viste um endereço acabado em @ik.me, vem daqui: ik.me, etik.com e ikmail.com são os domínios gratuitos do my kSuite, o plano pessoal gratuito da Infomaniak. A Infomaniak diz que guarda a tua caixa de correio em dois dos seus próprios centros de dados, ambos na Suíça.

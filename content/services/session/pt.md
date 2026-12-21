@@ -35,7 +35,6 @@ keywords:
 ogTitle: 'Session: envia mensagens, não metadados'
 ogDescription: App de mensagens grátis e open source que não pede número de telemóvel nem email. O Session usa encaminhamento onion descentralizado para manter privadas a tua identidade e as tuas conversas.
 gdprNotes: O Session não te pede número de telemóvel, email nem quaisquer dados pessoais quando te registas. As tuas mensagens passam por três nós aleatórios com encaminhamento onion, por isso nenhum servidor vê ao mesmo tempo o remetente e o destinatário. A app é agora gerida por uma fundação suíça, sujeita a algumas das leis de privacidade mais fortes do mundo.
-draft: true
 ---
 
 A maioria das apps de mensagens encriptadas ainda precisa do teu número de telemóvel para começar. O Session dispensa isso por completo. Crias uma conta com um Session ID aleatório e começas a conversar. Sem número de telemóvel, sem email, sem entregares dados pessoais.

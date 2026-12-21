@@ -24,7 +24,6 @@ keywords:
 ogTitle: 'Startpage: resultados do Google sem rastreio'
 ogDescription: Motor de pesquisa neerlandês que te dá resultados do Google sem registar o teu IP, guardar pesquisas ou criar um perfil. Gratuito, com proxy Anonymous View.
 gdprNotes: Como empresa sediada nos Países Baixos, a Startpage está sujeita à lei de privacidade neerlandesa e da UE. Não regista endereços IP, não guarda pesquisas e não cria perfis de utilizador. O serviço retira os dados identificativos antes de reencaminhar as pesquisas para o Google. Os anúncios são contextuais (baseados apenas na palavra pesquisada), não personalizados. Em 2019, a empresa norte-americana de tecnologia publicitária System1 comprou uma participação maioritária através da Privacy One Group. A Startpage afirma que os co-fundadores mantêm o controlo contratual sobre as práticas de privacidade e que o pessoal nos EUA não tem acesso aos servidores que tratam dados não anonimizados. Ainda assim, esta camada de propriedade norte-americana cria alguma tensão de jurisdição.
-draft: true
 ---
 
 O Startpage dá-te resultados de pesquisa do Google sem que o Google saiba quem és. As tuas pesquisas perdem toda a informação identificativa antes de chegarem aos servidores do Google. Os resultados voltam pelos servidores neerlandeses do Startpage, por isso o Google nunca vê o teu endereço IP, a impressão digital do teu navegador nem a tua localização.

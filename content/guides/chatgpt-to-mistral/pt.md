@@ -18,7 +18,6 @@ keywords:
 - chatgpt europeu
 ogTitle: Mudar do ChatGPT para o Mistral Vibe (antigo Le Chat)
 ogDescription: Exporta os teus dados do ChatGPT, copia as memórias e os GPTs, desliga o treino e fecha a conta OpenAI. A mudança para o assistente da Mistral, passo a passo.
-draft: true
 ---
 
 <!-- section:intro -->

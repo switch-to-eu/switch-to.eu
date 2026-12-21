@@ -33,7 +33,6 @@ keywords:
 ogTitle: 'Brave: navegação privada com bloqueio de anúncios integrado'
 ogDescription: Navegador gratuito focado na privacidade, que bloqueia anúncios e rastreadores logo à partida. Open source, compatível com extensões do Chrome, com motor de busca e assistente de IA próprios.
 gdprNotes: O Brave cumpre o RGPD e tem um representante nomeado na UE. O navegador processa quase todos os dados localmente, no teu dispositivo. O histórico de navegação, as pesquisas e o conteúdo das páginas nunca saem do teu computador. A sincronização entre dispositivos usa encriptação ponta a ponta que o Brave não consegue ler. A empresa não recolhe, não partilha e não vende dados pessoais. Testes independentes concluíram que o Brave é, entre os grandes navegadores, o que envia menos dados para os seus servidores. Funcionalidades opcionais como o Brave Rewards implicam alguma recolha de dados, mas tens de as activar tu.
-draft: true
 ---
 
 O Brave é um navegador gratuito e open source que bloqueia anúncios e rastreadores logo que o instalas. Assenta no Chromium (o mesmo motor do Chrome), por isso corre todas as extensões do Chrome que já usas. A diferença: o Brave retira o código de rastreio da Google e substitui-o por protecções de privacidade que funcionam logo à partida.

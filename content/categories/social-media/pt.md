@@ -23,7 +23,6 @@ compare:
   label: Mensagens directas
 metaTitle: 'Alternativas ao X e ao Twitter: Mastodon vs Bluesky'
 metaDescription: Mastodon e Bluesky comparados em feeds, onde ficam os teus dados, como levar os seguidores e mensagens privadas. As nossas duas escolhas para deixar o X.
-draft: true
 ---
 
 ### Onde está a empresa e onde ficam os teus dados?

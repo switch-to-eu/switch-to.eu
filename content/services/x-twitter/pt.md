@@ -46,7 +46,6 @@ keywords:
 ogTitle: 'X (Twitter): privacidade, uso de dados e alternativas na UE'
 ogDescription: O X põe 500 milhões de publicações por dia na IA Grok sem pedir autorização. A DPC irlandesa tem uma investigação aberta ao abrigo do RGPD. Encontra alternativas europeias.
 gdprNotes: A Comissão de Protecção de Dados da Irlanda (DPC) abriu em Abril de 2025 uma investigação formal ao abrigo do RGPD sobre o tratamento de dados de utilizadores da UE pelo X para treinar a IA Grok. Antes disso, em Setembro de 2024, a DPC chegou a um acordo que obrigava o X a deixar de tratar publicações públicas da UE para o Grok e a apagar os dados já recolhidos. O X reescreveu os Termos de Serviço em Janeiro de 2026 e passou a classificar as interacções com a IA, os prompts e as respostas como «Conteúdo» do utilizador. As publicações treinam o Grok por omissão. Para o impedir, tens de encontrar o interruptor nas definições de privacidade. Todos os dados ficam em servidores nos EUA, sem opção de residência de dados na UE.
-draft: true
 ---
 
 O X começou como Twitter em 2006. Elon Musk comprou-o em 2022 por 44 mil milhões de dólares e mudou-lhe o nome um ano depois. Desde então, o dono mudou duas vezes: primeiro para a xAI (a empresa de IA de Musk), em Março de 2025, e depois para a SpaceX, em Fevereiro de 2026. O produto principal são publicações curtas, tendências, mensagens directas e o Grok, um chatbot de IA metido na plataforma.

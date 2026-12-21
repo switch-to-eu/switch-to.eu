@@ -55,7 +55,6 @@ keywords:
 ogTitle: 'Gmail: privacidade, preços e riscos para os dados na UE'
 ogDescription: O Gmail tem 1,8 mil milhões de utilizadores e 15 GB grátis, mas o teu email alimenta o perfil de anúncios da Google. Vê preços, RGPD e desvantagens.
 gdprNotes: Os planos empresariais do Google Workspace incluem acordos de tratamento de dados ao abrigo do RGPD e as Cláusulas Contratuais-Tipo da UE. As contas Gmail grátis ficam sujeitas à política de privacidade geral da Google, com menos protecções. A Google participa no EU-US Data Privacy Framework, mas continua sujeita ao CLOUD Act, que permite às autoridades americanas pedir dados guardados em qualquer lugar. A CNIL francesa multou a Google em 325 milhões de euros em 2025 por mostrar anúncios no Gmail sem o consentimento adequado dos utilizadores.
-draft: true
 ---
 
 O Gmail é o serviço de email grátis da Google, lançado em 2004 e hoje usado por cerca de 1,8 mil milhões de pessoas. Funciona na infra-estrutura da Alphabet e trata à volta de 121 mil milhões de emails por dia. O plano grátis dá-te 15 GB de armazenamento, partilhados entre o Gmail, o Google Drive e o Google Fotos.

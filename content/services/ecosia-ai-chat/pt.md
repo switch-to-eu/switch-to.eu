@@ -32,7 +32,6 @@ keywords:
 ogTitle: 'Ecosia AI Chat: análise da beta gratuita com Mistral'
 ogDescription: Um chat de IA gratuito de Berlim, visível só para alguns utilizadores. As tuas conversas vão sobretudo para a Mistral, com a OpenAI como reserva. O que o Ecosia diz sobre treino, e o que não diz.
 gdprNotes: O Ecosia é uma empresa alemã e diz cumprir o RGPD e o AI Act da UE. A tua lista de conversas fica no teu navegador, e nos servidores do Ecosia se activares o histórico de conversas. A política de privacidade do Ecosia diz que a Mistral não guarda as tuas conversas, graças a uma opção de retenção zero de dados. A OpenAI é a reserva quando a Mistral não está disponível, e a OpenAI guarda o que envias e o que recebes durante 30 dias. O Ecosia guarda os ficheiros carregados durante 7 dias. Também guarda uma amostra de conversas, anonimizada segundo o Ecosia, até 30 dias para controlo de qualidade, e podes recusar por email.
-draft: true
 ---
 
 O Ecosia AI Chat é um assistente de conversa gratuito dentro do motor de busca [Ecosia](/services/eu/ecosia), da Ecosia GmbH, em Berlim. Fazes uma pergunta e recebes uma resposta escrita em vez de uma lista de links. Abres o chat a partir de ecosia.org ou dos teus resultados de pesquisa. O Ecosia também envia sozinho algumas perguntas mais longas para o chat, e podes desligar isso da primeira vez que acontece.

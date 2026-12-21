@@ -45,7 +45,6 @@ keywords:
 ogTitle: Tuta - Email encriptado da Alemanha
 ogDescription: O Tuta encripta os teus emails, contactos e calendário. Ninguém os consegue ler, nem o próprio Tuta. Tem plano gratuito. Sediado em Hanôver, Alemanha.
 gdprNotes: O Tuta segue as regras de privacidade da UE e guarda todos os teus dados em servidores próprios na Alemanha. A empresa não regista o teu endereço IP por omissão, por isso tem muito poucos dados sobre ti. O conteúdo dos teus emails, os assuntos, os contactos e o calendário são todos encriptados, para que ninguém os consiga ler. Os metadados, como os endereços do remetente e do destinatário, não são encriptados porque o protocolo de email precisa deles para entregar as mensagens. O Tuta oferece um acordo de tratamento de dados para empresas.
-draft: true
 ---
 
 O Tuta é um serviço de email encriptado da Tutao GmbH, uma empresa de Hanôver, na Alemanha, detida pelos fundadores e com cerca de 41 trabalhadores. Encripta os teus emails, contactos e calendário para que ninguém os consiga ler. Nem a empresa, nem mais ninguém. Mais de 10 milhões de pessoas usam-no, incluindo instituições financeiras e organizações de direitos humanos.

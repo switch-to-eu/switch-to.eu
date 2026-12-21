@@ -27,7 +27,6 @@ keywords:
 ogTitle: 'Google Search: o que regista e alternativas europeias'
 ogDescription: A Google regista cada pesquisa e cria perfis publicitários em todos os seus serviços. Sabe que dados recolhe e descobre motores de pesquisa europeus que respeitam a privacidade.
 gdprNotes: A Google está sob jurisdição americana. A Secção 702 da FISA permite ao governo dos EUA aceder aos dados lá guardados sem mandado. A CNIL francesa multou a Google três vezes por manipular o consentimento. A multa mais recente foi de 325 milhões de euros, em 2025. Podes descarregar e apagar o histórico de pesquisa em A minha actividade, mas as definições mais amigas da privacidade estão todas desligadas por omissão. Os dados recolhidos pelo Search alimentam perfis publicitários que te seguem no YouTube, Gmail, Maps e Chrome.
-draft: true
 ---
 
 O Google Search trata mais de 8,5 mil milhões de pesquisas por dia. Tem cerca de 90% do mercado mundial de pesquisa. Não há subscrição. É a publicidade que paga tudo. Cada pesquisa que escreves, cada resultado em que clicas e o sítio de onde pesquisas alimentam um perfil publicitário ligado à tua conta Google.

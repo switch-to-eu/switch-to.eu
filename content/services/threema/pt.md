@@ -45,7 +45,6 @@ keywords:
 ogTitle: 'Threema: mensagens privadas sem número de telemóvel'
 ogDescription: Mensageiro seguro feito na Suíça, com encriptação ponta a ponta. Não precisa de número de telemóvel. Open source. Pagamento único de 6 €, sem subscrições.
 gdprNotes: A Threema diz que cumpre os requisitos do RGPD e está sujeita à lei suíça de protecção de dados, que a UE reconhece como equivalente. Todos os dados são processados em servidores na Suíça. A app foi concebida para recolher o mínimo de dados possível, e as mensagens são apagadas dos servidores depois de entregues.
-draft: true
 ---
 
 O Threema trata as mensagens de outra forma. Em vez de associar a tua conta a um número de telemóvel, gera um ID aleatório. Podes começar a conversar sem entregar nenhuma informação pessoal.

@@ -28,7 +28,6 @@ keywords:
 ogTitle: 'HERE WeGo: navegação gratuita e mapas offline da UE'
 ogDescription: Navega de carro, bicicleta, transportes públicos ou a pé, com mapas offline de regiões, países ou continentes inteiros. Grátis, da HERE Technologies, nos Países Baixos.
 gdprNotes: A HERE Global B.V., em Eindhoven, nos Países Baixos, é a responsável pelos teus dados. O aviso de privacidade da HERE para a app diz que só usa os teus dados de localização se aceitares partilhá-los, e que os liga a identificadores aleatórios que não te identificam. Se usares a app só offline, não envia dados de localização à HERE. Partilhar dados de trânsito é uma escolha tua, e desligas isso nas definições da app. A HERE diz que guarda registos da tua actividade durante um período curto e depois anonimiza-os. Se os dados saírem da UE, a HERE usa cláusulas contratuais-tipo. Tens direito a pedir acesso aos teus dados, uma cópia deles ou que sejam apagados.
-draft: true
 ---
 
 O HERE WeGo dá-te navegação passo a passo, indicações de transportes públicos e mapas offline para descarregar, numa só app gratuita. Vem da HERE Technologies, uma empresa neerlandesa de mapas que vende dados cartográficos a fabricantes de automóveis e empresas de logística. Entre os accionistas estão a Audi, a BMW, a Mercedes-Benz, a Intel, a Mitsubishi Corporation e a NTT.

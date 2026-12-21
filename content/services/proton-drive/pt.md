@@ -57,7 +57,6 @@ keywords:
 ogTitle: 'Proton Drive: preço, plano grátis e pontos fracos'
 ogDescription: 'O Proton Drive encripta os ficheiros no teu dispositivo. Grátis: 2 GB, ou 5 GB após três passos. 200 GB custam 3,99 €/mês no plano anual. Prós e contras.'
 gdprNotes: A Proton diz que cumpre o RGPD e a lei suíça de protecção de dados. Os teus ficheiros são encriptados ponta a ponta antes de saírem do teu dispositivo, e a Proton diz que, por isso, não tem acesso a eles. A Proton oferece um acordo de tratamento de dados aos clientes empresariais. A Securitum, uma empresa de segurança independente, auditou as apps do Drive. A Proton diz que os servidores estão na Suíça e na Alemanha, dois países com leis de privacidade fortes.
-draft: true
 ---
 
 O Proton Drive encripta os teus ficheiros no teu dispositivo antes de chegarem à cloud. A Proton diz que, assim, nem ela tem acesso ao que guardas. O serviço vem da Proton AG, a empresa suíça por trás do Proton Mail. Foi fundada em 2014 por cientistas que se conheceram no CERN. Desde Junho de 2024, a Proton Foundation, uma organização sem fins lucrativos, é a principal accionista.

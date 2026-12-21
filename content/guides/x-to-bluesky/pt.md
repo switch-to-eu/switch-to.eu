@@ -7,7 +7,6 @@ missingFeatures:
 - 'Pesquisa avançada: a pesquisa do Bluesky é mais limitada do que a do X'
 metaTitle: 'Do X para o Bluesky: encontra seguidores e importa tweets'
 metaDescription: Muda do X (Twitter) para o Bluesky. Encontra quem segues com o Sky Follower Bridge, importa o arquivo de tweets com o Porto e vê o que fica para trás.
-draft: true
 ---
 
 <!-- section:intro -->

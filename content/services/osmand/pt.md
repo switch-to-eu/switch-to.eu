@@ -45,7 +45,6 @@ keywords:
 ogTitle: 'OsmAnd: mapas offline privados dos Países Baixos'
 ogDescription: Navega offline com dados do OpenStreetMap, trajectos GPX e mapas topográficos. Sem rastreio, sem anúncios. Feito por uma equipa neerlandesa desde 2010.
 gdprNotes: A OsmAnd B.V. tem sede nos Países Baixos e está sujeita à lei da UE. A app não recolhe dados de localização, não mostra anúncios e não rastreia os utilizadores. Todos os dados dos mapas ficam guardados no teu dispositivo. Não precisas de conta. A app gera um UUID rotativo por instalação para as estatísticas de descargas, mas podes desligá-lo nas definições. Os pagamentos são processados pela FastSpring, que pode transferir dados de pagamento para servidores nos EUA ao abrigo de Cláusulas Contratuais-Tipo.
-draft: true
 ---
 
 O OsmAnd dá-te mapas e navegação completamente offline sem enviar os teus dados de localização para lado nenhum. A app usa dados do OpenStreetMap e guarda tudo no teu dispositivo. Sem conta, sem anúncios, sem rastreio. É feito por uma pequena equipa neerlandesa desde 2010, e todo o código é público para quem o quiser verificar.

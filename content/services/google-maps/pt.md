@@ -26,7 +26,6 @@ keywords:
 ogTitle: 'Google Maps: navegação grátis, paga com os teus dados de localização'
 ogDescription: O Google Maps recolhe dados de localização para publicidade dirigida. Vê o que importa saber na UE sobre armazenamento de dados, RGPD e alternativas com privacidade.
 gdprNotes: A Google oferece um Acordo de Tratamento de Dados e usa Cláusulas Contratuais-Tipo para transferências de dados da UE. Na prática, as definições por omissão de recolha de localização são invasivas e as autoridades europeias de protecção de dados já levantaram preocupações várias vezes. Em 2024, a Google começou a passar o histórico de localizações para armazenamento no dispositivo, mas os teus dados continuam a passar pelos servidores da Google nas funcionalidades principais.
-draft: true
 ---
 
 O Google Maps é a app de navegação mais usada do mundo. Cobre mais de 200 países com imagens de satélite, Street View, trânsito em tempo real e indicações passo a passo. Podes procurar negócios, ver horários, ler avaliações e planear percursos de carro, bicicleta, transportes públicos ou a pé. Funciona em Android, iOS e na web.

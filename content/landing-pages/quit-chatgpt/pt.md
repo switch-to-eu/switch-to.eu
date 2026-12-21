@@ -16,7 +16,6 @@ keywords:
 - proton lumo
 ogTitle: 'Deixa o ChatGPT: alternativas europeias de IA que respeitam a tua privacidade'
 ogDescription: 2,5 milhões de pessoas estão a deixar o ChatGPT. Compara alternativas europeias de IA e o que cada uma faz com os teus dados.
-draft: true
 ---
 
 ## Porque é que as pessoas estão a deixar o ChatGPT

@@ -25,7 +25,6 @@ keywords:
 ogTitle: 'Signal: mensagens privadas que ficam mesmo privadas'
 ogDescription: Mensagens encriptadas e gratuitas de uma fundação sem fins lucrativos. Sem anúncios, sem rastreadores, sem exploração de dados. Escreve, liga e partilha ficheiros no Android, iOS e computador.
 gdprNotes: O Signal guarda quase nada sobre ti. O teu número de telemóvel é o único dado pessoal nos servidores dele, e mesmo esse não está associado à tua identidade. As mensagens ficam no teu dispositivo, não na nuvem. O Signal tem um encarregado de protecção de dados que podes contactar através de privacy@signal.org.
-draft: true
 ---
 
 O Signal deixa-te escrever, ligar e partilhar ficheiros com uma garantia: as tuas conversas são privadas. Cada mensagem é encriptada antes de sair do teu telemóvel. O Signal não consegue ler as tuas mensagens. A tua operadora também não. Ninguém consegue.

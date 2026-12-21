@@ -53,7 +53,6 @@ keywords:
 ogTitle: 'Nextcloud: armazenamento na nuvem e colaboração, feito na Alemanha'
 ogDescription: Guarda, sincroniza e colabora com o Nextcloud. Totalmente open source, feito na Alemanha. Instala-o de graça no teu servidor ou escolhe um alojamento europeu gerido.
 gdprNotes: O Nextcloud foi pensado para que a empresa nunca toque nos teus dados. Se o instalares no teu servidor, és o único responsável pelo tratamento dos dados. Não precisas de nenhum acordo de tratamento de dados com a Nextcloud GmbH, porque a empresa não tem acesso aos teus ficheiros. A plataforma traz ferramentas para exportar dados, tratar pedidos de eliminação de contas e mostrar a política de privacidade. Suporta encriptação AES-256 no servidor e encriptação ponta a ponta opcional para pastas individuais. A Nextcloud GmbH diz que não oferece alojamento. As contas alojadas funcionam em fornecedores parceiros, e é o fornecedor que escolhes que decide onde ficam os teus dados.
-draft: true
 ---
 
 O Nextcloud junta numa só plataforma o armazenamento de ficheiros, as videochamadas, a edição de documentos, o email e o calendário. Podes corrê-lo de graça no teu próprio servidor ou escolher um alojamento europeu gerido. Em qualquer dos casos, és tu que decides onde ficam os teus dados.

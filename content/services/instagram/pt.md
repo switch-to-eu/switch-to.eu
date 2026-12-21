@@ -27,7 +27,6 @@ keywords:
 ogTitle: 'Instagram: problemas de privacidade e alternativas europeias'
 ogDescription: O Instagram regista o que vês, quanto tempo olhas e com quem interages. A Meta soma mais de 2,2 mil milhões de euros em multas do RGPD. Vê as alternativas europeias.
 gdprNotes: A Meta recebeu mais de 2,2 mil milhões de euros em multas do RGPD da Data Protection Commission irlandesa. A maior multa específica do Instagram foi de 405 milhões de euros, em 2022, por tratar mal os dados de crianças, incluindo tornar públicos por omissão os perfis de adolescentes. Em 2023, a Meta foi também multada em 1,2 mil milhões de euros por transferências ilegais de dados da UE para os EUA. Os teus dados circulam por todas as apps da Meta (Facebook, WhatsApp, Messenger, Threads) ao abrigo de uma única política de privacidade, com recusa activa (opt-out) em vez de consentimento prévio (opt-in) por omissão.
-draft: true
 ---
 
 O Instagram nasceu em 2010 como uma app para partilhar fotos. A Meta (antes Facebook) comprou-o em 2012 por cerca de mil milhões de dólares. Hoje tem mais de 2 mil milhões de utilizadores por mês e junta fotos, vídeos curtos (Reels), stories que desaparecem, mensagens directas, transmissões em directo e compras dentro da app.
