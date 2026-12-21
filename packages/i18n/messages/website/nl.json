@@ -846,5 +846,25 @@
     "sourcesCount": "{count, plural, one {# bron} other {# bronnen}}",
     "sampleLabel": "Voorbeeld",
     "samplesIntro": "Onze nieuwssectie start binnenkort. Tot die tijd tonen deze voorbeeldstukken het format: echte gebeurtenissen, met bronnen, maar nog niet door onze volledige review."
+  },
+  "price": {
+    "free": "Gratis",
+    "from": "Vanaf {price}",
+    "withNote": "{price} ({note})",
+    "per": {
+      "user": "{price}/gebruiker",
+      "seat": "{price}/gebruiker"
+    },
+    "period": {
+      "month": "{price}/maand",
+      "year": "{price}/jaar",
+      "once": "{price} eenmalig"
+    },
+    "model": {
+      "custom": "Prijs op aanvraag",
+      "perSeat": "Prijs per gebruiker",
+      "perDeployment": "Prijs per installatie",
+      "perMessage": "Per bericht"
+    }
   }
 }

@@ -6,7 +6,7 @@ argument-hint: "'service <name> nl', 'guide <slug> nl' or 'article <slug> nl|fr'
 
 # Translation Skill
 
-Translate content from English to another locale. The English source is `content/<type>/<slug>/en.md`. The translation is `content/<type>/<slug>/<locale>.md`.
+Translate content from English to another locale. The English source is `content/<type>/<slug>/en.md`. The translation is `content/<type>/<slug>/<locale>.md`. Facts live in `content/<type>/<slug>/data.yml`, are the same in every language, and are never translated or copied.
 
 ## Supported locales
 
@@ -20,18 +20,19 @@ News articles (`article <slug> <locale>`) follow their own flow: see **Articles*
 
 ### Step 1: Read the English and existing Dutch files
 
-Read `.claude/skills/_shared/content-files.md` first (localized field list, nl.md rules, guide markers).
+Read `.claude/skills/_shared/content-files.md` first ("Facts and words", "Prices", nl.md rules, guide markers).
 
-- Services: find with `grep -il '^name: .*NAME' content/services/*/en.md`
+- Services: find with `grep -il '^name: .*NAME' content/services/*/data.yml`
 - Guides: `content/guides/<slug>/en.md`
 - Categories, pages, landing pages: `content/<type>/<slug>/en.md`
 
-Read the whole `en.md`. If `<locale>.md` already exists next to it, read it too. Keep any existing Dutch values that are still correct translations of the current English, and keep per-locale step-meta `video` URLs from the existing Dutch guide.
+Read the whole `en.md`, and `data.yml` for context (and the `pricingTiers` count). If `<locale>.md` already exists next to it, read it too. Keep any existing Dutch values that are still correct translations of the current English, and keep per-locale step-meta `video` URLs from the existing Dutch guide.
 
 Localized fields to translate (only those present in `en.md`):
-- Services: name, startingPrice, description, features, angle, issues, oneLineProblem, whatYoudGain, whatYoudLose, faqs, gdprNotes, userSentiment (translate `summary`, copy the counts and date), recentNews (translate each `summary`, copy the rest), pricingTiers (tier names, prices, billing notes, features), metaTitle, metaDescription, keywords, ogTitle, ogDescription + body
+- Services: name (only if it changes in the target language), startingPriceNote, description, features, specs, angle, issues, oneLineProblem, whatYoudGain, whatYoudLose, faqs, gdprNotes, userSentiment (translate `summary`, copy the counts and date), recentNews (translate each `summary`, copy the rest), pricingTiers (words only: `priceNote`, `billingNote`, `features`, plus `name` if the tier name changes; one entry per data.yml tier, same order, `- {}` for a tier with no words), metaTitle, metaDescription, keywords, ogTitle, ogDescription + body
 - Guides: title, description, missingFeatures, SEO fields + body (every section, every step's markdown and step-meta `title`)
-- Categories, pages, landing pages: title, description, SEO fields + body
+- Categories: title, shortTitle, description, headline, picks, compare, SEO fields + body
+- Pages, landing pages: title, description, headline, SEO fields + body
 
 ### Step 2: Translate
 
@@ -50,26 +51,26 @@ Translate all localized fields. Follow these rules:
 - Keep sentences short. Dutch tends toward longer constructions — fight that.
 - "Data" is both singular and plural in Dutch. Don't write "datas."
 
-**What NOT to translate (never goes in nl.md):**
+**What NOT to translate (never goes in nl.md):** every fact in `data.yml`. That includes:
 - `url`, `affiliateUrl`, `screenshot` and other URLs (not localized)
-- `region`, `featured`, `freeOption` (not localized)
+- `region`, `featured`, `freeOption`, `startingPrice` and the prices in `pricingTiers` (`amount`, `currency`, `period`, `per`, `from`, `model`). The site formats prices and writes "Gratis" per locale.
 - `category`, `recommendedAlternative`, `sourceService`, `targetService` and other relations (not localized)
 - Research fields other than `gdprNotes`, `userSentiment`, `recentNews` (not localized)
 - SEO fields: translate `metaTitle`, `metaDescription`, `ogTitle`, `ogDescription`, `keywords` but NOT `seoScore`, `seoNotes`, `lastSeoReviewAt`
-- Workflow fields (`draft`, `contentPipelineStatus`, `updatedAt`)
+- Workflow fields (`draft`, `contentPipelineStatus`, `updatedAt`), guide `difficulty`, `timeRequired`, `date`, `author`
 - Guide section and step markers, and step-meta keys other than `title`
 
 ### Step 3: Write the translation file
 
 Write `content/<type>/<slug>/<locale>.md` (create it, or overwrite the existing one after merging in what you kept from Step 1):
 
-- **Frontmatter:** only localized fields whose translated value differs from English. Leave out keys where the Dutch value would be identical (brand names, a price written the same way). Same relative key order as `en.md`. No group comments. Same field shapes (lists of strings, `pricingTiers` objects, `faqs` with `|-` answers). Follow the quoting rules in `_shared/content-files.md`.
+- **Frontmatter:** only localized fields whose translated value differs from English. Leave out keys where the Dutch value would be identical (brand names). Never a fact: the validator fails on one. Same relative key order as `en.md`. No group comments. Same field shapes (lists of strings, `pricingTiers` word entries matching the data.yml tier count, `faqs` with `|-` answers). Follow the quoting rules in `_shared/content-files.md`.
 - **Body:** the full translated body. Keep headings at the same levels and the same paragraph breaks. Keep links, but point internal links at the same paths.
 - **Guides:** keep every `<!-- section:... -->`, `<!-- end-section -->`, `<!-- step-start -->` and `<!-- step-end -->` marker exactly. Keep the same number of steps in the same order. In each `step-meta` block, translate `title` and copy the other keys (`video`, `videoOrientation`, `complete`) from `en.md`, unless the existing Dutch file had its own `video` URL for that step.
 
-Then bump `updatedAt` in `en.md`. Don't add or remove `draft`.
+Then bump `updatedAt` in `data.yml`. Don't add or remove `draft`.
 
-Run the validation snippet from `_shared/content-files.md` on both files. For guides, also check the marker counts match:
+Run the validation snippet from `_shared/content-files.md` on `data.yml`, `en.md` and the translation. For guides, also check the marker counts match:
 
 ```bash
 for f in content/guides/<slug>/en.md content/guides/<slug>/nl.md; do echo "$f $(grep -c '<!-- step-start -->' $f) steps, $(grep -c '<!-- section:' $f) sections"; done

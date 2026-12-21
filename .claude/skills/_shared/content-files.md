@@ -8,16 +8,18 @@ All site content lives as markdown files in `content/` at the repo root. Skills 
 
 ```
 content/
-  services/<slug>/en.md        # all fields in YAML frontmatter, body = main markdown content
-  services/<slug>/nl.md        # optional: only localized fields that differ from en + translated body
-  categories/<slug>/{en,nl}.md
-  guides/<slug>/{en,nl}.md     # body uses section markers (see below)
-  landing-pages/<slug>/{en,nl}.md
-  pages/<slug>/{en,nl}.md
-  articles/<slug>/{en,nl,fr}.md  # news articles, see "Articles" below (different locale rules)
+  services/<slug>/data.yml     # facts: the same in every language (numbers, enums, slugs, URLs, prices, research, workflow)
+  services/<slug>/en.md        # English words in YAML frontmatter, body = main markdown content
+  services/<slug>/nl.md        # optional: Dutch words that differ from en + translated body
+  categories/<slug>/{data.yml,en.md,nl.md}
+  guides/<slug>/{data.yml,en.md,nl.md}     # body uses section markers (see below)
+  landing-pages/<slug>/{data.yml,en.md,nl.md}
+  pages/<slug>/{data.yml,en.md,nl.md}
+  articles/<slug>/{en,nl,fr}.md  # news articles, no data.yml, see "Articles" below (different locale rules)
 ```
 
-- The directory name is the slug. There is no `slug` key in frontmatter.
+- **Facts go in `data.yml`, words go in `<locale>.md`.** A fact is anything a translator would copy unchanged: a number, a price, an enum, a slug, a URL, a date, a brand name, research data, a workflow field. A word is text a reader reads in their language. The full split per collection is in "Facts and words" below. English is one locale like the others: en.md holds only English words.
+- The directory name is the slug. There is no `slug` key in any file.
 - Relations are slugs: `category: email`, `recommendedAlternative: proton-mail`, guide `sourceService: gmail` / `targetService: proton-mail`, landing page `recommendedServices` / `relatedService`.
 - Images: `screenshot: /images/services/<file>` points at `apps/website/public/images/services/<file>`.
 - Body content is plain GitHub-flavoured markdown. Use `##` for sections. The page title comes from `name` / `title`, so don't add an H1 to service, category or guide bodies.
@@ -26,13 +28,14 @@ content/
 
 | Task | How |
 |---|---|
-| Service by name | `grep -il '^name: .*<name>' content/services/*/en.md` (case-insensitive; also try the slug: `ls content/services \| grep -i <stem>`) |
-| Guide by source/target | `grep -l '^sourceService: <slug>$' content/guides/*/en.md \| xargs grep -l '^targetService: <slug>$'` |
-| Services in a category | `grep -l '^category: <category-slug>$' content/services/*/en.md` |
-| Field value across items | `grep -H '^researchStatus:' content/services/*/en.md` |
-| Items missing a field | `grep -L '^seoScore:' content/services/*/en.md` |
+| Service by name | `grep -il '^name: .*<name>' content/services/*/data.yml` (case-insensitive; also try the slug: `ls content/services \| grep -i <stem>`) |
+| Guide by source/target | `grep -l '^sourceService: <slug>$' content/guides/*/data.yml \| xargs grep -l '^targetService: <slug>$'` |
+| Services in a category | `grep -l '^category: <category-slug>$' content/services/*/data.yml` |
+| Field value across items | `grep -H '^researchStatus:' content/services/*/data.yml` (facts) or `content/services/*/en.md` (words) |
+| Items missing a field | `grep -L '^seoScore:' content/services/*/data.yml` |
 | Items without a translation | `for d in content/services/*/; do [ -f "$d/nl.md" ] \|\| echo "$d"; done` |
 | Body word count | `awk 'BEGIN{n=0} /^---$/{n++; next} n>=2' <file> \| wc -w` |
+| Drafts (not articles) | `grep -l '^draft: true' content/*/*/data.yml` |
 | Articles awaiting approval (any locale) | `grep -l '^draft: true' content/articles/*/{en,nl}.md 2>/dev/null` |
 | Approved articles without Dutch | `for d in content/articles/*/; do grep -q '^draft: true' "$d/en.md" \|\| [ -f "$d/nl.md" ] \|\| echo "$d"; done` |
 | Dutch approved, French missing | `for d in content/articles/*/; do [ -f "$d/nl.md" ] && ! grep -q '^draft: true' "$d/nl.md" && [ ! -f "$d/fr.md" ] && echo "$d"; done` |
@@ -42,55 +45,50 @@ content/
 
 If a name search returns more than one match, pick the exact one or ask the user.
 
-## Frontmatter groups and key order (en.md)
+## Key groups and order
 
-Frontmatter is grouped with YAML comment lines. Keep the comments, keep the group order, keep the key order inside each group. When you add a key that isn't there yet, put it at its documented position. If the group comment is missing, add it in the right place.
+Both files are grouped with YAML comment lines. Keep the comments, keep the group order, keep the key order inside each group. When you add a key that isn't there yet, put it at its documented position and in the right file. If the group comment is missing, add it in the right place.
 
 ### Services
 
 ```text
----
+data.yml (plain YAML, no --- lines)
 # Listing
 name, region (eu | non-eu | eu-friendly), category, featured, location, url, affiliateUrl,
-freeOption, startingPrice, description, screenshot, features, specs, pricingTiers, tags, angle
+freeOption, startingPrice, screenshot, pricingTiers (facts), tags
 # Non-EU page (only used when region is non-eu)
-issues, recommendedAlternative, oneLineProblem, whatYoudGain, whatYoudLose, faqs
-# SEO
-metaTitle, metaDescription, keywords, ogTitle, ogDescription
+recommendedAlternative
 # Research (filled by /research)
-researchStatus, lastResearchedAt, gdprCompliance, gdprNotes, privacyPolicyUrl, pricingDetails,
+researchStatus, lastResearchedAt, gdprCompliance, privacyPolicyUrl, pricingDetails,
 pricingUrl, headquarters, parentCompany, foundedYear, employeeCount, dataStorageLocations,
-certifications, openSource, sourceCodeUrl, sourceUrls, userSentiment, redditMentions,
-recentNews, researchNotes
+certifications, openSource, sourceCodeUrl, sourceUrls, redditMentions, researchNotes
 # Workflow
 draft, contentPipelineStatus, updatedAt, seoScore, seoNotes, lastSeoReviewAt
----
+
+en.md / nl.md frontmatter
+# Listing
+startingPriceNote, description, features, specs, pricingTiers (words), angle
+# Non-EU page
+issues, oneLineProblem, whatYoudGain, whatYoudLose, faqs
+# SEO
+metaTitle, metaDescription, keywords, ogTitle, ogDescription
+# Research
+gdprNotes, userSentiment, recentNews
 ```
 
 ### Guides
 
 ```text
----
-title, description, category, sourceService, targetService, difficulty (beginner | intermediate | advanced),
-timeRequired, date, author, featuredOnHomepage, missingFeatures
-# SEO
-metaTitle, metaDescription, keywords, ogTitle, ogDescription
-# Workflow
-draft, contentPipelineStatus, updatedAt, seoScore, seoNotes, lastSeoReviewAt
----
+data.yml: category, sourceService, targetService, difficulty (beginner | intermediate | advanced),
+          timeRequired, date, author, featuredOnHomepage, # Workflow group
+en.md:    title, description, missingFeatures, # SEO group
 ```
 
 ### Categories, pages, landing pages
 
 ```text
----
-title, description, icon (categories), category / recommendedServices / relatedService (landing pages)
-headline, picks, compare (categories in buyer's-guide form)
-# SEO
-metaTitle, metaDescription, keywords, ogTitle, ogDescription
-# Workflow
-draft, contentPipelineStatus, updatedAt, seoScore, seoNotes, lastSeoReviewAt
----
+data.yml: icon (categories), category / recommendedServices / relatedService (landing pages), # Workflow group
+en.md:    title, shortTitle (categories), description, headline, picks, compare (categories), # SEO group
 ```
 
 Not every file has every group. Empty fields are omitted, not written as `null`, `''` or `[]`. If a value becomes empty, delete the key.
@@ -103,13 +101,6 @@ Arrays that were "one text field per row" in the old CMS are plain lists of stri
 features:                 # also: tags, issues, keywords, dataStorageLocations, certifications,
 - End-to-end encrypted    #       whatYoudGain, whatYoudLose, missingFeatures, recommendedServices
 - Free tier available
-pricingTiers:
-- name: Mail Plus
-  price: €3.99/month
-  billingNote: billed annually   # optional
-  features:
-  - 15 GB storage
-  - 10 email addresses
 sourceUrls:
 - url: https://proton.me/pricing
   label: Proton Pricing page
@@ -143,12 +134,62 @@ researchNotes: |-
   Markdown narrative...
 ```
 
+### Prices
+
+A price is facts in data.yml. The site formats it for each locale ("€3.99/month", "€3,99/maand", "3,99 €/mês") and writes "Free" in the reader's language, so nobody types a price twice.
+
+```yaml
+# data.yml
+startingPrice:             # the cheapest way in, shown on cards and the service page
+  amount: 3.99
+  currency: EUR
+  period: month
+pricingTiers:              # facts per tier, in display order
+- name: Free               # tier name (often a brand name), not translated
+  amount: 0                # 0 = free
+- name: Mail Plus
+  amount: 3.99
+  currency: EUR            # EUR | USD | CHF | GBP
+  period: month            # month | year | once (one-time)
+- name: Workspace Standard
+  amount: 12.99
+  currency: EUR
+  per: user                # optional: user | seat
+  period: month
+- name: Mail Service
+  amount: 1.5
+  currency: EUR
+  period: month
+  from: true               # optional: "From €1.50/month"
+- name: Enterprise
+  model: custom            # no list price: custom | per-seat | per-deployment | per-message
+```
+
+```yaml
+# en.md (and nl.md, ...): the words, one entry per tier in the same order
+startingPriceNote: up to 5 GB   # optional, shown in brackets after the starting price
+pricingTiers:
+- features:
+  - 1 GB storage
+- priceNote: lifetime            # optional, shown in brackets after the price
+  billingNote: billed annually   # optional
+  features:
+  - 15 GB storage
+- name: Gratis                   # only in a translation, only when the tier name changes
+  features: [...]
+```
+
+- The words list has exactly as many entries as the data.yml list. An entry with no words is `- {}`. The checker below reports a mismatch.
+- Never write a price, a currency sign or "Free" in `priceNote`, `billingNote` or `startingPriceNote` when a field above can say it. Notes are for what the fields can't say ("plus usage", "excl. VAT", "self-hosted").
+- `freeOption: true` (data.yml) says a free plan exists. Keep it in step with a tier or startingPrice of `amount: 0`.
+- `specs` values and `pricingDetails` are still free text. A price there is written per locale for now.
+
 ### Buyer's-guide categories
 
 A category with `picks` or `compare` renders as a buyer's guide (brief: `docs/design/2026-11-03-category-buyers-guide.md`): a green header with the `headline` (h1, falls back to `title`) and the first pick as a quick "Try <service>" click-through, then our picks, a comparison table, "How to choose" (the body), switching guides, all services. Without them the page keeps the plain layout. The editorial parts live in the category. Every fact lives in the listings, so a price fix updates the category page too.
 
 ```yaml
-# content/categories/storage/en.md
+# content/categories/storage/en.md (picks and compare are words; nl.md repeats them whole)
 picks:                      # 2 or 3, one per need
 - label: Best overall
   service: proton-drive     # service slug in this category
@@ -191,32 +232,40 @@ Enum values:
 - **Lists** use the existing style: `- item` at the same indentation as the parent key.
 - **One line per scalar.** Don't wrap long strings across lines.
 - **Don't touch keys you weren't asked to change.**
-- **Bump `updatedAt`** in en.md to today (`'YYYY-MM-DD'`) whenever you change en.md or nl.md for an item.
+- **Bump `updatedAt`** in data.yml to today (`'YYYY-MM-DD'`) whenever you change any file of an item.
+- **data.yml has no `---` lines.** It is a plain YAML file with the same group comments and rules as frontmatter.
 
-Validate after every write. Pass every file you changed (add `nl.md` only if it exists). This must print `ok`:
+Validate after every write. Pass every file you changed. This must print `ok`:
 
 ```bash
-uv run .claude/skills/_shared/check-frontmatter.py content/services/<slug>/en.md
+uv run .claude/skills/_shared/check-frontmatter.py content/services/<slug>/data.yml content/services/<slug>/en.md
 ```
+
+It also checks the split: a fact in a locale file, a word in data.yml, a text price, or a `pricingTiers` list whose length differs from data.yml is an error.
 
 `uv` gets PyYAML by itself. Without `uv`, run the script with a `python3` that has PyYAML installed.
 
-## Localized fields and nl.md
+## Facts and words
 
-Only these fields may appear in `nl.md`. Everything else lives only in `en.md`.
+Only these fields are words. They may appear in `en.md` and in a translation file (`nl.md`, ...). Every other field is a fact and lives only in `data.yml`.
 
-| Type | Localized fields |
+| Type | Word fields |
 |---|---|
-| Services | name, startingPrice, description, features, specs, angle, issues, oneLineProblem, whatYoudGain, whatYoudLose, faqs, gdprNotes, userSentiment, recentNews, pricingTiers, metaTitle, metaDescription, keywords, ogTitle, ogDescription + body |
+| Services | description, features, specs, angle, issues, oneLineProblem, whatYoudGain, whatYoudLose, faqs, gdprNotes, userSentiment, recentNews, pricingTiers (words only, see "Prices"), startingPriceNote, metaTitle, metaDescription, keywords, ogTitle, ogDescription + body. A translation may also override `name`. |
 | Guides | title, description, missingFeatures, SEO fields + body |
-| Categories, pages, landing pages | title, description, headline, picks, compare (categories), SEO fields + body |
+| Categories | title, shortTitle, description, headline, picks, compare, SEO fields + body |
+| Pages, landing pages | title, description, headline, SEO fields + body |
 
-Rules:
-- `nl.md` holds only the localized fields whose Dutch value **differs** from English. A missing key falls back to `en.md`. If the Dutch value would be identical (a brand name, a price in the same format), leave the key out.
-- Fallback is per top-level key. A localized object or list (`pricingTiers`, `specs`, `picks`, `compare`, `userSentiment`, `recentNews`, `faqs`) goes into `nl.md` whole, with untranslated parts (such as a pick's `service` slug or a `compare` key) copied from `en.md`.
-- `nl.md` has no group comments. Keep the keys in the same relative order as `en.md`.
-- `nl.md` always carries the full translated body. If there is no Dutch body, there is no `nl.md`.
-- Never put research, workflow, relation or URL fields in `nl.md`.
+The site builds each page from data.yml, then en.md on top, then the locale's file on top of that.
+
+Rules for a translation file (`nl.md`, ...):
+- It holds only the word fields whose translated value **differs** from English. A missing key falls back to `en.md`. If the value would be identical, leave the key out.
+- Fallback is per top-level key. A word list (`specs`, `picks`, `compare`, `userSentiment`, `recentNews`, `faqs`, `features`) goes into the translation whole, with untranslated parts (such as a pick's `service` slug or a `compare` key) copied from `en.md`. `pricingTiers` is the exception: it holds only words, one entry per tier, and the prices come from data.yml.
+- It has no group comments. Keep the keys in the same relative order as `en.md`.
+- It always carries the full translated body. If there is no translated body, there is no translation file.
+- Never put a fact in it. The checker reports one.
+
+Some facts are still English text (`location`, `headquarters`, guide `timeRequired`). They show in English on every locale until they get a structured form.
 
 ## Guide body markers
 
@@ -264,7 +313,7 @@ complete: false
 
 ## Drafts
 
-`draft: true` in an en.md frontmatter (first key of the `# Workflow` group) hides the item from production builds. It still shows in `pnpm dev`.
+`draft: true` in data.yml (first key of the `# Workflow` group) hides the item from production builds. It still shows in `pnpm dev`.
 
 - **New items** created by a skill must be written with `draft: true`. A human removes it during PR review to publish.
 - **Existing items** (no `draft` key): edit in place and don't add `draft: true`. That would unpublish a live page. The PR review is the gate.
@@ -272,7 +321,7 @@ complete: false
 
 ## Articles
 
-News articles live in `content/articles/<slug>/`. They differ from other collections in two ways: **every locale file is a full article** (title, description, SEO and body all translated, no fallback to English), and **every locale file has its own `draft` flag**, because each language is approved separately.
+News articles live in `content/articles/<slug>/`. They have no data.yml. They differ from other collections in two ways: **every locale file is a full article** (title, description, SEO and body all translated, no fallback to English), and **every locale file has its own `draft` flag**, because each language is approved separately.
 
 The slug is English, kebab-case, 3 to 7 words, describing the news (`dutch-finance-ministry-cloud-tender`), with no date in it.
 

@@ -1,0 +1,77 @@
+# Listing
+name: X (Twitter)
+region: non-eu
+category: social-media
+featured: true
+location: United States
+url: https://x.com/
+freeOption: true
+pricingTiers:
+- name: Basic
+  amount: 3
+  currency: USD
+  period: month
+- name: Premium
+  amount: 8
+  currency: USD
+  period: month
+- name: Premium+
+  amount: 40
+  currency: USD
+  period: month
+tags:
+- social network
+- microblogging
+- social media
+# Non-EU page (only used when region is non-eu)
+recommendedAlternative: mastodon
+# Research (filled by /research)
+researchStatus: complete
+lastResearchedAt: '2026-04-09T00:00:00.000Z'
+gdprCompliance: partial
+privacyPolicyUrl: https://x.com/en/privacy
+pricingDetails: 'Free tier available with ads and limited features. Three paid tiers: Basic ($3/month), Premium ($8/month) with blue checkmark and 50% fewer ads, and Premium+ ($40/month) with near ad-free experience and advanced Grok AI. Annual billing saves roughly 15-20%.'
+pricingUrl: https://help.x.com/en/using-x/x-premium
+headquarters: Bastrop, Texas, United States
+parentCompany: xAI (subsidiary of SpaceX since February 2026)
+foundedYear: 2006
+employeeCount: 1000-2000
+dataStorageLocations:
+- United States
+sourceUrls:
+- url: https://x.com/en/privacy
+  label: X Privacy Policy
+- url: https://help.x.com/en/using-x/x-premium
+  label: X Premium pricing
+- url: https://www.pymnts.com/cpi-posts/ireland-launches-probe-into-x-over-ai-data-practices-in-the-eu/
+  label: DPC Ireland investigation into X
+- url: https://hackread.com/twitter-x-of-2-8-billion-data-leak-an-insider-job/
+  label: 2025 data breach report
+- url: https://www.socialmediatoday.com/news/x-formerly-twitter-updates-terms-service/730223/
+  label: X ToS update for AI training
+- url: https://campuspress.yale.edu/ujdh/2025/03/31/how-elon-musks-takeover-of-twitter-shattered-trust-and-sparked-an-exodus-to-bluesky/
+  label: User exodus analysis
+researchNotes: |-
+  Research completed April 2026. X (formerly Twitter) is owned by xAI (Elon Musk), which became a subsidiary of SpaceX in February 2026. Headquarters moved from San Francisco to Bastrop, Texas.
+
+  ## Privacy and GDPR
+
+  DPC Ireland launched investigation in April 2025 into X using EU user data to train Grok AI. In September 2024, DPC reached settlement requiring permanent suspension of EU public post processing for Grok and mandatory deletion of ingested data. X updated ToS (effective January 15, 2026) expanding definition of user 'Content' to include AI interactions, inputs, prompts, and outputs. 73% of users were reportedly unaware their posts trained Grok. Posts are used to train Grok by default with opt-out required.
+
+  ## Security Incidents
+
+  January 2025: 400GB dataset containing 2.873 billion user records leaked, believed to involve insider threat during mass layoffs. Multiple security incidents between 2021-2025 including API flaw exploitation, source code exposure, and insider leaks. Earlier breach in 2023 exposed 200 million user email addresses.
+
+  ## User Sentiment
+
+  Significant user exodus since Musk acquisition. Bluesky grew from 5M to 35M monthly active users (Feb 2024-April 2025). Threads reached 350M monthly active users by May 2025. Emarketer forecasts X lost 7 million monthly active US users between 2022-2025. Largest single exodus on November 6, 2024 after US presidential election.
+
+  ## Grok AI Controversies
+
+  Grok faced multiple content safety failures in 2025: generating antisemitic content, creating non-consensual intimate imagery, and producing harmful content involving minors. xAI issued public apology for 'horrific behavior' in July 2025. Platform still reserves right to use posts internally for AI training even after banning external use.
+# Workflow
+contentPipelineStatus: translated
+updatedAt: '2026-11-03'
+seoScore: 82
+seoNotes: 'Strong factual content with specific data points (500M posts/day, 73% unaware, 2.8B breach, 7M user exodus). Good keyword density for X/Twitter privacy queries. Description is under 200 chars. Content has clear H2 structure with Worth knowing section. Areas for improvement: could add internal links to recommended alternative, and the slug contains parentheses which is suboptimal for URLs. Meta title at 53 chars, meta description at 139 chars, both within ideal range.'
+lastSeoReviewAt: '2026-04-09T00:00:00.000Z'

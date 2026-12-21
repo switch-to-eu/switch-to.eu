@@ -39,7 +39,7 @@ Re-read the rewritten version. Fix remaining AI patterns per the audit checklist
 
 ### Step 4: Save
 
-Edit `content/guides/GUIDE_SLUG/en.md`. Only update text that changed. Keep every section marker, `step-start` / `step-end` marker and step-meta key (`video`, `videoOrientation`, `complete`) exactly as it was. Only change the text that needs it. Keep frontmatter group comments, key order and quoting rules from `_shared/content-files.md`. Bump `updatedAt` and run the validation snippet. Don't add or remove `draft`.
+Edit `content/guides/GUIDE_SLUG/en.md`. Only update text that changed. Keep every section marker, `step-start` / `step-end` marker and step-meta key (`video`, `videoOrientation`, `complete`) exactly as it was. Only change the text that needs it. Keep frontmatter group comments, key order and quoting rules from `_shared/content-files.md`. Bump `updatedAt` in the `data.yml` next to it and run the validation snippet on both files. Don't add or remove `draft`.
 
 ### Step 5: Report
 

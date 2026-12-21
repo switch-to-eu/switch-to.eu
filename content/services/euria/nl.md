@@ -1,5 +1,4 @@
 ---
-startingPrice: Gratis
 description: Een gratis AI-assistent die volgens Infomaniak nooit traint op je chats en je data in Zwitserland houdt. Werkt in de browser en op iPhone en Android, met een daglimiet op berichten.
 features:
 - Gratis te gebruiken
@@ -15,16 +14,13 @@ specs:
   dataStored: Zwitserland, volgens Infomaniak
 pricingTiers:
 - name: Gratis
-  price: Gratis
   billingNote: onderdeel van het gratis my kSuite-abonnement
   features:
-  - Daglimiet op berichten, aantal niet gepubliceerd
-  - 2 projecten, elk 5 gesprekken
+  - 'Daglimiet op berichten, aantal niet gepubliceerd'
+  - '2 projecten, elk 5 gesprekken'
   - 10 gedeelde gesprekken
   - Onbeperkt transcriberen
-- name: my kSuite+
-  price: €1,58/maand
-  billingNote: €19 per jaar, of €1,90 per maand, excl. btw
+- billingNote: '€19 per jaar, of €1,90 per maand, excl. btw'
   features:
   - Euria voor intensief dagelijks gebruik
   - Onbeperkt projecten en gesprekken

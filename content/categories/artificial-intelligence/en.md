@@ -3,7 +3,6 @@ title: Artificial Intelligence
 shortTitle: AI
 headline: European AI assistants compared
 description: AI assistants from European companies. Some train on your chats by default and some say they never do, so check before you start typing.
-icon: brain
 picks:
 - label: Best overall
   service: mistral-le-chat
@@ -29,8 +28,6 @@ compare:
 # SEO
 metaTitle: European AI Assistants and ChatGPT Alternatives
 metaDescription: 'European AI assistants and ChatGPT alternatives compared: Mistral Vibe, Proton Lumo, Euria and Ecosia AI Chat on price, free plans and training on your chats.'
-# Workflow
-updatedAt: '2026-11-03'
 ---
 
 ### Will your chats train the models?

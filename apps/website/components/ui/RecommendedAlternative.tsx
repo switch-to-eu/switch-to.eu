@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@switch-to-eu/i18n/navigation";
 import { AffiliateDisclosure } from "@/components/ui/AffiliateDisclosure";
 import { RecommendedPill } from "@/components/ui/RecommendedPill";
@@ -9,6 +9,7 @@ import {
   getScreenshotUrl,
 } from "@/lib/services";
 import type { Guide, Service } from "@/lib/content/types";
+import { formatPrice, type PriceTranslator } from "@/lib/pricing";
 
 export type RecommendedAlternativeService = Pick<
   Service,
@@ -18,6 +19,7 @@ export type RecommendedAlternativeService = Pick<
   | "location"
   | "freeOption"
   | "startingPrice"
+  | "startingPriceNote"
   | "description"
   | "url"
   | "affiliateUrl"
@@ -36,6 +38,14 @@ export async function RecommendedAlternative({
   migrationGuides?: RecommendedAlternativeGuide[];
 }) {
   const t = await getTranslations("services");
+  const locale = await getLocale();
+  const tPrice = (await getTranslations("price")) as unknown as PriceTranslator;
+  const startingPrice = formatPrice(
+    service.startingPrice,
+    locale,
+    tPrice,
+    service.startingPriceNote,
+  );
 
   const regionPath = service.region.includes("eu") ? "eu" : "non-eu";
   const outboundUrl = getOutboundUrl(service);
@@ -82,13 +92,12 @@ export async function RecommendedAlternative({
                 ? t("detail.freeOptionYes") + " " + t("detail.freeOption")
                 : t("detail.freeOptionNo") + " " + t("detail.freeOption")}
             </div>
-            {service.startingPrice &&
-              typeof service.startingPrice === "string" && (
-                <div className="flex items-center gap-1.5 text-[#1a1a1a] text-sm">
-                  <span className="text-brand-green">&#9679;</span>
-                  {t("detail.startingPrice")}: {service.startingPrice}
-                </div>
-              )}
+            {startingPrice && (
+              <div className="flex items-center gap-1.5 text-[#1a1a1a] text-sm">
+                <span className="text-brand-green">&#9679;</span>
+                {t("detail.startingPrice")}: {startingPrice}
+              </div>
+            )}
           </div>
 
           {/* Actions */}

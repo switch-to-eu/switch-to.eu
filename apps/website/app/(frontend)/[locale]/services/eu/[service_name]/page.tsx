@@ -39,6 +39,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
 import { generateServiceMetadata } from "@/lib/service-metadata";
 import type { Service, Guide } from "@/lib/content/types";
+import { formatPrice, isFree, isPaid, type PriceTranslator } from "@/lib/pricing";
 
 const OVERVIEW_KEY = "overview";
 
@@ -66,14 +67,6 @@ interface TabSpec {
 
 // eslint-disable-next-line no-unused-vars
 type Translator = (key: string, values?: Record<string, string>) => string;
-
-// Free tiers are written per locale: "Free" (en), "Gratis" (nl), or a zero price
-// such as "€0", "€0,00" or "$0/maand".
-const FREE_PRICE = /^(free|gratis|[€$]\s?0(?:[.,]00)?(?:\/\S+)?)$/i;
-
-function isFreePrice(price: string): boolean {
-  return FREE_PRICE.test(price.trim());
-}
 
 function buildTabs(
   service: Service,
@@ -157,12 +150,22 @@ export default async function ServiceDetailPage({
   const { service_name, locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("services.detail");
+  const tPrice = (await getTranslations("price")) as unknown as PriceTranslator;
 
   const service = await getServiceBySlug(service_name, locale);
 
   if (!service) {
     notFound();
   }
+
+  const startingPrice = formatPrice(
+    service.startingPrice,
+    locale,
+    tPrice,
+    service.startingPriceNote,
+  );
+  // "From …" and "Paid plans start at …" only make sense for a paid price.
+  const paidFrom = isPaid(service.startingPrice) ? startingPrice : "";
 
   const categorySlug = getCategorySlug(service.category);
 
@@ -191,12 +194,8 @@ export default async function ServiceDetailPage({
   // Pre-compute overview fields
   const hasPricing = hasPricingData(service);
   const hasSecurity = hasSecurityData(service);
-  const freeTier = service.pricingTiers?.find((tier) =>
-    isFreePrice(tier.price)
-  );
-  const cheapestPaid = service.pricingTiers?.find(
-    (tier) => !isFreePrice(tier.price)
-  );
+  const freeTier = service.pricingTiers?.find(isFree);
+  const cheapestPaid = service.pricingTiers?.find(isPaid);
 
   const gdprLabel =
     service.gdprCompliance === "compliant"
@@ -207,13 +206,7 @@ export default async function ServiceDetailPage({
           ? t("gdprNonCompliant")
           : null;
 
-  // Comparison data — fetch full source services + matching guides for any
-  // vs-X tabs the relatedGuides expose. The depth:1 on relatedGuides already
-  // gives us a populated source service, but we need the missingFeatures off
-  // the guide itself which is on the guide doc.
-  const filteredFeatures = service.features?.filter(
-    (f) => !/free|gratis/i.test(f)
-  );
+  const filteredFeatures = service.features;
 
   // `relatedGuides` is fetched with depth: 1, which already populates the
   // source service with the fields the comparison table renders (issues,
@@ -283,9 +276,9 @@ export default async function ServiceDetailPage({
                     {t("freePlanPill")}
                   </span>
                 )}
-                {service.startingPrice && (
+                {paidFrom && (
                   <span className="inline-flex items-center gap-1.5 bg-black/5 text-[#1a1a1a] rounded-full px-3 py-1 text-sm">
-                    {t("fromPrice", { price: service.startingPrice })}
+                    {t("fromPrice", { price: paidFrom })}
                   </span>
                 )}
               </div>
@@ -390,10 +383,10 @@ export default async function ServiceDetailPage({
                       </span>
                       <span className="block text-base sm:text-lg font-semibold text-brand-navy group-hover:text-brand-green transition-colors">
                         {freeTier && cheapestPaid
-                          ? `${t("snippetFree")} – ${cheapestPaid.price}`
+                          ? `${t("snippetFree")} – ${formatPrice(cheapestPaid, locale, tPrice)}`
                           : freeTier
                             ? t("snippetFree")
-                            : service.startingPrice ||
+                            : startingPrice ||
                               t("snippetViewPlans")}
                       </span>
                     </Link>
@@ -429,8 +422,8 @@ export default async function ServiceDetailPage({
                     {service.freeOption
                       ? t("pricing.freeIntro", { service: service.name })
                       : t("pricing.paidIntro", { service: service.name })}
-                    {service.startingPrice &&
-                      ` ${t("pricing.startingAt", { price: service.startingPrice })}`}
+                    {paidFrom &&
+                      ` ${t("pricing.startingAt", { price: paidFrom })}`}
                   </p>
                 </div>
               </Container>
@@ -447,7 +440,7 @@ export default async function ServiceDetailPage({
                           {tier.name}
                         </h3>
                         <div className="text-3xl font-bold text-brand-navy">
-                          {tier.price}
+                          {formatPrice(tier, locale, tPrice, tier.priceNote)}
                         </div>
                         <p className="text-xs text-brand-navy/40 mt-1 mb-5 min-h-[1rem]">
                           {tier.billingNote ?? " "}
@@ -674,9 +667,14 @@ export default async function ServiceDetailPage({
                         />
                         <CompareRow
                           label={t("compare.startingPrice")}
-                          euValue={service.startingPrice || t("compare.free")}
+                          euValue={startingPrice || t("compare.free")}
                           nonEuValue={
-                            nonEuService.startingPrice || t("compare.free")
+                            formatPrice(
+                              nonEuService.startingPrice,
+                              locale,
+                              tPrice,
+                              nonEuService.startingPriceNote,
+                            ) || t("compare.free")
                           }
                           highlight="neutral"
                         />
