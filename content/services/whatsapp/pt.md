@@ -1,5 +1,4 @@
 ---
-startingPrice: Gratuito
 description: App de mensagens gratuita com mais de 2 mil milhões de utilizadores. Conversas com encriptação ponta a ponta, mas a Meta recolhe muitos metadados para o seu negócio de anúncios.
 features:
 - Mensagens com encriptação ponta a ponta
@@ -10,23 +9,18 @@ features:
 - WhatsApp Business para empresas
 pricingTiers:
 - name: Pessoal
-  price: Grátis
   features:
   - Mensagens ilimitadas
   - Chamadas de voz e vídeo
   - Grupos até 1 024 membros
   - Partilha de ficheiros até 2 GB
   - Encriptação ponta a ponta
-- name: Business App
-  price: Grátis
-  features:
+- features:
   - Perfil e catálogo da empresa
   - Respostas rápidas e etiquetas
   - Mensagens de boas-vindas e de ausência
   - Até 5 dispositivos ligados
-- name: Business Platform (API)
-  price: Por mensagem
-  billingNote: O preço varia conforme o país e o tipo de mensagem (marketing, utilidade, autenticação, serviço). 1 000 conversas de serviço gratuitas por mês.
+- billingNote: 'O preço varia conforme o país e o tipo de mensagem (marketing, utilidade, autenticação, serviço). 1 000 conversas de serviço gratuitas por mês.'
   features:
   - Mensagens automáticas em grande escala
   - Integração com CRM e chatbots

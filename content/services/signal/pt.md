@@ -1,5 +1,4 @@
 ---
-startingPrice: Gratuito
 description: Envia mensagens, faz chamadas e partilha ficheiros sabendo que ninguém está a ouvir. Nem o próprio Signal.
 features:
 - Mensagens com encriptação ponta a ponta

@@ -1,5 +1,5 @@
 ---
-startingPrice: Gratuito (3 GB)
+startingPriceNote: 3 GB
 description: Guarda e partilha ficheiros com encriptação de conhecimento zero, que mantém os teus dados privados, até da própria Tresorit.
 features:
 - Encriptação ponta a ponta
@@ -13,55 +13,41 @@ specs:
   e2eEncryption: Todos os ficheiros
   storageLocation: Irlanda (UE) por omissão
 pricingTiers:
-- name: Basic
-  price: Gratuito
-  features:
+- features:
   - 3 GB de armazenamento encriptado
   - Ficheiros até 500 MB
   - Sincronização em 2 dispositivos
   - Partilha segura por link
-- name: Personal Lite
-  price: 3,99 €/mês
-  billingNote: Facturado anualmente
+- billingNote: Facturado anualmente
   features:
   - 50 GB de armazenamento encriptado
   - Ficheiros até 2 GB
   - Partilha segura de ficheiros
-- name: Personal Essential
-  price: 9,99 €/mês
-  billingNote: Facturado anualmente
+- billingNote: Facturado anualmente
   features:
   - 1 TB de armazenamento encriptado
   - Ficheiros até 10 GB
   - Partilha segura de ficheiros
   - Acesso a partir de todos os dispositivos
-- name: Professional
-  price: 23,99 €/mês
-  billingNote: Facturado anualmente
+- billingNote: Facturado anualmente
   features:
   - 4 TB de armazenamento encriptado
   - Ficheiros até 10 GB
   - Edição de documentos Office
   - Marca personalizada
-- name: Business
-  price: 16 €/utilizador/mês
-  billingNote: Facturado anualmente, mínimo 3 utilizadores
+- billingNote: 'Facturado anualmente, mínimo 3 utilizadores'
   features:
   - A partir de 6 TB de armazenamento (2 TB por utilizador)
   - Ficheiros até 15 GB
   - Escolha da localização dos dados
   - Single sign-on
-- name: Business Pro
-  price: 20 €/utilizador/mês
-  billingNote: Facturado anualmente, mínimo 5 utilizadores
+- billingNote: 'Facturado anualmente, mínimo 5 utilizadores'
   features:
   - A partir de 15 TB de armazenamento
   - Ficheiros até 20 GB
   - Localização dos dados por utilizador
   - Active Directory
-- name: Enterprise
-  price: À medida
-  billingNote: Facturado anualmente, contacta a equipa comercial
+- billingNote: 'Facturado anualmente, contacta a equipa comercial'
   features:
   - Número de utilizadores e armazenamento à medida
   - Gestor de conta dedicado

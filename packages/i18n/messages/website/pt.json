@@ -853,5 +853,25 @@
     "sourcesCount": "{count, plural, one {# fonte} other {# fontes}}",
     "sampleLabel": "Exemplo",
     "samplesIntro": "A nossa secção de notícias abre em breve. Até lá, estes textos de exemplo mostram o formato: acontecimentos reais, com fontes, mas ainda sem a nossa revisão completa."
+  },
+  "price": {
+    "free": "Grátis",
+    "from": "Desde {price}",
+    "withNote": "{price} ({note})",
+    "per": {
+      "user": "{price}/utilizador",
+      "seat": "{price}/utilizador"
+    },
+    "period": {
+      "month": "{price}/mês",
+      "year": "{price}/ano",
+      "once": "{price} de uma só vez"
+    },
+    "model": {
+      "custom": "Preço sob consulta",
+      "perSeat": "Preço por utilizador",
+      "perDeployment": "Preço por instalação",
+      "perMessage": "Por mensagem"
+    }
   }
 }

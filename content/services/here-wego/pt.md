@@ -1,5 +1,4 @@
 ---
-startingPrice: Grátis
 description: Navega de carro, bicicleta, transportes públicos ou a pé, com mapas offline que descarregas por região, país ou continente. Grátis, de uma empresa neerlandesa.
 features:
 - Mapas offline por região, país ou continente

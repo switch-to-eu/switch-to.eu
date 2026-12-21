@@ -1,5 +1,4 @@
 ---
-startingPrice: Gratuito
 description: Controla o teu feed social numa rede aberta e descentralizada onde és tu quem escolhe o algoritmo.
 features:
 - Protocolo aberto (AT Protocol)

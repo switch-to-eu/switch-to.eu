@@ -1,5 +1,4 @@
 ---
-startingPrice: 20 $/mês
 description: O chatbot de IA da OpenAI para conversar, escrever, programar, gerar imagens e pesquisar na web. Tem plano gratuito, e o Plus custa a partir de 20 $/mês.
 features:
 - Geração de texto e conversa
@@ -10,43 +9,32 @@ features:
 - Análise de ficheiros e dados
 pricingTiers:
 - name: Gratuito
-  price: 0 $/mês
   features:
   - Acesso limitado ao GPT-5.3
   - Geração de imagens básica
   - Pesquisa na web limitada
   - Anúncios (EUA)
-- name: Go
-  price: 8 $/mês
-  features:
+- features:
   - Mais mensagens do que no Gratuito
   - Acesso alargado a modelos
   - Anúncios
-- name: Plus
-  price: 20 $/mês
-  features:
+- features:
   - Limites de mensagens mais altos
   - Geração de imagens com DALL-E
   - Modo de voz avançado
   - Sem anúncios
-- name: Pro
-  price: 200 $/mês
-  features:
+- features:
   - Mensagens ilimitadas
   - Modelo de raciocínio o1-pro
   - Acesso prioritário a novas funcionalidades
   - Deep Research alargado
-- name: Business
-  price: 25 $/utilizador/mês
-  billingNote: 30 $/utilizador/mês com pagamento mensal
+- billingNote: 30 $/utilizador/mês com pagamento mensal
   features:
   - Consola de administração e espaço de trabalho
   - Dados não usados para treino
   - SSO e verificação de domínio
   - Estatísticas de utilização
-- name: Enterprise
-  price: Preço sob consulta
-  billingNote: Mínimo de 150 licenças, contrato anual
+- billingNote: 'Mínimo de 150 licenças, contrato anual'
   features:
   - Opção de residência de dados na UE
   - Retenção zero de dados disponível

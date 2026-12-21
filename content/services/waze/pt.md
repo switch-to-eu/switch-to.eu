@@ -1,5 +1,4 @@
 ---
-startingPrice: Gratuito
 description: App de navegação gratuita da Google que usa dados de trânsito comunicados pela comunidade, alertas de radares e mudanças de rota em tempo real. Sem modo offline.
 features:
 - Trânsito e perigos na estrada comunicados pela comunidade em tempo real

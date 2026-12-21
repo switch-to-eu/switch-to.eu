@@ -1,5 +1,5 @@
 ---
-startingPrice: Grátis (5 a 7 mapas para descarregar)
+startingPriceNote: 5 a 7 mapas para descarregar
 description: Navega offline com mapas detalhados do OpenStreetMap, registo de percursos GPS e nenhuma recolha de dados, numa app open source dos Países Baixos.
 features:
 - Mapas e navegação offline
@@ -13,23 +13,18 @@ specs:
   publicTransport: Em testes, sem indicações curva a curva
 pricingTiers:
 - name: Grátis
-  price: Grátis
   features:
-  - 7 mapas para descarregar no Android, 5 no iOS
+  - '7 mapas para descarregar no Android, 5 no iOS'
   - Ilimitados no F-Droid
   - Navegação básica e pontos de interesse
   - Gravação de trajectos GPX
-- name: Maps+
-  price: 14,99 €/ano
-  billingNote: Ou compra única por 69,99 €
+- billingNote: 'Ou compra única por 69,99 €'
   features:
   - Mapas ilimitados para descarregar
   - Wikipedia e Wikivoyage offline
   - Plugins de cartas náuticas e mapas de esqui
   - Curvas de nível e relevo
-- name: OsmAnd Pro
-  price: 39,99 €/ano
-  billingNote: Ou 5,99 €/mês
+- billingNote: 'Ou 5,99 €/mês'
   features:
   - Tudo o que o Maps+ tem
   - Cópia de segurança e sincronização na nuvem

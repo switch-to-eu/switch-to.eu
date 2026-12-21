@@ -1,5 +1,4 @@
 ---
-startingPrice: 19,99 $/mês
 description: O assistente de IA da Google para texto, imagens, áudio e vídeo. Muito ligado ao Gmail, ao Docs e a outras apps do Workspace. Tem versão gratuita, planos pagos desde 7,99 $/mês.
 features:
 - Entrada multimodal (texto, imagens, áudio, vídeo)
@@ -9,27 +8,20 @@ features:
 - Auto Browse para tarefas na web
 pricingTiers:
 - name: Gratuito
-  price: Grátis
   features:
   - Modelo Gemini Flash (limitado)
   - Entrada básica de texto e imagem
   - 15 GB de armazenamento Google
-- name: AI Plus
-  price: 7,99 $/mês
-  features:
+- features:
   - Limites de utilização mais altos
   - Acesso a modelos mais recentes
   - 100 GB de armazenamento Google
-- name: AI Pro
-  price: 19,99 $/mês
-  features:
+- features:
   - Modelo Gemini 3 Pro
   - Deep Research
-  - IA no Workspace (Gmail, Docs, Sheets, Slides)
+  - 'IA no Workspace (Gmail, Docs, Sheets, Slides)'
   - 2 TB de armazenamento Google One
-- name: AI Ultra
-  price: 249,99 $/mês
-  features:
+- features:
   - Limites de utilização mais altos em todas as funcionalidades
   - Geração de vídeo com Veo
   - Acesso antecipado a produtos experimentais

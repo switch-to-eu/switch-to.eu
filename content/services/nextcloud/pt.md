@@ -1,5 +1,5 @@
 ---
-startingPrice: Grátis (no teu servidor)
+startingPriceNote: no teu servidor
 description: Guarda, sincroniza e colabora à tua maneira numa plataforma totalmente open source feita na Alemanha. Instala-a de graça no teu servidor ou escolhe um alojamento europeu gerido.
 features:
 - Sincronização e partilha de ficheiros
@@ -15,32 +15,25 @@ specs:
   storageLocation: O teu servidor ou o do fornecedor
 pricingTiers:
 - name: Community (no teu servidor)
-  price: Grátis
-  billingNote: Open source, sem limite de utilizadores
+  billingNote: 'Open source, sem limite de utilizadores'
   features:
   - Plataforma Nextcloud Hub completa
   - Utilizadores ilimitados
   - Todas as apps da comunidade
   - Apoio no fórum da comunidade
-- name: Enterprise Standard
-  price: 71,29 €/utilizador/ano
-  billingNote: Mínimo de 100 utilizadores, facturação anual, sem IVA
+- billingNote: 'Mínimo de 100 utilizadores, facturação anual, sem IVA'
   features:
   - Tudo o que o Community tem
   - 'Tempo de resposta: 2 dias úteis'
   - Reforço de segurança
   - Marca e tema personalizados
-- name: Enterprise Premium
-  price: 104,99 €/utilizador/ano
-  billingNote: Mínimo de 100 utilizadores, facturação anual, sem IVA
+- billingNote: 'Mínimo de 100 utilizadores, facturação anual, sem IVA'
   features:
   - Tudo o que o Standard tem
   - 'Tempo de resposta: 1 dia útil'
   - Clustering e alta disponibilidade
   - Serviço de notificações push
-- name: Enterprise Ultimate
-  price: 204,75 €/utilizador/ano
-  billingNote: Mínimo de 100 utilizadores, facturação anual, sem IVA
+- billingNote: 'Mínimo de 100 utilizadores, facturação anual, sem IVA'
   features:
   - Tudo o que o Premium tem
   - 'Tempo de resposta: 1 hora para problemas críticos'

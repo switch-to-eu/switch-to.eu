@@ -1,5 +1,4 @@
 ---
-startingPrice: 17 $/mês
 description: Assistente de IA da Anthropic (EUA) para análise, programação e escrita. Tem versão gratuita, Pro desde 17 $/mês. Treina com as conversas dos consumidores, a menos que recuses.
 features:
 - Janela de contexto longa (até 1M de tokens, varia consoante o modelo)
@@ -9,66 +8,54 @@ features:
 - Raciocínio alargado para tarefas complexas
 pricingTiers:
 - name: Gratuito
-  price: Grátis
   features:
   - Modelos Sonnet e Haiku
   - Limites de utilização que se renovam a cada 5 horas e a cada semana
-  - Pesquisa na web, memória, criação de ficheiros e Artifacts
-  - Conversas usadas para treino, a menos que recuses
-- name: Pro
-  price: 17 $/mês
-  billingNote: Facturado anualmente (200 $ de uma vez), ou 20 $ com pagamento mensal
+  - 'Pesquisa na web, memória, criação de ficheiros e Artifacts'
+  - 'Conversas usadas para treino, a menos que recuses'
+- billingNote: 'Facturado anualmente (200 $ de uma vez), ou 20 $ com pagamento mensal'
   features:
   - Junta os modelos Opus (incluindo o Opus 5.5)
   - Modelo Fable pago com créditos de utilização
   - Mais utilização do que no Gratuito
   - Acesso ao Claude Code
   - Claude no Chrome e no Microsoft 365
-  - Conversas usadas para treino, a menos que recuses
-- name: Max
-  price: 100 $/mês
-  billingNote: Facturado mensalmente
+  - 'Conversas usadas para treino, a menos que recuses'
+- billingNote: Facturado mensalmente
   features:
-  - 5x a utilização do Pro, a cada 5 horas e a cada semana
-  - Fable incluído, até metade do teu limite semanal
+  - '5x a utilização do Pro, a cada 5 horas e a cada semana'
+  - 'Fable incluído, até metade do teu limite semanal'
   - 100 $/mês em créditos de API
   - Acesso prioritário nas horas de maior tráfego
   - Todas as funcionalidades do Pro incluídas
-- name: Ultra
-  price: 200 $/mês
-  billingNote: Facturado mensalmente. Antes chamava-se Max 20x.
+- billingNote: Facturado mensalmente. Antes chamava-se Max 20x.
   features:
   - 10x a utilização semanal do Pro
   - Sem limite de 5 horas para contas verificadas
-  - Fable incluído, até metade do teu limite semanal
+  - 'Fable incluído, até metade do teu limite semanal'
   - 200 $/mês em créditos de API
   - Todas as funcionalidades do Max incluídas
-- name: Team Standard
-  price: 20 $/utilizador/mês
-  billingNote: Facturado anualmente, ou 25 $ com pagamento mensal. Equipas de 2 a 150.
+- billingNote: 'Facturado anualmente, ou 25 $ com pagamento mensal. Equipas de 2 a 150.'
   features:
-  - Mais utilização do que o Pro, por utilizador
+  - 'Mais utilização do que o Pro, por utilizador'
   - Claude Code e Claude Cowork
-  - Ferramentas de administração, facturação centralizada e SSO
+  - 'Ferramentas de administração, facturação centralizada e SSO'
   - Janela de contexto até 1M de tokens (varia consoante o modelo)
-  - Sem treino com o teu conteúdo, por omissão
-- name: Team Premium
-  price: 100 $/utilizador/mês
-  billingNote: Facturado anualmente, ou 125 $ com pagamento mensal. Equipas de 2 a 150.
+  - 'Sem treino com o teu conteúdo, por omissão'
+- billingNote: 'Facturado anualmente, ou 125 $ com pagamento mensal. Equipas de 2 a 150.'
   features:
   - 5x a utilização de um utilizador Standard
-  - Fable incluído, até metade do teu limite semanal
-  - Todas as funcionalidades do Team Standard, incluindo as ferramentas de administração
-  - Sem treino com o teu conteúdo, por omissão
-- name: Enterprise
-  price: 20 $/utilizador/mês mais utilização
-  billingNote: Facturado anualmente, mínimo de 20 utilizadores. Utilização cobrada às tarifas da API.
+  - 'Fable incluído, até metade do teu limite semanal'
+  - 'Todas as funcionalidades do Team Standard, incluindo as ferramentas de administração'
+  - 'Sem treino com o teu conteúdo, por omissão'
+- priceNote: mais utilização
+  billingNote: 'Facturado anualmente, mínimo de 20 utilizadores. Utilização cobrada às tarifas da API.'
   features:
   - Janela de contexto até 1M de tokens (varia consoante o modelo)
   - SSO e aprovisionamento SCIM
   - Configuração preparada para HIPAA
   - Prazo de conservação de dados à medida
-  - Sem treino com o teu conteúdo, por omissão
+  - 'Sem treino com o teu conteúdo, por omissão'
 issues:
 - As conversas nos planos Free, Pro, Max e Ultra são usadas para treinar IA, a menos que recuses (actualização dos termos para consumidores, Agosto de 2025)
 - A política de privacidade da Anthropic diz que os dados pessoais vão para os seus servidores nos EUA ou noutros países fora do EEE

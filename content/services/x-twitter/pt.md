@@ -7,25 +7,19 @@ features:
 - Chatbot de IA Grok incluído
 - Salas de áudio e vídeo ao vivo (Spaces)
 pricingTiers:
-- name: Basic
-  price: 3 $/mês
-  billingNote: 32 $/ano na Web
+- billingNote: 32 $/ano na Web
   features:
   - Editar publicações
   - Publicações mais longas
   - Acesso básico ao Grok
-- name: Premium
-  price: 8 $/mês
-  billingNote: 84 $/ano na Web
+- billingNote: 84 $/ano na Web
   features:
   - Visto azul
   - Menos 50 % de anúncios
   - Acesso à monetização para criadores
   - Acesso à IA Grok
   - Publicações e vídeos mais longos
-- name: Premium+
-  price: 40 $/mês
-  billingNote: 395 $/ano na Web
+- billingNote: 395 $/ano na Web
   features:
   - Experiência quase sem anúncios
   - Limites mais altos na IA Grok

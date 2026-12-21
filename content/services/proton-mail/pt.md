@@ -13,42 +13,33 @@ specs:
   customDomain: A partir de 3,99 €/mês, 1 domínio
 pricingTiers:
 - name: Grátis
-  price: Grátis
   features:
   - 1 GB de armazenamento
   - 1 endereço de email
   - 150 mensagens por dia
-- name: Mail Plus
-  price: 3,99 €/mês
-  billingNote: facturado anualmente
+- billingNote: facturado anualmente
   features:
   - 15 GB de armazenamento
   - 10 endereços de email
   - Mensagens ilimitadas
   - Domínio próprio
-- name: Proton Unlimited
-  price: 9,99 €/mês
-  billingNote: facturado anualmente
+- billingNote: facturado anualmente
   features:
   - 500 GB de armazenamento
   - 15 endereços de email
-  - Inclui VPN, Drive e Calendar
+  - 'Inclui VPN, Drive e Calendar'
   - Proton Pass incluído
-- name: Proton Family
-  price: 23,99 €/mês
-  billingNote: facturado anualmente
+- billingNote: facturado anualmente
   features:
   - 3 TB de armazenamento partilhado
   - Até 6 utilizadores
   - Todos os serviços da Proton
-- name: Workspace Standard
-  price: 12,99 €/utilizador/mês
-  billingNote: facturado anualmente
+- billingNote: facturado anualmente
   features:
   - 1 TB por utilizador
   - 20 endereços por utilizador
   - 15 domínios próprios
-  - Mail, Calendar, Drive, VPN, Pass
+  - 'Mail, Calendar, Drive, VPN, Pass'
 metaTitle: 'Proton Mail: email encriptado suíço da Proton AG'
 metaDescription: O Proton Mail é um email encriptado ponta a ponta, vindo da Suíça. Plano grátis, apps open source e uma fundação sem fins lucrativos. Compara alternativas.
 keywords:

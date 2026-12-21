@@ -90,8 +90,10 @@ function localNote(text) {
   const raw = String(text).trim();
   const paren = raw.match(/\(([^)]*)\)\s*$/);
   if (paren) return paren[1].trim();
-  const rest = raw.split(/\s+/).slice(1).join(" ");
-  return rest.replace(/^(voor|for|para|pour)\s+/i, "").trim() || null;
+  // The price comes before or after its symbol: "€1,99/maand" or "1,99 €/mês".
+  const amount = /^(?:[€$£]\s?)?\d[\d.,]*(?:\s?[€$£])?(?:\/[^\s/]+)*/;
+  const rest = amount.test(raw) ? raw.replace(amount, "").trim() : raw.split(/\s+/).slice(1).join(" ");
+  return rest.replace(/^(voor|for|para|por|pour)\s+/i, "").trim() || null;
 }
 
 // ---------------------------------------------------------------------------

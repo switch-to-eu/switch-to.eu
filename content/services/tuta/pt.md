@@ -1,5 +1,4 @@
 ---
-startingPrice: 3 €/mês
 description: Email que só tu consegues ler. O Tuta encripta tudo, dos assuntos aos contactos, e guarda tudo na Alemanha.
 features:
 - Email totalmente encriptado
@@ -14,24 +13,19 @@ specs:
   customDomain: A partir de 3 €/mês, até 3 domínios
 pricingTiers:
 - name: Gratuito
-  price: Grátis
   features:
   - 1 GB de armazenamento
   - 1 calendário
   - 3 etiquetas
   - Só endereços normais
-- name: Revolutionary
-  price: 3 €/mês
-  billingNote: Pago anualmente
+- billingNote: Pago anualmente
   features:
   - 20 GB de armazenamento
   - Calendários ilimitados
   - 15 endereços extra
   - 3 domínios próprios
   - Partilha de calendários
-- name: Legend
-  price: 8 €/mês
-  billingNote: Pago anualmente
+- billingNote: Pago anualmente
   features:
   - 500 GB de armazenamento
   - 30 endereços extra

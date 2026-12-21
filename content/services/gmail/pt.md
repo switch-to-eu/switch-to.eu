@@ -1,5 +1,4 @@
 ---
-startingPrice: 7 $/utilizador/mês
 description: Email grátis da Google com 15 GB de armazenamento. Processa os teus emails para as suas funcionalidades e usa os teus dados para construir perfis de publicidade em todos os serviços Google.
 features:
 - 15 GB de armazenamento grátis
@@ -9,39 +8,30 @@ features:
 - Smart Compose e funcionalidades de IA
 pricingTiers:
 - name: Grátis
-  price: 0 $
   features:
   - 15 GB de armazenamento partilhado
   - Protecção contra spam e phishing
   - Smart Compose
   - Com anúncios
-- name: Business Starter
-  price: 7 $/utilizador/mês
-  billingNote: Facturação anual, 8,40 $ com pagamento mensal
+- billingNote: 'Facturação anual, 8,40 $ com pagamento mensal'
   features:
   - 30 GB de armazenamento por utilizador
   - Email profissional com domínio próprio
   - Videochamadas até 100 pessoas
   - Funcionalidades de IA do Gemini
-- name: Business Standard
-  price: 14 $/utilizador/mês
-  billingNote: Facturação anual, 16,80 $ com pagamento mensal
+- billingNote: 'Facturação anual, 16,80 $ com pagamento mensal'
   features:
   - 2 TB de armazenamento por utilizador
-  - Videochamadas até 150 pessoas, com gravação
+  - 'Videochamadas até 150 pessoas, com gravação'
   - Assinaturas electrónicas
   - Gemini IA em todas as apps
-- name: Business Plus
-  price: 22 $/utilizador/mês
-  billingNote: Facturação anual, 26,40 $ com pagamento mensal
+- billingNote: 'Facturação anual, 26,40 $ com pagamento mensal'
   features:
   - 5 TB de armazenamento por utilizador
   - Videochamadas até 500 pessoas
   - Controlos de segurança reforçados
   - Vault para eDiscovery
-- name: Enterprise
-  price: Preço sob consulta
-  features:
+- features:
   - Armazenamento ilimitado
   - Segurança e conformidade avançadas
   - Retenção de dados personalizada

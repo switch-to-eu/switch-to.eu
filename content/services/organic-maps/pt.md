@@ -1,5 +1,4 @@
 ---
-startingPrice: Grátis
 description: Navega sem ligação à internet e sem rastreio. O Organic Maps dá-te indicações para conduzir, caminhar e andar de bicicleta com base no OpenStreetMap, sem recolher dados.
 features:
 - Mapas totalmente offline

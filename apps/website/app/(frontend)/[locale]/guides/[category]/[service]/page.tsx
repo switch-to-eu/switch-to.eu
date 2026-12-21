@@ -72,6 +72,7 @@ export async function generateMetadata(
     locale,
     title,
     description,
+    locales: guide.locales,
   });
 
   return {
@@ -236,6 +237,7 @@ export default async function GuideServicePage({
                   <section id="section-intro" className="mb-10 max-w-[38rem]">
                     <RichText
                       data={guide.intro}
+                      locales={guide.locales}
                       disableContainer
                     />
                   </section>
@@ -245,6 +247,7 @@ export default async function GuideServicePage({
                   <section id="section-before" className="mb-10 max-w-[38rem]">
                     <RichText
                       data={guide.beforeYouStart}
+                      locales={guide.locales}
                       disableContainer
                     />
                   </section>
@@ -267,7 +270,7 @@ export default async function GuideServicePage({
                           stepNumber={index + 1}
                           content={
                             step.content ? (
-                              <RichText data={step.content} disableContainer />
+                              <RichText data={step.content} locales={guide.locales} disableContainer />
                             ) : null
                           }
                         />
@@ -280,6 +283,7 @@ export default async function GuideServicePage({
                   <section id="section-troubleshooting" className="mb-10 max-w-[38rem]">
                     <RichText
                       data={guide.troubleshooting}
+                      locales={guide.locales}
                       disableContainer
                     />
                   </section>
@@ -289,6 +293,7 @@ export default async function GuideServicePage({
                   <section id="section-outro" className="mb-10 max-w-[38rem]">
                     <RichText
                       data={guide.outro}
+                      locales={guide.locales}
                       disableContainer
                     />
                   </section>

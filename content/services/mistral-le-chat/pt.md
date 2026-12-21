@@ -1,6 +1,6 @@
 ---
 name: Mistral Vibe (antigo Le Chat)
-startingPrice: 14,99 €/mês sem IVA
+startingPriceNote: sem IVA
 description: Conversa com IA, pesquisa na web, imagens e entrada por voz de uma empresa de Paris que, por omissão, aloja os teus dados na UE. A Mistral treina com as tuas conversas, a não ser que desligues essa opção.
 features:
 - Plano grátis
@@ -16,15 +16,12 @@ specs:
   dataStored: Na UE por omissão, segundo a Mistral
 pricingTiers:
 - name: Grátis
-  price: Grátis
   features:
   - Mensagens e pesquisas na web limitadas
   - Geração e edição básica de imagens
   - Entrada por voz
   - Mais de 100 conectores
-- name: Pro
-  price: 14,99 €/mês
-  billingNote: sem IVA, 18,14 € com o IVA dos Países Baixos
+- billingNote: 'sem IVA, 18,14 € com o IVA dos Países Baixos'
   features:
   - Até 6x as mensagens do plano Grátis
   - Até 5x as pesquisas na web
@@ -33,22 +30,17 @@ pricingTiers:
   - Até 15 GB de carregamentos
   - Code Interpreter
 - name: Estudante
-  price: 5,99 €/mês
-  billingNote: sem IVA, durante 12 meses no máximo
+  billingNote: 'sem IVA, durante 12 meses no máximo'
   features:
   - Pro para estudantes verificados
   - Só para novos utilizadores do Vibe
-- name: Team
-  price: 24,99 €/utilizador/mês
-  billingNote: sem IVA, 30,24 € com o IVA dos Países Baixos
+- billingNote: 'sem IVA, 30,24 € com o IVA dos Países Baixos'
   features:
   - 200 Flash Answers por dia
   - Até 30 GB de carregamentos por utilizador
   - Os administradores podem desligar o treino
   - Exportação de dados
-- name: Enterprise
-  price: Sob consulta
-  features:
+- features:
   - Fora do treino por omissão
   - Nos teus servidores ou em cloud privada
   - Registos de auditoria e SAML SSO

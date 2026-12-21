@@ -1,5 +1,4 @@
 ---
-startingPrice: Grátis
 description: Navega na web e financia a reflorestação. O navegador Chromium gratuito do Ecosia bloqueia rastreadores por omissão e planta árvores com cada pesquisa que fazes.
 features:
 - Bloqueio de anúncios e rastreadores incluído

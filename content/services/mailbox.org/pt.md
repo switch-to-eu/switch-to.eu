@@ -1,5 +1,4 @@
 ---
-startingPrice: 1 €/mês
 description: O mailbox, antes mailbox.org, é um fornecedor de email alemão, de Berlim, que guarda os teus dados em servidores na Alemanha. O email começa em 1 € por mês, pago ao ano.
 features:
 - Armazenamento de email encriptado
@@ -14,18 +13,14 @@ specs:
   e2eEncryption: Opcional, com PGP
   customDomain: A partir de 3 €/mês (Standard)
 pricingTiers:
-- name: Light
-  price: 1 €/mês
-  billingNote: Só facturado anualmente (12 €/ano)
+- billingNote: Só facturado anualmente (12 €/ano)
   features:
   - 2 GB de armazenamento de email
   - Calendário e contactos
   - 3 aliases de email
-  - Apoio para questões de contrato, saldo e palavra-passe
+  - 'Apoio para questões de contrato, saldo e palavra-passe'
   - 30 dias de experiência grátis
-- name: Standard
-  price: 3 €/mês
-  billingNote: Facturado anualmente (36 €/ano), ou 4 €/mês com pagamento mensal
+- billingNote: 'Facturado anualmente (36 €/ano), ou 4 €/mês com pagamento mensal'
   features:
   - 20 GB de armazenamento de email
   - 10 GB de armazenamento na nuvem
@@ -34,9 +29,7 @@ pricingTiers:
   - Videoconferência
   - Chat na web
   - Acordo de tratamento de dados ao abrigo do RGPD
-- name: Premium
-  price: 9 €/mês
-  billingNote: Facturado anualmente (108 €/ano), ou 12 €/mês com pagamento mensal
+- billingNote: 'Facturado anualmente (108 €/ano), ou 12 €/mês com pagamento mensal'
   features:
   - 50 GB de armazenamento de email
   - 100 GB de armazenamento na nuvem

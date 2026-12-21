@@ -1,5 +1,4 @@
 ---
-startingPrice: 9,99 €/mês
 description: Um assistente de IA com as conversas guardadas encriptadas. A Proton diz que não guarda registos nem treina com as tuas conversas, e podes experimentar o Lumo grátis sem conta.
 features:
 - Histórico com encriptação de acesso zero
@@ -15,18 +14,14 @@ specs:
   paidFrom: 9,99 €/mês, facturado anualmente
   dataStored: No dispositivo, sincronizado com a Proton na Europa
 pricingTiers:
-- name: Lumo Free
-  price: Grátis
-  features:
+- features:
   - Mensagens e histórico de conversas limitados
   - Uso limitado do modelo Max
   - Criação de imagens limitada
   - 1 projecto
   - Pesquisa na web
   - Envio de ficheiros pequenos
-- name: Lumo Plus
-  price: 9,99 €/mês
-  billingNote: 119,88 € facturados anualmente, ou 12,99 € com pagamento mensal
+- billingNote: '119,88 € facturados anualmente, ou 12,99 € com pagamento mensal'
   features:
   - Mais mensagens e histórico de conversas
   - Mais uso do modelo Max
@@ -34,11 +29,9 @@ pricingTiers:
   - Projectos ilimitados
   - Custom Lumos ilimitados
   - Envio de vários ficheiros grandes
-- name: Lumo for Business
-  price: 11,99 €/utilizador/mês
-  billingNote: Lumo Professional, 143,88 € por utilizador facturados anualmente
+- billingNote: 'Lumo Professional, 143,88 € por utilizador facturados anualmente'
   features:
-  - Também incluído no Workspace Premium, 19,99 €/utilizador/mês
+  - 'Também incluído no Workspace Premium, 19,99 €/utilizador/mês'
   - Conversas encriptadas para equipas
 metaTitle: 'Proton Lumo: assistente de IA privado e encriptado'
 metaDescription: O Proton Lumo é um assistente de IA com histórico de conversas encriptado. Modelos open source, alojado na Europa. A Proton diz que não guarda registos.

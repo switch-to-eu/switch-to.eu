@@ -1,5 +1,4 @@
 ---
-startingPrice: Grátis
 description: Um chat de IA gratuito dentro da pesquisa do Ecosia, de uma empresa de Berlim que diz dar todos os lucros à acção climática. É uma beta só para alguns utilizadores, e as tuas conversas vão sobretudo para a Mistral.
 features:
 - Beta gratuita
@@ -14,11 +13,10 @@ specs:
   dataStored: No teu navegador, mais ficheiros e amostras. Histórico se o activares
 pricingTiers:
 - name: Gratuito
-  price: Grátis
-  billingNote: beta, só para alguns utilizadores
+  billingNote: 'beta, só para alguns utilizadores'
   features:
   - Limites diários de ficheiros e do modo de raciocínio (página do teste nos EUA)
-  - 5 ficheiros por conversa, 5 MB cada
+  - '5 ficheiros por conversa, 5 MB cada'
   - Histórico de conversas com conta Ecosia
   - Geração de imagens com conta Ecosia
 metaTitle: 'Ecosia AI Chat: análise da beta gratuita com Mistral'

@@ -1,5 +1,4 @@
 ---
-startingPrice: Gratuito
 description: Navega na web sem anúncios nem rastreadores atrás de ti. O Brave bloqueia-os por omissão, sem configurar nada.
 features:
 - Bloqueio de anúncios e rastreadores integrado
@@ -14,9 +13,7 @@ specs:
   platforms: Windows, macOS, Linux, Android, iOS
   revenue: Anúncios e subscrições
 pricingTiers:
-- name: Brave Browser
-  price: Gratuito
-  features:
+- features:
   - Bloqueio de anúncios e rastreadores
   - Protecção contra fingerprinting
   - Janela privada com Tor

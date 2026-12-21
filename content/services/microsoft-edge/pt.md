@@ -1,5 +1,4 @@
 ---
-startingPrice: Gratuito
 description: Browser da Microsoft baseado no Chromium, com o Copilot AI, protecção contra rastreio e uma integração profunda com o Windows. Gratuito em todas as plataformas.
 features:
 - Motor Chromium

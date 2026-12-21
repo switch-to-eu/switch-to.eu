@@ -1,5 +1,4 @@
 ---
-startingPrice: 9,99 $/mês
 description: Motor de busca de privacidade com sede nos EUA. Não regista as tuas pesquisas nem cria perfis. Gratuito, com uma opção de 9,99 $/mês que junta VPN e protecção de identidade.
 features:
 - Não guarda histórico de pesquisa

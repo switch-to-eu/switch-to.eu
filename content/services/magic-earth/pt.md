@@ -1,5 +1,5 @@
 ---
-startingPrice: Gratuito (Premium 14,99 €/ano)
+startingPriceNote: 'Premium 14,99 €/ano'
 description: Navega com total privacidade. O Magic Earth dá-te indicações curva a curva, mapas offline e rotas de transportes públicos sem rastrear a tua localização nem mostrar anúncios.
 features:
 - Navegação curva a curva
@@ -15,15 +15,12 @@ specs:
   publicTransport: Centenas de regiões, com horários
 pricingTiers:
 - name: Gratuito
-  price: Gratuito
   features:
   - Consultar mapas e pesquisar
   - Navegação curva a curva
   - Rotas de transportes públicos
   - Favoritos e locais guardados
-- name: Premium
-  price: 14,99 €/ano
-  billingNote: Na App Store. 14 dias de experiência grátis.
+- billingNote: Na App Store. 14 dias de experiência grátis.
   features:
   - Navegação com informação de trânsito
   - Transferência de mapas offline

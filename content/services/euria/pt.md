@@ -1,5 +1,4 @@
 ---
-startingPrice: Grátis
 description: Um assistente de IA grátis que, segundo a Infomaniak, nunca treina com as tuas conversas e guarda os teus dados na Suíça. Funciona no browser, no iPhone e no Android, com um limite diário de mensagens.
 features:
 - Grátis
@@ -15,16 +14,13 @@ specs:
   dataStored: Suíça, segundo a Infomaniak
 pricingTiers:
 - name: Grátis
-  price: Grátis
   billingNote: incluído no plano grátis my kSuite
   features:
-  - Limite diário de mensagens, número não publicado
-  - 2 projectos, 5 conversas cada
+  - 'Limite diário de mensagens, número não publicado'
+  - '2 projectos, 5 conversas cada'
   - 10 conversas partilhadas
   - Transcrição ilimitada
-- name: my kSuite+
-  price: 1,58 €/mês
-  billingNote: 19 € por ano, ou 1,90 € com pagamento mensal, sem IVA
+- billingNote: '19 € por ano, ou 1,90 € com pagamento mensal, sem IVA'
   features:
   - Euria para uso diário intensivo
   - Projectos e conversas ilimitados

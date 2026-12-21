@@ -1,5 +1,4 @@
 ---
-startingPrice: Grátis
 description: Envia mensagens sem partilhar o teu número de telemóvel, email ou endereço IP. O Session encaminha tudo por uma rede onion descentralizada.
 features:
 - Encriptação ponta a ponta
@@ -15,7 +14,6 @@ specs:
   serverLocation: Mais de 1 500 nós em todo o mundo
 pricingTiers:
 - name: Grátis
-  price: Grátis
   features:
   - Mensagens ilimitadas
   - Conversas de grupo

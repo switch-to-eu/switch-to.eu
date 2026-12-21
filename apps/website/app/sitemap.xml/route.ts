@@ -1,12 +1,13 @@
 import { NEWS_INDEX_ENABLED } from "@/lib/news";
 import {
+  findPage,
   getAllArticles,
   getAllCategories,
   getAllGuides,
   getAllServices,
 } from "@/lib/content/loader";
 import { getCategorySlug } from "@/lib/services";
-import { routing, defaultLocale } from "@switch-to-eu/i18n/routing";
+import { routing, defaultLocale, type Locale } from "@switch-to-eu/i18n/routing";
 
 const baseUrl = process.env.NEXT_PUBLIC_URL || "https://www.switch-to.eu";
 const { locales } = routing;
@@ -19,10 +20,11 @@ interface SitemapEntry {
   alternates: Record<string, string>;
 }
 
-function localeAlternates(path: string): Record<string, string> {
+/** `available`: the locales that have this page in their own language. */
+function localeAlternates(path: string, available: readonly Locale[] = locales): Record<string, string> {
   return {
     ...Object.fromEntries(
-      locales.map((l) => [l, `${baseUrl}/${l}${path}`])
+      available.map((l) => [l, `${baseUrl}/${l}${path}`])
     ),
     "x-default": `${baseUrl}/${defaultLocale}${path}`,
   };
@@ -76,53 +78,57 @@ function buildEntries(): SitemapEntry[] {
     ...(NEWS_INDEX_ENABLED ? ["/news"] : []),
   ];
 
-  const staticEntries: SitemapEntry[] = staticRoutes.flatMap((route) =>
-    locales.map((locale) => ({
+  const staticEntries: SitemapEntry[] = staticRoutes.flatMap((route) => {
+    // /privacy and /terms show a document from content/pages.
+    const available = findPage(route.slice(1), defaultLocale)?.locales ?? locales;
+    return available.map((locale) => ({
       url: `${baseUrl}/${locale}${route}`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.5,
-      alternates: localeAlternates(route),
-    }))
-  );
+      alternates: localeAlternates(route, available),
+    }));
+  });
 
   const lastMod = (date: string) => {
     const parsed = new Date(date);
     return Number.isNaN(parsed.getTime()) ? now : parsed;
   };
 
+  // A page without a published translation shows English text, so only list
+  // the locales that have one.
   const categoriesEntries: SitemapEntry[] = getAllCategories(defaultLocale).flatMap((category) => {
     const path = `/services/${category.slug}`;
-    return locales.map((locale) => ({
+    return category.locales.map((locale) => ({
       url: `${baseUrl}/${locale}${path}`,
       lastModified: lastMod(category.updatedAt),
       changeFrequency: "weekly",
       priority: 0.8,
-      alternates: localeAlternates(path),
+      alternates: localeAlternates(path, category.locales),
     }));
   });
 
   const servicesEntries: SitemapEntry[] = getAllServices(defaultLocale).flatMap((service) => {
     const regionPath = service.region === "non-eu" ? "non-eu" : "eu";
     const serviceUrl = `/services/${regionPath}/${service.slug}`;
-    return locales.map((locale) => ({
+    return service.locales.map((locale) => ({
       url: `${baseUrl}/${locale}${serviceUrl}`,
       lastModified: lastMod(service.updatedAt),
       changeFrequency: "monthly",
       priority: 0.7,
-      alternates: localeAlternates(serviceUrl),
+      alternates: localeAlternates(serviceUrl, service.locales),
     }));
   });
 
   const guidesEntries: SitemapEntry[] = getAllGuides(defaultLocale).flatMap((guide) => {
     const categorySlug = getCategorySlug(guide.category) || "uncategorized";
     const path = `/guides/${categorySlug}/${guide.slug}`;
-    return locales.map((locale) => ({
+    return guide.locales.map((locale) => ({
       url: `${baseUrl}/${locale}${path}`,
       lastModified: lastMod(guide.updatedAt),
       changeFrequency: "monthly",
       priority: 0.9,
-      alternates: localeAlternates(path),
+      alternates: localeAlternates(path, guide.locales),
     }));
   });
 
