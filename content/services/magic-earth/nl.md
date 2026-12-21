@@ -1,5 +1,5 @@
 ---
-startingPrice: Gratis (Premium €14,99/jaar)
+startingPriceNote: 'Premium €14,99/jaar'
 description: Navigeer met volledige privacy. Magic Earth biedt je stapsgewijze routebeschrijving, offline kaarten en ov-routes zonder je locatie te volgen of advertenties te tonen.
 features:
 - Stapsgewijze navigatie
@@ -15,15 +15,12 @@ specs:
   publicTransport: Honderden regio's, met dienstregeling
 pricingTiers:
 - name: Gratis
-  price: Gratis
   features:
   - Kaarten bekijken en zoeken
   - Stapsgewijze navigatie
   - Routes met openbaar vervoer
   - Favorieten en opgeslagen plekken
-- name: Premium
-  price: €14,99/jaar
-  billingNote: In de App Store. 14 dagen gratis proberen.
+- billingNote: In de App Store. 14 dagen gratis proberen.
   features:
   - Navigatie met actuele verkeersinfo
   - Offline kaarten downloaden

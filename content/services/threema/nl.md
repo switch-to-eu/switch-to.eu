@@ -1,5 +1,4 @@
 ---
-startingPrice: €6 eenmalig
 description: Stuur privéberichten zonder je telefoonnummer te delen. Zwitsers, open source en ontworpen om zo min mogelijk data te verzamelen.
 features:
 - End-to-end versleuteling
@@ -13,31 +12,23 @@ specs:
   calls: Ja, groepen tot 16
   serverLocation: Zwitserland
 pricingTiers:
-- name: Threema Private
-  price: €6 eenmalig
-  billingNote: hangt af van de appstore en het land
+- billingNote: hangt af van de appstore en het land
   features:
   - End-to-end versleutelde chats en gesprekken
   - Te gebruiken zonder telefoonnummer
   - Groepsgesprekken tot 16 mensen
   - Apps voor alle platforms
-- name: Threema Work Core
-  price: €3/gebruiker/maand
-  billingNote: jaarlijks gefactureerd
+- billingNote: jaarlijks gefactureerd
   features:
   - Centraal beheer van medewerkers
   - Gemaakt voor kleine teams
-- name: Threema Work Professional
-  price: €5/gebruiker/maand
-  billingNote: jaarlijks gefactureerd
+- billingNote: jaarlijks gefactureerd
   features:
   - Alles uit Core
   - Threema Broadcast voor berichten aan veel mensen tegelijk
   - Automatisering en API-toegang
   - Premium support
-- name: Threema OnPrem
-  price: Prijs op maat
-  features:
+- features:
   - Alles uit Professional
   - Draait op je eigen infrastructuur
   - Apps onder je eigen merk

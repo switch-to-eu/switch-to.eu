@@ -852,5 +852,25 @@
     "sourcesCount": "{count, plural, one {# source} other {# sources}}",
     "sampleLabel": "Sample",
     "samplesIntro": "Our news section launches soon. Until then, these sample pieces show the format: real events, with sources, but not yet through our full review."
+  },
+  "price": {
+    "free": "Free",
+    "from": "From {price}",
+    "withNote": "{price} ({note})",
+    "per": {
+      "user": "{price}/user",
+      "seat": "{price}/seat"
+    },
+    "period": {
+      "month": "{price}/month",
+      "year": "{price}/year",
+      "once": "{price} one-time"
+    },
+    "model": {
+      "custom": "Custom pricing",
+      "perSeat": "Priced per seat",
+      "perDeployment": "Priced per deployment",
+      "perMessage": "Per message"
+    }
   }
 }

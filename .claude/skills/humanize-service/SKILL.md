@@ -23,7 +23,7 @@ Remove AI writing patterns from a service listing in `content/services/<slug>/en
 ### Step 1: Fetch the service
 
 ```bash
-grep -il '^name: .*SERVICE_NAME' content/services/*/en.md
+grep -il '^name: .*SERVICE_NAME' content/services/*/data.yml
 ```
 
 Read the whole file. Work on: `description`, the body, `features`, `issues`, `gdprNotes`.
@@ -42,7 +42,7 @@ Re-read the rewritten version. Fix remaining AI patterns per the audit checklist
 
 ### Step 4: Save
 
-Edit `content/services/<slug>/en.md`. Only update fields that changed. Only change the text that needs it. Keep frontmatter group comments, key order and quoting rules from `_shared/content-files.md`. Bump `updatedAt` and run the validation snippet. Don't add or remove `draft`.
+Edit `content/services/<slug>/en.md`. Only update fields that changed. Only change the text that needs it. Keep frontmatter group comments, key order and quoting rules from `_shared/content-files.md`. Bump `updatedAt` in the `data.yml` next to it and run the validation snippet on both files. Don't add or remove `draft`.
 
 ### Step 5: Report
 

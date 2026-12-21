@@ -1,0 +1,84 @@
+# Listing
+name: Ecosia AI Chat
+region: eu
+category: artificial-intelligence
+location: Germany
+url: https://www.ecosia.org/ai-chat/
+freeOption: true
+startingPrice:
+  amount: 0
+screenshot: /images/services/ecosia-ai-chat.webp
+pricingTiers:
+- name: Free
+  amount: 0
+tags:
+- ai
+- chatbot
+- search
+- european
+# Research (filled by /research)
+researchStatus: complete
+lastResearchedAt: '2026-11-03'
+gdprCompliance: compliant
+privacyPolicyUrl: https://www.ecosia.org/privacy
+pricingDetails: 'As of November 2026. AI Chat is free. Ecosia''s help page for the US subscription test lists daily limits on file upload and thinking mode on the Free tier, with no numbers. Uploads: up to 5 files per conversation, 5 MB each. A paid subscription with Starter and Pro tiers is in a US test and not available elsewhere, so no EUR price exists. Its prices were not read.'
+pricingUrl: https://support.ecosia.org/article/1218-ecosia-ai-subscription-ts
+headquarters: Berlin, Germany
+parentCompany: Ecosia GmbH
+sourceUrls:
+- url: https://support.ecosia.org/article/1006-ai-search
+  label: Generative AI on Ecosia Search (help article)
+  checkedAt: '2026-11-03'
+- url: https://www.ecosia.org/privacy
+  label: Privacy policy (AI Chat and model providers)
+  checkedAt: '2026-11-03'
+- url: https://support.ecosia.org/article/1218-ecosia-ai-subscription-ts
+  label: Ecosia AI subscription (US test, free chat elsewhere)
+  checkedAt: '2026-11-03'
+- url: https://www.ecosia.org/ai-chat/
+  label: AI Chat page
+  checkedAt: '2026-11-03'
+- url: https://blog.ecosia.org/ai-free-search/
+  label: AI-free search announcement
+  checkedAt: '2026-11-03'
+- url: https://www.ecosia.org/imprint
+  label: Imprint (Ecosia GmbH, Berlin)
+  checkedAt: '2026-11-03'
+researchNotes: |-
+  ## Company
+
+  Ecosia GmbH, Gerichtstrasse 23, 13347 Berlin [[2026-11-03-ecosia-imprint#c1]]. The search engine has its own listing, [[services/ecosia]]. Ecosia says 100% of profits go to climate action [[2026-11-03-ecosia-ai-chat-faq#c9]].
+
+  ## Product
+
+  Beta, some users only [[2026-11-03-ecosia-ai-help#c1]], in 35 listed countries [[2026-11-03-ecosia-ai-help#c5]]. Free [[2026-11-03-ecosia-ai-subscription-help#c2]]. Modes [[2026-11-03-ecosia-ai-chat-faq#c6]], upload limits [[2026-11-03-ecosia-ai-chat-faq#c5]], no video, sharing or deep research [[2026-11-03-ecosia-ai-chat-faq#c4]]. Works without an account, with history and images for signed-in users [[2026-11-03-ecosia-ai-chat-faq#c7]]. The paid subscription is a US test [[2026-11-03-ecosia-ai-subscription-help#c1]]. Image generation uses Black Forest Labs [[2026-11-03-ecosia-ai-help#c6]].
+
+  ## Models
+
+  A front end, not a separate model. Mistral is the primary provider [[2026-11-03-ecosia-privacy-ai-chat#c1]] [[2026-11-03-ecosia-ai-help#c3]], next to unnamed open-weight models [[2026-11-03-ecosia-ai-chat-faq#c3]]. OpenAI is the backup [[2026-11-03-ecosia-privacy-ai-chat#c3]].
+
+  ## Training and privacy
+
+  All company statements. Ecosia says it doesn't train models, so chats don't train Ecosia's models [[2026-11-03-ecosia-ai-chat-faq#c1]]. Mistral doesn't store input and output under zero data retention [[2026-11-03-ecosia-privacy-ai-chat#c2]]. Neither page states whether Mistral or OpenAI train on these chats [[2026-11-03-ecosia-ai-chat-faq#c2]], so public text never says plainly that the service doesn't train. OpenAI keeps data for 30 days [[2026-11-03-ecosia-privacy-ai-chat#c4]]. Ecosia samples conversations for up to 30 days [[2026-11-03-ecosia-privacy-ai-chat#c5]] and builds anonymised data sets from them [[2026-11-03-ecosia-privacy-ai-chat#c6]]. The policy mentions consent, legitimate interest and an email opt-out for this [[2026-11-03-ecosia-privacy-ai-chat#c7]]. Chats sit in browser storage, on Ecosia's servers only with opt-in history [[2026-11-03-ecosia-ai-help#c4]]. History storage uses Cloudflare, with possible transfers to the US [[2026-11-03-ecosia-privacy-ai-chat#c8]]. Server countries are not named, so dataStorageLocations stays empty (as of November 2026).
+
+  The help page says chat data isn't shared with third parties and that questions and answers stay within Ecosia's infrastructure, while it also says chats go to Mistral [[2026-11-03-ecosia-ai-chat-faq#c10]]. We go by the privacy policy.
+
+  ## Public sentiment
+
+  Named by commenters in "Which AI alternative do you REALLY use" on r/BuyFromEU (2026-03-29, https://reddit.com/r/BuyFromEU/comments/1s6w91d/). Opinion, shows interest only.
+# Workflow
+contentPipelineStatus: translated
+updatedAt: '2026-11-04'
+seoScore: 90
+seoNotes: |-
+  Score: 90/100 (Excellent)
+  Checked: 2026-11-03
+
+  PASS: metaTitle, metaDescription, keywords, headings, content length, internal context, Open Graph, readability, freshness
+  ISSUES:
+  - Image: no screenshot. Add a real one of AI Chat and set `screenshot`. The /images/services/ecosia.png file shows the search engine, so it isn't used here.
+
+  Subpages: pricingTiers, startingPrice and freeOption set. gdprCompliance set. No certifications or dataStorageLocations: Ecosia doesn't name the countries of its chat servers. No guide ends at this service.
+
+  EVIDENCE: no flags. Training wording stays with Ecosia's statement and says what the pages leave out. Pricing read on 2026-11-03.
+lastSeoReviewAt: '2026-11-03'

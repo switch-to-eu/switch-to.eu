@@ -279,4 +279,4 @@ State facts. Acknowledge trade-offs. Let the reader decide.
 
 This tone of voice applies to all content written for switch-to.eu, whether edited by hand or by the content skills. When other skills (/write, /humanize, /translate) reference "informational-copy tone," they mean these rules.
 
-Content lives as markdown files in `content/`: services, guides, landing-pages, pages, categories. Each item has an `en.md` (all fields in YAML frontmatter + markdown body) and an optional `nl.md` with the Dutch localized fields and body. See `.claude/skills/_shared/content-files.md`.
+Content lives as markdown files in `content/`: services, guides, landing-pages, pages, categories. Each item has a `data.yml` (facts: prices, URLs, enums, research, workflow), an `en.md` (English words in YAML frontmatter + markdown body) and an optional `nl.md` with the Dutch words and body. News articles are the exception: full per-locale files, no data.yml. See `.claude/skills/_shared/content-files.md`.

@@ -1,5 +1,4 @@
 ---
-startingPrice: €3/maand
 description: E-mail die niemand kan lezen behalve jij. Tuta versleutelt alles, van onderwerpregels tot contacten, opgeslagen in Duitsland.
 features:
 - Volledig versleutelde e-mail
@@ -14,24 +13,19 @@ specs:
   customDomain: Vanaf €3/maand, tot 3 domeinen
 pricingTiers:
 - name: Gratis
-  price: Gratis
   features:
   - 1 GB opslag
   - 1 agenda
   - 3 labels
   - Alleen standaardadressen
-- name: Revolutionary
-  price: €3/maand
-  billingNote: Jaarlijks gefactureerd
+- billingNote: Jaarlijks gefactureerd
   features:
   - 20 GB opslag
   - Onbeperkt agenda's
   - 15 extra adressen
   - 3 eigen domeinen
   - Agenda's delen
-- name: Legend
-  price: €8/maand
-  billingNote: Jaarlijks gefactureerd
+- billingNote: Jaarlijks gefactureerd
   features:
   - 500 GB opslag
   - 30 extra adressen

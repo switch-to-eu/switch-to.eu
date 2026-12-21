@@ -24,10 +24,10 @@ Parse the argument string into:
 
 ### Step 1: Resolve the list of target pages
 
-- `service <name>`: `grep -il '^name: .*<name>' content/services/*/en.md`. Pick the best match; if ambiguous, ask the user.
+- `service <name>`: `grep -il '^name: .*<name>' content/services/*/data.yml`. Pick the best match; if ambiguous, ask the user.
 - `guide <slug>`: `content/guides/<slug>/en.md`.
-- `category <slug>`: every service in that category: `grep -l '^category: <slug>$' content/services/*/en.md`.
-- `all`: every `content/services/*/en.md` + `content/guides/*/en.md`. Skip files with `draft: true` (not live).
+- `category <slug>`: every service in that category: `grep -l '^category: <slug>$' content/services/*/data.yml`.
+- `all`: every `content/services/*/en.md` + `content/guides/*/en.md`. Skip items whose `data.yml` has `draft: true` (not live).
 - Default (no arg): call GSC `advanced_search_analytics` with `dimensions=[page]`, sort by clicks desc, limit 20. Then map each URL back to a content file via its slug (last path segment = directory name).
 
 ### Step 2: Per-page audit flow
@@ -37,7 +37,7 @@ For each resolved page, run the following in order:
 1. **Construct the page's canonical URL.**
    - Services with `region === "non-eu"`: `/en/services/non-eu/<slug>`.
    - All other services (`region` = `eu` or `eu-friendly`): `/en/services/eu/<slug>`.
-   - Guides: `/en/guides/<category>/<slug>` (`category` from the guide's frontmatter).
+   - Guides: `/en/guides/<category>/<slug>` (`category` from the guide's `data.yml`).
    - Prepend `https://www.switch-to.eu` (site is www-canonical).
 
 2. **Fetch GSC data** (see `_shared/gsc.md`).
@@ -55,7 +55,7 @@ For each resolved page, run the following in order:
    - Single call returns top 10 organic results (rank, URL, title, description) PLUS the markdown body of each competitor page. Populate `competitors[]` from the rank/URL/title/description fields; keep competitor `content` in memory for step 7's content-gap analysis — no need for a second round of Reader calls.
 
 5. **Read the current page content.**
-   - Read the `en.md` from step 1 — `name` / `title`, `metaTitle`, `metaDescription`, `description`, and the markdown body (for guides, all sections and steps).
+   - Read the `en.md` from step 1 (and `name` from the service's `data.yml`, unless en.md overrides it) — `name` / `title`, `metaTitle`, `metaDescription`, `description`, and the markdown body (for guides, all sections and steps).
 
 6. **Optional: run Unlighthouse** (only when `--lighthouse`, see `_shared/lighthouse.md`).
    - Run against the page URL. Parse 4 scores. Populate `lighthouse` group.

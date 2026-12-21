@@ -11,11 +11,11 @@ const nextConfig: NextConfig = {
     "@switch-to-eu/i18n",
     "@switch-to-eu/blocks",
   ],
-  // Markdown content lives in /content at the repo root and is read with fs
-  // at runtime by the search, sitemap and llm routes, so ship it with every
-  // server bundle.
+  // Content lives in /content at the repo root (markdown words + data.yml
+  // facts) and is read with fs at runtime by the search, sitemap and llm
+  // routes, so ship it with every server bundle.
   outputFileTracingIncludes: {
-    "/**": ["../../content/**/*.md"],
+    "/**": ["../../content/**/*.md", "../../content/**/data.yml"],
   },
   // Configure pageExtensions to include md and mdx
   pageExtensions: ["ts", "tsx", "js", "jsx", "md", "mdx"],

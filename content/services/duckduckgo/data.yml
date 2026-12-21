@@ -1,0 +1,63 @@
+# Listing
+name: DuckDuckGo
+region: non-eu
+category: search-engines
+location: United States
+url: https://duckduckgo.com/
+freeOption: true
+startingPrice:
+  amount: 9.99
+  currency: USD
+  period: month
+tags:
+- search
+- privacy
+- duckduckgo
+# Non-EU page (only used when region is non-eu)
+recommendedAlternative: qwant
+# Research (filled by /research)
+researchStatus: complete
+lastResearchedAt: '2026-04-09T00:00:00.000Z'
+gdprCompliance: partial
+privacyPolicyUrl: https://duckduckgo.com/privacy
+pricingDetails: 'Free tier: search, browser, tracker blocking, limited AI chat. Privacy Pro subscription at $9.99/month or $99/year includes VPN, personal information removal, identity theft restoration, and expanded AI chat access with premium models.'
+pricingUrl: https://duckduckgo.com/duckduckgo-help-pages/get-duckduckgo/how-much-does-duckduckgo-cost
+headquarters: Paoli, Pennsylvania, United States
+parentCompany: Duck Duck Go, Inc.
+foundedYear: 2008
+employeeCount: 200-300
+dataStorageLocations:
+- United States
+sourceUrls:
+- url: https://duckduckgo.com/privacy
+  label: DuckDuckGo Privacy Policy
+- url: https://9to5mac.com/2022/05/25/duckduckgo-privacy-microsoft-permission-tracking/
+  label: Microsoft tracking controversy (9to5Mac)
+- url: https://techcrunch.com/2022/08/05/duckduckgo-microsoft-tracking-scripts/
+  label: Microsoft tracker removal (TechCrunch)
+- url: https://spreadprivacy.com/pro-subscription/
+  label: DuckDuckGo Pro subscription details
+- url: https://medium.com/@BeyondTheHeadlineOfficial/why-duckduckgos-privacy-promise-stops-where-u-s-law-begins-218e9d55b7b5
+  label: US jurisdiction privacy limits
+researchNotes: |-
+  ## Company Background
+
+  DuckDuckGo (Duck Duck Go, Inc.) was founded in 2008 by Gabriel Weinberg in Paoli, Pennsylvania. It processes about 3 billion search queries per month as of 2025, holding 0.54% global search market share. It is the 5th most popular search engine globally and 2nd on US mobile. Revenue comes from non-tracking keyword-based ads served through Microsoft Advertising and affiliate links.
+
+  ## Microsoft Tracking Controversy (2022)
+
+  Security researcher Zach Edwards discovered DuckDuckGo's mobile browser allowed Microsoft tracking scripts (Bing, LinkedIn) to run on third-party sites while blocking Google and Facebook trackers. This was due to a contractual requirement in their search syndication deal with Microsoft. CEO Gabriel Weinberg acknowledged the limitation. DuckDuckGo later renegotiated terms with Microsoft and removed the tracking exception in August 2022. The incident damaged user trust and raised transparency concerns.
+
+  ## Privacy and Jurisdiction
+
+  DuckDuckGo claims not to store IP addresses, search histories, or personally identifiable information. However, as a US entity it is subject to PATRIOT Act, FISA, National Security Letters, and CLOUD Act. No documented case of government data handover exists, partly because DuckDuckGo says it does not retain identifiable data. Located in a Five Eyes country. EU users have no GDPR-equivalent jurisdiction protections.
+
+  ## Product and Pricing (2025-2026)
+
+  Free: search, browser, tracker blocking, limited AI chat. Privacy Pro ($9.99/month or $99/year): VPN, personal information removal, identity theft restoration, premium AI models. Pro plan: extended AI with GPT-5.2, Claude Opus 4.6. Recent additions include Email Protection, bookmark/password sync, Scam Blocker, Burn on Exit feature.
+# Workflow
+contentPipelineStatus: translated
+updatedAt: '2026-11-03'
+seoScore: 82
+seoNotes: 'Strengths: Clear description under 160 chars. Unique content with specific facts (3B queries, 2022 Microsoft incident, pricing). Good keyword density for ''DuckDuckGo privacy'' and ''private search engine''. Worth knowing section adds E-E-A-T signals. Issues array covers key concerns for comparison pages. Areas to improve: Could benefit from a screenshot/logo for rich results. No structured pricing tiers populated yet. Content word count (~220 words) is on the shorter side but acceptable for a non-EU service listing.'
+lastSeoReviewAt: '2026-04-09T00:00:00.000Z'

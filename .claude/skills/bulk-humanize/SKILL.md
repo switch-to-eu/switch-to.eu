@@ -32,7 +32,7 @@ body_words() { awk 'BEGIN{n=0} /^---$/{n++; next} n>=2' "$1" | wc -w; }
 
 **For `service all`:** every `content/services/*/en.md` with `body_words` > 20.
 
-**For `service category Email`:** `grep -l '^category: email$' content/services/*/en.md`, same body filter.
+**For `service category Email`:** `grep -l '^category: email$' content/services/*/data.yml`, then the `en.md` next to each, same body filter.
 
 **For `guide all`:** every `content/guides/*/en.md` whose `<!-- section:intro -->` section has text.
 
@@ -67,9 +67,9 @@ Read .claude/skills/humanize-service/SKILL.md and .claude/skills/_shared/humaniz
 
 4. Second pass: Audit the rewrite for the places where a good editor stops reading. Then compare the old and new facts. No claim can become stronger or lose its attribution.
 
-5. Save changed fields with targeted Edit calls. Only edit this one file (en.md). Keep frontmatter group comments, key order and quoting rules
-   (see .claude/skills/_shared/content-files.md). Bump updatedAt. Don't add or remove `draft`.
-   Run the validation snippet. Don't touch nl.md, other files, or git.
+5. Save changed fields with targeted Edit calls. Only edit en.md (and `updatedAt` in data.yml). Keep frontmatter group comments, key order and quoting rules
+   (see .claude/skills/_shared/content-files.md). Bump updatedAt in data.yml. Don't add or remove `draft`.
+   Run the validation snippet on data.yml and en.md. Don't touch nl.md, other files, or git.
 
 Return: service name, patterns found count by category, fields updated.
 ```
@@ -89,9 +89,9 @@ Read .claude/skills/humanize-guide/SKILL.md and .claude/skills/_shared/humanize-
 2. Apply pattern detection and two-pass rewrite to every text field.
 
 3. Save changed text with targeted Edit calls. Keep every section/step marker and step-meta key exactly.
-   Only edit this one file (en.md). Keep frontmatter group comments, key order and quoting rules
-   (see .claude/skills/_shared/content-files.md). Bump updatedAt. Don't add or remove `draft`.
-   Run the validation snippet. Don't touch nl.md, other files, or git.
+   Only edit en.md (and `updatedAt` in data.yml). Keep frontmatter group comments, key order and quoting rules
+   (see .claude/skills/_shared/content-files.md). Bump updatedAt in data.yml. Don't add or remove `draft`.
+   Run the validation snippet on data.yml and en.md. Don't touch nl.md, other files, or git.
 
 Return: guide slug, patterns found count by category, fields updated.
 ```

@@ -3,7 +3,6 @@ title: Messaging Apps
 shortTitle: messaging
 headline: Private messaging apps compared
 description: End-to-end encrypted chat, calls, and file sharing without mining your conversations for ads.
-icon: message-square
 picks:
 - label: Best for most people
   service: signal
@@ -29,8 +28,6 @@ compare:
 # SEO
 metaTitle: 'Private messaging apps: WhatsApp alternatives compared'
 metaDescription: Signal, Threema, Element and Session compared on price, sign-up, calls and where the servers are. Our three picks for leaving WhatsApp, with their trade-offs.
-# Workflow
-updatedAt: '2026-11-03'
 ---
 
 ### Will the people you talk to come along?
