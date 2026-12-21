@@ -30,6 +30,7 @@ export async function generateMetadata({
       languages: {
         en: `${baseUrl}/en/domain/${domain}`,
         nl: `${baseUrl}/nl/domain/${domain}`,
+        pt: `${baseUrl}/pt/domain/${domain}`,
       },
     },
     openGraph: {

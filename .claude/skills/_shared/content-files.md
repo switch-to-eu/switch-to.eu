@@ -11,11 +11,12 @@ content/
   services/<slug>/data.yml     # facts: the same in every language (numbers, enums, slugs, URLs, prices, research, workflow)
   services/<slug>/en.md        # English words in YAML frontmatter, body = main markdown content
   services/<slug>/nl.md        # optional: Dutch words that differ from en + translated body
-  categories/<slug>/{data.yml,en.md,nl.md}
-  guides/<slug>/{data.yml,en.md,nl.md}     # body uses section markers (see below)
-  landing-pages/<slug>/{data.yml,en.md,nl.md}
-  pages/<slug>/{data.yml,en.md,nl.md}
-  articles/<slug>/{en,nl,fr}.md  # news articles, no data.yml, see "Articles" below (different locale rules)
+  services/<slug>/pt.md        # optional: same as nl.md, European Portuguese, `draft: true` until reviewed
+  categories/<slug>/{data.yml,en.md,nl.md,pt.md}
+  guides/<slug>/{data.yml,en.md,nl.md,pt.md}     # body uses section markers (see below)
+  landing-pages/<slug>/{data.yml,en.md,nl.md,pt.md}
+  pages/<slug>/{data.yml,en.md,nl.md,pt.md}
+  articles/<slug>/{en,nl,pt,fr}.md  # news articles, no data.yml, see "Articles" below (different locale rules)
 ```
 
 - **Facts go in `data.yml`, words go in `<locale>.md`.** A fact is anything a translator would copy unchanged: a number, a price, an enum, a slug, a URL, a date, a brand name, research data, a workflow field. A word is text a reader reads in their language. The full split per collection is in "Facts and words" below. English is one locale like the others: en.md holds only English words.
@@ -246,6 +247,8 @@ It also checks the split: a fact in a locale file, a word in data.yml, a text pr
 `uv` gets PyYAML by itself. Without `uv`, run the script with a `python3` that has PyYAML installed.
 
 ## Facts and words
+
+Everything here applies to `pt.md` too, with one exception: `pt.md` may carry `draft: true` (last key) while the owner hasn't reviewed the Portuguese. In production a draft translation file is skipped and the page falls back to English. Style: `_shared/pt-pt.md`.
 
 Only these fields are words. They may appear in `en.md` and in a translation file (`nl.md`, ...). Every other field is a fact and lives only in `data.yml`.
 

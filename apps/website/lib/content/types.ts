@@ -3,12 +3,12 @@
  *
  * Every document is read from `content/<collection>/<slug>/`: `data.yml` holds
  * the facts that are the same in every language (numbers, enums, slugs, URLs,
- * research, workflow), `en.md` holds the English words and body, and `nl.md`
- * overrides the words for Dutch. Relations are stored as slugs in the files
+ * research, workflow), `en.md` holds the English words and body, and
+ * `nl.md` / `pt.md` override the words for that language. Relations are stored as slugs in the files
  * and resolved to objects by the loader. Rich text is a markdown string.
  */
 
-export type Locale = "en" | "nl";
+export type Locale = "en" | "nl" | "pt";
 
 export type Region = "eu" | "non-eu" | "eu-friendly";
 
@@ -42,6 +42,11 @@ interface BaseDoc extends SeoFields {
   draft?: boolean;
   /** ISO date (YYYY-MM-DD). */
   updatedAt: string;
+  /**
+   * The locales with a published file for this document. In any other locale
+   * the document shows the English text.
+   */
+  locales: Locale[];
 }
 
 export interface Category extends BaseDoc {
@@ -254,7 +259,7 @@ export interface Page extends BaseDoc {
   content?: string | null;
 }
 
-export type ArticleLocale = "en" | "nl" | "fr";
+export type ArticleLocale = "en" | "nl" | "pt" | "fr";
 
 export interface ArticleSource {
   title: string;

@@ -1,7 +1,7 @@
 ---
 name: translate
-description: Translate site content in content/ to another locale by writing the <locale>.md file next to en.md. Use when asked to "translate", "localize", "write in Dutch", "write in French", "add Dutch version", "translate the article", or work with non-English content. Reads en.md, translates all localized fields and the body, and writes nl.md with only the fields that differ. News articles get a full translation per locale (nl, fr) with their own approval rules.
-argument-hint: "'service <name> nl', 'guide <slug> nl' or 'article <slug> nl|fr' (e.g. 'service ProtonMail nl', 'article dutch-finance-ministry-cloud-tender fr')"
+description: Translate site content in content/ to another locale by writing the <locale>.md file next to en.md. Use when asked to "translate", "localize", "write in Dutch", "write in French", "write in Portuguese", "add Dutch version", "translate the article", or work with non-English content. Reads en.md, translates all localized fields and the body, and writes nl.md with only the fields that differ. News articles get a full translation per locale (nl, fr) with their own approval rules.
+argument-hint: "'service <name> nl', 'guide <slug> nl' or 'service <name> pt', 'article <slug> nl|pt|fr' (e.g. 'service ProtonMail nl', 'article dutch-finance-ministry-cloud-tender fr')"
 ---
 
 # Translation Skill
@@ -12,7 +12,8 @@ Translate content from English to another locale. The English source is `content
 
 - `en` — English (source, default)
 - `nl` — Dutch (Nederlands): all collections
-- `fr` — French (français): **articles only**. Services, guides, categories, pages and landing pages are en/nl. Refuse `fr` for them.
+- `pt` — European Portuguese (português de Portugal, pre-AO90, "tu"): all collections. **Read `.claude/skills/_shared/pt-pt.md` first**: it overrides the Dutch-specific rules below. Every `pt.md` gets `draft: true` as its last frontmatter key until the owner has read it (production skips a draft `pt.md` and falls back to English). Removing the line publishes it.
+- `fr` — French (français): **articles only**. Services, guides, categories, pages and landing pages are en/nl/pt. Refuse `fr` for them.
 
 News articles (`article <slug> <locale>`) follow their own flow: see **Articles** at the end. Steps 1 to 4 below are for the other collections.
 
@@ -106,7 +107,8 @@ News articles in `content/articles/<slug>/` are translated **in full** per local
 1. `en.md` exists and has **no** `draft:` key. If it still has `draft: true`, refuse: the English isn't approved yet.
 2. **`nl`:** if `nl.md` already exists without `draft` (approved), ask before overwriting. Re-translating would put it back into draft and unpublish the Dutch.
 3. **`fr`:** `nl.md` must exist and have no `draft:` key. If it's missing or still a draft, refuse and say which step is pending (translate nl, or approve nl). If `fr.md` already exists, ask before overwriting.
-4. Any other locale: refuse. Articles are en, nl, fr.
+4. **`pt`:** same as `nl`: needs an approved en.md, gets `draft: true`. It does not wait for `nl`.
+5. Any other locale: refuse. Articles are en, nl, pt, fr.
 
 In a scheduled or unattended run, "ask" means: skip and report it.
 
@@ -115,7 +117,7 @@ In a scheduled or unattended run, "ask" means: skip and report it.
 Translate from `en.md` (the source of truth, also for `fr`; read `nl.md` too as a reference for terms the owner approved). The translation file holds only:
 
 - `title`, `description` (140-160 characters in the target language too), `metaTitle` if en has one, `keywords` (adapted to what people search in that language, not word for word)
-- `draft: true` **for `nl` only**. `fr.md` has **no** `draft` key: French is AI-only and goes live as soon as `fr` is a site locale.
+- `draft: true` **for `nl` and `pt`**. `fr.md` has **no** `draft` key: French is AI-only and goes live as soon as `fr` is a site locale.
 - the full translated body
 
 Never copy the shared keys (`date`, `type`, `story`, `entities`, `services`, `categories`, `guides`, `sources`, `author`, `updatedAt`). Keep the `# SEO` / `# Workflow` group comments only if en.md's layout needs them for the keys you write (`# SEO` above `metaTitle`/`keywords`, `# Workflow` above `draft`).
@@ -148,6 +150,10 @@ Log it, since the story's coverage is now multilingual: `<today> translate | con
 ### Dutch for articles
 
 The Dutch rules above apply (je/jij, compounds as one word, short sentences, GDPR stays GDPR). Plus: `€120 miljoen`, `€3,99`, `2 november 2026`, `40 procent` or `40%`. Dutch institutions by their Dutch name (Rijksoverheid, ministerie van Financiën, Tweede Kamer). EU institutions by their usual Dutch name (Europese Commissie, Europees Parlement, Hof van Justitie van de EU).
+
+### Portuguese (pt)
+
+Follow `.claude/skills/_shared/pt-pt.md`: pre-AO90 spelling, "tu", Portugal vocabulary, GDPR → RGPD, `3,99 €`, `2 de Novembro de 2026`. `## What this means for you` → `## O que isto muda para ti`.
 
 ### French (fr)
 

@@ -6,11 +6,12 @@ import type { ArticleLocale } from "@/lib/content/types";
  */
 export const NEWS_INDEX_ENABLED = false;
 
-const DATE_LOCALES: Record<string, string> = { en: "en-GB", nl: "nl-NL", fr: "fr-FR" };
+const DATE_LOCALES: Record<string, string> = { en: "en-GB", nl: "nl-NL", pt: "pt-PT", fr: "fr-FR" };
 
 export const ARTICLE_LOCALE_NAMES: Record<ArticleLocale, string> = {
   en: "English",
   nl: "Nederlands",
+  pt: "Português",
   fr: "Français",
 };
 

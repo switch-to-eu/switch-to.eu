@@ -1,7 +1,8 @@
 {
   "language": {
     "en": "English",
-    "nl": "Dutch"
+    "nl": "Dutch",
+    "pt": "Portuguese"
   },
   "footer": {
     "copyright": "{year} <link>switch-to.eu</link> — a project by"

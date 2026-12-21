@@ -363,7 +363,7 @@ export default async function ServiceDetailPage({
               <Container>
                 <div className="max-w-[38rem]">
                   <div className="mdx-content prose prose-sm sm:prose max-w-none">
-                    <RichText data={service.content} />
+                    <RichText data={service.content} locales={service.locales} />
                   </div>
                 </div>
               </Container>

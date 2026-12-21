@@ -65,6 +65,7 @@ Read .claude/skills/translate/SKILL.md and .claude/skills/_shared/content-files.
    - Translate meaning, not words. Read naturally in the target language.
    - Keep same tone: direct, practical, slightly opinionated.
    - Do NOT translate: brand names, service names, technical terms (API, GDPR, URL).
+   - Portuguese (pt): follow .claude/skills/_shared/pt-pt.md exactly, and add `draft: true` as the last frontmatter key of pt.md.
    - Dutch: use "je/jij" (informal), compound words as one word, short sentences, "data" singular/plural.
    - Also translate SEO fields: metaTitle, metaDescription, ogTitle, ogDescription, keywords.
 
@@ -121,6 +122,6 @@ Next steps:
 ## Guardrails
 
 - **Max parallel agents:** 10 at a time. Translation agents use LLM heavily, so keep batches reasonable.
-- **Locale validation:** Only proceed with supported locales (currently: nl). Reject unsupported locales.
+- **Locale validation:** Only proceed with supported locales (currently: nl, pt). Reject unsupported locales.
 - **One locale file per agent:** each agent writes only its own `<locale>.md` (and bumps `updatedAt` in its own `data.yml`). No file conflicts.
 - **No auto-publish.** Agents never add or remove `draft`. Nothing goes live until the PR is merged. Don't commit unless the user asks.

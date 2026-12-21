@@ -32,17 +32,17 @@ const nextConfig: NextConfig = {
       // and unprefixed) before the generic /services prefixer below, so we
       // collapse to a single hop where possible.
       {
-        source: "/:locale(en|nl)/services/eu/:slug/pricing",
+        source: "/:locale(en|nl|pt)/services/eu/:slug/pricing",
         destination: "/:locale/services/eu/:slug?tab=pricing",
         permanent: true,
       },
       {
-        source: "/:locale(en|nl)/services/eu/:slug/security",
+        source: "/:locale(en|nl|pt)/services/eu/:slug/security",
         destination: "/:locale/services/eu/:slug?tab=security",
         permanent: true,
       },
       {
-        source: "/:locale(en|nl)/services/eu/:slug/vs-:source",
+        source: "/:locale(en|nl|pt)/services/eu/:slug/vs-:source",
         destination: "/:locale/services/eu/:slug?tab=vs-:source",
         permanent: true,
       },
@@ -153,11 +153,11 @@ const nextConfig: NextConfig = {
         // Locale-prefixed so the /services/:path* → /en/services/:path* locale
         // redirect doesn't clobber these before the rewrite fires.
         {
-          source: "/:locale(en|nl)/services/:slug.md",
+          source: "/:locale(en|nl|pt)/services/:slug.md",
           destination: "/api/llm/:locale/services/:slug",
         },
         {
-          source: "/:locale(en|nl)/guides/:slug.md",
+          source: "/:locale(en|nl|pt)/guides/:slug.md",
           destination: "/api/llm/:locale/guides/:slug",
         },
       ],

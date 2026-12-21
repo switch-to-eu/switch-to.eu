@@ -37,6 +37,7 @@ export async function generateServiceMetadata({
       locale,
       title,
       description,
+      locales: service.locales,
     })),
     keywords,
   };

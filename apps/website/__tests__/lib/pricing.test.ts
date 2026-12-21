@@ -2,35 +2,34 @@ import { createTranslator } from "next-intl";
 import { describe, expect, it } from "vitest";
 import en from "@switch-to-eu/i18n/messages/website/en.json";
 import nl from "@switch-to-eu/i18n/messages/website/nl.json";
+import pt from "@switch-to-eu/i18n/messages/website/pt.json";
 import { formatPrice, isFree, isPaid, type PriceTranslator } from "@/lib/pricing";
 import type { Price } from "@/lib/content/types";
 
-const translator = (locale: "en" | "nl", messages: typeof en) =>
+const translator = (locale: "en" | "nl" | "pt", messages: typeof en) =>
   createTranslator({ locale, messages, namespace: "price" }) as unknown as PriceTranslator;
 
 const tEn = translator("en", en);
 const tNl = translator("nl", nl as typeof en);
+const tPt = translator("pt", pt);
 
 // Intl puts a narrow no-break space in some formats. Compare on plain spaces.
 const plain = (text: string) => text.replace(/\s/gu, " ");
 
 describe("formatPrice", () => {
-  const cases: Array<[Price, string, string]> = [
-    [{ amount: 0 }, "Free", "Gratis"],
-    [{ amount: 3.99, currency: "EUR", period: "month" }, "€3.99/month", "€3,99/maand"],
-    [{ amount: 20, currency: "USD", per: "seat", period: "month" }, "$20/seat/month", "$20/gebruiker/maand"],
-    [{ amount: 749, currency: "EUR", period: "once" }, "€749 one-time", "€749 eenmalig"],
-    [{ amount: 1.5, currency: "EUR", period: "month", from: true }, "From €1.50/month", "Vanaf €1,50/maand"],
-    [{ model: "custom" }, "Custom pricing", "Prijs op aanvraag"],
+  const cases: Array<[Price, string, string, string]> = [
+    [{ amount: 0 }, "Free", "Gratis", "Grátis"],
+    [{ amount: 3.99, currency: "EUR", period: "month" }, "€3.99/month", "€3,99/maand", "3,99 €/mês"],
+    [{ amount: 20, currency: "USD", per: "seat", period: "month" }, "$20/seat/month", "$20/gebruiker/maand", "20 $/utilizador/mês"],
+    [{ amount: 749, currency: "EUR", period: "once" }, "€749 one-time", "€749 eenmalig", "749 € de uma só vez"],
+    [{ amount: 1.5, currency: "EUR", period: "month", from: true }, "From €1.50/month", "Vanaf €1,50/maand", "Desde 1,50 €/mês"],
+    [{ model: "custom" }, "Custom pricing", "Prijs op aanvraag", "Preço sob consulta"],
   ];
 
-  it.each(cases)("formats %o", (price, inEnglish, inDutch) => {
+  it.each(cases)("formats %o", (price, inEnglish, inDutch, inPortuguese) => {
     expect(plain(formatPrice(price, "en", tEn))).toBe(inEnglish);
     expect(plain(formatPrice(price, "nl", tNl))).toBe(inDutch);
-  });
-
-  it("puts the currency after the number where the locale does", () => {
-    expect(plain(formatPrice({ amount: 3.99, currency: "EUR" }, "pt-PT", tEn))).toBe("3,99 €");
+    expect(plain(formatPrice(price, "pt", tPt))).toBe(inPortuguese);
   });
 
   it("adds a note in brackets", () => {

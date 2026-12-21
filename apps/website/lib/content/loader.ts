@@ -22,21 +22,25 @@ import { slugify } from "@/lib/markdown";
  * - `data.yml`: the facts that are the same in every language (numbers, enums,
  *   slugs, URLs, structured prices, research, workflow).
  * - `en.md`: the English words (YAML frontmatter) plus the main body.
- * - `nl.md` (optional): the Dutch words; any key it leaves out falls back to
- *   English.
+ * - `nl.md`, `pt.md` (optional): the translated words; any key they leave out
+ *   falls back to English.
  *
  * The locale file overrides en.md key by key, and the result lies over
  * data.yml. A list of objects that is in data.yml and in a locale file
  * (`pricingTiers`) merges item by item, so data.yml holds a tier's price and
  * the locale file holds its features. For guides the body is split into
- * `<!-- section:name -->` blocks and Dutch sections fall back to English one
- * by one.
+ * `<!-- section:name -->` blocks and translated sections fall back to English
+ * one by one.
+ *
+ * A translation file with `draft: true` is a translation under review: it is
+ * used in `next dev` and skipped in production builds, where that locale falls
+ * back to English. The `draft` key itself never overrides the one in data.yml.
  *
  * Everything is parsed once per process. In development the cache is skipped
  * so edits show up on refresh.
  */
 
-export const LOCALES: Locale[] = ["en", "nl"];
+export const LOCALES: Locale[] = ["en", "nl", "pt"];
 
 type Raw = Record<string, unknown>;
 interface RawDoc {
@@ -159,7 +163,12 @@ function readCollection(collection: string): RawDoc[] {
         if (!fs.existsSync(file)) continue;
         const parsed = parseFile(file);
         if (!parsed) continue;
-        doc.data[locale] = normalize(parsed.data) as Raw;
+        const data = normalize(parsed.data) as Raw;
+        if (locale !== "en") {
+          if (!includeDrafts && data.draft === true) continue;
+          delete data.draft;
+        }
+        doc.data[locale] = data;
         doc.body[locale] = parsed.content.trim();
       }
       return doc;
@@ -173,7 +182,6 @@ function readCollection(collection: string): RawDoc[] {
     });
 }
 
-/** English data with the locale's overrides applied. */
 /** Coerce a frontmatter scalar to string (YAML may parse numbers/booleans). */
 function str(value: unknown, fallback = ""): string {
   if (typeof value === "string") return value;
@@ -201,6 +209,7 @@ function base(doc: RawDoc, data: Raw) {
     id: doc.slug,
     slug: doc.slug,
     updatedAt: (data.updatedAt as string | undefined) ?? "",
+    locales: LOCALES.filter((l) => doc.data[l]),
   };
 }
 
@@ -390,7 +399,7 @@ export const findPage = (slug: string, locale: string) =>
 // (date, story, relations, sources) lives only in en.md.
 // ---------------------------------------------------------------------------
 
-export const ARTICLE_LOCALES: ArticleLocale[] = ["en", "nl", "fr"];
+export const ARTICLE_LOCALES: ArticleLocale[] = ["en", "nl", "pt", "fr"];
 
 interface RawArticle {
   slug: string;

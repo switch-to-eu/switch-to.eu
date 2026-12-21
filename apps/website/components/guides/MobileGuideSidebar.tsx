@@ -24,9 +24,8 @@ export function MobileGuideSidebar({
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
-  // Get the appropriate text based on language
-  // Using values from dictionaries/en.json and dictionaries/nl.json guides.stepPlan
-  const stepPlanText = lang === 'nl' ? "Stappenplan" : "Step Plan";
+  const stepPlanText =
+    ({ nl: "Stappenplan", pt: "Plano de passos" } as Record<string, string>)[lang] ?? "Step Plan";
 
   // Use the stepsToCompleteText prop if provided, or derive it based on language
   const finalStepsToCompleteText = stepsToCompleteText;

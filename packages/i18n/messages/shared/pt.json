@@ -1,0 +1,63 @@
+{
+  "language": {
+    "en": "English",
+    "nl": "Nederlands",
+    "pt": "Português"
+  },
+  "footer": {
+    "copyright": "{year} <link>switch-to.eu</link>, um projecto de"
+  },
+  "footerTools": {
+    "sectionTitle": "As nossas ferramentas",
+    "linksTitle": "Ligações",
+    "plotty": "Marca reuniões em privado",
+    "listy": "Partilha listas com outras pessoas",
+    "keepfocus": "Mantém o foco com Pomodoro",
+    "privnote": "Notas privadas que se autodestroem",
+    "quiz": "Quizzes ao vivo para turmas e equipas",
+    "eu-scan": "Analisa qualquer site quanto à conformidade com a UE",
+    "comingSoon": "Em breve"
+  },
+  "validation": {
+    "required": "Este campo é obrigatório.",
+    "maxLength": "Este campo é demasiado longo.",
+    "invalidEmail": "Introduz um endereço de email válido.",
+    "min": "Este valor é demasiado baixo.",
+    "max": "Este valor é demasiado alto.",
+    "arrayMinLength": "Escolhe pelo menos uma opção.",
+    "futureDate": "Escolhe uma data no futuro.",
+    "minQuestions": "Adiciona pelo menos uma pergunta.",
+    "termsRequired": "Tens de aceitar os termos para continuar."
+  },
+  "feedback": {
+    "triggerButton": "Feedback",
+    "dialogTitle": "Dá-nos a tua opinião",
+    "dialogDescription": "Ajuda-nos a melhorar: partilha o que pensas, reporta erros ou sugere novas funcionalidades.",
+    "form": {
+      "titleLabel": "Título",
+      "titlePlaceholder": "Resumo breve do teu feedback",
+      "descriptionLabel": "Descrição",
+      "descriptionPlaceholder": "Dá-nos os detalhes do teu feedback, do erro ou da funcionalidade que queres...",
+      "categoryLabel": "Categoria",
+      "categoryPlaceholder": "Escolhe uma categoria",
+      "bugCategory": "Reportar erro",
+      "featureCategory": "Pedir funcionalidade",
+      "feedbackCategory": "Feedback geral",
+      "otherCategory": "Outro",
+      "contactInfoLabel": "Email (opcional)",
+      "contactInfoPlaceholder": "O teu email, se quiseres resposta",
+      "submitButton": "Enviar feedback",
+      "submitting": "A enviar...",
+      "successMessage": "Obrigado pelo teu feedback. Criámos um registo com ele.",
+      "errorMessage": "Houve um erro ao enviar o teu feedback. Tenta outra vez.",
+      "validation": {
+        "titleMinLength": "O título tem de ter pelo menos 5 caracteres.",
+        "titleNoHtml": "Não são permitidas etiquetas HTML no título.",
+        "descriptionMinLength": "A descrição tem de ter pelo menos 10 caracteres.",
+        "descriptionNoHtml": "Não são permitidas etiquetas HTML na descrição.",
+        "categoryRequired": "Escolhe uma categoria.",
+        "invalidEmail": "Endereço de email inválido."
+      }
+    }
+  }
+}

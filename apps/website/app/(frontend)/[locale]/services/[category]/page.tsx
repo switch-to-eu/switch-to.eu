@@ -1,3 +1,4 @@
+import { routing } from "@switch-to-eu/i18n/routing";
 import { getAllCategories, getAllGuides } from "@/lib/content/loader";
 import { CategoryHeader } from "@/components/category/CategoryHeader";
 import { CategoryPicks } from "@/components/category/CategoryPicks";
@@ -64,6 +65,7 @@ export async function generateMetadata(
       locale,
       title,
       description,
+      locales: categoryData?.locales,
     })),
     keywords: [
       capitalizedCategory,
@@ -77,7 +79,7 @@ export async function generateMetadata(
 
 export function generateStaticParams() {
   const docs = getAllCategories("en");
-  const locales = ["en", "nl"];
+  const locales = routing.locales;
   return locales.flatMap((locale) =>
     docs.map((cat) => ({ locale, category: cat.slug }))
   );
@@ -182,6 +184,7 @@ export default async function ServicesCategoryPage({
                   </h2>
                   <RichText
                     data={categoryData.content}
+                    locales={categoryData.locales}
                     className="mdx-content text-[#1a1a1a] [&_h3]:text-brand-green"
                   />
                 </div>
@@ -238,7 +241,7 @@ export default async function ServicesCategoryPage({
               {/* Right: Description */}
               {categoryData.content && (
                 <div className="text-[#1a1a1a] text-sm sm:text-base leading-relaxed [&>p+p]:mt-3">
-                  <RichText data={categoryData.content} />
+                  <RichText data={categoryData.content} locales={categoryData.locales} />
                 </div>
               )}
             </div>

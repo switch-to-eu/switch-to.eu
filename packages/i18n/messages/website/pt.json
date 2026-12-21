@@ -1,0 +1,877 @@
+{
+  "common": {
+    "title": "Alternativas europeias às grandes tecnológicas dos EUA | Switch-to.eu",
+    "description": "Compara alternativas europeias ao Gmail, WhatsApp, Google Drive e Chrome. Vê preços e contrapartidas e segue guias passo a passo para mudar.",
+    "keywords": {
+      "euAlternatives": "alternativas europeias"
+    },
+    "search": "Pesquisar...",
+    "searchPlaceholder": "Pesquisar serviços...",
+    "searchResults": "Resultados da pesquisa",
+    "noResults": "Sem resultados",
+    "loading": "A carregar...",
+    "dropdownSearchResults": "Resultados da pesquisa",
+    "noResultsMessage": "Sem resultados para \"{query}\"",
+    "tryDifferentSearch": "Experimenta outro termo ou explora as nossas categorias",
+    "searchNonEuPlaceholder": "Pesquisar serviços, guias, categorias...",
+    "searchGeneralPlaceholder": "Pesquisar guias, serviços, categorias...",
+    "noResultsFound": "Sem resultados.",
+    "servicesLabel": "Serviços",
+    "nonEuServicesLabel": "Serviços fora da UE",
+    "guidesLabel": "Guias",
+    "categoriesLabel": "Categorias",
+    "viewAllResults": "Ver todos os resultados",
+    "searchDialogTitle": "Pesquisar",
+    "searchDefaultText": "Pesquisar serviços, guias, categorias...",
+    "searchAnimationExamples": {
+      "whatsapp": "WhatsApp",
+      "gmail": "Gmail",
+      "instagram": "Instagram",
+      "gdrive": "Google Drive",
+      "dropbox": "Dropbox"
+    },
+    "privacyNotice": "Ao enviares este formulário, os teus dados são usados para criar uma issue pública no GitHub, para revisão pela comunidade. Para saberes como tratamos os teus dados, consulta a nossa",
+    "privacyPolicyLink": "Política de Privacidade",
+    "skipToContent": "Saltar para o conteúdo"
+  },
+  "navigation": {
+    "home": "Início",
+    "services": "Serviços",
+    "tools": "Ferramentas",
+    "about": "Sobre",
+    "aboutUs": "Sobre nós",
+    "contribute": "Contribuir",
+    "github": "GitHub",
+    "allCategories": "Todas as categorias",
+    "contributeGuide": "Guia de contribuição",
+    "feedback": "Feedback",
+    "mobileMenu": "Abrir ou fechar o menu",
+    "news": "Notícias"
+  },
+  "home": {
+    "heading": "Queres deixar as grandes tecnológicas? Muda.",
+    "subheading": "Encontra alternativas europeias a serviços globais e protege os teus dados ao abrigo da lei da UE",
+    "picksSectionTitle": "As nossas escolhas",
+    "picksSectionSubtitle": "Uma escolha por categoria. Sediada na UE quando existe uma boa opção, próxima da UE quando ainda não existe.",
+    "picksOurPick": "A nossa escolha: {name}",
+    "picksLearnMoreCta": "Saber mais",
+    "picksLearnMoreAria": "Saber mais sobre {name}",
+    "picksViewOthersCta": "Ver outras",
+    "heroTaglineLine1": "Troca as grandes",
+    "heroTaglineLine2": "tecnológicas por",
+    "heroTaglineLine3": "alternativas europeias.",
+    "heroSubtitle": "Compara alternativas europeias e segue guias de migração passo a passo.",
+    "heroBrowseCategoriesCta": "Ver as nossas escolhas",
+    "heroFeaturedLabel": "Guia em destaque",
+    "heroMoreMigrationsLabel": "Mais guias",
+    "homeHeroPrimaryCta": "Ler o guia",
+    "homeHeroSecondaryCta": "Ver categorias",
+    "heroFallbackTitle": "Guias em breve.",
+    "heroFallbackSubtitle": "Estamos a escrever os guias de migração. Entretanto, explora as categorias.",
+    "difficulty": {
+      "beginner": "Iniciante",
+      "intermediate": "Intermédio",
+      "advanced": "Avançado"
+    },
+    "categoryRecommends": "Começa pelo {name}",
+    "highlightedToolKicker": "Da nossa caixa de ferramentas",
+    "highlightedToolTaglinePrivnote": "Envia uma nota que se apaga depois de lida uma vez. Encriptação ponta a ponta, sem conta.",
+    "highlightedToolCta": "Experimentar {tool}",
+    "highlightedToolAria": "Abrir {tool}, abre num novo separador",
+    "highlightedToolComingSoon": "Em breve",
+    "whySwitchTitle": "Porquê mudar para serviços sediados na Europa?",
+    "whySwitchDescription1": "Usa alternativas digitais sediadas na UE que cumprem o RGPD, para que os teus dados sejam tratados com transparência e segurança.",
+    "whySwitchDescription2": "Apoia o sector tecnológico local e contribui para uma economia digital mais justa.",
+    "knowMoreButton": "Queres saber mais?",
+    "guideRouteTo": "para",
+    "masthead": {
+      "dateline": "Notícias de tecnologia da UE, alternativas e guias de migração",
+      "searchLabel": "Que serviço queres deixar?",
+      "quickLabel": "Ou começa por",
+      "picksLink": "Ver as nossas escolhas",
+      "lastUpdate": "Última actualização",
+      "searchPlaceholder": "Pesquisar serviços ou guias"
+    },
+    "guidesBand": {
+      "title": "Faz a mudança",
+      "body": "Guias passo a passo para levares os teus dados, contactos e hábitos de um serviço dos EUA para um europeu. Cada passo é curto e foi testado.",
+      "cta": "Todos os guias por categoria"
+    },
+    "latestNews": "Últimas notícias",
+    "picksMoreInCategory": "Ver tudo em {category}"
+  },
+  "footer": {
+    "copyright": "{year} <link>Switch-to.eu</link>.",
+    "rightsReserved": "Todos os direitos reservados",
+    "privacyPolicy": "Política de Privacidade",
+    "termsOfService": "Termos de Serviço",
+    "contactUs": "Contacta-nos",
+    "poweredBy": "Com tecnologia de"
+  },
+  "privacy": {
+    "title": "Política de Privacidade: os teus dados no Switch-to.EU",
+    "description": "Sabe como o Switch-to.EU recolhe, usa e protege os teus dados pessoais, de acordo com o RGPD e a legislação europeia de privacidade."
+  },
+  "terms": {
+    "title": "Termos de Serviço | Switch-to.EU",
+    "description": "Lê os termos de serviço do Switch-to.EU e das nossas ferramentas: KeepFocus, Plotty, Listy, Privnote, Quiz e Kanban. O que aceitas quando as usas."
+  },
+  "contribute": {
+    "title": "Contribuir",
+    "description": "Ajuda-nos a melhorar a base de dados, acrescentando serviços novos ou actualizando os existentes",
+    "keywords": {
+      "feedback": "Feedback"
+    },
+    "ctaButton": "Pedir um serviço",
+    "ctaTitle": "Falta um serviço? Diz-nos.",
+    "ctaDescription": "Não encontras o serviço que procuras? Diz-nos qual gostarias de ver e talvez o acrescentemos à plataforma.",
+    "suggestCardTitle": "Falta um serviço?",
+    "suggestCardDescription": "Conheces uma alternativa europeia que devia estar aqui? Fala-nos dela e vamos ver se a acrescentamos.",
+    "suggestCardButton": "Sugerir um serviço",
+    "feedbackModalTitle": "Pedir um serviço",
+    "serviceRequestTitle": "Pedir um serviço novo",
+    "serviceRequestDescription": "Ajuda-nos a alargar o catálogo, sugerindo serviços sediados na UE que deviam estar no Switch-to.eu.",
+    "serviceRequestNameLabel": "Nome do serviço",
+    "serviceRequestNamePlaceholder": "ex.: ProtonMail, Nextcloud, Signal",
+    "serviceRequestDescriptionLabel": "Porque devemos acrescentar este serviço?",
+    "serviceRequestDescriptionPlaceholder": "Fala-nos deste serviço: o que faz, porque é uma boa alternativa europeia e que serviço de fora da UE pode substituir...",
+    "serviceRequestContactLabel": "O teu email (opcional)",
+    "serviceRequestContactPlaceholder": "o.teu.email@exemplo.pt",
+    "serviceRequestSubmitButton": "Pedir serviço",
+    "serviceRequestSubmitting": "A enviar...",
+    "serviceRequestSuccessMessage": "Obrigado pela sugestão. Vamos analisá-la e ponderar acrescentar este serviço.",
+    "serviceRequestErrorMessage": "Algo correu mal. Tenta outra vez.",
+    "serviceRequestViewIssue": "Ver pedido",
+    "validation": {
+      "titleMinLength": "O nome do serviço tem de ter pelo menos 5 caracteres.",
+      "titleNoHtml": "Não são permitidas etiquetas HTML no nome do serviço.",
+      "descriptionMinLength": "A descrição tem de ter pelo menos 10 caracteres.",
+      "descriptionNoHtml": "Não são permitidas etiquetas HTML na descrição.",
+      "invalidEmail": "Endereço de email inválido."
+    },
+    "buttonText": "Contribuir para o Switch-to.EU",
+    "meta": {
+      "title": "Contribui para o Switch-to.EU | Alternativas europeias",
+      "description": "Sabe como contribuir para o Switch-to.EU: escreve guias de migração, acrescenta alternativas e ajuda a crescer uma plataforma feita pela comunidade."
+    },
+    "hero": {
+      "title": "Junta-te à comunidade Switch-to.EU",
+      "description": "O que sabes pode ajudar os europeus a recuperar a sua soberania digital. O Switch-to.EU ajuda as pessoas a trocar os serviços das grandes tecnológicas por alternativas europeias, e precisamos da tua ajuda para crescer."
+    },
+    "helpSection": {
+      "title": "Precisamos da tua ajuda"
+    },
+    "cards": {
+      "migration": {
+        "title": "Partilha o que sabes sobre migrar",
+        "description": "Já mudaste para serviços sediados na UE? A tua experiência pode ajudar muitas outras pessoas a fazer o mesmo. Precisamos de guias de migração detalhados e fáceis de seguir.",
+        "cta": "Criar um guia"
+      },
+      "tester": {
+        "title": "Testa os guias",
+        "description": "Mesmo que ainda não tenhas mudado, podes testar os guias que já existem. Um olhar novo ajuda a encontrar passos confusos ou informação em falta.",
+        "cta": "Dar feedback sobre um guia"
+      },
+      "discover": {
+        "title": "Descobre alternativas europeias",
+        "description": "Ajuda-nos a alargar o catálogo de serviços digitais europeus. Pesquisa e documenta alternativas sediadas na UE a serviços internacionais populares.",
+        "cta": "Acrescentar um serviço"
+      },
+      "technical": {
+        "title": "Empresta as tuas competências técnicas",
+        "description": "És programador? A plataforma precisa de melhorias constantes para servir uma comunidade que está a crescer. Desde corrigir bugs a criar funcionalidades novas.",
+        "cta": "Ver o repositório no GitHub"
+      },
+      "ideas": {
+        "title": "Traz as tuas ideias",
+        "description": "Tens sugestões para melhorar o Switch-to.EU? As tuas ideias podem moldar o futuro da plataforma e ajudar-nos a servir melhor a comunidade digital europeia.",
+        "cta": "Enviar feedback"
+      },
+      "translate": {
+        "title": "Ajuda-nos a traduzir",
+        "description": "Procuramos sempre falantes nativos que nos ajudem a traduzir o site para outras línguas.",
+        "cta": "Envia-nos um email"
+      }
+    },
+    "whyMatters": {
+      "title": "Porque é que a tua contribuição conta",
+      "description": "Cada contribuição, grande ou pequena, reforça a independência digital da Europa. Ao ajudares outras pessoas a escolher os seus serviços digitais com informação, apoias a privacidade, a protecção de dados e a economia digital europeia."
+    },
+    "guide": {
+      "meta": {
+        "title": "Contribuir para o Switch-to.EU | Guia de conteúdos",
+        "description": "Sabe como contribuir com conteúdos para o Switch-to.EU através do GitHub: cria guias de migração, acrescenta alternativas e melhora a plataforma."
+      },
+      "hero": {
+        "title": "Contribuir com conteúdos para o Switch-to.EU",
+        "description": "Uma plataforma feita pela comunidade que ajuda as pessoas a trocar serviços digitais de fora da UE por alternativas europeias, com guias de migração claros e passo a passo."
+      },
+      "repositoryOverview": {
+        "title": "Visão geral do repositório",
+        "description": "O repositório switch-to-eu/content tem todos os conteúdos escritos da plataforma, organizados em ficheiros Markdown. Inclui guias de migração, descrições de serviços e outra documentação."
+      },
+      "whatYouCanContribute": {
+        "title": "Com o que podes contribuir",
+        "points": [
+          "Guias de migração de serviços de fora da UE para serviços da UE",
+          "Documentação sobre alternativas europeias",
+          "Actualizações ou correcções a conteúdos existentes",
+          "Traduções dos conteúdos existentes para outras línguas europeias"
+        ]
+      },
+      "contributionProcess": {
+        "title": "Como contribuir",
+        "step1": {
+          "title": "1. Faz fork do repositório de conteúdos",
+          "points": [
+            "Vai a https://github.com/switch-to-eu/content",
+            "Clica no botão \"Fork\" no canto superior direito",
+            "Isto cria a tua cópia pessoal do repositório de conteúdos"
+          ]
+        },
+        "step2": {
+          "title": "2. Clona o teu fork (opcional)",
+          "description": "Se preferires trabalhar localmente:"
+        },
+        "step3": {
+          "title": "3. Cria ou edita conteúdos",
+          "optionA": "Opção A: editar directamente no GitHub",
+          "optionAPoints": [
+            "Abre no teu fork o ficheiro que queres editar",
+            "Clica no ícone do lápis para editar",
+            "Faz as alterações no editor"
+          ],
+          "optionB": "Opção B: editar localmente",
+          "optionBPoints": [
+            "Cria um branch: git checkout -b nome-do-teu-branch",
+            "Cria ou edita ficheiros no teu editor de texto preferido",
+            "Faz commit e push das alterações"
+          ]
+        },
+        "step4": {
+          "title": "4. Segue a estrutura dos conteúdos",
+          "description": "Os conteúdos estão organizados assim:",
+          "points": [
+            "/guides/ - Guias de migração organizados por categoria de serviço",
+            "/alternatives/ - Informação sobre alternativas europeias",
+            "/templates/ - Modelos para criar conteúdos novos"
+          ]
+        },
+        "step5": {
+          "title": "5. Submete um pull request",
+          "points": [
+            "Abre o teu fork no GitHub",
+            "Clica em \"Contribute\" e depois em \"Open pull request\"",
+            "Dá um título e uma descrição claros às tuas alterações",
+            "Submete o pull request"
+          ]
+        }
+      },
+      "contentGuidelines": {
+        "title": "Regras para os conteúdos",
+        "formatting": {
+          "title": "Formatação",
+          "points": [
+            "Todos os conteúdos devem ser escritos em Markdown",
+            "Usa títulos (# ## ###) para organizar o conteúdo",
+            "Põe um título e uma breve introdução no início de cada guia",
+            "Usa capturas de ecrã quando ajudarem (na pasta /images/)"
+          ]
+        },
+        "writingStyle": {
+          "title": "Estilo de escrita",
+          "points": [
+            "Usa linguagem clara e directa",
+            "Sempre que possível, dá instruções passo a passo",
+            "Sê factual e neutro ao comparar serviços",
+            "Foca-te em informação prática sobre a migração",
+            "Usa linguagem inclusiva"
+          ]
+        },
+        "migrationGuidesStructure": {
+          "title": "Estrutura dos guias de migração",
+          "description": "Cada guia de migração deve incluir:",
+          "points": [
+            "Uma visão geral do processo de migração",
+            "Pré-requisitos (contas e ferramentas necessárias)",
+            "Instruções de migração passo a passo",
+            "Passos para confirmar que a migração correu bem",
+            "Resolução de problemas comuns (se fizer sentido)"
+          ]
+        }
+      },
+      "reviewProcess": {
+        "title": "Revisão",
+        "description": "Depois de submeteres o pull request:",
+        "points": [
+          "Um responsável pelo projecto revê a tua contribuição",
+          "Podes receber feedback a pedir alterações",
+          "Depois de aprovado, o teu conteúdo é integrado e publicado no site"
+        ]
+      },
+      "questionsAndSupport": {
+        "title": "Dúvidas e apoio",
+        "points": [
+          "Comenta nas issues relacionadas para teres contexto",
+          "Faz perguntas no teu pull request se precisares de esclarecimentos"
+        ]
+      },
+      "callToAction": {
+        "title": "Faz a diferença hoje",
+        "description": "Obrigado por ajudares os europeus a controlar a sua vida digital com bons conteúdos.",
+        "buttonText": "Visitar o repositório de conteúdos"
+      }
+    }
+  },
+  "about": {
+    "title": "Sobre o Switch-to.eu: quem somos e porque o criámos",
+    "description": "O Switch-to.eu é feito por Vincent e Simon Peters, designers digitais de Antuérpia. Comparamos alternativas europeias a serviços dos EUA e escrevemos guias.",
+    "initiative": {
+      "heading": "Quem somos",
+      "intro": "O Switch-to.eu é feito por Vincent e Simon Peters, designers digitais de Antuérpia. Começámos porque encontrar alternativas europeias e mudar para elas dava mais trabalho de pesquisa do que devia.",
+      "mission": {
+        "title": "Porque existe",
+        "description1": "A maioria dos serviços digitais populares é gerida por empresas dos EUA, ao abrigo da lei dos EUA. Isso significa que os teus dados ficam sujeitos a um quadro legal que trata a privacidade de forma diferente da UE.",
+        "description2": "Criámos o Switch-to.eu para tornar mais fácil encontrar alternativas alojadas na UE e mudar mesmo para elas."
+      },
+      "whatWeDo": {
+        "title": "O que fazemos",
+        "description": "O Switch-to.eu tem guias de migração para substituir ferramentas do dia-a-dia, como o WhatsApp, o Gmail, o Chrome e as redes sociais, por alternativas sediadas na UE. Os guias foram escritos para qualquer pessoa conseguir segui-los, tenha ou não conhecimentos técnicos."
+      },
+      "uniqueness": {
+        "title": "O que nos distingue",
+        "description1": "Há outros sites com listas de ferramentas de privacidade. Nós focamo-nos em serviços sediados na UE e juntamos a cada um um guia de migração prático.",
+        "description2": "O que encontras aqui:",
+        "points": [
+          "Alternativas sediadas na UE a apps e serviços populares",
+          "Guias de migração escritos para quem não é técnico",
+          "Comparações honestas, com as contrapartidas incluídas",
+          "Código aberto, mantido por voluntários"
+        ]
+      },
+      "callToAction": {
+        "title": "Começa aqui",
+        "description": "Escolhe um serviço que queres substituir, lê a comparação e segue o guia. A maioria das mudanças leva menos de uma hora."
+      }
+    },
+    "viewServicesButton": "Começar a mudar",
+    "pillarsTitle": "Os nossos três pilares",
+    "pillars": {
+      "pillar1": {
+        "title": "Alternativas europeias",
+        "description": "Seleccionamos e mantemos um directório completo de serviços digitais sediados na UE, em várias categorias: de email e armazenamento na nuvem a redes sociais e ferramentas de produtividade."
+      },
+      "pillar2": {
+        "title": "Guias passo a passo",
+        "description": "Damos-te guias de migração detalhados e fáceis de seguir, que te acompanham na passagem dos teus dados e da tua vida digital de serviços globais para alternativas europeias."
+      },
+      "pillar3": {
+        "title": "Feito pela comunidade",
+        "description": "Esta plataforma é feita pela comunidade, para a comunidade. Todos os guias e fichas de serviços são mantidos em colaboração aberta, e qualquer pessoa interessada em promover serviços digitais europeus pode contribuir."
+      }
+    },
+    "whyChooseTitle": "Porquê serviços sediados na UE?",
+    "whyChooseDescription": "Nem todos os serviços da UE são automaticamente melhores, e nem todos os de fora da UE são automaticamente maus. Mas há diferenças reais na forma como os teus dados são tratados.",
+    "whyChoosePoints": {
+      "point1": {
+        "title": "Privacidade e protecção de dados",
+        "description": "Os serviços da UE estão sujeitos ao RGPD. Tens direito a aceder aos teus dados, corrigi-los e apagá-los. As empresas precisam do teu consentimento explícito antes de tratar dados pessoais."
+      },
+      "point2": {
+        "title": "Jurisdição dos dados",
+        "description": "Quando os teus dados estão guardados na UE, ficam sob jurisdição da UE. Os serviços dos EUA estão sujeitos a leis como o CLOUD Act, que permite às autoridades dos EUA pedir dados guardados no estrangeiro."
+      },
+      "point3": {
+        "title": "Regulação e fiscalização",
+        "description": "As regras da UE são mais exigentes quanto à transparência dos algoritmos e ao uso de dados. Os serviços que operam na Europa enfrentam sanções reais quando as violam."
+      },
+      "point4": {
+        "title": "Impacto económico",
+        "description": "Escolher serviços da UE põe dinheiro no sector tecnológico europeu, em vez de o concentrar num punhado de empresas dos EUA."
+      }
+    }
+  },
+  "services": {
+    "title": "Serviços",
+    "description": "Encontra alternativas europeias a serviços globais",
+    "viewServices": "Ver serviços",
+    "alternatives": "Alternativas",
+    "featuredAlternatives": "Alternativas em destaque",
+    "viewMore": "Ver mais",
+    "category": "Categoria",
+    "location": "Localização",
+    "freeOption": "Gratuito",
+    "paidOnly": "Só pago",
+    "viewDetails": "Ver detalhes",
+    "detail": {
+      "location": "Localização",
+      "freeOption": "Gratuito",
+      "freeOptionYes": "✅",
+      "freeOptionNo": "❌",
+      "startingPrice": "Premium",
+      "visitWebsite": "Visitar o site",
+      "tryService": "Experimentar {service}",
+      "switchFrom": "Deixar o {service}",
+      "similarServices": "Serviços semelhantes",
+      "migrationGuides": "Guias de migração",
+      "migrateHelp": "Guias para te ajudar a migrar para",
+      "noGuides": "Ainda não há guias de migração para",
+      "helpOthers": "Ajuda outras pessoas a mudar: escreve o primeiro guia.",
+      "writeMigrationGuide": "Escrever um guia de migração",
+      "anotherServiceHelp": "Conheces outro serviço de onde se pode migrar? Ajuda a escrever um guia.",
+      "writeAnotherGuide": "Escrever outro guia",
+      "tabs": {
+        "overview": "Visão geral",
+        "pricing": "Preços",
+        "security": "Segurança",
+        "compare": "{service} vs {other}",
+        "navLabel": "Secções desta página"
+      },
+      "freePlanPill": "Plano gratuito",
+      "fromPrice": "Desde {price}",
+      "snippetFree": "Gratuito",
+      "snippetViewPlans": "Ver planos",
+      "snippetViewDetails": "Ver detalhes",
+      "gdprCompliant": "Diz que cumpre o RGPD",
+      "gdprPartial": "Cumprimento parcial",
+      "gdprNonCompliant": "Não cumpre",
+      "pricing": {
+        "title": "Preços",
+        "freePlan": "Plano gratuito",
+        "paidPlans": "Planos pagos",
+        "perMonth": "/mês",
+        "features": "O que inclui",
+        "freeIntro": "O {service} tem um plano gratuito e planos pagos.",
+        "paidIntro": "O {service} é um serviço pago.",
+        "startingAt": "Os planos pagos começam em {price}."
+      },
+      "security": {
+        "title": "Segurança e privacidade",
+        "intro": "Como o {service} trata os teus dados, onde os guarda e que certificações sustentam o que afirma.",
+        "encryption": "Encriptação",
+        "compliance": "Conformidade e certificações",
+        "dataStorage": "Onde os dados são guardados",
+        "openSource": "Código aberto",
+        "privacyPolicy": "Política de privacidade",
+        "jurisdiction": "Jurisdição legal",
+        "yes": "Sim",
+        "no": "Não",
+        "viewSource": "Ver código-fonte"
+      },
+      "compare": {
+        "title": "{service} vs {other}",
+        "feature": "Funcionalidade",
+        "intro": "Como se compara o {service} com o {other}? Aqui estão as principais diferenças, lado a lado.",
+        "basedIn": "Sede",
+        "freePlan": "Plano gratuito",
+        "startingPrice": "Preço inicial",
+        "openSource": "Código aberto",
+        "dataStorage": "Armazenamento de dados",
+        "notDisclosed": "Não divulgado",
+        "yes": "Sim",
+        "no": "Não",
+        "free": "Gratuito",
+        "unknown": "desconhecido",
+        "knownConcerns": "Problemas conhecidos do {service}",
+        "worthKnowing": "A ter em conta",
+        "missingFeatures": "Funcionalidades do {other} que o {service} não tem:",
+        "verdict": "A nossa opinião",
+        "switchCta": "Pronto para mudar?",
+        "switchCtaDescription": "Segue o nosso guia passo a passo para fazeres a mudança.",
+        "viewGuide": "Ver guia de migração"
+      },
+      "cta": {
+        "title": "Queres experimentar o {service}?",
+        "description": "Experimenta grátis ou segue o nosso guia de migração passo a passo para mudar.",
+        "button": "Começar",
+        "affiliateNote": "Este link pode ser de afiliado. Porquê?",
+        "affiliateTitle": "Sobre links de afiliados",
+        "affiliateBody": "Alguns links deste site são de afiliados. Isso quer dizer que podemos receber uma pequena comissão se te registares através do nosso link, sem custo extra para ti. Isto ajuda-nos a manter o switch-to.eu a funcionar e gratuito. Só recomendamos serviços em que acreditamos. As parcerias de afiliados nunca influenciam as nossas análises nem as nossas recomendações."
+      },
+      "nonEu": {
+        "moreInfo": "Mais informação sobre",
+        "otherAlternatives": "Outras alternativas",
+        "otherEUAlternatives": "Outras alternativas sediadas na UE com funcionalidades semelhantes...",
+        "oneMoreEUAlternative": "Mais uma alternativa sediada na UE com funcionalidades semelhantes...",
+        "whyProblematic": "Porque é que o {service} é problemático",
+        "whySwitchTitle": "Porquê mudar para serviços da UE?",
+        "dataSovereignty": {
+          "title": "Soberania dos dados",
+          "description": "Os teus dados ficam sob jurisdição da UE, protegidos por leis de privacidade mais fortes."
+        },
+        "gdprCompliance": {
+          "title": "Cumprimento do RGPD",
+          "description": "Os serviços da UE têm de cumprir regras exigentes de protecção de dados."
+        },
+        "legalRecourse": {
+          "title": "Recurso legal",
+          "description": "É mais fácil recorrer à justiça se algo correr mal com os teus dados."
+        },
+        "supportEUDigital": {
+          "title": "Apoia a economia digital da UE",
+          "description": "Contribui para a independência digital e a inovação na Europa."
+        },
+        "redesign": {
+          "h1Template": "Alternativas europeias ao {name}",
+          "tabs": {
+            "overview": "Porquê mudar",
+            "voices": "Opiniões",
+            "privacy": "Privacidade e dados",
+            "faq": "Perguntas frequentes",
+            "sources": "Fontes"
+          },
+          "heroBack": "Voltar a {category}",
+          "sidebar": {
+            "featured": "Alternativa em destaque",
+            "tryService": "Experimentar {name}",
+            "switchGuide": "Deixar o {source}",
+            "learnMore": "Ler mais sobre {name}",
+            "otherAlternatives": "Outras alternativas europeias",
+            "seeAll": "Ver tudo em {category}"
+          },
+          "trustStrip": {
+            "lastReviewed": "Revisto em {date}",
+            "sourcesCount": "{count, plural, one {# fonte} other {# fontes}}",
+            "sourcesAnchor": "Ver fontes"
+          },
+          "gainLose": {
+            "headingTemplate": "Mudar do {source} para o {target}",
+            "gain": "O que ganhas",
+            "lose": "O que perdes"
+          },
+          "otherAlternatives": "Outras alternativas europeias",
+          "whyPeopleSwitch": "Porque é que as pessoas estão a deixar o {name}",
+          "whereDataGoes": {
+            "title": "Para onde vão os teus dados",
+            "ownedBy": "Pertence a",
+            "headquarters": "Sede",
+            "dataStored": "Dados guardados em",
+            "openSource": "Código aberto",
+            "closedSource": "Código fechado",
+            "viewCode": "Ver código-fonte"
+          },
+          "recentNews": {
+            "title": "Notícias recentes sobre {name}"
+          },
+          "whatPeopleSay": {
+            "title": "O que dizem sobre {name}"
+          },
+          "faq": {
+            "title": "Perguntas frequentes"
+          },
+          "sources": {
+            "title": "Fontes e metodologia",
+            "lastReviewed": "Última revisão: {date}"
+          },
+          "gdprBadge": {
+            "compliant": "Diz que cumpre o RGPD",
+            "partial": "Cumpre parcialmente o RGPD",
+            "non-compliant": "Não cumpre o RGPD",
+            "unknown": "Cumprimento do RGPD desconhecido"
+          },
+          "migrationDifficulty": {
+            "easy": "Mudança fácil",
+            "medium": "Mudança média",
+            "hard": "Mudança difícil"
+          }
+        }
+      },
+      "recommendedAlternative": {
+        "title": "Alternativa recomendada",
+        "startingPrice": "Preço inicial",
+        "migrateFrom": "Migrar do {source} para o {target}",
+        "learnMore": "Saber mais",
+        "badge": "Recomendado pelo Switch-to.eu",
+        "gdpr": {
+          "compliant": "Diz que cumpre o RGPD",
+          "partial": "Cumprimento parcial",
+          "non-compliant": "Não cumpre",
+          "unknown": "Estado desconhecido"
+        },
+        "panel": {
+          "gdpr": "RGPD",
+          "headquarters": "Sede",
+          "source": "Código",
+          "openSource": "Código aberto",
+          "closedSource": "Código fechado",
+          "keyFeatures": "Principais funcionalidades"
+        }
+      },
+      "alternativeTo": "Alternativa a:"
+    },
+    "buyersGuide": {
+      "picksTitle": "As nossas escolhas",
+      "worthKnowing": "A ter em conta:",
+      "readGuide": "Ler o guia de mudança",
+      "fullReview": "Ver a análise completa",
+      "compareTitle": "Comparar todas as opções",
+      "tableLabel": "Comparação de serviços de {category}",
+      "colService": "Serviço",
+      "colHeadOffice": "Sede",
+      "colOpenSource": "Código aberto",
+      "yes": "Sim",
+      "no": "Não",
+      "notListed": "Não indicado",
+      "howToChoose": "Como escolher",
+      "guidesTitle": "Guias de mudança",
+      "guideTime": "{time} · {difficulty}",
+      "leavingTitle": "Vais deixar um destes?",
+      "leavingIntro": "Vê o que cada serviço faz com os teus dados e que alternativa europeia recomendamos.",
+      "allServices": "Todos os serviços de {category}"
+    }
+  },
+  "guides": {
+    "meta": {
+      "title": "Guias de migração | switch-to.eu",
+      "description": "Instruções passo a passo para trocares serviços comuns por alternativas europeias que protegem a tua privacidade."
+    },
+    "hero": {
+      "title": "Guias de migração",
+      "description": "Instruções passo a passo para trocares serviços comuns por alternativas europeias que protegem a tua privacidade."
+    },
+    "featured": {
+      "title": "Guias de migração populares"
+    },
+    "card": {
+      "from": "De:",
+      "to": "Para:",
+      "view_button": "Ver guia de migração"
+    },
+    "stepPlan": "Plano de passos",
+    "stepsToComplete": "Passos a concluir",
+    "category": {
+      "title": "Guias",
+      "view_all": "Ver todos",
+      "meta": {
+        "title": "Guias de migração: {category} | switch-to.eu",
+        "description": "Guias passo a passo para trocares serviços comuns de {category} por alternativas sediadas na UE."
+      },
+      "pageTitle": "Guias de migração: {category}",
+      "pageDescription": "Guias passo a passo para trocares serviços comuns de {category} por alternativas sediadas na UE.",
+      "difficulty": {
+        "beginner": "Iniciante",
+        "intermediate": "Intermédio",
+        "advanced": "Avançado"
+      },
+      "from": "De:",
+      "to": "Para:",
+      "viewGuide": "Ver guia de migração",
+      "lookingForAlternatives": "Procuras alternativas de {category}?",
+      "checkAlternatives": "Vê a nossa lista completa de alternativas europeias de {category}, com comparação de funcionalidades.",
+      "viewAlternatives": "Ver alternativas de {category}"
+    },
+    "cta": {
+      "title": "Não encontras o que precisas?",
+      "description": "Estamos sempre a acrescentar guias. Se não encontras o guia de migração que procuras, contribui para o projecto ou fala connosco para sugerir guias novos.",
+      "button": "Contribuir com um guia"
+    },
+    "service": {
+      "meta": {
+        "title": "{title} | switch-to.eu",
+        "notFound": "Guia não encontrado"
+      },
+      "difficultyLabel": "Dificuldade: {level}",
+      "missingFeaturesTitle": "Funcionalidades em falta e limitações",
+      "editGuide": {
+        "title": "Encontraste um erro ou queres melhorar este guia?",
+        "description": "Este guia é mantido pela comunidade. Se encontraste um erro ou tens sugestões, contribui.",
+        "link": "Editar este guia no GitHub"
+      }
+    }
+  },
+  "tools": {
+    "title": "Ferramentas",
+    "description": "Ferramentas feitas na Europa, com a privacidade em primeiro lugar. Sem rastreio, sem contas, só apps úteis que respeitam os teus dados.",
+    "meta": {
+      "title": "Ferramentas de privacidade feitas na Europa | switch-to.eu",
+      "description": "Ferramentas feitas na Europa: análise de sites, temporizador de foco, sondagens, listas partilhadas, notas que se apagam e quizzes ao vivo. Sem rastreio nem contas."
+    },
+    "comingSoon": "Em breve",
+    "whyUseTools": "Porquê usar as nossas ferramentas",
+    "features": {
+      "dataSovereignty": {
+        "title": "Soberania dos dados",
+        "description": "Os teus dados ficam sob jurisdição da UE e seguem as regras do RGPD"
+      },
+      "freeSimple": {
+        "title": "Gratuitas e simples",
+        "description": "Todas as ferramentas são gratuitas, fáceis de usar e dão resultados práticos"
+      },
+      "euAlternatives": {
+        "title": "Código aberto",
+        "description": "Todas as nossas ferramentas são de código aberto e feitas pela comunidade: podes inspeccionar, contribuir e construir com confiança"
+      }
+    },
+    "items": {
+      "euScan": {
+        "title": "EU-Scan",
+        "description": "Analisa qualquer site para ver se usa serviços sediados na UE e se cumpre o RGPD."
+      },
+      "keepfocus": {
+        "title": "KeepFocus",
+        "description": "Um temporizador Pomodoro e gestor de tarefas que respeita a privacidade e funciona todo no teu navegador."
+      },
+      "plotty": {
+        "title": "Plotty",
+        "description": "Cria sondagens na hora, sem registo, sem email, sem complicações. Agendamento simples que respeita a tua privacidade."
+      },
+      "listy": {
+        "title": "Listy",
+        "description": "Cria listas partilhadas na hora: compras, tarefas, jantares partilhados. Sem conta, com encriptação ponta a ponta."
+      },
+      "privnote": {
+        "title": "PrivNote",
+        "description": "Envia notas privadas que se apagam sozinhas, com encriptação ponta a ponta e sem conta."
+      },
+      "quiz": {
+        "title": "Quiz",
+        "description": "Faz quizzes ao vivo para turmas e equipas, sem registo, com encriptação ponta a ponta e privacidade em primeiro lugar."
+      }
+    }
+  },
+  "language": {
+    "en": "English",
+    "nl": "Nederlands",
+    "pt": "Português"
+  },
+  "feedback": {
+    "meta": {
+      "title": "Envia feedback ou reporta um erro | Switch-to.eu",
+      "description": "Dá a tua opinião, reporta erros ou sugere funcionalidades para o Switch-to.eu. Diz-nos que serviço descrevemos mal ou que alternativa devemos acrescentar."
+    },
+    "hero": {
+      "title": "Dá-nos a tua opinião",
+      "description1": "Estamos sempre a melhorar o Switch-to.eu, e o teu feedback ajuda-nos muito.",
+      "description2": "Usa o formulário abaixo para partilhar a tua opinião, reportar erros ou sugerir funcionalidades novas. Todo o feedback fica registado como issues no nosso repositório no GitHub.",
+      "imageAlt": "Ilustração de feedback"
+    },
+    "form": {
+      "title": "Dá-nos a tua opinião",
+      "description": "Ajuda-nos a melhorar o Switch-to.eu: partilha a tua opinião, reporta erros ou sugere funcionalidades novas.",
+      "titleLabel": "Título",
+      "titlePlaceholder": "Resumo breve do teu feedback",
+      "descriptionLabel": "Descrição",
+      "descriptionPlaceholder": "Dá-nos os detalhes do teu feedback, do erro ou da funcionalidade que pedes...",
+      "categoryLabel": "Categoria",
+      "categoryPlaceholder": "Escolhe uma categoria",
+      "bugCategory": "Erro",
+      "featureCategory": "Pedido de funcionalidade",
+      "newServiceCategory": "Sugerir serviço novo",
+      "feedbackCategory": "Feedback geral",
+      "otherCategory": "Outro",
+      "contactInfoLabel": "Email (opcional)",
+      "contactInfoPlaceholder": "O teu email, se quiseres resposta",
+      "submitButton": "Enviar feedback",
+      "submitting": "A enviar...",
+      "successMessage": "Obrigado pelo teu feedback. A tua issue foi criada.",
+      "errorMessage": "Houve um erro ao enviar o teu feedback. Tenta outra vez.",
+      "viewIssue": "Ver issue",
+      "validation": {
+        "titleMinLength": "O título tem de ter pelo menos 5 caracteres.",
+        "titleNoHtml": "Não são permitidas etiquetas HTML no título.",
+        "descriptionMinLength": "A descrição tem de ter pelo menos 10 caracteres.",
+        "descriptionNoHtml": "Não são permitidas etiquetas HTML na descrição.",
+        "categoryRequired": "Escolhe uma categoria.",
+        "invalidEmail": "Endereço de email inválido."
+      }
+    }
+  },
+  "guideProgress": {
+    "stepCompletionButton": {
+      "markComplete": "Marcar como feito",
+      "completed": "Feito"
+    },
+    "progressIndicator": {
+      "progress": "Progresso",
+      "stepsCount": "{completedSteps} de {totalSteps} passos",
+      "completed": "Concluído"
+    },
+    "completionCelebration": {
+      "congratulations": "Parabéns.",
+      "successMessage": "Concluíste todos os passos deste guia.",
+      "continueButton": "Continuar"
+    },
+    "unnamedStep": "Passo sem nome {number}"
+  },
+  "landingPages": {
+    "recommendedAlternatives": "Alternativas europeias recomendadas",
+    "whySwitch": "Porquê mudar?",
+    "readMore": "Ler mais",
+    "viewAllAlternatives": "Ver todas as alternativas",
+    "howToCancel": "Como cancelar",
+    "exploreAlternatives": "Explorar alternativas"
+  },
+  "newsletter": {
+    "title": "Guias novos e notícias de tecnologia da UE no teu email",
+    "description": "Os guias de mudança mais recentes, novas alternativas europeias e as notícias por trás delas.",
+    "emailLabel": "Endereço de email",
+    "submitLabel": "Subscrever",
+    "successMessage": "Obrigado pela subscrição. Vais receber a próxima actualização no teu email.",
+    "errorMessage": "Não conseguimos fazer a tua subscrição agora. Confirma o teu endereço de email e tenta outra vez, ou volta daqui a uns minutos.",
+    "emailPlaceholder": "tu@exemplo.pt",
+    "submitting": "A subscrever…",
+    "alreadySubscribed": "Este endereço já está na nossa lista. Não precisas de fazer mais nada."
+  },
+  "notFound": {
+    "title": "Página não encontrada | switch-to.eu",
+    "heading": "404",
+    "message": "Página não encontrada",
+    "cta": "Ir para o início"
+  },
+  "news": {
+    "byline": "Por {name}",
+    "meta": {
+      "title": "Notícias de tecnologia da UE: soberania e privacidade | switch-to.eu",
+      "description": "Notícias nos dias úteis sobre soberania digital, privacidade e alternativas europeias à tecnologia dos EUA. Com fontes, curtas e focadas no que muda para ti."
+    },
+    "hero": {
+      "title": "Notícias",
+      "description": "O que mudou esta semana na tecnologia europeia e o que isso significa se estás a deixar serviços dos EUA. Cada afirmação tem link para a fonte."
+    },
+    "empty": "Ainda não há artigos. O primeiro está a caminho.",
+    "readMore": "Ler o artigo",
+    "types": {
+      "news": "Notícia",
+      "analysis": "Análise"
+    },
+    "publishedOn": "Publicado a {date}",
+    "updatedOn": "Actualizado a {date}",
+    "sources": "Fontes",
+    "sourcesIntro": "Tudo neste artigo vem destas fontes.",
+    "mentioned": "Serviços neste artigo",
+    "relatedGuides": "Guias",
+    "otherLanguages": "Também disponível em",
+    "backToNews": "Todas as notícias",
+    "rss": "Feed RSS",
+    "latest": "Últimas notícias",
+    "latestIntro": "Textos curtos e com fontes sobre tecnologia e privacidade na UE. Um por cada dia útil.",
+    "viewAll": "Todas as notícias",
+    "sampleNotice": "Artigo de exemplo. Escrevemo-lo para testar a secção de notícias. Os acontecimentos são reais e os factos foram confirmados nas fontes abaixo, mas o texto não passou pelo nosso processo completo de pesquisa e revisão.",
+    "briefing": "O resumo",
+    "moreNews": "Mais notícias",
+    "readingTime": "{minutes} min de leitura",
+    "sourcesCount": "{count, plural, one {# fonte} other {# fontes}}",
+    "sampleLabel": "Exemplo",
+    "samplesIntro": "A nossa secção de notícias abre em breve. Até lá, estes textos de exemplo mostram o formato: acontecimentos reais, com fontes, mas ainda sem a nossa revisão completa."
+  },
+  "price": {
+    "free": "Grátis",
+    "from": "Desde {price}",
+    "withNote": "{price} ({note})",
+    "per": {
+      "user": "{price}/utilizador",
+      "seat": "{price}/utilizador"
+    },
+    "period": {
+      "month": "{price}/mês",
+      "year": "{price}/ano",
+      "once": "{price} de uma só vez"
+    },
+    "model": {
+      "custom": "Preço sob consulta",
+      "perSeat": "Preço por utilizador",
+      "perDeployment": "Preço por instalação",
+      "perMessage": "Por mensagem"
+    }
+  }
+}
