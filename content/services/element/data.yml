@@ -2,7 +2,7 @@
 name: Element
 region: eu-friendly
 category: messaging
-location: UK/EU
+location: GB
 url: https://element.io
 freeOption: true
 startingPrice:
@@ -28,7 +28,9 @@ gdprCompliance: compliant
 privacyPolicyUrl: https://element.io/privacy
 pricingDetails: 'Element app: free for personal use (as of November 2026). The pricing page lists self-hosted plans only: Community (free, non-professional deployments and evaluations, 1-100 users), Enterprise (from 100 users, priced per seat per month, amount not listed) and Sovereign (air-gapped, priced per deployment). The earlier Business ($5/user/month) and Enterprise ($10/user/month) plans are not on the pricing page (as of November 2026).'
 pricingUrl: https://element.io/en/pricing
-headquarters: London, United Kingdom
+headquarters:
+  city: London
+  country: GB
 parentCompany: Element (formerly New Vector Ltd)
 foundedYear: 2017
 employeeCount: '110'

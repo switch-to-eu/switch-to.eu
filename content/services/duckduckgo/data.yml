@@ -2,7 +2,7 @@
 name: DuckDuckGo
 region: non-eu
 category: search-engines
-location: United States
+location: US
 url: https://duckduckgo.com/
 freeOption: true
 startingPrice:
@@ -22,7 +22,9 @@ gdprCompliance: partial
 privacyPolicyUrl: https://duckduckgo.com/privacy
 pricingDetails: 'Free tier: search, browser, tracker blocking, limited AI chat. Privacy Pro subscription at $9.99/month or $99/year includes VPN, personal information removal, identity theft restoration, and expanded AI chat access with premium models.'
 pricingUrl: https://duckduckgo.com/duckduckgo-help-pages/get-duckduckgo/how-much-does-duckduckgo-cost
-headquarters: Paoli, Pennsylvania, United States
+headquarters:
+  city: Paoli, Pennsylvania
+  country: US
 parentCompany: Duck Duck Go, Inc.
 foundedYear: 2008
 employeeCount: 200-300

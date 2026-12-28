@@ -2,7 +2,7 @@
 name: Ecosia Browser
 region: eu
 category: browsers
-location: Germany
+location: DE
 url: https://www.ecosia.org/browser
 freeOption: true
 startingPrice:
@@ -19,7 +19,9 @@ gdprCompliance: compliant
 privacyPolicyUrl: https://www.ecosia.org/privacy
 pricingDetails: Ecosia Browser is completely free on all platforms. The company earns money from search ads shown next to results and uses that income to plant trees and invest in renewable energy. There are no paid plans or premium features.
 pricingUrl: https://www.ecosia.org/browser
-headquarters: Berlin, Germany
+headquarters:
+  city: Berlin
+  country: DE
 parentCompany: Ecosia GmbH
 foundedYear: 2009
 employeeCount: 120-145

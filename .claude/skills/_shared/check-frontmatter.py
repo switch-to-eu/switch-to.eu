@@ -14,7 +14,8 @@ problem and exits with status 1.
 
 For an item in content/{services,guides,categories,landing-pages,pages}/<slug>/
 it also checks the split between facts and words (see content-files.md):
-- `data.yml` holds no word fields, and its prices are structured.
+- `data.yml` holds no word fields, its prices are structured, and its
+  countries are codes.
 - `<locale>.md` holds only word fields.
 - `pricingTiers` in a locale file has one entry per tier in data.yml, and
   only words (name, priceNote, billingNote, features).
@@ -102,6 +103,12 @@ def price_problems(where, price):
     return out
 
 
+def country_problem(where, code):
+    if isinstance(code, str) and re.fullmatch(r"[A-Z]{2}", code):
+        return []
+    return [f"{where}: must be a two-letter country code such as DE (quote 'NO'), not {code!r}"]
+
+
 def split_problems(path, data):
     found = item_of(path)
     if not found:
@@ -126,6 +133,14 @@ def split_problems(path, data):
             out.extend(price_problems(f"{path}: pricingTiers[{i}]", tier))
         if "startingPrice" in data:
             out.extend(price_problems(f"{path}: startingPrice", data["startingPrice"]))
+        if collection == "services":
+            out.extend(country_problem(f"{path}: location", data.get("location")))
+            hq = data.get("headquarters")
+            if hq is not None:
+                if isinstance(hq, dict) and set(hq) <= {"city", "country"}:
+                    out.extend(country_problem(f"{path}: headquarters.country", hq.get("country")))
+                else:
+                    out.append(f"{path}: headquarters must be a mapping (city, country), not {hq!r}")
         return out
     if not re.fullmatch(r"[a-z]{2}\.md", name):
         return []

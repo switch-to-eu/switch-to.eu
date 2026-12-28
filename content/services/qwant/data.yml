@@ -3,7 +3,7 @@ name: Qwant
 region: eu
 category: search-engines
 featured: true
-location: France
+location: FR
 url: https://www.qwant.com/
 freeOption: true
 screenshot: /images/services/qwant.png
@@ -18,7 +18,9 @@ gdprCompliance: compliant
 privacyPolicyUrl: https://about.qwant.com/en/legal/confidentialite/
 pricingDetails: Qwant is completely free to use. The service earns money from contextual ads and affiliate partnerships, not by selling user data. There are no paid plans.
 pricingUrl: https://www.qwant.com/
-headquarters: Paris, France
+headquarters:
+  city: Paris
+  country: FR
 parentCompany: Octave Klaba (acquired June 2023)
 foundedYear: 2013
 employeeCount: ~126

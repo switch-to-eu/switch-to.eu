@@ -3,7 +3,7 @@ name: Google Gemini
 region: non-eu
 category: artificial-intelligence
 featured: true
-location: United States
+location: US
 url: https://gemini.google.com/
 freeOption: true
 startingPrice:
@@ -38,7 +38,9 @@ gdprCompliance: partial
 privacyPolicyUrl: https://support.google.com/gemini/answer/13594961
 pricingDetails: Free tier with rate-limited Gemini Flash access. Google AI Plus at $7.99/month with extended limits. Google AI Pro (formerly Gemini Advanced) at $19.99/month includes Gemini 3 Pro, Deep Research, 2TB storage, Workspace AI integration. Google AI Ultra at $249.99/month with highest limits, Veo video generation, YouTube Premium.
 pricingUrl: https://one.google.com/about/google-ai-plans/
-headquarters: Mountain View, California, United States
+headquarters:
+  city: Mountain View, California
+  country: US
 parentCompany: Alphabet Inc.
 foundedYear: 2023
 employeeCount: 180,000+

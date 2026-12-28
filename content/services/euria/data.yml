@@ -2,7 +2,7 @@
 name: Euria
 region: eu-friendly
 category: artificial-intelligence
-location: Switzerland
+location: CH
 url: https://euria.infomaniak.com/
 freeOption: true
 startingPrice:
@@ -28,7 +28,9 @@ gdprCompliance: compliant
 privacyPolicyUrl: https://www.infomaniak.com/en/legal/confidentiality-policy
 pricingDetails: 'All prices as of November 2026, in euros as Infomaniak''s price page shows them in a browser. The my kSuite page showed CHF 1.90 to a fetcher without a European location. Prices exclude VAT. Free (my kSuite): Euria at no cost with a daily message limit (number not published), 2 projects with 5 conversations each, 10 shared conversations, 10 favourites, unlimited transcription, plus 1 email address, 20 GB of mail storage and 15 GB of kDrive. my kSuite+: €19/year (€1.58/month) or €1.90 billed monthly (€22.80/year), Euria "for intensive daily use" (number not published), unlimited projects, conversations, shares and favourites, unlimited email storage, 1 TB or 6 TB of kDrive. Upload limits differ between Infomaniak pages: the guide says 20 MB per document on my kSuite and my kSuite+, the price page says up to 100 MB. Both say 10 MB per image.'
 pricingUrl: https://www.infomaniak.com/en/ksuite/myksuite/prices
-headquarters: Geneva, Switzerland
+headquarters:
+  city: Geneva
+  country: CH
 parentCompany: Infomaniak Network SA
 dataStorageLocations:
 - Switzerland (Geneva, Infomaniak says)

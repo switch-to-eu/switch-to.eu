@@ -3,7 +3,7 @@ name: Instagram
 region: non-eu
 category: social-media
 featured: true
-location: United States
+location: US
 url: https://www.instagram.com/
 freeOption: true
 tags:
@@ -18,7 +18,9 @@ lastResearchedAt: '2026-04-09T00:00:00.000Z'
 gdprCompliance: non-compliant
 privacyPolicyUrl: https://privacycenter.instagram.com/policy
 pricingUrl: https://www.instagram.com
-headquarters: Menlo Park, California, United States
+headquarters:
+  city: Menlo Park, California
+  country: US
 parentCompany: Meta Platforms, Inc.
 foundedYear: 2010
 employeeCount: 67,000+ (Meta total)

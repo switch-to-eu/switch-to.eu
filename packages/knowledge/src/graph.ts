@@ -192,6 +192,18 @@ export function priceText(price: unknown, note?: unknown): string | undefined {
   return text && extra ? `${text} (${extra})` : text ?? extra;
 }
 
+/** Country name for a code in data.yml ("CH" → "Switzerland"). */
+function countryText(code: unknown, locale: string): string | undefined {
+  const c = str(code);
+  return c && /^[A-Z]{2}$/.test(c) ? new Intl.DisplayNames([locale], { type: "region" }).of(c) : c;
+}
+
+/** `location` (a country code) or `headquarters` (city and country code) as text. */
+export function placeText(place: unknown, locale = "en"): string | undefined {
+  if (!isRecord(place)) return countryText(place, locale);
+  return [str(place.city), countryText(place.country, locale)].filter(Boolean).join(", ") || undefined;
+}
+
 function daysBetween(from: string, to: string): number {
   return (Date.parse(to) - Date.parse(from)) / 86_400_000;
 }

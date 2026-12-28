@@ -593,6 +593,20 @@
       },
       "alternativeTo": "Alternatief voor:"
     },
+    "region": {
+      "eu": {
+        "label": "EU",
+        "tooltip": "Deze dienst is gevestigd in de Europese Unie en volgt de EU-regels"
+      },
+      "euFriendly": {
+        "label": "EU-vriendelijk",
+        "tooltip": "Deze dienst is gevestigd buiten de EU, maar volgt de Europese privacynormen"
+      },
+      "nonEu": {
+        "label": "Niet-EU",
+        "tooltip": "Deze dienst is gevestigd buiten de Europese Unie"
+      }
+    },
     "buyersGuide": {
       "picksTitle": "Onze keuzes",
       "worthKnowing": "Goed om te weten:",

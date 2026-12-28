@@ -3,7 +3,7 @@ name: Google Drive
 region: non-eu
 category: storage
 featured: true
-location: United States
+location: US
 url: https://workspace.google.com/products/drive/
 freeOption: true
 startingPrice:
@@ -37,7 +37,9 @@ lastResearchedAt: '2026-04-08T00:00:00.000Z'
 gdprCompliance: partial
 privacyPolicyUrl: https://policies.google.com/privacy
 pricingUrl: https://one.google.com/about/plans
-headquarters: Mountain View, California, United States
+headquarters:
+  city: Mountain View, California
+  country: US
 parentCompany: Alphabet Inc.
 foundedYear: 2012
 employeeCount: 183,000+

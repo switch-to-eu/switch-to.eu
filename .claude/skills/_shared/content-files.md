@@ -55,13 +55,13 @@ Both files are grouped with YAML comment lines. Keep the comments, keep the grou
 ```text
 data.yml (plain YAML, no --- lines)
 # Listing
-name, region (eu | non-eu | eu-friendly), category, featured, location, url, affiliateUrl,
+name, region (eu | non-eu | eu-friendly), category, featured, location (country code), url, affiliateUrl,
 freeOption, startingPrice, screenshot, pricingTiers (facts), tags
 # Non-EU page (only used when region is non-eu)
 recommendedAlternative
 # Research (filled by /research)
 researchStatus, lastResearchedAt, gdprCompliance, privacyPolicyUrl, pricingDetails,
-pricingUrl, headquarters, parentCompany, foundedYear, employeeCount, dataStorageLocations,
+pricingUrl, headquarters (city, country code), parentCompany, foundedYear, employeeCount, dataStorageLocations,
 certifications, openSource, sourceCodeUrl, sourceUrls, redditMentions, researchNotes
 # Workflow
 draft, contentPipelineStatus, updatedAt, seoScore, seoNotes, lastSeoReviewAt
@@ -268,7 +268,16 @@ Rules for a translation file (`nl.md`, ...):
 - It always carries the full translated body. If there is no translated body, there is no translation file.
 - Never put a fact in it. The checker reports one.
 
-Some facts are still English text (`location`, `headquarters`, guide `timeRequired`). They show in English on every locale until they get a structured form.
+Countries are ISO 3166-1 alpha-2 codes, never names. The site shows the name in the page language. `location` is one country, `headquarters` is a city and a country. Write Norway as `'NO'` with quotes, because some YAML parsers read a bare `NO` as false.
+
+```yaml
+location: DE
+headquarters:
+  city: Berlin
+  country: DE
+```
+
+City names stay as written in every locale. Guide `timeRequired` is still English text and shows in English on every locale until it gets a structured form.
 
 ## Guide body markers
 

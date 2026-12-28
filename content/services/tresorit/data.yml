@@ -2,7 +2,7 @@
 name: Tresorit
 region: eu-friendly
 category: storage
-location: Switzerland
+location: CH
 url: https://tresorit.com/
 freeOption: true
 startingPrice:
@@ -46,7 +46,9 @@ gdprCompliance: compliant
 privacyPolicyUrl: https://tresorit.com/m/privacy-policy
 pricingDetails: 'All prices in EUR as of November 2026, billed yearly (pricing pages read with ?currency=EUR. The checkout adds taxes where they apply). Basic: free, 3 GB, files up to 500 MB, 2 devices, no credit card. Personal Lite: €3.99/month, 50 GB. Personal Essential: €9.99/month (€119.88/year), 1 TB. Professional (called Personal Pro on the personal page): €23.99/month, 4 TB, 1 user. Business: €16/user/month, at least 3 users, from 6 TB. Business Pro: €20/user/month, at least 5 users, from 15 TB. Enterprise: custom. Monthly billing costs more: the checkout shows €24 a year saved on Personal Essential with yearly billing. Every plan has a 14-day free trial, and the trial needs payment details.'
 pricingUrl: https://tresorit.com/m/pricing/personal
-headquarters: Zurich, Switzerland
+headquarters:
+  city: Zurich
+  country: CH
 parentCompany: Swiss Post
 foundedYear: 2011
 employeeCount: 100-200

@@ -3,7 +3,7 @@ name: Chrome
 region: non-eu
 category: browsers
 featured: true
-location: United States
+location: US
 url: https://www.google.com/chrome/
 freeOption: true
 tags:
@@ -19,7 +19,9 @@ gdprCompliance: partial
 privacyPolicyUrl: https://policies.google.com/privacy
 pricingDetails: Chrome is completely free for personal use. Google Chrome Enterprise offers managed browser features for businesses.
 pricingUrl: https://www.google.com/chrome/
-headquarters: Mountain View, California, United States
+headquarters:
+  city: Mountain View, California
+  country: US
 parentCompany: Alphabet Inc.
 foundedYear: 2008
 employeeCount: 180,000+ (Alphabet)

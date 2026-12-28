@@ -93,7 +93,7 @@ Same mapping as the previous version of this skill. Key fields (all in `data.yml
 | Privacy policy URL | `privacyPolicyUrl` |
 | Pricing narrative | `pricingDetails` |
 | Pricing page URL | `pricingUrl` |
-| HQ city+country | `headquarters` |
+| HQ city+country | `headquarters` (`city`, and `country` as a two-letter code) |
 | Parent company | `parentCompany` |
 | Founded year | `foundedYear` |
 | Employees | `employeeCount` |
@@ -102,7 +102,7 @@ Same mapping as the previous version of this skill. Key fields (all in `data.yml
 | Open source | `openSource`, `sourceCodeUrl` |
 | All source URLs | `sourceUrls[]`, each page read in this run with `checkedAt: '<today>'` |
 
-Also update `# Listing` fields in `data.yml` if empty or clearly outdated: `location`, `url`, `freeOption`, `startingPrice`, `pricingTiers`. Prices are structured (`amount`, `currency`, `period`, `per`, `from`, `model`; `amount: 0` = free), never text like "Free" or "€3.99/month". If you add, remove or reorder a data.yml tier, keep the `pricingTiers` words list in `en.md` (and any `nl.md`) at the same length and order. See "Prices" in `_shared/content-files.md`.
+Also update `# Listing` fields in `data.yml` if empty or clearly outdated: `location` (two-letter country code, `DE`), `url`, `freeOption`, `startingPrice`, `pricingTiers`. Prices are structured (`amount`, `currency`, `period`, `per`, `from`, `model`; `amount: 0` = free), never text like "Free" or "€3.99/month". If you add, remove or reorder a data.yml tier, keep the `pricingTiers` words list in `en.md` (and any `nl.md`) at the same length and order. See "Prices" in `_shared/content-files.md`.
 
 Apply `_shared/evidence.md` to every value:
 - A feature that the pricing or feature page doesn't mention is "not listed", not missing. Record it as "not listed on the <page> (as of <Month YYYY>)" or leave it out.

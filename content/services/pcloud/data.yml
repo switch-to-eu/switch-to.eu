@@ -2,7 +2,7 @@
 name: pCloud
 region: eu-friendly
 category: storage
-location: Switzerland
+location: CH
 url: https://www.pcloud.com/
 freeOption: true
 startingPrice:
@@ -38,7 +38,9 @@ gdprCompliance: compliant
 privacyPolicyUrl: https://www.pcloud.com/privacy_policy.html
 pricingDetails: 'All prices in EUR as of November 2026, read in a browser in the EU (the page shows USD to US visitors). Free plan: up to 10 GB (pCloud does not say on the pages we read how much you get at sign-up). Premium 500 GB: €4.99/month or €49.99/year. Premium Plus 2 TB: €9.99/month or €99.99/year. Ultra 10 TB: €29.99/month or €299.99/year. Lifetime (one-time) prices were shown as a sale against a struck-through list price: 500 GB €219 (list €279), 2 TB €499 (list €709), 10 TB €1,499 (list €2,799). Family lifetime, up to 5 users: 2 TB €749 (list €999), 10 TB €1,849 (list €3,499). pCloud Encryption (Crypto) add-on: €49.99/year or €150 lifetime (list €229). Changing data region after sign-up costs a one-time fee (shown as $19.99 on the data regions page). Business plans available with Crypto included (not re-checked).'
 pricingUrl: https://www.pcloud.com/cloud-storage-pricing-plans.html
-headquarters: Baar, Switzerland
+headquarters:
+  city: Baar
+  country: CH
 parentCompany: pCloud International AG
 foundedYear: 2013
 employeeCount: '37'

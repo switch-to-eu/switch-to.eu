@@ -2,7 +2,7 @@
 name: Ecosia AI Chat
 region: eu
 category: artificial-intelligence
-location: Germany
+location: DE
 url: https://www.ecosia.org/ai-chat/
 freeOption: true
 startingPrice:
@@ -23,7 +23,9 @@ gdprCompliance: compliant
 privacyPolicyUrl: https://www.ecosia.org/privacy
 pricingDetails: 'As of November 2026. AI Chat is free. Ecosia''s help page for the US subscription test lists daily limits on file upload and thinking mode on the Free tier, with no numbers. Uploads: up to 5 files per conversation, 5 MB each. A paid subscription with Starter and Pro tiers is in a US test and not available elsewhere, so no EUR price exists. Its prices were not read.'
 pricingUrl: https://support.ecosia.org/article/1218-ecosia-ai-subscription-ts
-headquarters: Berlin, Germany
+headquarters:
+  city: Berlin
+  country: DE
 parentCompany: Ecosia GmbH
 sourceUrls:
 - url: https://support.ecosia.org/article/1006-ai-search

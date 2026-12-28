@@ -3,7 +3,7 @@ name: Mistral Vibe (formerly Le Chat)
 region: eu
 category: artificial-intelligence
 featured: true
-location: France
+location: FR
 url: https://chat.mistral.ai/chat
 freeOption: true
 startingPrice:
@@ -41,7 +41,9 @@ gdprCompliance: compliant
 privacyPolicyUrl: https://legal.mistral.ai/terms/privacy-policy
 pricingDetails: 'All prices as of November 2026, read on Mistral''s pricing page with EUR selected. Free: limited messages and web searches, no number published, basic image generation and editing, voice, 100+ connectors. Pro: €14.99/month excl. taxes (including taxes €18.14 in the Netherlands and Belgium, €17.99 in France, €17.84 in Germany), up to 6x Free messages, up to 5x web searches, up to 40x image generations, up to 15 GB of libraries and uploads, up to 1,000 project folders, 150 Flash Answers/day. Student: Pro for €5.99/month excl. taxes (€7.19 including taxes in France), at most 12 months, verified students at accredited institutions who have not used Vibe or Le Chat before. Team: €24.99/user/month excl. taxes (including taxes €30.24 in the Netherlands and Belgium, €29.99 in France, €29.74 in Germany), up to 30 GB per user, 200 Flash Answers/day. Enterprise: custom. Model training: the help page offers the opt-out to all Vibe users, the pricing table shows "Opt-out" for Pro, Team and Enterprise and an included-feature icon for Free. No "No Telemetry" mode appears on the pricing or help pages read.'
 pricingUrl: https://mistral.ai/pricing
-headquarters: Paris, France
+headquarters:
+  city: Paris
+  country: FR
 parentCompany: Mistral AI SAS
 foundedYear: 2023
 employeeCount: '862'

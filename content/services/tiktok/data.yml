@@ -3,7 +3,7 @@ name: TikTok
 region: non-eu
 category: social-media
 featured: true
-location: China
+location: CN
 url: https://www.tiktok.com/
 freeOption: true
 tags:
@@ -18,7 +18,9 @@ lastResearchedAt: '2026-04-09T00:00:00.000Z'
 gdprCompliance: non-compliant
 privacyPolicyUrl: https://www.tiktok.com/legal/privacy-policy
 pricingDetails: Free to use. Revenue from advertising (In-Feed ads, TopView, branded effects), in-app purchases (TikTok Coins from $0.99 to $249.99 convertible to virtual gifts), brand partnerships, and eCommerce integrations (TikTok Shop).
-headquarters: Los Angeles, United States (registered in Singapore)
+headquarters:
+  city: Los Angeles
+  country: US
 parentCompany: ByteDance (sold US operations to US investors in January 2026)
 foundedYear: 2016
 employeeCount: 38,000+
@@ -42,7 +44,7 @@ sourceUrls:
 - url: https://fortune.com/europe/2025/05/02/tiktok-fined-600-million-illegal-transfer-eu-personal-data-china-one-of-the-largest-fines/
   label: Fortune - EU data transfer fine
 researchNotes: |-
-  TikTok is a short-form video platform owned by Chinese company ByteDance, founded in 2016 and launched globally in 2018 after merging with Musical.ly. It has over 1 billion monthly active users globally and 175 million in Europe. In January 2026, ByteDance sold US operations to a group of American investors following a US ban law, with Oracle managing cloud infrastructure and the recommendation algorithm for US users.
+  TikTok is a short-form video platform owned by Chinese company ByteDance, founded in 2016 and launched globally in 2018 after merging with Musical.ly. The company is registered in Singapore. It has over 1 billion monthly active users globally and 175 million in Europe. In January 2026, ByteDance sold US operations to a group of American investors following a US ban law, with Oracle managing cloud infrastructure and the recommendation algorithm for US users.
 
   ## GDPR Enforcement
 

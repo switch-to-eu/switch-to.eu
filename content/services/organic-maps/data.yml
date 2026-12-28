@@ -2,7 +2,7 @@
 name: Organic Maps
 region: eu
 category: navigation
-location: Community (Open Source)
+location: EE
 url: https://organicmaps.app/
 freeOption: true
 startingPrice:
@@ -20,7 +20,9 @@ lastResearchedAt: '2026-04-08T00:00:00.000Z'
 gdprCompliance: compliant
 privacyPolicyUrl: https://organicmaps.app/privacy/
 pricingDetails: Organic Maps is completely free with no in-app purchases. The project is funded through donations via Open Collective and GitHub Sponsors. No premium tiers exist.
-headquarters: Tallinn, Estonia
+headquarters:
+  city: Tallinn
+  country: EE
 parentCompany: Organic Maps OÜ
 foundedYear: 2020
 employeeCount: 1-5 (community-driven)

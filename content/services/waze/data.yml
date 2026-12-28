@@ -3,7 +3,7 @@ name: Waze
 region: non-eu
 category: navigation
 featured: true
-location: United States
+location: US
 url: https://www.waze.com/
 freeOption: true
 startingPrice:
@@ -21,7 +21,9 @@ gdprCompliance: partial
 privacyPolicyUrl: https://support.google.com/waze/answer/12075406
 pricingDetails: Waze is completely free for all users. Revenue comes from hyperlocal advertising shown during navigation (Waze Ads, now managed through Google Ads). Businesses pay to advertise on the Waze map. There are no premium tiers or paid features for consumers.
 pricingUrl: https://www.waze.com/
-headquarters: Mountain View, California, United States (R&D in Tel Aviv, Israel)
+headquarters:
+  city: Mountain View, California
+  country: US
 parentCompany: Google (Alphabet Inc.)
 foundedYear: 2006
 employeeCount: ~500

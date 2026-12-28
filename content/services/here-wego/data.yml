@@ -3,7 +3,7 @@ name: HERE WeGo
 region: eu
 category: navigation
 featured: true
-location: Netherlands
+location: NL
 url: https://wego.here.com/
 freeOption: true
 startingPrice:

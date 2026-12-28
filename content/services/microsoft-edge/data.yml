@@ -2,7 +2,7 @@
 name: Microsoft Edge
 region: non-eu
 category: browsers
-location: United States
+location: US
 url: https://explore.microsoft.com/en-us/edge/
 freeOption: true
 startingPrice:
@@ -20,7 +20,9 @@ gdprCompliance: partial
 privacyPolicyUrl: https://www.microsoft.com/en-us/privacy/privacystatement
 pricingDetails: Microsoft Edge is free for all users. It comes pre-installed on Windows devices. Available as a free download for macOS, Linux, Android, and iOS. There is no paid tier for the browser itself. Enterprise management features are included with Microsoft 365 subscriptions.
 pricingUrl: https://www.microsoft.com/edge
-headquarters: Redmond, Washington, United States
+headquarters:
+  city: Redmond, Washington
+  country: US
 parentCompany: Microsoft Corporation
 foundedYear: 2015
 employeeCount: 228,000+ (Microsoft Corporation)

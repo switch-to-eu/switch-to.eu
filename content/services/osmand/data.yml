@@ -2,7 +2,7 @@
 name: OsmAnd
 region: eu
 category: navigation
-location: Netherlands
+location: NL
 url: https://osmand.net/
 freeOption: true
 startingPrice:
@@ -31,7 +31,9 @@ gdprCompliance: compliant
 privacyPolicyUrl: https://osmand.net/help-online/privacy-policy/
 pricingDetails: 'Prices in EUR as of November 2026, from OsmAnd''s Android and iOS purchase docs and the Dutch App Store listing. Free: 7 map downloads on Android, 5 on iOS, and a map update counts as a download (world overview map, fonts and voice prompts don''t count). The F-Droid build (OsmAnd~) has no in-app purchases and lists unlimited map downloads. Maps+: €14.99/year, or €69.99 one-time (lifetime). On Android the separate OsmAnd+ app is the same €69.99 one-time. Maps+ adds unlimited map downloads, monthly map updates, contour lines and terrain, offline Wikipedia and Wikivoyage, nautical depths, and Android Auto (Google Play builds) or CarPlay (iOS). OsmAnd Pro: €5.99/month or €39.99/year, adds hourly map updates, 3D relief, full OsmAnd Cloud backup and the weather plugin. The App Store also lists older items (All inclusive €1.99/month or €9.99/year, single regions such as Europe €17.99). Prices increased slightly in 2026 (not re-checked). Direct purchase via osmand.net (FastSpring) for cross-platform access (not re-checked).'
 pricingUrl: https://osmand.net/pricing/
-headquarters: Amstelveen, Netherlands
+headquarters:
+  city: Amstelveen
+  country: NL
 parentCompany: OsmAnd B.V.
 foundedYear: 2010
 employeeCount: 10-50

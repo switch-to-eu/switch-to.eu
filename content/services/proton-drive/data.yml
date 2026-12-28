@@ -3,7 +3,7 @@ name: Proton Drive
 region: eu-friendly
 category: storage
 featured: true
-location: Switzerland
+location: CH
 url: https://proton.me/drive
 affiliateUrl: https://go.getproton.me/aff_c?offer_id=43&aff_id=16890&url_id=1219
 freeOption: true
@@ -43,7 +43,9 @@ gdprCompliance: compliant
 privacyPolicyUrl: https://proton.me/legal/privacy
 pricingDetails: 'All prices as of November 2026. Free: 2 GB storage at sign-up, up to 5 GB after the three welcome actions in the first 30 days, Proton Docs and Sheets, 10 file versions kept for 7 days. Drive Plus: €3.99/month on the 1-year plan or €4.99 monthly, 200 GB storage, up to 200 file versions kept for up to 10 years. Proton Unlimited: €9.99/month billed yearly (€119.88) or €12.99 monthly, 500 GB storage, the paid versions of Mail, Calendar, Drive, VPN, Pass and Wallet. Proton Duo: €14.99/month billed yearly (€179.88) or €19.99 monthly, 2 TB shared by 2 users. Proton Family: €23.99/month billed yearly (€287.88) or €29.99 monthly, 3 TB shared by up to 6 users. Drive Professional (business): 1 TB per user, EUR price not listed on the Proton pages we read (as of November 2026). The USD pricing page shows $7.99/user/month billed yearly.'
 pricingUrl: https://proton.me/pricing
-headquarters: Plan-les-Ouates, Geneva, Switzerland
+headquarters:
+  city: Plan-les-Ouates, Geneva
+  country: CH
 parentCompany: 'Proton AG (primary shareholder since June 2024: Proton Foundation, a non-profit)'
 foundedYear: 2014
 employeeCount: 500-585

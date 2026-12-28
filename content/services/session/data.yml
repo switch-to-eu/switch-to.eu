@@ -2,7 +2,7 @@
 name: Session
 region: eu-friendly
 category: messaging
-location: Switzerland/Global (decentralized)
+location: CH
 url: https://getsession.org
 freeOption: true
 startingPrice:
@@ -22,7 +22,9 @@ gdprCompliance: compliant
 privacyPolicyUrl: https://getsession.org/app-privacy-policy
 pricingDetails: 'Session is free for messaging, including groups, onion routing and attachments up to 10 MB. Session Pro adds longer messages (up to 10,000 characters), unlimited pinned chats, animated display pictures and a badge, from US$2.99 a month (as of November 2026, no EUR price listed).'
 pricingUrl: https://getsession.org/faq
-headquarters: Zug, Switzerland (Session Technology Foundation)
+headquarters:
+  city: Zug
+  country: CH
 parentCompany: Session Technology Foundation (STF)
 foundedYear: 2018
 employeeCount: 10-30

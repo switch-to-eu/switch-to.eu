@@ -2,7 +2,7 @@
 name: Ecosia
 region: eu
 category: search-engines
-location: Germany
+location: DE
 url: https://www.ecosia.org/
 freeOption: true
 screenshot: /images/services/ecosia.png
@@ -19,7 +19,9 @@ gdprCompliance: compliant
 privacyPolicyUrl: https://www.ecosia.org/privacy
 pricingDetails: Ecosia is 100% free to use. Revenue comes from ads shown in search results (via Microsoft Advertising and Google AdSense). Ecosia earns a few cents per ad click. Average monthly revenue around $3 million. 100% of profits go to climate action (80% tree planting, 20% renewable energy and activism).
 pricingUrl: https://support.ecosia.org/article/33-how-does-ecosia-make-money
-headquarters: Berlin, Germany
+headquarters:
+  city: Berlin
+  country: DE
 parentCompany: Ecosia GmbH (steward-owned, cannot be sold)
 foundedYear: 2009
 employeeCount: 120-145

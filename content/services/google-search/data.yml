@@ -3,7 +3,7 @@ name: Google Search
 region: non-eu
 category: search-engines
 featured: true
-location: United States
+location: US
 url: https://www.google.com/
 freeOption: true
 tags:
@@ -17,7 +17,9 @@ researchStatus: complete
 lastResearchedAt: '2026-04-09T00:00:00.000Z'
 gdprCompliance: partial
 privacyPolicyUrl: https://policies.google.com/privacy
-headquarters: Mountain View, California, United States
+headquarters:
+  city: Mountain View, California
+  country: US
 parentCompany: Alphabet Inc.
 foundedYear: 1998
 employeeCount: 187,000+

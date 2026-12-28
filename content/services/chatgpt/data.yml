@@ -3,7 +3,7 @@ name: ChatGPT
 region: non-eu
 category: artificial-intelligence
 featured: true
-location: United States
+location: US
 url: https://chatgpt.com/
 freeOption: true
 startingPrice:
@@ -45,7 +45,9 @@ gdprCompliance: partial
 privacyPolicyUrl: https://openai.com/policies/row-privacy-policy/
 pricingDetails: 'Free: $0/mo (limited GPT-5.3 access, ads in US since Feb 2026). Go: $8/mo (ads included). Plus: $20/mo (extended limits, no ads). Pro: $200/mo (unlimited access, o1-pro model). Business: $25/user/mo annual ($30 monthly), no training on data. Enterprise: ~$60/user/mo, 150-seat minimum, custom pricing, EU data residency available.'
 pricingUrl: https://chatgpt.com/pricing/
-headquarters: San Francisco, United States
+headquarters:
+  city: San Francisco
+  country: US
 parentCompany: OpenAI Group PBC (governed by OpenAI Foundation nonprofit)
 foundedYear: 2015
 employeeCount: 4,500+

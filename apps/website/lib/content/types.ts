@@ -158,6 +158,7 @@ export interface Service extends BaseDoc {
   category: Category;
   featured?: boolean;
   contentPipelineStatus?: PipelineStatus | null;
+  /** Country name in the page language (a country code in data.yml). */
   location: string;
   freeOption?: boolean;
   startingPrice?: Price | null;
@@ -194,6 +195,7 @@ export interface Service extends BaseDoc {
   privacyPolicyUrl?: string | null;
   pricingDetails?: string | null;
   pricingUrl?: string | null;
+  /** "City, Country" in the page language (`city` and `country` in data.yml). */
   headquarters?: string | null;
   parentCompany?: string | null;
   foundedYear?: number | null;

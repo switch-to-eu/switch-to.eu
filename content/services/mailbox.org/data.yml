@@ -2,7 +2,7 @@
 name: mailbox
 region: eu
 category: email
-location: Germany
+location: DE
 url: https://mailbox.org/en/
 freeOption: false
 startingPrice:
@@ -33,7 +33,9 @@ gdprCompliance: compliant
 privacyPolicyUrl: https://mailbox.org/en/data-protection/
 pricingDetails: 'Private plans (as of November 2026): Light €1/month, billed annually only (€12/year), 2 GB mail, calendar, contacts, 3 aliases, limited support. Standard €4/month paid monthly or €3/month billed annually (€36/year), 20 GB mail, 10 GB Drive, own domain, office, Meet, chat. Premium €12/month paid monthly or €9/month billed annually (€108/year), 50 GB mail, 100 GB Drive, priority support and phone callback. New prices since 15 July 2026 for new customers and 1 September 2026 for existing ones, with doubled storage. 30-day free trial on every plan. Own domain on Standard and Premium, and on Light only in family accounts. IMAP and POP3 on every plan. Business: €1, €4 and €12 per user/month net, plus Silver (€25), Gold (€75) and Platinum (€250) service packages per month net. The comparison table on the price page still says "12 months for the price of 10", while the plan cards show 25% off for annual payment.'
 pricingUrl: https://mailbox.org/en/prices/
-headquarters: Berlin, Germany
+headquarters:
+  city: Berlin
+  country: DE
 parentCompany: Heinlein Group (Heinlein Hosting GmbH)
 foundedYear: 2014
 employeeCount: '6-10 (Heinlein Group: 150+)'

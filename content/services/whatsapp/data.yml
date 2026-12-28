@@ -3,7 +3,7 @@ name: WhatsApp
 region: non-eu
 category: messaging
 featured: true
-location: United States
+location: US
 url: https://www.whatsapp.com/
 freeOption: true
 startingPrice:
@@ -28,7 +28,9 @@ gdprCompliance: partial
 privacyPolicyUrl: https://www.whatsapp.com/legal/privacy-policy-eea
 pricingDetails: 'WhatsApp is free for personal use. WhatsApp Business app is free for small businesses. WhatsApp Business Platform (API) uses per-message pricing since July 2025: messages are classified as marketing, utility, authentication, or service. Each business account gets 1,000 free service conversations per month. Customer-initiated chats open a 24-hour free reply window. Business Solution Provider plans range from $39-499/month plus Meta per-message rates.'
 pricingUrl: https://business.whatsapp.com/products/platform-pricing
-headquarters: Menlo Park, California, United States
+headquarters:
+  city: Menlo Park, California
+  country: US
 parentCompany: Meta Platforms, Inc.
 foundedYear: 2009
 employeeCount: 100-500

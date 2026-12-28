@@ -132,7 +132,7 @@ Mantém as duas contas de email durante pelo menos alguns meses para:
 
 1. Apanhar serviços que te esqueceste de actualizar
 2. Garantir que recebes todas as comunicações importantes
-3. Te habituares à interface do ProtonMail
+3. Habituares-te à interface do ProtonMail
 
 Durante este período, vê as duas contas com regularidade para não perderes nada importante.
 

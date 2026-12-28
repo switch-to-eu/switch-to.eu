@@ -91,7 +91,7 @@ Read .claude/skills/research/SKILL.md, .claude/skills/_shared/content-files.md, 
    (facts) and the `# Research` group of en.md (words) with targeted Edit calls (keep group comments,
    key order, quoting; see `_shared/content-files.md`).
    data.yml: gdprCompliance, privacyPolicyUrl, pricingDetails, pricingUrl,
-   headquarters, parentCompany, foundedYear, employeeCount, dataStorageLocations, certifications,
+   headquarters (city, country code), parentCompany, foundedYear, employeeCount, dataStorageLocations, certifications,
    openSource, sourceCodeUrl, sourceUrls, redditMentions, researchNotes (markdown in a |- block scalar, last key of the group),
    researchStatus: complete, lastResearchedAt: '<today>' (quoted YYYY-MM-DD).
    en.md: gdprNotes,
@@ -102,7 +102,7 @@ Read .claude/skills/research/SKILL.md, .claude/skills/_shared/content-files.md, 
    Apply merge semantics: don't overwrite non-empty scalar fields with empty values.
    userSentiment / redditMentions / recentNews always replace (time-sensitive).
 
-4. Also update the data.yml `# Listing` group if empty: location, url, freeOption, startingPrice, pricingTiers.
+4. Also update the data.yml `# Listing` group if empty: location (country code), url, freeOption, startingPrice, pricingTiers.
    Prices are structured ({amount, currency, period, per, from, model}, amount: 0 = free), never text.
    Keep the en.md pricingTiers words list the same length and order as data.yml.
 

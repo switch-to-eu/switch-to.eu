@@ -3,7 +3,7 @@ name: Signal
 region: eu-friendly
 category: messaging
 featured: true
-location: US (non-profit)
+location: US
 url: https://signal.org/
 freeOption: true
 startingPrice:
@@ -20,7 +20,9 @@ gdprCompliance: compliant
 privacyPolicyUrl: https://signal.org/legal/
 pricingDetails: 'Signal is free to use, with no ads. Its one paid feature is Secure Backups for media: the free backup covers all text messages and the last 45 days of media, and the paid plan keeps all media up to 100 GB for US$1.99 a month (as of November 2026, no EUR price listed). Funded by donations and grants through the Signal Technology Foundation, a 501(c)(3) nonprofit.'
 pricingUrl: https://signal.org/
-headquarters: Mountain View, California, US
+headquarters:
+  city: Mountain View, California
+  country: US
 parentCompany: Signal Technology Foundation
 foundedYear: 2018
 employeeCount: 30-50

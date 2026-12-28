@@ -2,7 +2,7 @@
 name: Threema
 region: eu-friendly
 category: messaging
-location: Switzerland
+location: CH
 url: https://threema.com/en
 startingPrice:
   amount: 6
@@ -37,7 +37,9 @@ gdprCompliance: compliant
 privacyPolicyUrl: https://threema.com/en/privacy-policy
 pricingDetails: 'Threema Private (consumer app): 6.00 CHF/EUR/USD one-time, depending on the app store and country (as of November 2026). Threema Work: Core €3/user/month and Professional €5/user/month, both paid yearly (as of November 2026). Threema OnPrem: custom pricing. 30-day free trial for Threema Work (up to 30 users).'
 pricingUrl: https://threema.com/en/pricing
-headquarters: Pfäffikon SZ, Switzerland
+headquarters:
+  city: Pfäffikon SZ
+  country: CH
 parentCompany: Comitis Capital GmbH (since January 2026, previously Afinum Management)
 foundedYear: 2012
 employeeCount: '60'
