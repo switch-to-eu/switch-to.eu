@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata, ResolvingMetadata } from "next";
 
 import { Link } from "@switch-to-eu/i18n/navigation";
-import { RegionBadge } from "@switch-to-eu/ui/components/region-badge";
+import { RegionBadge } from "@/components/ui/RegionBadge";
 import { Container } from "@switch-to-eu/blocks/components/container";
 import { Banner } from "@switch-to-eu/blocks/components/banner";
 import { PageLayout } from "@switch-to-eu/blocks/components/page-layout";

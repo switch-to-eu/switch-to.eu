@@ -3,7 +3,7 @@ name: X (Twitter)
 region: non-eu
 category: social-media
 featured: true
-location: United States
+location: US
 url: https://x.com/
 freeOption: true
 pricingTiers:
@@ -32,7 +32,9 @@ gdprCompliance: partial
 privacyPolicyUrl: https://x.com/en/privacy
 pricingDetails: 'Free tier available with ads and limited features. Three paid tiers: Basic ($3/month), Premium ($8/month) with blue checkmark and 50% fewer ads, and Premium+ ($40/month) with near ad-free experience and advanced Grok AI. Annual billing saves roughly 15-20%.'
 pricingUrl: https://help.x.com/en/using-x/x-premium
-headquarters: Bastrop, Texas, United States
+headquarters:
+  city: Bastrop, Texas
+  country: US
 parentCompany: xAI (subsidiary of SpaceX since February 2026)
 foundedYear: 2006
 employeeCount: 1000-2000

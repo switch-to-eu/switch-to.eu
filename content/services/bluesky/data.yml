@@ -3,7 +3,7 @@ name: Bluesky
 region: eu-friendly
 category: social-media
 featured: true
-location: United States
+location: US
 url: https://bsky.app
 freeOption: true
 startingPrice:
@@ -20,7 +20,9 @@ gdprCompliance: partial
 privacyPolicyUrl: https://bsky.social/about/support/privacy-policy
 pricingDetails: 'Free, with all core features including posting, custom feeds, moderation tools and domain-based handles (as of November 2026). Bluesky+ has not launched: no price, plan or purchase page on bsky.social or in the Bluesky blog posts up to 30 October 2026 (as of November 2026). A December 2024 mockup reported by TechCrunch showed $8/month or $72/year, and Bluesky staff said then that it was not final (not re-checked). Earlier research recorded that a paid plan would not boost post visibility.'
 pricingUrl: https://bsky.social/about
-headquarters: Seattle, WA, United States
+headquarters:
+  city: Seattle, Washington
+  country: US
 parentCompany: Bluesky Social PBC
 foundedYear: 2021
 employeeCount: 20-50

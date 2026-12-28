@@ -2,7 +2,7 @@
 name: Bing Search
 region: non-eu
 category: search-engines
-location: United States
+location: US
 url: https://www.bing.com/
 freeOption: true
 tags:
@@ -17,7 +17,9 @@ lastResearchedAt: '2026-04-09T00:00:00.000Z'
 gdprCompliance: partial
 privacyPolicyUrl: https://www.microsoft.com/en-us/privacy/privacystatement
 pricingUrl: https://www.bing.com/
-headquarters: Redmond, Washington, United States
+headquarters:
+  city: Redmond, Washington
+  country: US
 parentCompany: Microsoft Corporation
 foundedYear: 2009
 employeeCount: Part of Microsoft (228,000+ employees)

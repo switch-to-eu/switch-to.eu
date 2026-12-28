@@ -2,7 +2,7 @@
 name: Startpage
 region: eu
 category: search-engines
-location: Netherlands
+location: NL
 url: https://www.startpage.com/
 freeOption: true
 screenshot: /images/services/startpage.png
@@ -18,7 +18,9 @@ gdprCompliance: compliant
 privacyPolicyUrl: https://www.startpage.com/en/privacy-policy
 pricingDetails: Startpage is completely free. Revenue comes from contextual ads tied to the search keyword, not to user profiles or personal data.
 pricingUrl: https://www.startpage.com/
-headquarters: The Hague, Netherlands
+headquarters:
+  city: The Hague
+  country: NL
 parentCompany: Surfboard Holding BV (majority owned by System1 via Privacy One Group)
 foundedYear: 2006
 employeeCount: ~21

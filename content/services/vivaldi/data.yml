@@ -3,7 +3,7 @@ name: Vivaldi
 region: eu-friendly
 category: browsers
 featured: true
-location: Norway
+location: 'NO'
 url: https://vivaldi.com
 freeOption: true
 screenshot: /images/services/vivaldi.png
@@ -21,7 +21,9 @@ gdprCompliance: compliant
 privacyPolicyUrl: https://vivaldi.com/privacy/browser/
 pricingDetails: Vivaldi is 100% free. There are no paid tiers, premium features or subscriptions. All built-in tools (email client, calendar, feed reader, ad blocker, tab management) are available at no cost. Revenue comes from standard search engine partnerships and bookmark affiliates. The built-in free version of Proton VPN offers servers in 5 countries at standard speeds. Paid Proton VPN upgrades go directly through Proton.
 pricingUrl: https://vivaldi.com
-headquarters: Oslo, Norway
+headquarters:
+  city: Oslo
+  country: 'NO'
 parentCompany: Vivaldi Technologies AS
 foundedYear: 2013
 employeeCount: '60'

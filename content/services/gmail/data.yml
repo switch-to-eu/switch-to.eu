@@ -3,7 +3,7 @@ name: Gmail
 region: non-eu
 category: email
 featured: true
-location: United States
+location: US
 url: https://workspace.google.com/products/gmail/
 freeOption: true
 startingPrice:
@@ -44,7 +44,9 @@ gdprCompliance: partial
 privacyPolicyUrl: https://policies.google.com/privacy
 pricingDetails: 'Free tier: 15 GB storage shared with Drive and Photos. Google Workspace Business Starter: $7/user/month (annual) or $8.40 (monthly), 30 GB storage. Business Standard: $14/user/month (annual) or $16.80 (monthly), 2 TB storage. Business Plus: $22/user/month (annual) or $26.40 (monthly), 5 TB storage. Enterprise: custom pricing. Prices increased 17-22% in 2025 due to bundled Gemini AI features.'
 pricingUrl: https://workspace.google.com/pricing
-headquarters: Mountain View, California
+headquarters:
+  city: Mountain View, California
+  country: US
 parentCompany: Alphabet Inc.
 foundedYear: 2004
 employeeCount: 190,000+

@@ -2,7 +2,7 @@
 name: Claude
 region: non-eu
 category: artificial-intelligence
-location: United States
+location: US
 url: https://claude.ai/
 freeOption: true
 startingPrice:
@@ -52,7 +52,9 @@ gdprCompliance: partial
 privacyPolicyUrl: https://www.anthropic.com/legal/privacy
 pricingDetails: 'Prices in US dollars before tax, from claude.com/pricing (as of November 2026). No EUR price on Anthropic''s public pages, including the German pricing page: the Pro help article says local-currency pricing is shown at claude.ai/upgrade and varies by region. Free: Sonnet and Haiku, usage limits every 5 hours and every week. Pro: $17/month billed annually ($200 up front) or $20 monthly, adds Opus, Fable via usage credits. Max: $100/month billed monthly, 5x Pro usage. Ultra (formerly Max 20x): $200/month billed monthly, 10x Pro weekly usage, no 5-hour limit for verified accounts. Team (2 to 150 users): Standard seat $20/month billed annually or $25 monthly, Premium seat $100/month billed annually or $125 monthly with 5x Standard usage. Enterprise: $20/seat/month billed annually, 20-seat minimum, plus usage at API rates.'
 pricingUrl: https://claude.com/pricing
-headquarters: San Francisco, California
+headquarters:
+  city: San Francisco, California
+  country: US
 parentCompany: Anthropic PBC
 foundedYear: 2021
 employeeCount: ~5,000

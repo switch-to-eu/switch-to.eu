@@ -1,4 +1,5 @@
 import type { Price, PriceModel } from "@/lib/content/types";
+import { intlLocale } from "@/lib/country";
 
 /**
  * Format a structured price (from data.yml) for a locale.
@@ -44,11 +45,8 @@ export function isPaid(price: Price | null | undefined): boolean {
   return typeof price?.amount === "number" && price.amount > 0;
 }
 
-/** `pt` alone means Brazil to Intl ("€ 3,99"). The site uses European Portuguese. */
-const NUMBER_LOCALE: Record<string, string> = { pt: "pt-PT" };
-
 function formatAmount(amount: number, currency: string, locale: string): string {
-  const text = new Intl.NumberFormat(NUMBER_LOCALE[locale] ?? locale, {
+  const text = new Intl.NumberFormat(intlLocale(locale), {
     style: "currency",
     currency,
     currencyDisplay: "narrowSymbol",

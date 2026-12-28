@@ -2,7 +2,7 @@
 name: Tuta
 region: eu
 category: email
-location: Germany
+location: DE
 url: https://tuta.com
 freeOption: true
 startingPrice:
@@ -31,7 +31,9 @@ gdprCompliance: compliant
 privacyPolicyUrl: https://tuta.com/privacy-policy
 pricingDetails: 'Free: 1 GB storage, 1 calendar, 3 labels, standard email addresses only. Revolutionary: €3/month (yearly), 20 GB storage, unlimited calendars and labels, 15 extra addresses, 3 custom domains, calendar sharing, autoresponder. Legend: €8/month (yearly), 500 GB storage, 30 extra addresses, 10 custom domains, priority support. Free, Revolutionary and Legend prices and limits re-checked on the pricing page (as of November 2026). The plan table lists email import (EML or MBOX files, in the desktop apps) on Legend only (as of November 2026). Add-ons: €1/GB/month extra storage, €1/month per additional user.'
 pricingUrl: https://tuta.com/pricing
-headquarters: Hanover, Germany
+headquarters:
+  city: Hanover
+  country: DE
 parentCompany: Tutao GmbH (founder-owned)
 foundedYear: 2011
 employeeCount: ~41

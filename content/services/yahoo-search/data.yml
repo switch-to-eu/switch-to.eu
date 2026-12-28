@@ -2,7 +2,7 @@
 name: Yahoo Search
 region: non-eu
 category: search-engines
-location: United States
+location: US
 url: https://search.yahoo.com/
 freeOption: true
 tags:
@@ -16,7 +16,9 @@ researchStatus: complete
 lastResearchedAt: '2026-04-09T00:00:00.000Z'
 gdprCompliance: partial
 privacyPolicyUrl: https://legal.yahoo.com/ie/en/yahoo/privacy/index.html
-headquarters: New York, United States
+headquarters:
+  city: New York
+  country: US
 parentCompany: Apollo Global Management
 foundedYear: 1994
 employeeCount: 4000-5000

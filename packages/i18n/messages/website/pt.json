@@ -599,6 +599,20 @@
       },
       "alternativeTo": "Alternativa a:"
     },
+    "region": {
+      "eu": {
+        "label": "UE",
+        "tooltip": "Este serviço está sediado na União Europeia e segue as regras da UE"
+      },
+      "euFriendly": {
+        "label": "Próximo da UE",
+        "tooltip": "Este serviço está sediado fora da UE, mas segue as normas de privacidade europeias"
+      },
+      "nonEu": {
+        "label": "Fora da UE",
+        "tooltip": "Este serviço está sediado fora da União Europeia"
+      }
+    },
     "buyersGuide": {
       "picksTitle": "As nossas escolhas",
       "worthKnowing": "A ter em conta:",

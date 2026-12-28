@@ -2,7 +2,7 @@
 name: Brave
 region: eu-friendly
 category: browsers
-location: United States
+location: US
 url: https://brave.com/
 freeOption: true
 startingPrice:
@@ -22,7 +22,9 @@ gdprCompliance: compliant
 privacyPolicyUrl: https://brave.com/privacy/browser/
 pricingDetails: 'Free browser with all privacy features included. Paid extras are sold separately and brave.com/premium lists them in USD only, with no EUR prices (as of November 2026): Brave VPN $9.99/month or $99.99/year (up to 10 devices, 7-day free trial), Leo AI premium $14.99/month or $149.99/year, Brave Origin $59.99 one-time, Search premium $3.00/month or $29.99/year, Talk premium $7.00/month or $69.99/year. The page lists no bundle of Leo and VPN.'
 pricingUrl: https://brave.com/premium/
-headquarters: San Francisco, United States
+headquarters:
+  city: San Francisco
+  country: US
 parentCompany: Brave Software, Inc.
 foundedYear: 2015
 employeeCount: 200-330

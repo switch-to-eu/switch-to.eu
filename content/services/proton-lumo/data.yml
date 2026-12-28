@@ -2,7 +2,7 @@
 name: Proton Lumo
 region: eu-friendly
 category: artificial-intelligence
-location: Switzerland
+location: CH
 url: https://lumo.proton.me/
 freeOption: true
 startingPrice:
@@ -34,7 +34,9 @@ gdprCompliance: compliant
 privacyPolicyUrl: https://proton.me/support/lumo-privacy
 pricingDetails: 'All prices as of November 2026, read on Proton''s pricing page in a browser that showed euros. Free: limited Max model use, messages, chat history and image generations, 1 Project, web search, individual small files, no numbers published. Plus: €9.99/month billed at €119.88 every 12 months, or €12.99 billed monthly, more Max model use, messages, chat history and image generations, unlimited Projects and Custom Lumos, multiple large files, 30-day money-back guarantee. The plan table says "more messages", the FAQ says "unlimited chats". Lumo for Business: through Lumo Professional (€11.99/user/month, billed at €143.88 every 12 months) or Workspace Premium (€19.99/user/month, billed at €239.88 every 12 months). Inclusion in Visionary and Lifetime plans is not on the pages read today, so it stays out of public text.'
 pricingUrl: https://proton.me/lumo/pricing
-headquarters: Geneva, Switzerland
+headquarters:
+  city: Geneva
+  country: CH
 parentCompany: Proton AG
 foundedYear: 2014
 employeeCount: 500+

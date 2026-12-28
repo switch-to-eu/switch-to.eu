@@ -2,7 +2,7 @@
 name: Nextcloud
 region: eu
 category: storage
-location: Germany
+location: DE
 url: https://nextcloud.com/
 freeOption: true
 startingPrice:
@@ -36,7 +36,9 @@ gdprCompliance: compliant
 privacyPolicyUrl: https://nextcloud.com/privacy/
 pricingDetails: 'Prices as of November 2026. Self-hosted community edition is free. Enterprise subscriptions start at 100 users: Standard €71.29/user/year, Premium €104.99/user/year, Ultimate €204.75/user/year (from 200 users: €53.17, €81.99 and €183.75). All in EUR per year, excl. VAT. Nextcloud GmbH says it does not offer hosting. Its Simple Signup partner hosts give a free account with 2-5 GB (at least 2 GB) and sell larger plans at their own prices, so there is no Nextcloud price for a hosted personal account. The earlier startingPrice of €4/month (hosted) had no source.'
 pricingUrl: https://nextcloud.com/pricing/
-headquarters: Stuttgart, Germany
+headquarters:
+  city: Stuttgart
+  country: DE
 parentCompany: Nextcloud GmbH
 foundedYear: 2016
 employeeCount: 100-150

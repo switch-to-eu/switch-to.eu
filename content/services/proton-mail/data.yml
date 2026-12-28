@@ -3,7 +3,7 @@ name: Proton Mail
 region: eu-friendly
 category: email
 featured: true
-location: Switzerland
+location: CH
 url: https://proton.me/mail
 affiliateUrl: https://go.getproton.me/aff_c?offer_id=7&aff_id=16890&url_id=860
 freeOption: true
@@ -35,7 +35,9 @@ gdprCompliance: compliant
 privacyPolicyUrl: https://proton.me/legal/privacy
 pricingDetails: 'All prices as of November 2026. Free: 500 MB storage at sign-up, up to 1 GB after the setup steps, 1 email address, 150 messages/day. Mail Plus: €3.99/month billed yearly (€47.88) or €4.99 monthly, 15 GB storage, 10 email addresses, unlimited messages, 1 custom domain, priority support. Proton Unlimited: €9.99/month billed yearly (€119.88) or €12.99 monthly, 500 GB storage, 15 email addresses, the paid versions of Mail, Calendar, Drive, VPN and Pass. Proton Duo: €14.99/month billed yearly (€179.88) or €19.99 monthly, 2 TB shared by 2 users, all Proton services. Proton Family: €23.99/month billed yearly (€287.88) or €29.99 monthly, 3 TB shared by up to 6 users. No 2-year plans listed. Mail Essentials (business): €6.99/user/month billed yearly or €7.99 monthly, 15 GB and 10 addresses per user, 3 custom domains. Workspace Standard (business): €12.99/user/month billed yearly or €14.99 monthly, 1 TB storage, 20 addresses and 15 custom domains per user. Enterprise: custom pricing.'
 pricingUrl: https://proton.me/pricing
-headquarters: Plan-les-Ouates, Geneva, Switzerland
+headquarters:
+  city: Plan-les-Ouates, Geneva
+  country: CH
 parentCompany: 'Proton AG (primary shareholder: Proton Foundation, a non-profit)'
 foundedYear: 2014
 employeeCount: 400-500

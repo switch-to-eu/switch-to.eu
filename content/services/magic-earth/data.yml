@@ -2,7 +2,7 @@
 name: Magic Earth
 region: eu
 category: navigation
-location: Netherlands
+location: NL
 url: https://www.magicearth.com/
 freeOption: true
 startingPrice:
@@ -28,7 +28,9 @@ gdprCompliance: compliant
 privacyPolicyUrl: https://www.magicearth.com/terms-and-conditions
 pricingDetails: 'Freemium model since late 2025 (not re-checked). As of November 2026: the free Essential plan covers map view, search, favourites and turn-by-turn navigation (App Store NL listing). Premium costs €14.99 in the Dutch App Store, sold in the App Store and Google Play as an annual subscription with a 14-day free trial (pricing page). The website also sells Premium as a one-year licence without auto-renewal for one device, with no price shown on the pricing page as read (iphone-ticker.de reported €8.99 on 2 June 2026). Premium adds offline maps, traffic-aware routing, CarPlay, Android Auto and Apple Watch, activity recording, the elevation map style and cloud backup of favourites. Neither the pricing page nor the App Store listing says whether public transport is free or Premium (as of November 2026).'
 pricingUrl: https://www.magicearth.com/pricing
-headquarters: Amsterdam, Netherlands
+headquarters:
+  city: Amsterdam
+  country: NL
 parentCompany: Magic Lane Ltd.
 foundedYear: 1999
 employeeCount: '46'

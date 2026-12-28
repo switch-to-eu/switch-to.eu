@@ -2,7 +2,7 @@
 name: Infomaniak Mail
 region: eu-friendly
 category: email
-location: Switzerland
+location: CH
 url: https://www.infomaniak.com/en/ksuite/service-mail
 freeOption: true
 startingPrice:
@@ -46,7 +46,9 @@ gdprCompliance: compliant
 privacyPolicyUrl: https://www.infomaniak.com/en/legal/general-data-protection-regulation
 pricingDetails: 'Prices in EUR as Infomaniak''s price pages show them to EU visitors (checked in a browser in the Netherlands, 3 November 2026). my kSuite+: €19/year (€1.58/month) or €1.90 billed monthly. kSuite Standard: €1.58 per user/month. kSuite Business: €6.58 per user/month (50% off the first year: €3.29). kSuite Enterprise: €12.42 per user/month (first year €6.21). Mail Service: from €1.50/month. The annual/monthly switch on the kSuite page showed the same prices, so the billing period of the kSuite plans is not confirmed. Swiss visitors see CHF prices (for example kSuite Standard CHF 1.76).'
 pricingUrl: https://www.infomaniak.com/en/ksuite/service-mail/prices
-headquarters: Geneva, Switzerland
+headquarters:
+  city: Geneva
+  country: CH
 parentCompany: Infomaniak SA (listed on the SIX Swiss Exchange since October 2026, the Infomaniak Foundation holds most voting rights)
 foundedYear: 1994
 employeeCount: 250+

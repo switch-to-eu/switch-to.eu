@@ -8,7 +8,7 @@ import {
   PopoverAnchor,
   PopoverContent,
 } from "@switch-to-eu/ui/components/popover";
-import { RegionBadge } from "@switch-to-eu/ui/components/region-badge";
+import { RegionBadge } from "@/components/ui/RegionBadge";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@switch-to-eu/i18n/navigation";
 

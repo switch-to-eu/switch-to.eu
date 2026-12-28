@@ -13,6 +13,7 @@ import type {
   Page,
   Service,
 } from "./types";
+import { countryName } from "@/lib/country";
 import { slugify } from "@/lib/markdown";
 
 /**
@@ -199,6 +200,25 @@ function localized(doc: RawDoc, locale: Locale): Raw {
   return merge(doc.facts, words);
 }
 
+/**
+ * data.yml holds country codes. Pages get the country's name in their language:
+ * `location: CH` and `headquarters: { city: Geneva, country: CH }` become
+ * "Suíça" and "Geneva, Suíça" in Portuguese.
+ */
+function places(data: Raw, locale: Locale, owner: string) {
+  const hq = data.headquarters as { city?: string; country?: string } | undefined;
+  try {
+    return {
+      location: countryName(data.location, locale),
+      headquarters: hq
+        ? [hq.city, countryName(hq.country, locale)].filter(Boolean).join(", ")
+        : null,
+    };
+  } catch (error) {
+    throw new Error(`[content] ${owner}: ${(error as Error).message}`);
+  }
+}
+
 function localizedBody(doc: RawDoc, locale: Locale): string {
   return (doc.body[locale] || doc.body.en || "").trim();
 }
@@ -278,6 +298,7 @@ function buildStore(locale: Locale): Store {
     const data = localized(doc, locale);
     services.set(doc.slug, {
       ...base(doc, data),
+      ...places(data, locale, `services/${doc.slug}`),
       category: resolveCategory(data.category, `services/${doc.slug}`),
       recommendedAlternative: null,
       content: localizedBody(doc, locale) || null,

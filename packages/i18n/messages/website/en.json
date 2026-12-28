@@ -599,6 +599,20 @@
       },
       "alternativeTo": "Alternative to:"
     },
+    "region": {
+      "eu": {
+        "label": "EU",
+        "tooltip": "This service is based in the European Union and follows EU regulations"
+      },
+      "euFriendly": {
+        "label": "EU-Friendly",
+        "tooltip": "This service is based outside the EU but adheres to EU privacy standards"
+      },
+      "nonEu": {
+        "label": "Non-EU",
+        "tooltip": "This service is based outside the European Union"
+      }
+    },
     "buyersGuide": {
       "picksTitle": "Our picks",
       "worthKnowing": "Worth knowing:",

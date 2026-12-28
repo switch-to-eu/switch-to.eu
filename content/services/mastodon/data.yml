@@ -2,7 +2,7 @@
 name: Mastodon
 region: eu
 category: social-media
-location: Germany
+location: DE
 url: https://joinmastodon.org
 freeOption: true
 screenshot: /images/services/mastodon.jpg
@@ -21,7 +21,9 @@ gdprCompliance: compliant
 privacyPolicyUrl: https://mastodon.social/privacy-policy
 pricingDetails: Free to use for all users on any public server. No premium tiers or paid features. Funded through Patreon, OpenCollective, and institutional grants. Individual server costs are covered by server administrators through donations or personal funds. Mastodon also offers paid hosting and support services for organizations wanting their own instance (custom pricing). Third-party managed hosting available from providers like Masto.host starting at $6/month.
 pricingUrl: https://joinmastodon.org
-headquarters: Berlin, Germany
+headquarters:
+  city: Berlin
+  country: DE
 parentCompany: Mastodon gGmbH (transitioning to Belgian AISBL nonprofit)
 foundedYear: 2016
 employeeCount: '14'
