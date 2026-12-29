@@ -1,7 +1,6 @@
 {
   "extends": "@switch-to-eu/typescript-config/nextjs.json",
   "compilerOptions": {
-    "baseUrl": ".",
     "paths": {
       "@/*": [
         "./*"
@@ -20,6 +19,6 @@
   "exclude": [
     "node_modules",
     "playwright.config.ts",
-    "e2e"
+    "test/**/*.e2e.test.ts"
   ]
 }

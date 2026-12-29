@@ -3,34 +3,17 @@
   "version": "0.0.0",
   "private": true,
   "exports": {
-    "./routing": {
-      "types": "./src/routing.ts",
-      "default": "./src/routing.ts"
-    },
-    "./navigation": {
-      "types": "./src/navigation.ts",
-      "default": "./src/navigation.ts"
-    },
-    "./proxy": {
-      "types": "./src/proxy.ts",
-      "default": "./src/proxy.ts"
-    },
-    "./request": {
-      "types": "./src/request.ts",
-      "default": "./src/request.ts"
-    },
-    "./utils": {
-      "types": "./src/utils.ts",
-      "default": "./src/utils.ts"
-    },
-    "./seo": {
-      "types": "./src/seo.ts",
-      "default": "./src/seo.ts"
-    },
+    "./routing": "./src/routing.ts",
+    "./navigation": "./src/navigation.ts",
+    "./proxy": "./src/proxy.ts",
+    "./request": "./src/request.ts",
+    "./utils": "./src/utils.ts",
+    "./seo": "./src/seo.ts",
     "./messages/*": "./messages/*"
   },
   "scripts": {
-    "lint": "eslint .",
+    "lint": "kit-lint",
+    "typecheck": "tsc --noEmit",
     "clean": "rm -rf .turbo node_modules"
   },
   "peerDependencies": {
@@ -39,11 +22,11 @@
     "react": "catalog:"
   },
   "devDependencies": {
-    "@types/react": "catalog:",
-    "@types/react-dom": "catalog:",
     "@switch-to-eu/eslint-config": "workspace:*",
     "@switch-to-eu/typescript-config": "workspace:*",
-    "eslint": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
     "typescript": "catalog:"
   }
 }

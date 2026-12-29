@@ -1,6 +1,6 @@
 import { createI18nMiddleware } from "@switch-to-eu/i18n/proxy";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- the middleware type is not the type that Next.js expects.
 export default createI18nMiddleware() as any;
 
 export const config = {

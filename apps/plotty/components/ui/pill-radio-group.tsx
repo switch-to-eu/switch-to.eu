@@ -5,7 +5,6 @@ interface PillRadioGroupProps<T extends string | number> {
   hideLegend?: boolean;
   options: { value: T; label: string }[];
   value: T;
-  // eslint-disable-next-line no-unused-vars
   onChange: (value: T) => void;
 }
 

@@ -28,7 +28,6 @@ interface AdminSettingsProps {
   settings: ListSettings;
   items: DecryptedItem[];
   categoryLabels: Record<ShoppingCategory, string>;
-  // eslint-disable-next-line no-unused-vars
   onUpdate: (update: SettingsUpdater) => void;
 }
 
@@ -51,7 +50,6 @@ export function AdminSettings({
     if (type !== "custom") onUpdate((current) => ({ ...current, ...TYPE_SETTINGS[type] }));
   };
 
-  // eslint-disable-next-line no-unused-vars
   const updateCategories = (change: (categories: CustomCategory[]) => CustomCategory[]) =>
     onUpdate((current) => ({
       ...current,
@@ -112,7 +110,6 @@ function SwitchRow({
   id: string;
   label: string;
   checked: boolean;
-  // eslint-disable-next-line no-unused-vars
   onChange: (checked: boolean) => void;
 }) {
   return (
@@ -134,7 +131,6 @@ function CategoryManager({
 }: {
   categories: CustomCategory[];
   items: DecryptedItem[];
-  // eslint-disable-next-line no-unused-vars
   onUpdate: (change: (categories: CustomCategory[]) => CustomCategory[]) => void;
 }) {
   const t = useTranslations("ListPage");

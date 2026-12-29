@@ -30,7 +30,6 @@ export function slugify(text: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-// eslint-disable-next-line no-unused-vars
 type InlineParser = { parser: { parseInline: (tokens: Tokens.Generic[]) => string } };
 
 // Name for the scrollable table region. Screen readers announce it when the

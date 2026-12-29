@@ -21,9 +21,9 @@ export interface RegionBadgeProps {
 }
 
 export function RegionBadge({ region, showTooltip = true, label: labelText, tooltip, className }: RegionBadgeProps) {
-  let variant: "default" | "success" | "destructive" | "secondary" | "outline" | null | undefined = 'default'
-  let label = ''
-  let tooltipText = ''
+  let variant: "default" | "success" | "destructive" | "secondary" | "outline" | null | undefined
+  let label: string
+  let tooltipText: string
 
   // Define badge class based on region type
   let badgeClass = ''

@@ -19,7 +19,6 @@ interface ConfirmDialogProps {
   confirmLabel: string;
   /** Throw to keep the dialog open and show `errorText` */
   onConfirm: () => Promise<void> | void;
-  // eslint-disable-next-line no-unused-vars
   errorText?: (error: unknown) => string;
   onClose: () => void;
 }

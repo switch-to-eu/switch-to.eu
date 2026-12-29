@@ -17,7 +17,6 @@ interface ListTypePickerProps<T extends ListType> {
   label: string;
   options: { type: T; title: string; description?: string }[];
   value: T;
-  // eslint-disable-next-line no-unused-vars
   onChange: (type: T) => void;
   className?: string;
 }

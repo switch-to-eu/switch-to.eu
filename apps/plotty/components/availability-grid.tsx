@@ -37,7 +37,6 @@ interface AvailabilityGridProps {
   currentParticipantId: string | null;
   isSaving: boolean;
   /** Must reject when the vote is not saved, so the choices stay marked as unsaved */
-  // eslint-disable-next-line no-unused-vars
   onSave: (name: string, availability: Availability) => Promise<void>;
 }
 

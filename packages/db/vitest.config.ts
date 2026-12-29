@@ -1,9 +1,3 @@
-import { defineConfig } from "vitest/config";
+import { defineTestConfig } from "@switch-to-eu/test-kit/config";
 
-export default defineConfig({
-  test: {
-    globals: true,
-    environment: "node",
-    include: ["__tests__/**/*.test.ts"],
-  },
-});
+export default defineTestConfig({ test: { globals: true } });

@@ -124,7 +124,6 @@ export function CreateNoteForm() {
         key,
       });
       // A full page load, so that the note does not stay in memory.
-      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
       window.location.href = `${shareUrl}&${details}`;
     } catch (cause) {
       const code = (cause as { data?: { code?: string } | null }).data?.code;

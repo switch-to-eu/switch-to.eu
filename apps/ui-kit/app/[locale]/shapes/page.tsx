@@ -193,7 +193,7 @@ export default function ShapesPage() {
               key={name}
               className="flex flex-col items-center gap-2 rounded-lg border border-border p-3 bg-muted/20"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {/* eslint-disable-next-line @next/next/no-img-element -- the page shows each SVG file as it is. */}
               <img
                 src={`/images/shapes/${name}.svg`}
                 alt={name}

@@ -9,20 +9,31 @@
   "scripts": {
     "dev": "turbo run dev",
     "dev:proxy": "sudo caddy run --config Caddyfile",
-    "build": "turbo run build",
+    "build": "node scripts/cache/turbo-cache.mjs run build",
     "start": "turbo run start",
-    "lint": "turbo run lint",
+    "lint": "pnpm run lint:guards && node scripts/cache/turbo-cache.mjs run lint",
     "clean": "turbo run clean",
-    "prepare": "[ -n \"$CI\" ] || npx skilld prepare || true",
+    "prepare": "[ -n \"$CI\" ] || npx skilld@3.8.0 prepare || true",
     "knowledge:index": "pnpm --silent --filter @switch-to-eu/knowledge run index",
     "knowledge": "pnpm --silent --filter @switch-to-eu/knowledge run cli",
-    "knowledge:explore": "pnpm --silent --filter @switch-to-eu/knowledge run cli explore"
+    "knowledge:explore": "pnpm --silent --filter @switch-to-eu/knowledge run cli explore",
+    "lint:guards": "node scripts/kit/guards.mjs",
+    "typecheck": "node scripts/cache/turbo-cache.mjs run typecheck",
+    "test": "node scripts/cache/turbo-cache.mjs run test",
+    "test:redis": "vitest run --config scripts/vitest.redis.config.ts --reporter=default --reporter=json --outputFile=.reports/redis.json",
+    "format": "node scripts/kit/format-changed.mjs",
+    "knip": "knip",
+    "dupes": "jscpd apps packages"
   },
   "devDependencies": {
-    "turbo": "^2.11.10"
+    "jscpd": "catalog:",
+    "knip": "catalog:",
+    "oxfmt": "catalog:",
+    "turbo": "catalog:",
+    "vitest": "catalog:"
   },
   "packageManager": "pnpm@12.27.0",
   "engines": {
-    "node": "24"
+    "node": ">=24.15.0"
   }
 }

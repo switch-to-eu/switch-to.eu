@@ -6,7 +6,6 @@ import { normalizeSettings } from '../lib/settings';
 
 interface SettingsContextType {
   settings: PomodoroSettings;
-  // eslint-disable-next-line no-unused-vars
   updateSettings: (newSettings: Partial<PomodoroSettings>) => void;
   isLoading: boolean;
 }

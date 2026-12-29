@@ -27,7 +27,6 @@ interface CategorySectionsProps {
   categories: CustomCategory[];
   actions: ItemActions;
   claimName?: string;
-  // eslint-disable-next-line no-unused-vars
   onAddTo: (categoryId: string) => void;
 }
 

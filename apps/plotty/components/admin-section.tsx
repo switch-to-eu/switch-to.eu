@@ -33,7 +33,6 @@ interface AdminSectionProps {
   adminToken: string;
   encryptionKey: string;
   /** Must reject when the change is not saved, so the form stays open */
-  // eslint-disable-next-line no-unused-vars
   onUpdatePoll: (original: DecryptedPoll, data: PollFormData) => Promise<void>;
   onDeletePoll: () => Promise<void>;
   isUpdating: boolean;

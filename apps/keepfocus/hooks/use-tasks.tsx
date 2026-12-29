@@ -12,18 +12,12 @@ export interface RemovedTask {
 interface TasksContextType {
   tasks: Task[];
   isLoading: boolean;
-  // eslint-disable-next-line no-unused-vars
   addTask: (description: string) => void;
-  // eslint-disable-next-line no-unused-vars
   updateTask: (id: string, description: string) => void;
-  // eslint-disable-next-line no-unused-vars
   toggleTask: (id: string) => void;
-  // eslint-disable-next-line no-unused-vars
   deleteTask: (id: string) => RemovedTask[];
   clearCompleted: () => RemovedTask[];
-  // eslint-disable-next-line no-unused-vars
   restoreTasks: (removed: RemovedTask[]) => void;
-  // eslint-disable-next-line no-unused-vars
   reorderTasks: (startIndex: number, endIndex: number) => void;
 }
 
@@ -99,7 +93,6 @@ export const TasksProvider = ({ children }: { children: ReactNode }) => {
     ));
   };
 
-  // eslint-disable-next-line no-unused-vars
   const removeTasks = (shouldRemove: (task: Task) => boolean): RemovedTask[] => {
     const removed = tasks
       .map((task, index) => ({ task, index }))

@@ -16,7 +16,6 @@ import {
 interface NameDialogProps {
   currentName: string;
   description: string;
-  // eslint-disable-next-line no-unused-vars
   onSubmit: (name: string) => void;
   onClose: () => void;
 }

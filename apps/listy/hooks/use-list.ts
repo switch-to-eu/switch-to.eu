@@ -106,7 +106,6 @@ export function useList({ listId, isAdmin }: UseListOptions) {
   const [isOffline, setIsOffline] = useState(false);
   const [adminCheck, setAdminCheck] = useState<{ token: string; valid: boolean } | null>(null);
 
-  // eslint-disable-next-line no-unused-vars
   const updateServerList = useCallback((update: (current: DecryptedList | null) => DecryptedList | null) => {
     serverListRef.current = update(serverListRef.current);
     setServerList(serverListRef.current);
@@ -254,7 +253,6 @@ export function useList({ listId, isAdmin }: UseListOptions) {
    * has it and throws when the change no longer makes sense.
    */
   const patchItem = useCallback(
-    // eslint-disable-next-line no-unused-vars
     (itemId: string, patch: Partial<DecryptedItemData>, check?: (item: DecryptedItem) => void) => {
       const send = async (canRetry: boolean): Promise<void> => {
         const item = findItem(itemId);

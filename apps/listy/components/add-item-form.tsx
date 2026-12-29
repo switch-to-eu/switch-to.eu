@@ -16,14 +16,12 @@ import type { CustomCategory } from "@/lib/types";
 
 interface AddItemFormProps {
   /** Resolves to false when the item was not saved */
-  // eslint-disable-next-line no-unused-vars
   onAdd: (text: string) => Promise<boolean>;
   inputRef: RefObject<HTMLInputElement | null>;
   /** Only for a list with categories */
   category?: {
     options: CustomCategory[];
     value: string;
-    // eslint-disable-next-line no-unused-vars
     onChange: (id: string) => void;
   };
 }

@@ -40,7 +40,6 @@ import { formatHours } from "@/lib/time-utils";
 const DURATIONS = [0.5, 1, 1.5, 2, 3, 4];
 
 interface PollFormProps {
-  // eslint-disable-next-line no-unused-vars
   onSubmit: (data: PollFormData) => Promise<void>;
   isLoading: boolean;
   /** Only when you edit a poll: */

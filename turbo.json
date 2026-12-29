@@ -1,10 +1,14 @@
 {
   "$schema": "https://turbo.build/schema.json",
-  "globalDependencies": ["**/.env"],
   "tasks": {
     "build": {
-      "dependsOn": ["^build"],
-      "outputs": [".next/**", "!.next/cache/**"],
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        ".next/**",
+        "!.next/cache/**"
+      ],
       "env": [
         "GITHUB_APP_ID",
         "GITHUB_APP_PRIVATE_KEY",
@@ -27,21 +31,125 @@
         "INDEXNOW_SUBMIT_SECRET",
         "SHOW_DRAFTS",
         "KNOWLEDGE_TODAY"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env*",
+        "!test/**",
+        "!vitest*.config.ts",
+        "!playwright*.config.ts"
       ]
     },
     "dev": {
       "cache": false,
       "persistent": true
     },
+    "source-inputs": {
+      "dependsOn": [
+        "^source-inputs"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!**/*.tsbuildinfo",
+        "!.tsbuildinfo",
+        "!.oxlintrc.json",
+        "!.env*"
+      ],
+      "env": [
+        "!NEXT_PUBLIC_*",
+        "!EXPO_PUBLIC_*"
+      ],
+      "outputs": []
+    },
     "lint": {
-      "dependsOn": ["^lint"]
+      "dependsOn": [
+        "source-inputs"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!**/*.tsbuildinfo",
+        "!.tsbuildinfo",
+        "!.oxlintrc.json",
+        "!.env*"
+      ],
+      "env": [
+        "!NEXT_PUBLIC_*",
+        "!EXPO_PUBLIC_*"
+      ],
+      "outputs": []
+    },
+    "typecheck": {
+      "dependsOn": [
+        "source-inputs"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "next-env.d.ts",
+        ".next/types/**/*.ts",
+        "!**/*.tsbuildinfo",
+        "!.tsbuildinfo",
+        "!.oxlintrc.json",
+        "!.env*"
+      ],
+      "env": [
+        "!NEXT_PUBLIC_*",
+        "!EXPO_PUBLIC_*"
+      ],
+      "outputs": []
     },
     "test": {
-      "dependsOn": ["^build"],
-      "cache": true
+      "dependsOn": [
+        "source-inputs"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!.env*",
+        "$TURBO_ROOT$/pnpm-lock.yaml"
+      ],
+      "env": [
+        "NODE_ENV",
+        "DATABASE_URL",
+        "REDIS_URL",
+        "TZ",
+        "SWITCH_TO_EU_TEST_DB_NO_SNAPSHOT",
+        "!NEXT_PUBLIC_*",
+        "!EXPO_PUBLIC_*"
+      ],
+      "outputs": []
+    },
+    "//#test:redis": {
+      "cache": false,
+      "passThroughEnv": [
+        "HOME",
+        "DOCKER_HOST",
+        "DOCKER_CONFIG",
+        "TESTCONTAINERS_*"
+      ],
+      "outputs": [
+        ".reports/redis.json"
+      ]
+    },
+    "test:redis": {
+      "cache": false,
+      "passThroughEnv": [
+        "HOME",
+        "DOCKER_HOST",
+        "DOCKER_CONFIG",
+        "TESTCONTAINERS_*"
+      ]
+    },
+    "test:live": {
+      "cache": false
     },
     "clean": {
       "cache": false
+    },
+    "test:integration": {
+      "cache": false
     }
-  }
+  },
+  "globalDependencies": [
+    ".nvmrc",
+    "pnpm-workspace.yaml"
+  ]
 }

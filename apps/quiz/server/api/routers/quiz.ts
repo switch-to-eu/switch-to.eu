@@ -908,7 +908,7 @@ export const quizRouter = createTRPCRouter({
 
       const subscriber = await getRedisSubscriber();
       const channel = `quiz:channel:${input.quizId}`;
-      let hasNews = false;
+      let hasNews: boolean;
       let wake: (() => void) | null = null;
       const notify = () => {
         hasNews = true;

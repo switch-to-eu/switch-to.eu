@@ -15,7 +15,6 @@ const QUICK_TIMES = Array.from(
 interface StartTimePickerProps {
   /** Start times, such as "09:00" */
   value: string[];
-  // eslint-disable-next-line no-unused-vars
   onChange: (times: string[]) => void;
   /** In hours */
   duration: number;

@@ -188,7 +188,7 @@ function stats(store: Store, db: DatabaseSync) {
     lang: string;
     passages: number;
   }[];
-  let totals: unknown = null;
+  let totals: unknown;
   try {
     totals = meta.stats ? JSON.parse(meta.stats) : null;
   } catch {

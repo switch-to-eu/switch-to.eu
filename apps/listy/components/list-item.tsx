@@ -21,7 +21,6 @@ import { cn } from "@switch-to-eu/ui/lib/utils";
 import type { DecryptedItem } from "@hooks/use-list";
 import type { CustomCategory } from "@/lib/types";
 
-/* eslint-disable no-unused-vars */
 export interface ItemActions {
   onToggle: (item: DecryptedItem) => void;
   /** Resolves to false when the text was not saved */
@@ -32,7 +31,6 @@ export interface ItemActions {
   onRemoveClaimOfOther: (item: DecryptedItem) => void;
   onMove: (item: DecryptedItem, category: string) => void;
 }
-/* eslint-enable no-unused-vars */
 
 interface ListItemProps {
   item: DecryptedItem;

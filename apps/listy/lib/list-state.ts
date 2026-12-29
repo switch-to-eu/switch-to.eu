@@ -23,7 +23,6 @@ export interface DecryptedList {
   items: DecryptedItem[];
 }
 
-// eslint-disable-next-line no-unused-vars
 export type SettingsUpdater = (settings: ListSettings) => ListSettings;
 
 /**

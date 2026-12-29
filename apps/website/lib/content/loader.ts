@@ -215,7 +215,9 @@ function places(data: Raw, locale: Locale, owner: string) {
         : null,
     };
   } catch (error) {
-    throw new Error(`[content] ${owner}: ${(error as Error).message}`);
+    throw new Error(`[content] ${owner}: ${(error as Error).message}`, {
+      cause: error,
+    });
   }
 }
 
