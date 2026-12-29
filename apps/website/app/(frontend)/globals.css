@@ -31,6 +31,16 @@
   }
 }
 
+/*
+ * A page with a wide table: the text keeps a short line (60 characters), and
+ * the table uses the full width of the parent. The width is in rem, because
+ * "ch" follows the font size of each heading.
+ */
+.wide-tables > div > :not(.mdx-table) {
+  max-width: 33.5rem;
+  margin-inline: auto;
+}
+
 /* Text selection in brand colours rather than the browser default. */
 ::selection {
   background-color: var(--brand-yellow);

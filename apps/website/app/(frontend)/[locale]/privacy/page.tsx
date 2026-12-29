@@ -45,8 +45,8 @@ export default async function PrivacyPage({
     <PageLayout paddingTopMobile paddingBottomMobile>
       <section>
         <Container>
-          <div className="max-w-[60ch] mx-auto">
-            <div className="mdx-content prose prose-lg max-w-none">
+          <div className="max-w-4xl mx-auto">
+            <div className="wide-tables mdx-content prose prose-lg max-w-none">
               <RichText data={page.content} locales={page.locales} />
             </div>
           </div>
