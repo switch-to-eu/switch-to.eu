@@ -1,7 +1,6 @@
 {
   "extends": "@switch-to-eu/typescript-config/react-library.json",
   "compilerOptions": {
-    "baseUrl": ".",
     "paths": {
       "@switch-to-eu/ui/*": [
         "./src/*"

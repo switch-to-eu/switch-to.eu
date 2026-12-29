@@ -404,7 +404,6 @@ export const pollRouter = createTRPCRouter({
       const channel = `poll:channel:${input.id}`;
 
       // Create a promise-based message queue
-      // eslint-disable-next-line no-unused-vars
       let resolveNext: ((value: string) => void) | null = null;
       const messageQueue: string[] = [];
 

@@ -1,7 +1,6 @@
 {
   "extends": "@switch-to-eu/typescript-config/nextjs.json",
   "compilerOptions": {
-    "baseUrl": "."
   },
   "include": [
     "src"

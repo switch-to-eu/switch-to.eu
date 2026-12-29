@@ -27,7 +27,7 @@ export default function AdminPage() {
   const {
     poll,
     isLoading,
-    isDecrypting: _isDecrypting, // eslint-disable-line no-unused-vars
+    isDecrypting: _isDecrypting,
     encryptionKey,
     decryptionError,
     pollQueryError,

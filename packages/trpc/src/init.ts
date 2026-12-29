@@ -10,7 +10,7 @@ import { ZodError } from "zod";
  * @returns Configured tRPC instance with standardized settings
  */
 export function createTRPCInit<
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- each app has a context function with its own parameters.
   TCreateTRPCContext extends (...args: any[]) => any,
 >(_createTRPCContext: TCreateTRPCContext) {
   return initTRPC.context<TCreateTRPCContext>().create({

@@ -7,19 +7,12 @@ interface TasksContextType {
   tasks: Task[];
   activeTaskId: string | null;
   isLoading: boolean;
-  // eslint-disable-next-line no-unused-vars
   addTask: (description: string) => void;
-  // eslint-disable-next-line no-unused-vars
   updateTask: (id: string, description: string) => void;
-  // eslint-disable-next-line no-unused-vars
   toggleTask: (id: string) => void;
-  // eslint-disable-next-line no-unused-vars
   deleteTask: (id: string) => void;
-  // eslint-disable-next-line no-unused-vars
   setActiveTask: (id: string | null) => void;
-  // eslint-disable-next-line no-unused-vars
   incrementTaskPomodoros: (id: string) => void;
-  // eslint-disable-next-line no-unused-vars
   reorderTasks: (startIndex: number, endIndex: number) => void;
   clearCompleted: () => void;
 }

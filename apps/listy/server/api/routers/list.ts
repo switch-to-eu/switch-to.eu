@@ -413,7 +413,6 @@ export const listRouter = createTRPCRouter({
       const subscriber = await getRedisSubscriber();
       const channel = `list:channel:${input.id}`;
 
-      // eslint-disable-next-line no-unused-vars
       let resolveNext: ((value: string) => void) | null = null;
       const messageQueue: string[] = [];
 

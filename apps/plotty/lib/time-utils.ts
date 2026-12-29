@@ -116,7 +116,6 @@ export function formatTimeSlotRange(startTime: string, durationHours: number): s
  * @param duration - Duration in hours (unused but kept for compatibility)
  * @returns True if no duplicate start times exist
  */
-// eslint-disable-next-line no-unused-vars
 export function validateStartTimesWithDuration(startTimes: string[], _duration: number): boolean {
   // Only check for duplicates - overlaps and past-midnight are now allowed
   const uniqueTimes = new Set(startTimes);

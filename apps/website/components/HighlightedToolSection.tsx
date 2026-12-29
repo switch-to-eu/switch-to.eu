@@ -28,7 +28,7 @@ export async function HighlightedToolSection({ tool, tagline }: Props) {
     button: "bg-brand-green text-white",
   };
 
-  let hostHint: string | null = null;
+  let hostHint: string | null;
   try {
     hostHint = new URL(tool.url).host.replace(/^www\./, "");
   } catch {

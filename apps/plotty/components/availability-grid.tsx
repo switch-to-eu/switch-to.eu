@@ -26,7 +26,6 @@ interface AvailabilityGridProps {
   poll: DecryptedPoll;
   currentParticipantId: string | null;
   isSaving: boolean;
-  // eslint-disable-next-line no-unused-vars
   onSave?: (name: string, availability: Record<string, boolean | string[]>) => void;
 }
 

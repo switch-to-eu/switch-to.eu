@@ -4,7 +4,8 @@
     "type": "module",
     "private": true,
     "scripts": {
-        "lint": "eslint .",
+        "lint": "kit-lint",
+        "typecheck": "tsc --noEmit",
         "test": "vitest run",
         "test:watch": "vitest"
     },
@@ -19,12 +20,12 @@
     },
     "devDependencies": {
         "@switch-to-eu/eslint-config": "workspace:*",
+        "@switch-to-eu/test-kit": "workspace:*",
         "@switch-to-eu/trpc": "workspace:*",
         "@switch-to-eu/typescript-config": "workspace:*",
         "@testcontainers/redis": "catalog:",
         "@trpc/server": "catalog:",
         "@types/node": "catalog:",
-        "eslint": "catalog:",
         "superjson": "catalog:",
         "testcontainers": "catalog:",
         "typescript": "catalog:",
@@ -38,6 +39,7 @@
         "./expiration": "./src/expiration.ts",
         "./mock-redis": "./src/mock-redis.ts",
         "./test-redis": "./src/test-redis.ts",
+        "./test-redis-setup": "./src/test-redis-setup.ts",
         "./github": "./src/github.ts"
     }
 }

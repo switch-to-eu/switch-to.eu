@@ -38,7 +38,7 @@ const QUICK_TIMES: TimeSlot[] = [
 ];
 
 export function TimeSlotsManager<T extends FieldValues>({
-  name: _name, // eslint-disable-line no-unused-vars
+  name: _name,
   setValue,
   watch,
   error,
@@ -58,7 +58,7 @@ export function TimeSlotsManager<T extends FieldValues>({
     if (!exists) {
       setValue(
         selectedTimesFieldName as Path<T>,
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-explicit-any
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-explicit-any -- the value type of a generic form path is not known here.
         [...selectedTimes, slot].sort((a, b) => a.hour * 60 + a.minutes - (b.hour * 60 + b.minutes)) as any
       );
     }
@@ -67,7 +67,7 @@ export function TimeSlotsManager<T extends FieldValues>({
   const removeTime = (index: number) => {
     setValue(
       selectedTimesFieldName as Path<T>,
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-explicit-any
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-explicit-any -- the value type of a generic form path is not known here.
       selectedTimes.filter((_, i) => i !== index) as any
     );
   };

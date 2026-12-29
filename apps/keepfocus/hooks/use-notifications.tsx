@@ -13,7 +13,6 @@ interface UseNotificationsReturn {
   permission: NotificationPermission;
   isSupported: boolean;
   requestPermission: () => Promise<NotificationPermission>;
-  // eslint-disable-next-line no-unused-vars
   showNotification: (options: NotificationOptions) => void;
   playNotificationSound: () => void;
 }

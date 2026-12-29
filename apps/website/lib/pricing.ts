@@ -25,7 +25,6 @@ type PriceKey =
   | "model.perDeployment"
   | "model.perMessage";
 
-// eslint-disable-next-line no-unused-vars
 export type PriceTranslator = (key: PriceKey, values?: Record<string, string>) => string;
 
 const MODEL_KEY: Record<PriceModel, PriceKey> = {

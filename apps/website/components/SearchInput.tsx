@@ -272,7 +272,7 @@ function SearchResultItem({
   onSelect,
 }: {
   result: SearchResult;
-  onSelect: (item: SearchResult) => void; // eslint-disable-line no-unused-vars
+  onSelect: (item: SearchResult) => void;
 }) {
   return (
     <div
