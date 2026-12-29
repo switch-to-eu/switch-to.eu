@@ -1,5 +1,6 @@
 import { toast } from "sonner";
-import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { useRouter } from "@switch-to-eu/i18n/navigation";
 import { api } from "@/lib/trpc-client";
 
 interface UseDeletePollOptions {
@@ -9,24 +10,22 @@ interface UseDeletePollOptions {
 
 export function useDeletePoll({ pollId, adminToken }: UseDeletePollOptions) {
   const router = useRouter();
+  const t = useTranslations("Toasts");
   const deletePollMutation = api.poll.delete.useMutation();
 
   const deletePoll = async () => {
     try {
-      await deletePollMutation.mutateAsync({
-        id: pollId,
-        adminToken,
-      });
-
-      toast.success("Poll deleted successfully");
+      await deletePollMutation.mutateAsync({ id: pollId, adminToken });
+      toast.success(t("pollDeleted"));
       router.push("/");
     } catch {
-      toast.error("Failed to delete poll");
+      toast.error(t("deleteFailed"));
     }
   };
 
   return {
     deletePoll,
-    isLoading: deletePollMutation.isPending,
+    // Stays true after the delete, until the home page opens
+    isDeleting: deletePollMutation.isPending || deletePollMutation.isSuccess,
   };
 }

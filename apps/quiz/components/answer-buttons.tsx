@@ -1,49 +1,46 @@
-"use client";
-
-function getOptionLabel(index: number): string {
-  return String.fromCharCode(65 + index);
-}
+import { getOptionLabel } from "@/lib/questions";
 
 interface AnswerButtonsProps {
   options: string[];
   onSelect: (index: number) => void;
-  disabled: boolean;
+  /** The answer that the player chose. The other buttons are then switched off. */
   selectedIndex?: number;
 }
 
-export function AnswerButtons({
-  options,
-  onSelect,
-  disabled,
-  selectedIndex,
-}: AnswerButtonsProps) {
-  const useGrid = options.length >= 4;
+export function AnswerButtons({ options, onSelect, selectedIndex }: AnswerButtonsProps) {
+  const hasAnswered = selectedIndex !== undefined;
 
   return (
-    <div className={`grid gap-3 ${useGrid ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"}`}>
+    <div className={`grid grid-cols-1 gap-3 ${options.length >= 4 ? "sm:grid-cols-2" : ""}`}>
       {options.map((option, i) => {
         const isSelected = selectedIndex === i;
         return (
           <button
             key={i}
-            onClick={() => onSelect(i)}
-            disabled={disabled}
-            className={`flex items-center gap-3 rounded-xl p-4 text-left font-medium transition-all ${
+            type="button"
+            data-answer={i}
+            // Not `disabled`: the button with focus would lose it
+            aria-disabled={hasAnswered}
+            aria-pressed={isSelected}
+            onClick={() => {
+              if (!hasAnswered) onSelect(i);
+            }}
+            className={`focus-ring flex min-h-16 items-center gap-4 rounded-3xl border px-4 py-3 text-left text-lg font-semibold transition-colors ${
               isSelected
-                ? "bg-tool-primary text-white ring-4 ring-tool-primary/30 scale-[0.98]"
-                : "bg-white border-2 border-tool-primary/20 text-foreground hover:border-tool-primary/40 hover:bg-tool-surface/10"
-            } ${
-              disabled && !isSelected ? "opacity-50 cursor-not-allowed" : ""
-            } ${
-              disabled && isSelected ? "opacity-90" : ""
+                ? "border-tool-primary bg-tool-primary text-white"
+                : hasAnswered
+                  ? "border-black/10 bg-transparent text-muted-foreground"
+                  : "cursor-pointer border-input bg-card hover:border-tool-primary hover:bg-tool-primary/5"
             }`}
           >
-            <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
-              isSelected ? "bg-white/20 text-white" : "bg-tool-primary/10 text-tool-primary"
-            }`}>
+            <span
+              className={`flex size-9 shrink-0 items-center justify-center rounded-full text-base font-bold ${
+                isSelected ? "bg-white text-tool-primary" : "border border-input"
+              }`}
+            >
               {getOptionLabel(i)}
             </span>
-            <span className="flex-1">{option}</span>
+            <span className="min-w-0 flex-1 wrap-anywhere">{option}</span>
           </button>
         );
       })}

@@ -5,7 +5,8 @@ import {
   httpBatchStreamLink,
   httpSubscriptionLink,
   loggerLink,
-  splitLink
+  splitLink,
+  TRPCClientError,
 } from "@trpc/client";
 import { type inferRouterInputs, type inferRouterOutputs } from "@trpc/server";
 import { useState } from "react";
@@ -56,4 +57,11 @@ export function TRPCReactProvider(props: { children: React.ReactNode }) {
       </api.Provider>
     </QueryClientProvider>
   );
+}
+
+/** Code of a tRPC error, for example "FORBIDDEN". Undefined when the request did not arrive. */
+export function getErrorCode(error: unknown) {
+  return error instanceof TRPCClientError
+    ? (error as TRPCClientError<AppRouter>).data?.code
+    : undefined;
 }

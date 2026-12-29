@@ -1,0 +1,32 @@
+/*
+ * Shared by the six tool apps. Import it after globals.css. Each app then sets
+ * its colours: --primary, --ring and the --tool-* tokens.
+ */
+:root {
+  --button-primary: var(--tool-primary);
+  --button-primary-hover: color-mix(in oklab, var(--tool-primary) 88%, black);
+  --focus-ring-gap: #ffffff;
+  /* Outline of inputs, checkboxes and switches: 3:1 or more on the page. */
+  --input: #868c95;
+  /* Inputs, selects and default buttons: 44px on phones, 40px from md. */
+  --control-height: 2.75rem;
+
+  @media (width >= 48rem) {
+    --control-height: 2.5rem;
+  }
+}
+
+.text-primary-color {
+  color: var(--tool-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

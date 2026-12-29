@@ -80,13 +80,3 @@ Object.defineProperty(globalThis, "Notification", {
   writable: true,
   configurable: true,
 });
-
-// Mock Audio API (must use function, not arrow, to support `new Audio()`)
-const mockAudioPlay = vi.fn().mockResolvedValue(undefined);
-globalThis.Audio = vi.fn(function (
-  // eslint-disable-next-line no-unused-vars
-  this: Record<string, unknown>,
-) {
-  this.play = mockAudioPlay;
-  this.volume = 0.3;
-}) as unknown as typeof Audio;

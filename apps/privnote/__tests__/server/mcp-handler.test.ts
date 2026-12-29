@@ -59,8 +59,8 @@ describe("MCP create_privnote flow", () => {
     const password = "secret123";
 
     // MCP handler hashes the password server-side
-    const passwordHash = await hashPassword(password);
     const encryptionKey = await generateEncryptionKey();
+    const passwordHash = await hashPassword(password, encryptionKey);
     const encryptedContent = await encryptData(content, encryptionKey);
 
     const caller = getCaller();

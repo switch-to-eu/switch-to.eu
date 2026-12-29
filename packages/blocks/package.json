@@ -15,6 +15,10 @@
       "types": "./src/hooks/*.ts",
       "default": "./src/hooks/*.ts"
     },
+    "./lib/*": {
+      "types": "./src/lib/*.ts",
+      "default": "./src/lib/*.ts"
+    },
     "./og/*": {
       "types": "./src/og/*.tsx",
       "default": "./src/og/*.tsx"

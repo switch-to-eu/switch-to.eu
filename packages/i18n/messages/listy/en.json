@@ -4,93 +4,119 @@
             "title": "Listy: Private Shared Lists, No Account | switch-to.eu",
             "description": "Create and share end-to-end encrypted lists for shopping, potlucks and tasks. No account and no sign-up: you share a link with the people you choose."
         },
+        "pages": {
+            "create": {
+                "title": "Create a list | Listy | switch-to.eu",
+                "description": "Choose a type of list, then share the link. No account needed."
+            },
+            "list": {
+                "title": "Shared list | Listy | switch-to.eu",
+                "description": "Open the link to see the list. No account needed."
+            },
+            "privacy": {
+                "title": "Privacy | Listy | switch-to.eu",
+                "description": "What Listy stores, what we can't read, and when a list is deleted."
+            }
+        },
         "header": {
-            "createList": "Create List",
-            "about": "About"
+            "createList": "Create list"
         },
         "nav": {
             "about": "About"
         },
         "footer": {
             "about": "About",
-            "privacy": "Privacy Policy",
-            "copyright": "{year} <link>switch-to.eu</link> — a project by"
+            "privacy": "Privacy Policy"
         }
     },
     "HomePage": {
         "hero": {
-            "title": "Your lists",
-            "subtitle": "your privacy",
-            "description": "Create shared lists instantly — groceries, potluck, tasks. No account, no tracking, end-to-end encrypted.",
-            "cta": "Create Private List",
-            "disclaimer": "No signup required"
+            "title": "Make a list. Share the link.",
+            "description": "Everyone with the link can add items and tick them off. Nobody needs an account. The text is encrypted in your browser, so we can't read it.",
+            "cta": "Create a list"
         },
-        "trust": {
-            "badges": {
-                "noAccount": "No account needed",
-                "encrypted": "End-to-end encrypted",
-                "autoDelete": "Auto-deleted after 30 days",
-                "openSource": "Open source"
-            }
-        },
-        "benefits": {
-            "title": "Why choose Listy",
-            "description": "Simple shared lists that respect your privacy",
-            "privacy": {
-                "title": "Privacy First",
-                "description": "No tracking, no ads, no data mining. Your lists are encrypted in your browser before reaching our servers."
+        "examples": {
+            "plain": {
+                "cta": "Start a checklist",
+                "rows": {
+                    "a": "Book the campsite",
+                    "b": "Borrow a tent",
+                    "c": "Fill up the car"
+                }
             },
-            "encrypted": {
-                "title": "End-to-End Encrypted",
-                "description": "Only people with the link can see your list. We can never read your data — not even if we wanted to."
+            "shopping": {
+                "cta": "Start a shopping list",
+                "rows": {
+                    "a": "Apples",
+                    "b": "Milk",
+                    "c": "Oat yoghurt"
+                }
+            },
+            "potluck": {
+                "cta": "Start a who brings what list",
+                "names": {
+                    "a": "Emma",
+                    "b": "Tom"
+                },
+                "rows": {
+                    "a": "Potato salad",
+                    "b": "Bread and dips",
+                    "c": "Folding chairs"
+                }
             }
-        },
-        "cta": {
-            "title": "Try it now",
-            "description": "No signup, no spam, no tracking — just lists that work.",
-            "button": "Create Private List"
         }
     },
     "CreatePage": {
-        "title": "Create a New List",
-        "subtitle": "Pick a type, give it a name, and share the link.",
+        "title": "Create a list",
         "presetLabel": "What kind of list?",
         "presets": {
             "plain": {
                 "title": "Checklist",
-                "description": "A simple list with checkboxes"
+                "description": "Items to tick off"
             },
             "shopping": {
-                "title": "Shopping List",
-                "description": "Groceries and items to buy"
+                "title": "Shopping list",
+                "description": "Items grouped by category"
             },
             "potluck": {
-                "title": "Who Brings What",
-                "description": "Claim items for a gathering"
+                "title": "Who brings what",
+                "description": "People put their name on an item"
             }
         },
-        "titleLabel": "List Title",
-        "titlePlaceholder": "e.g. Weekend BBQ, Groceries, Camping trip",
+        "titleLabel": "Name of the list",
+        "titlePlaceholder": "For example: Weekend barbecue",
         "descriptionLabel": "Description",
-        "descriptionPlaceholder": "Optional details about this list",
+        "descriptionPlaceholder": "A date, an address or a note",
         "optional": "optional",
-        "expirationLabel": "Auto-delete after",
-        "terms": "I understand that list data is encrypted and the link is the only way to access it. If I lose the link, the list cannot be recovered.",
-        "submit": "Create Private List",
-        "creating": "Creating...",
-        "success": "List created! Share the link with others.",
-        "error": "Failed to create list. Please try again."
+        "expirationLabel": "Delete the list after",
+        "expiration": {
+            "1": "1 day",
+            "3": "3 days",
+            "7": "1 week",
+            "14": "2 weeks",
+            "30": "1 month",
+            "90": "3 months"
+        },
+        "linkNotice": "The link is the only way in. If you lose it, we can't get the list back.",
+        "submit": "Create list",
+        "creating": "Creating the list...",
+        "error": "We could not create the list. Try again."
     },
     "ListPage": {
         "presets": {
             "plain": "Checklist",
-            "shopping": "Shopping",
-            "potluck": "Potluck",
+            "shopping": "Shopping list",
+            "potluck": "Who brings what",
             "custom": "Custom"
         },
-        "progress": "{completed}/{total} done",
+        "loading": "Loading the list",
+        "progress": "{completed} of {total} done",
+        "expires": "Deletes itself on {date}",
+        "addItem": "Add an item",
         "addItemPlaceholder": "Add an item...",
+        "add": "Add",
         "categorySelect": "Category",
+        "addToCategory": "Add an item to {category}",
         "categories": {
             "produce": "Fruits & Vegetables",
             "bakery": "Bread & Bakery",
@@ -103,72 +129,141 @@
             "household": "Household & Care",
             "other": "Other"
         },
-        "emptyList": "No items yet. Add your first item above!",
+        "empty": {
+            "plain": "Nothing here yet. Add the first item.",
+            "shopping": "Nothing here yet. Type an item and pick its category.",
+            "potluck": "Nothing here yet. Add what is needed. Then everyone can put their name on an item.",
+            "custom": "Nothing here yet. Add the first item."
+        },
+        "itemActions": "More actions for {item}",
+        "editItem": "Edit",
+        "editItemLabel": "Edit {item}",
+        "saveItem": "Save",
+        "removeItem": "Remove",
+        "moveTo": "Move to",
         "claim": "Claim",
-        "claimPlaceholder": "Your name",
+        "claimLabel": "Claim {item}",
+        "unclaim": "Unclaim",
+        "unclaimLabel": "Take your name off {item}",
         "claimedBy": "Claimed by {name}",
-        "claimingAs": "Claiming as {name}",
+        "claimingAs": "You claim items as {name}",
+        "changeName": "Change name",
+        "claimPlaceholder": "Your name",
         "nameDialogTitle": "What's your name?",
-        "nameDialogDescription": "Your name will be shown when you claim items.",
+        "nameDialogDescription": "Everyone with the link sees your name next to the items you claim.",
+        "nameDialogChange": "The new name is for items you claim from now on. Your earlier claims keep the old name.",
         "nameDialogConfirm": "Save",
-        "copyShareLink": "Copy Share Link",
-        "deleteList": "Delete List",
+        "removeClaim": "Remove the claim of {name}",
+        "removeClaimTitle": "Remove the claim of {name}?",
+        "removeClaimDescription": "{name} is down for \"{item}\". {name} does not get a message about this.",
+        "removeClaimConfirm": "Remove claim",
+        "claimTaken": "{name} was just ahead of you.",
+        "itemRemoved": "Removed: {item}",
+        "clearCompleted": "{count, plural, one {Clear # completed item} other {Clear # completed items}}",
+        "itemsCleared": "{count, plural, one {# completed item removed} other {# completed items removed}}",
+        "undo": "Undo",
+        "restoreError": "We could not put it back. Try again.",
+        "share": {
+            "title": "Share this list",
+            "guestLink": "Link for everyone",
+            "copyGuest": "Copy link",
+            "guestHint": "Everyone with this link can see the list and change items.",
+            "adminLink": "Your owner link",
+            "copyAdmin": "Copy owner link",
+            "adminHint": "Save this one for yourself. It also opens the settings and lets you delete the list.",
+            "copied": "Copied",
+            "copyFailed": "Your browser did not allow copying. Select the link and copy it yourself."
+        },
+        "shareButton": "Share",
+        "invalidAdmin": "This owner link is not valid. You can use the list, but you can't change its settings or delete it.",
+        "deleteList": "Delete list",
         "deleteConfirmTitle": "Delete this list?",
-        "deleteConfirmDescription": "This will permanently delete the list and all its items. This action cannot be undone.",
+        "deleteConfirmDescription": "The list and all its items are deleted for everyone. You can't undo this.",
         "cancel": "Cancel",
         "confirmDelete": "Delete",
-        "linkCopied": "Share link copied to clipboard!",
-        "deleteSuccess": "List deleted successfully.",
-        "missingKey": "Invalid Link",
-        "missingKeyDescription": "This link is missing the encryption key. Please ask the list creator for the correct link.",
-        "errorTitle": "Something went wrong",
-        "addItemError": "Failed to add item.",
-        "toggleError": "Failed to update item.",
-        "removeError": "Failed to remove item.",
-        "claimError": "Failed to claim item.",
-        "unclaimError": "Failed to unclaim item.",
-        "moveError": "Failed to move item.",
-        "deleteError": "Failed to delete list.",
+        "deleteSuccess": "The list is deleted.",
+        "problems": {
+            "missingKey": {
+                "title": "This link is not complete",
+                "description": "The last part of the link, after the #, is missing. Ask the person who sent it for the whole link."
+            },
+            "decrypt": {
+                "title": "This link does not open the list",
+                "description": "The key at the end of the link is not the right one. Ask the person who sent it for the whole link."
+            },
+            "gone": {
+                "title": "This list is not here",
+                "description": "It was deleted, its end date has passed, or the link is not complete."
+            },
+            "network": {
+                "title": "No connection",
+                "description": "We can't reach the list. Check your internet connection and try again."
+            }
+        },
+        "createNew": "Create a new list",
+        "retry": "Try again",
+        "offline": "No connection. You see the last version we got.",
+        "errors": {
+            "add": "We could not add the item. Try again.",
+            "update": "We could not save the change. Try again.",
+            "remove": "We could not remove it. Try again.",
+            "claim": "We could not save your claim. Try again.",
+            "conflict": "Somebody else just changed this item. Look at the new text and try again.",
+            "tooMany": "Too many changes in a short time. Wait a minute and try again.",
+            "delete": "We could not delete the list. Try again.",
+            "settings": "We could not save the settings. Try again."
+        },
         "settings": {
             "title": "Settings",
-            "presetLabel": "List Type",
-            "enableCategories": "Enable categories",
-            "enableClaims": "Enable item claiming",
+            "presetLabel": "Type of list",
+            "enableCategories": "Categories",
+            "enableClaims": "People can claim items",
             "categoriesTitle": "Categories",
-            "addCategory": "Add category...",
-            "updateError": "Failed to update settings."
+            "addCategory": "Add a category...",
+            "addCategoryLabel": "New category",
+            "renameCategory": "Rename {category}",
+            "categoryName": "Name of the category",
+            "deleteCategory": "Delete {category}",
+            "save": "Save",
+            "deleteCategoryTitle": "Delete {category}?",
+            "deleteCategoryDescription": "{count, plural, one {# item moves} other {# items move}} to {target}.",
+            "categoryDeleted": "{category} deleted"
         }
-    },
-    "AdminPage": {
-        "title": "List Admin",
-        "placeholder": "Admin panel coming soon..."
     },
     "PrivacyPage": {
-        "title": "Privacy Policy",
-        "placeholder": "Privacy policy coming soon..."
-    },
-    "AboutPage": {
-        "title": "About Listy",
-        "placeholder": "About page coming soon..."
-    },
-    "tools": {
-        "plotty": {
-            "tagline": "Schedule meetings privately",
-            "description": "A privacy-first scheduling tool with end-to-end encryption. No accounts, no tracking, just simple scheduling.",
-            "cta": "Try Plotty"
+        "title": "Privacy",
+        "sections": {
+            "stored": {
+                "title": "What we store",
+                "body": "Your browser encrypts the name of the list, the description, the items, the category names and the names of people. We store that encrypted text and can't read it.",
+                "extra": "We can read this: the type of list you picked, which items are ticked, when the list and the items were made or changed, and the end date. We store the owner link only as a hash, so we can check it but can't read it back."
+            },
+            "access": {
+                "title": "Who can read a list",
+                "body": "The key is in the last part of the link, after the #. Your browser does not send that part to us.",
+                "extra": "Everyone who has the link can read the list and add, change or remove items. If you lose the link, we can't get the list back."
+            },
+            "deletion": {
+                "title": "When a list is deleted",
+                "body": "You pick the time when you create the list, from 1 day to 3 months. The list and its items are deleted automatically on that date.",
+                "extra": "With the owner link you can delete the list earlier."
+            },
+            "ip": {
+                "title": "Your IP address",
+                "body": "To stop abuse, we count the requests per IP address. That count is deleted after a minute.",
+                "extra": "Our host is Vercel, an American company. It handles your IP address to send you the page."
+            },
+            "browser": {
+                "title": "What stays in your browser",
+                "body": "If you claim an item, your browser remembers your name for that list. A cookie can remember your language.",
+                "extra": "Listy has no analytics and no ads."
+            },
+            "feedback": {
+                "title": "Feedback",
+                "body": "If you use the Feedback button, your message becomes a public issue on GitHub, with your email address if you fill it in.",
+                "extra": "Do not put a link to a list in it."
+            }
         },
-        "listy": {
-            "tagline": "Share lists privately",
-            "description": "End-to-end encrypted shared lists. Groceries, potluck, tasks — no accounts needed, no tracking.",
-            "cta": "Try Listy"
-        },
-        "keepfocus": {
-            "tagline": "Focus with Pomodoro",
-            "description": "A privacy-first Pomodoro timer and task manager that runs entirely in your browser.",
-            "cta": "Try KeepFocus"
-        },
-        "more": {
-            "cta": "Coming soon"
-        }
+        "more": "Read about your rights and how to contact us in the <link>privacy policy of switch-to.eu</link>."
     }
 }

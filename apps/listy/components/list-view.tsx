@@ -1,39 +1,45 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef, useMemo } from "react";
-import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
+import { useState, useMemo, useRef } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { Plus, Trash2, Loader2, AlertTriangle, LinkIcon, Pencil, Settings } from "lucide-react";
+import { ListX, Pencil, Settings, Share2, Trash2, TriangleAlert, WifiOff } from "lucide-react";
 
+import { Link, useRouter } from "@switch-to-eu/i18n/navigation";
 import { Button } from "@switch-to-eu/ui/components/button";
-import { Input } from "@switch-to-eu/ui/components/input";
-import { cn } from "@switch-to-eu/ui/lib/utils";
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@switch-to-eu/ui/components/card";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@switch-to-eu/ui/components/dialog";
-import { LoadingButton } from "@switch-to-eu/ui/components/loading-button";
-import { Badge } from "@switch-to-eu/ui/components/badge";
+import { Skeleton } from "@switch-to-eu/ui/components/skeleton";
 
-import { useList } from "@hooks/use-list";
-import { ListItem } from "@components/list-item";
+import {
+  useList,
+  getErrorCode,
+  ClaimTakenError,
+  EditConflictError,
+  type DecryptedItem,
+  type DecryptedList,
+  type ListProblem,
+} from "@hooks/use-list";
+import { ListItem, getCheckboxId, type ItemActions } from "@components/list-item";
+import { AddItemForm } from "@components/add-item-form";
 import { CategorySections } from "@components/category-sections";
 import { AdminSettings } from "@components/admin-settings";
-import { useFragment } from "@switch-to-eu/blocks/hooks/use-fragment";
-import { getListSettings, getDefaultCategories, SHOPPING_CATEGORIES } from "@/lib/categories";
-import type { DecryptedListData } from "@/lib/types";
+import { SharePanel } from "@components/share-panel";
+import { ConfirmDialog } from "@components/confirm-dialog";
+import { NameDialog } from "@components/name-dialog";
+import {
+  SHOPPING_CATEGORIES,
+  getListSettings,
+  getListType,
+  resolveCategories,
+  type ShoppingCategory,
+} from "@/lib/categories";
+import { formatExpiry } from "@/lib/format-expiry";
+import type { SettingsUpdater } from "@/lib/list-state";
+
+type Panel = "share" | "settings" | null;
+type ErrorKey = "add" | "update" | "remove" | "claim" | "delete" | "settings";
+
+/** Long enough to notice a wrong tap */
+const UNDO_DURATION_MS = 10_000;
 
 interface ListViewProps {
   listId: string;
@@ -41,396 +47,400 @@ interface ListViewProps {
 }
 
 export function ListView({ listId, isAdmin }: ListViewProps) {
-  const t = useTranslations("ListPage");
-  const router = useRouter();
+  const state = useList({ listId, isAdmin });
+  const [isDeleted, setIsDeleted] = useState(false);
 
-  const fragment = useFragment();
-  const adminToken = isAdmin ? (fragment.params.token || "") : "";
-  const [newItemText, setNewItemText] = useState("");
-  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
-  const [showSettings, setShowSettings] = useState(false);
-  const [claimName, setClaimName] = useState("");
-  const [nameInput, setNameInput] = useState("");
-  const [showNameDialog, setShowNameDialog] = useState(false);
-  const pendingClaimItemId = useRef<string | null>(null);
-
-  // Load claim name from localStorage
-  useEffect(() => {
-    const stored = localStorage.getItem(`list-${listId}-claim-name`);
-    if (stored) setClaimName(stored);
-  }, [listId]);
-
-  const {
-    list,
-    isLoading,
-    isMutating,
-    error,
-    missingKey,
-    encryptionKey,
-    addItem,
-    toggleItem,
-    removeItem,
-    claimItem,
-    unclaimItem,
-    moveItemToCategory,
-    updateListData,
-    deleteList,
-  } = useList({ listId, adminToken });
-
-  // Derive effective settings from preset + stored settings
-  const settings = useMemo(
-    () => (list ? getListSettings(list.preset, list.settings) : null),
-    [list],
-  );
-
-  // Resolve categories: use stored categories, or default shopping categories for presets
-  const categoryLabels = useMemo(
-    () => Object.fromEntries(
-      SHOPPING_CATEGORIES.map((id) => [id, t(`categories.${id}` as Parameters<typeof t>[0])]),
-    ),
-    [t],
-  );
-  const categories = useMemo(() => {
-    if (!settings?.enableCategories) return [];
-    if (settings.categories && settings.categories.length > 0) return settings.categories;
-    return getDefaultCategories(categoryLabels);
-  }, [settings, categoryLabels]);
-
-  const handleAddItem = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newItemText.trim()) return;
-    try {
-      await addItem(newItemText.trim());
-      setNewItemText("");
-    } catch {
-      toast.error(t("addItemError"));
-    }
-  };
-
-  const handleAddCategoryItem = async (text: string, category: string) => {
-    try {
-      await addItem(text, category);
-    } catch {
-      toast.error(t("addItemError"));
-    }
-  };
-
-  const handleToggle = async (itemId: string, completed: boolean) => {
-    try {
-      await toggleItem(itemId, completed);
-    } catch {
-      toast.error(t("toggleError"));
-    }
-  };
-
-  const handleRemove = async (itemId: string) => {
-    try {
-      await removeItem(itemId);
-    } catch {
-      toast.error(t("removeError"));
-    }
-  };
-
-  const handleMoveToCategory = async (itemId: string, newCategory: string) => {
-    try {
-      await moveItemToCategory(itemId, newCategory);
-    } catch {
-      toast.error(t("moveError"));
-    }
-  };
-
-  const handleClaim = useCallback(
-    (itemId: string) => {
-      if (claimName) {
-        claimItem(itemId, claimName).catch(() => toast.error(t("claimError")));
-      } else {
-        pendingClaimItemId.current = itemId;
-        setNameInput("");
-        setShowNameDialog(true);
-      }
-    },
-    [claimName, claimItem, t],
-  );
-
-  const handleNameSubmit = async () => {
-    const name = nameInput.trim();
-    if (!name) return;
-    setClaimName(name);
-    localStorage.setItem(`list-${listId}-claim-name`, name);
-    setShowNameDialog(false);
-    if (pendingClaimItemId.current) {
-      try {
-        await claimItem(pendingClaimItemId.current, name);
-      } catch {
-        toast.error(t("claimError"));
-      }
-      pendingClaimItemId.current = null;
-    }
-  };
-
-  const handleEditName = () => {
-    setNameInput(claimName);
-    pendingClaimItemId.current = null;
-    setShowNameDialog(true);
-  };
-
-  const handleUnclaim = async (itemId: string) => {
-    try {
-      await unclaimItem(itemId);
-    } catch {
-      toast.error(t("unclaimError"));
-    }
-  };
-
-  const handleUpdateSettings = async (newListData: DecryptedListData) => {
-    try {
-      await updateListData(newListData);
-    } catch {
-      toast.error(t("settings.updateError"));
-    }
-  };
-
-  const handleDelete = async () => {
-    try {
-      await deleteList(adminToken);
-      toast.success(t("deleteSuccess"));
-      setShowDeleteDialog(false);
-      router.push("/");
-    } catch {
-      toast.error(t("deleteError"));
-    }
-  };
-
-  const handleCopyShareLink = () => {
-    const url = `${window.location.origin}${window.location.pathname.replace("/admin", "")}#${encryptionKey}`;
-    void navigator.clipboard.writeText(url);
-    toast.success(t("linkCopied"));
-  };
-
-  // --- States ---
-
-  if (missingKey) {
-    return (
-      <div className="container mx-auto py-12">
-        <Card className="max-w-md mx-auto">
-          <CardHeader className="text-center">
-            <AlertTriangle className="mx-auto h-12 w-12 text-warning mb-4" />
-            <CardTitle>{t("missingKey")}</CardTitle>
-            <CardDescription>{t("missingKeyDescription")}</CardDescription>
-          </CardHeader>
-        </Card>
-      </div>
-    );
-  }
-
-  if (isLoading) {
-    return (
-      <div className="container mx-auto py-12 flex justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-tool-primary" />
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="container mx-auto py-12">
-        <Card className="max-w-md mx-auto">
-          <CardHeader className="text-center">
-            <AlertTriangle className="mx-auto h-12 w-12 text-destructive mb-4" />
-            <CardTitle>{t("errorTitle")}</CardTitle>
-            <CardDescription>{error}</CardDescription>
-          </CardHeader>
-        </Card>
-      </div>
-    );
-  }
-
-  if (!list || !settings) return null;
-
-  const completedCount = list.items.filter((i) => i.completed).length;
-  const totalCount = list.items.length;
+  // The admin deleted it here and is on the way to the home page
+  if (isDeleted) return null;
+  if (state.problem) return <ProblemCard problem={state.problem} onRetry={state.retry} />;
+  if (state.isLoading || !state.list) return <ListSkeleton />;
 
   return (
-    <div className="container mx-auto py-8 px-4">
-      <div className="max-w-2xl mx-auto space-y-6">
-        {/* Header */}
-        <div>
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <h1 className="text-2xl font-bold text-foreground">{list.title}</h1>
-              {list.description && (
-                <p className="mt-1 text-muted-foreground">{list.description}</p>
-              )}
-            </div>
-            <Badge variant="outline" className="shrink-0">
-              {t(`presets.${list.preset}` as Parameters<typeof t>[0])}
-            </Badge>
-          </div>
+    <ListContent
+      state={state}
+      list={state.list}
+      isAdmin={isAdmin}
+      onDeleted={() => setIsDeleted(true)}
+    />
+  );
+}
 
-          {totalCount > 0 && (
-            <div className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
-              <span>
-                {t("progress", { completed: completedCount, total: totalCount })}
-              </span>
-              <div className="flex-1 h-1.5 bg-muted rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-tool-primary rounded-full transition-all"
-                  style={{
-                    width: `${totalCount > 0 ? (completedCount / totalCount) * 100 : 0}%`,
-                  }}
-                />
-              </div>
-            </div>
-          )}
+function ListContent({
+  state,
+  list,
+  isAdmin,
+  onDeleted,
+}: {
+  state: ReturnType<typeof useList>;
+  list: DecryptedList;
+  isAdmin: boolean;
+  onDeleted: () => void;
+}) {
+  const t = useTranslations("ListPage");
+  const locale = useLocale();
+  const router = useRouter();
+  const { canAdmin } = state;
+
+  // A new list opens with its links, because the address bar holds the owner link
+  const [panel, setPanel] = useState<Panel>(
+    canAdmin && list.items.length === 0 ? "share" : null,
+  );
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  const [claimToRemove, setClaimToRemove] = useState<DecryptedItem | null>(null);
+  const claimNameKey = `list-${list.id}-claim-name`;
+  const [claimName, setClaimName] = useState(() => localStorage.getItem(claimNameKey) ?? "");
+  /** The name dialog: "change" or the item to claim after the name is known */
+  const [nameDialog, setNameDialog] = useState<"change" | DecryptedItem | null>(null);
+  const [chosenCategory, setChosenCategory] = useState<string | null>(null);
+  const addInputRef = useRef<HTMLInputElement>(null);
+
+  const settings = getListSettings(list.preset, list.settings);
+  const listType = getListType(settings);
+  const categoryLabels = useMemo(
+    () =>
+      Object.fromEntries(
+        SHOPPING_CATEGORIES.map((id) => [id, t(`categories.${id}`)]),
+      ) as Record<ShoppingCategory, string>,
+    [t],
+  );
+  const categories = settings.enableCategories
+    ? resolveCategories(settings, categoryLabels)
+    : [];
+  const addCategory =
+    categories.find((c) => c.id === chosenCategory)?.id ?? categories.at(-1)?.id;
+
+  const completedItems = list.items.filter((item) => item.completed);
+  const completedCount = completedItems.length;
+  const totalCount = list.items.length;
+
+  // --- Errors ---
+
+  const getErrorText = (error: unknown, key: ErrorKey): string => {
+    if (error instanceof ClaimTakenError) return t("claimTaken", { name: error.claimedBy });
+    if (error instanceof EditConflictError) return t("errors.conflict");
+    if (getErrorCode(error) === "TOO_MANY_REQUESTS") return t("errors.tooMany");
+    return t(`errors.${key}`);
+  };
+
+  /** Resolves to true when the change is saved. Otherwise it shows the reason. */
+  const report = async (change: Promise<unknown>, key: ErrorKey): Promise<boolean> => {
+    try {
+      await change;
+      return true;
+    } catch (error) {
+      toast.error(getErrorText(error, key));
+      return false;
+    }
+  };
+
+  // --- Items ---
+
+  const showUndo = (message: string, items: DecryptedItem[]) => {
+    toast(message, {
+      duration: UNDO_DURATION_MS,
+      action: {
+        label: t("undo"),
+        onClick: () => {
+          state.restoreItems(items).catch(() => toast.error(t("restoreError")));
+        },
+      },
+    });
+  };
+
+  const handleRemove = (item: DecryptedItem) => {
+    const index = list.items.findIndex((i) => i.id === item.id);
+    const neighbour = list.items[index + 1] ?? list.items[index - 1];
+    void report(state.removeItem(item.id), "remove");
+    showUndo(t("itemRemoved", { item: item.text }), [item]);
+    // The row with the focus is gone. The menu closes first, so wait for that.
+    setTimeout(() => {
+      if (neighbour) document.getElementById(getCheckboxId(neighbour.id))?.focus();
+    }, 0);
+  };
+
+  const handleClearCompleted = () => {
+    void report(state.clearCompleted(completedItems.map((item) => item.id)), "remove");
+    showUndo(t("itemsCleared", { count: completedCount }), completedItems);
+  };
+
+  const claim = (item: DecryptedItem, name: string) =>
+    void report(state.claimItem(item.id, name), "claim");
+
+  const handleNameSubmit = (name: string) => {
+    setClaimName(name);
+    localStorage.setItem(claimNameKey, name);
+    if (nameDialog && nameDialog !== "change") claim(nameDialog, name);
+    setNameDialog(null);
+  };
+
+  const actions: ItemActions = {
+    onToggle: (item) => void report(state.toggleItem(item.id, !item.completed), "update"),
+    onEdit: (item, text) => report(state.editItemText(item.id, item.text, text), "update"),
+    onRemove: handleRemove,
+    onClaim: (item) => (claimName ? claim(item, claimName) : setNameDialog(item)),
+    onUnclaim: (item) => void report(state.unclaimItem(item.id, item.claimedBy ?? ""), "claim"),
+    onRemoveClaimOfOther: setClaimToRemove,
+    onMove: (item, category) =>
+      void report(state.moveItemToCategory(item.id, category), "update"),
+  };
+
+  const handleAddTo = (categoryId: string) => {
+    setChosenCategory(categoryId);
+    addInputRef.current?.focus();
+  };
+
+  // --- Admin ---
+
+  const handleSettingsUpdate = (update: SettingsUpdater) =>
+    void report(state.updateSettings(update), "settings");
+
+  const handleDelete = async () => {
+    await state.deleteList();
+    toast.success(t("deleteSuccess"));
+    onDeleted();
+    router.push("/");
+  };
+
+  const addForm = (
+    <AddItemForm
+      inputRef={addInputRef}
+      onAdd={(text) => report(state.addItem(text, addCategory), "add")}
+      category={
+        addCategory
+          ? { options: categories, value: addCategory, onChange: setChosenCategory }
+          : undefined
+      }
+    />
+  );
+  const emptyHint = totalCount === 0 && (
+    <p className="px-4 pt-4 pb-1 text-sm text-muted-foreground">{t(`empty.${listType}`)}</p>
+  );
+  const itemClaimName = settings.enableClaims ? claimName : undefined;
+
+  return (
+    <div className="mx-auto max-w-2xl space-y-5 px-3 py-6 sm:px-6 sm:py-10">
+      {state.isOffline && (
+        <div
+          role="status"
+          className="flex flex-wrap items-center gap-3 rounded-2xl border border-warning/30 bg-warning/10 px-4 py-2 text-sm text-warning"
+        >
+          <WifiOff aria-hidden="true" className="size-4 shrink-0" />
+          <span className="flex-1">{t("offline")}</span>
+          <Button variant="ghost" size="sm" onClick={state.retry} className="max-md:h-11">
+            {t("retry")}
+          </Button>
         </div>
+      )}
+      {isAdmin && !canAdmin && (
+        <p className="rounded-2xl border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning">
+          {t("invalidAdmin")}
+        </p>
+      )}
 
-        {/* Admin controls */}
-        {isAdmin && (
+      <div>
+        <h1 className="font-heading text-4xl leading-tight uppercase text-tool-primary wrap-anywhere sm:text-5xl">
+          {list.title}
+        </h1>
+        {list.description && (
+          <p className="mt-1 whitespace-pre-line text-foreground wrap-anywhere">
+            {list.description}
+          </p>
+        )}
+        <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
+          <span>{t(`presets.${listType}`)}</span>
+          {totalCount > 0 && (
+            <span className="tabular-nums">
+              {t("progress", { completed: completedCount, total: totalCount })}
+            </span>
+          )}
+          <span>{t("expires", { date: formatExpiry(list.expiresAt, locale) })}</span>
+        </p>
+        {totalCount > 0 && (
+          <div
+            aria-hidden="true"
+            className="mt-3 h-2 overflow-clip rounded-full bg-tool-surface/60"
+          >
+            <div
+              className="h-full rounded-full bg-tool-primary transition-[width]"
+              style={{ width: `${(completedCount / totalCount) * 100}%` }}
+            />
+          </div>
+        )}
+      </div>
+
+      {canAdmin && (
+        <div>
           <div className="flex flex-wrap gap-2">
-            <Button variant="outline" size="sm" onClick={handleCopyShareLink}>
-              <LinkIcon className="mr-2 h-4 w-4" />
-              {t("copyShareLink")}
-            </Button>
-
             <Button
               variant="outline"
-              size="sm"
-              onClick={() => setShowSettings(!showSettings)}
+              aria-expanded={panel === "share"}
+              aria-controls="list-panel"
+              onClick={() => setPanel(panel === "share" ? null : "share")}
+              className="aria-expanded:border-tool-primary aria-expanded:bg-tool-surface/50"
             >
-              <Settings className="mr-2 h-4 w-4" />
+              <Share2 aria-hidden="true" />
+              {t("shareButton")}
+            </Button>
+            <Button
+              variant="outline"
+              aria-expanded={panel === "settings"}
+              aria-controls="list-panel"
+              onClick={() => setPanel(panel === "settings" ? null : "settings")}
+              className="aria-expanded:border-tool-primary aria-expanded:bg-tool-surface/50"
+            >
+              <Settings aria-hidden="true" />
               {t("settings.title")}
             </Button>
-
-            <Dialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
-              <DialogTrigger asChild>
-                <Button variant="outline" size="sm" className="text-destructive hover:text-destructive">
-                  <Trash2 className="mr-2 h-4 w-4" />
-                  {t("deleteList")}
-                </Button>
-              </DialogTrigger>
-              <DialogContent>
-                <DialogHeader>
-                  <DialogTitle>{t("deleteConfirmTitle")}</DialogTitle>
-                  <DialogDescription>{t("deleteConfirmDescription")}</DialogDescription>
-                </DialogHeader>
-                <DialogFooter>
-                  <Button variant="outline" onClick={() => setShowDeleteDialog(false)}>
-                    {t("cancel")}
-                  </Button>
-                  <LoadingButton
-                    variant="destructive"
-                    onClick={handleDelete}
-                    loading={isMutating}
-                  >
-                    {t("confirmDelete")}
-                  </LoadingButton>
-                </DialogFooter>
-              </DialogContent>
-            </Dialog>
-          </div>
-        )}
-
-        {/* Admin settings panel */}
-        {isAdmin && showSettings && list && (
-          <AdminSettings
-            list={list}
-            settings={settings}
-            onUpdate={handleUpdateSettings}
-          />
-        )}
-
-        {/* Claim name indicator when claims are enabled */}
-        {settings.enableClaims && claimName && (
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <span>{t("claimingAs", { name: claimName })}</span>
             <Button
-              variant="ghost"
-              size="sm"
-              onClick={handleEditName}
-              className="h-6 px-1.5 text-muted-foreground hover:text-foreground"
+              variant="outline"
+              onClick={() => setIsDeleteOpen(true)}
+              className="text-destructive"
             >
-              <Pencil className="h-3 w-3" />
+              <Trash2 aria-hidden="true" />
+              {t("deleteList")}
             </Button>
           </div>
-        )}
+          <div
+            id="list-panel"
+            hidden={!panel}
+            className="mt-3 rounded-3xl border border-black/10 bg-card"
+          >
+            {panel === "share" && (
+              <SharePanel encryptionKey={state.encryptionKey} adminToken={state.adminToken} />
+            )}
+            {panel === "settings" && (
+              <AdminSettings
+                settings={settings}
+                items={list.items}
+                categoryLabels={categoryLabels}
+                onUpdate={handleSettingsUpdate}
+              />
+            )}
+          </div>
+        </div>
+      )}
 
-        {/* Item list */}
-        {settings.enableCategories && categories.length > 0 ? (
+      {settings.enableClaims && claimName && (
+        <div className="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
+          <span className="min-w-0 wrap-anywhere">{t("claimingAs", { name: claimName })}</span>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setNameDialog("change")}
+            className="text-tool-primary max-md:h-11"
+          >
+            <Pencil aria-hidden="true" />
+            {t("changeName")}
+          </Button>
+        </div>
+      )}
+
+      {settings.enableCategories ? (
+        <>
+          <div className="rounded-3xl border border-black/10 bg-card">
+            {emptyHint}
+            {addForm}
+          </div>
           <CategorySections
             items={list.items}
             categories={categories}
-            preset={list.preset}
-            onToggle={handleToggle}
-            onRemove={handleRemove}
-            onAdd={handleAddCategoryItem}
-            onMoveToCategory={handleMoveToCategory}
-            onClaim={settings.enableClaims ? handleClaim : undefined}
-            onUnclaim={settings.enableClaims ? handleUnclaim : undefined}
-            enableClaims={settings.enableClaims}
-            isMutating={isMutating}
+            actions={actions}
+            claimName={itemClaimName}
+            onAddTo={handleAddTo}
           />
-        ) : (
-          <div className="rounded-lg border bg-card overflow-hidden">
-            {list.items.length > 0 && (
-              <div className="divide-y divide-border">
-                {list.items.map((item) => (
-                  <ListItem
-                    key={item.id}
-                    item={item}
-                    preset={list.preset}
-                    compact
-                    onToggle={handleToggle}
-                    onRemove={handleRemove}
-                    onClaim={settings.enableClaims ? handleClaim : undefined}
-                    onUnclaim={settings.enableClaims ? handleUnclaim : undefined}
-                  />
-                ))}
-              </div>
-            )}
-            <form
-              onSubmit={handleAddItem}
-              className={cn(
-                "flex items-center gap-2 px-3 py-2.5",
-                list.items.length > 0 && "border-t border-border",
-              )}
-            >
-              <Plus className="h-4 w-4 text-muted-foreground shrink-0" />
-              <input
-                value={newItemText}
-                onChange={(e) => setNewItemText(e.target.value)}
-                placeholder={t("addItemPlaceholder")}
-                maxLength={500}
-                className="flex-1 text-sm bg-transparent outline-none placeholder:text-muted-foreground"
-              />
-            </form>
-          </div>
-        )}
+        </>
+      ) : (
+        <div className="overflow-clip rounded-3xl border border-black/10 bg-card">
+          {totalCount > 0 && (
+            <ul className="divide-y divide-black/10 border-b border-black/10">
+              {list.items.map((item) => (
+                <li key={item.id}>
+                  <ListItem item={item} actions={actions} claimName={itemClaimName} />
+                </li>
+              ))}
+            </ul>
+          )}
+          {emptyHint}
+          {addForm}
+        </div>
+      )}
 
-        {/* Name dialog for claims */}
-        <Dialog open={showNameDialog} onOpenChange={setShowNameDialog}>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>{t("nameDialogTitle")}</DialogTitle>
-              <DialogDescription>{t("nameDialogDescription")}</DialogDescription>
-            </DialogHeader>
-            <Input
-              value={nameInput}
-              onChange={(e) => setNameInput(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && handleNameSubmit()}
-              placeholder={t("claimPlaceholder")}
-              maxLength={100}
-              autoFocus
-            />
-            <DialogFooter>
-              <Button variant="outline" onClick={() => setShowNameDialog(false)}>
-                {t("cancel")}
-              </Button>
-              <Button onClick={handleNameSubmit} disabled={!nameInput.trim()}>
-                {t("nameDialogConfirm")}
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
+      {completedCount > 0 && (
+        <Button variant="outline" onClick={handleClearCompleted}>
+          <ListX aria-hidden="true" />
+          {t("clearCompleted", { count: completedCount })}
+        </Button>
+      )}
+
+      {isDeleteOpen && (
+        <ConfirmDialog
+          title={t("deleteConfirmTitle")}
+          description={t("deleteConfirmDescription")}
+          confirmLabel={t("confirmDelete")}
+          onConfirm={handleDelete}
+          errorText={(error) => getErrorText(error, "delete")}
+          onClose={() => setIsDeleteOpen(false)}
+        />
+      )}
+      {claimToRemove?.claimedBy && (
+        <ConfirmDialog
+          title={t("removeClaimTitle", { name: claimToRemove.claimedBy })}
+          description={t("removeClaimDescription", {
+            name: claimToRemove.claimedBy,
+            item: claimToRemove.text,
+          })}
+          confirmLabel={t("removeClaimConfirm")}
+          onConfirm={() => actions.onUnclaim(claimToRemove)}
+          onClose={() => setClaimToRemove(null)}
+        />
+      )}
+      {nameDialog && (
+        <NameDialog
+          currentName={claimName}
+          description={
+            nameDialog === "change" ? t("nameDialogChange") : t("nameDialogDescription")
+          }
+          onSubmit={handleNameSubmit}
+          onClose={() => setNameDialog(null)}
+        />
+      )}
+    </div>
+  );
+}
+
+function ListSkeleton() {
+  const t = useTranslations("ListPage");
+  return (
+    <div role="status" className="mx-auto max-w-2xl px-3 py-6 sm:px-6 sm:py-10">
+      <span className="sr-only">{t("loading")}</span>
+      <Skeleton className="h-12 w-2/3 rounded-2xl" />
+      <Skeleton className="mt-3 h-5 w-1/2 rounded-full" />
+      <Skeleton className="mt-8 h-56 rounded-3xl" />
+    </div>
+  );
+}
+
+function ProblemCard({ problem, onRetry }: { problem: ListProblem; onRetry: () => void }) {
+  const t = useTranslations("ListPage");
+  return (
+    <div className="mx-auto max-w-lg px-3 py-12 sm:px-6">
+      <div className="rounded-3xl border border-black/10 bg-card p-6 text-center sm:p-8">
+        <TriangleAlert aria-hidden="true" className="mx-auto mb-4 size-10 text-warning" />
+        <h1 className="font-heading text-3xl uppercase text-tool-primary text-balance">
+          {t(`problems.${problem}.title`)}
+        </h1>
+        <p className="mt-2 text-muted-foreground text-pretty">
+          {t(`problems.${problem}.description`)}
+        </p>
+        {problem === "network" ? (
+          <Button onClick={onRetry} className="mt-6">
+            {t("retry")}
+          </Button>
+        ) : (
+          <Button asChild className="mt-6">
+            <Link href="/create">{t("createNew")}</Link>
+          </Button>
+        )}
       </div>
     </div>
   );

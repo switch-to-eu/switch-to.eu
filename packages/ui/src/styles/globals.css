@@ -35,6 +35,11 @@
   --color-chart-3: var(--chart-3);
   --color-chart-2: var(--chart-2);
   --color-chart-1: var(--chart-1);
+  /* Default button and its hover. The website has no --button-primary, so it stays green. */
+  --color-button-primary: var(--button-primary, var(--brand-green));
+  --color-button-primary-hover: var(--button-primary-hover, var(--button-primary, var(--brand-green)));
+  --color-placeholder: var(--placeholder);
+  --color-brand-orange-dark: var(--brand-orange-dark);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -92,13 +97,16 @@
 
   --muted: #f8f9fa;
   --muted-foreground: #334155;
+  /* Lighter than --muted-foreground, so example text does not look like a value. */
+  --placeholder: #6b7280;
   --accent: #ffffff;
   --accent-foreground: #1a3c5a;
-  --destructive: #ff4a4a;
+  /* Status colours: 4.5:1 or more as text on white and on their own 10% tint. */
+  --destructive: #c81e1e;
   --destructive-foreground: #ffffff;
-  --success: #16a34a;
+  --success: #166534;
   --success-foreground: #ffffff;
-  --warning: #d97706;
+  --warning: #92400e;
   --warning-foreground: #ffffff;
 
   --border: #d1d5db;
@@ -113,6 +121,8 @@
   --brand-navy: #1E42B0;
   --brand-sage: #B0D8B0;
   --brand-orange: #E45229;
+  /* Orange for body text and under white labels: 5.18:1 with white, the brand orange has 3.79:1. */
+  --brand-orange-dark: #C2410C;
   --brand-cream: #fefbf9;
 
   /* Tool color scheme (overridden per-app) */
@@ -140,9 +150,29 @@
   --sidebar-ring: #1a3c5a;
 }
 
+/*
+ * Focus ring in two colours: the ring colour with a white line on each side. The
+ * shadow is under the outline, so 6px gives 2px of white, the ring, 2px of white.
+ * It shows on a white page and on a panel in the ring colour.
+ */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--focus-ring-gap, #ffffff);
+  }
+}
+
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
+  }
+
+  /* An element with tabindex -1 gets focus from a script or the skip link only. */
+  :focus-visible:not([tabindex='-1']) {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--focus-ring-gap, transparent);
   }
 
   body {

@@ -4,8 +4,18 @@
     "nl": "Dutch",
     "pt": "Portuguese"
   },
+  "chrome": {
+    "by": "by",
+    "language": "Language: {name}",
+    "skipToContent": "Skip to content",
+    "close": "Close",
+    "notifications": "Notifications",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "This page does not exist. Check the address, or start again on the home page.",
+    "notFoundHome": "Go to the home page"
+  },
   "footer": {
-    "copyright": "{year} <link>switch-to.eu</link> — a project by"
+    "copyright": "{year} <link>switch-to.eu</link>, a project by"
   },
   "footerTools": {
     "sectionTitle": "Our Tools",
@@ -15,7 +25,7 @@
     "keepfocus": "Stay focused with Pomodoro",
     "privnote": "Self-destructing private notes",
     "quiz": "Live quizzes for classrooms and teams",
-    "eu-scan": "Analyze any website for EU compliance",
+    "eu-scan": "See where the services behind a website are based",
     "comingSoon": "Coming soon"
   },
   "validation": {
@@ -46,6 +56,7 @@
       "otherCategory": "Other",
       "contactInfoLabel": "Email (optional)",
       "contactInfoPlaceholder": "Your email for follow-up",
+      "contactInfoPublic": "Your feedback and this address appear in a public issue on GitHub.",
       "submitButton": "Submit Feedback",
       "submitting": "Submitting...",
       "successMessage": "Thank you for your feedback! Your issue has been created.",

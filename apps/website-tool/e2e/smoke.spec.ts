@@ -52,3 +52,21 @@ for (const locale of locales) {
     await expectPageOk(page, `/${locale}`);
   });
 }
+
+test("the form explains an invalid address and keeps it", async ({ page }) => {
+  await page.goto("/en");
+  const input = page.getByLabel("Website address");
+  await input.fill("192.168.1.1");
+  await input.press("Enter");
+  await expect(page.locator("form").getByRole("alert")).toBeVisible();
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue("192.168.1.1");
+  expect(new URL(page.url()).pathname).toBe("/en");
+});
+
+// A scanned domain has a dot, and the proxy skips most paths with a dot.
+test("nl: a result address with a dot keeps the language", async ({ page }) => {
+  const response = await page.goto("/nl/domain/192.168.1.1");
+  expect(response?.status()).toBe(404);
+  await expect(page.locator("html")).toHaveAttribute("lang", "nl");
+});

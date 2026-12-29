@@ -12,17 +12,10 @@ export type ValidationMessages = {
 
 export const createListSchema = (v: ValidationMessages) =>
   z.object({
-    title: z.string().min(1, v.required).max(200, v.maxLength),
+    title: z.string().trim().min(1, v.required).max(200, v.maxLength),
     description: z.string().max(500, v.maxLength).optional().or(z.literal("")),
     preset: z.enum(LIST_PRESETS),
     expirationDays: z.number().min(1, v.min).max(365, v.max),
   });
 
-export const createListFormSchema = (v: ValidationMessages) =>
-  createListSchema(v).extend({
-    acceptTerms: z.literal(true, {
-      error: () => v.required,
-    }),
-  });
-
-export type CreateListFormData = z.infer<ReturnType<typeof createListFormSchema>>;
+export type CreateListFormData = z.infer<ReturnType<typeof createListSchema>>;

@@ -1,6 +1,6 @@
-import { describe, it, expect, beforeEach, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { MockRedis } from "@switch-to-eu/db/mock-redis";
-import type { AnalysisStep } from "@/lib/types";
+import type { AnalysisStep, DomainScan } from "@/lib/types";
 
 // Shared mock instance — reset between tests
 const mockRedis = new MockRedis();
@@ -14,286 +14,153 @@ vi.mock("@switch-to-eu/db/redis", () => ({
 }));
 
 // Mock detector functions to avoid real DNS/WHOIS/HTTP lookups
+vi.mock("@/server/lib/dns", () => ({ hostExists: vi.fn() }));
 vi.mock("@/server/lib/detectors", () => ({
-  // eslint-disable-next-line @typescript-eslint/require-await
-  checkDomainExists: vi.fn(async () => true),
-  createAnalysisTemplate: vi.fn(
-    (): AnalysisStep[] => [
-      {
-        type: "mx_records",
-        status: "pending",
-        details: null,
-        isEU: null,
-        euFriendly: null,
-      },
-      {
-        type: "domain_registrar",
-        status: "pending",
-        details: null,
-        isEU: null,
-        euFriendly: null,
-      },
-      {
-        type: "hosting",
-        status: "pending",
-        details: null,
-        isEU: null,
-        euFriendly: null,
-      },
-      {
-        type: "services",
-        status: "pending",
-        details: null,
-        isEU: null,
-        euFriendly: null,
-      },
-      {
-        type: "cdn",
-        status: "pending",
-        details: null,
-        isEU: null,
-        euFriendly: null,
-      },
-    ],
-  ),
-  // eslint-disable-next-line @typescript-eslint/require-await
-  detectEmailProvider: vi.fn(async () => ({
-    provider: "Google Workspace",
-    isEU: false,
-    euFriendly: false,
-  })),
-  // eslint-disable-next-line @typescript-eslint/require-await
-  detectDomainRegistrar: vi.fn(async () => ({
-    provider: { name: "Gandi", url: "https://gandi.net" },
-    isEU: true,
-    euFriendly: false,
-  })),
-  // eslint-disable-next-line @typescript-eslint/require-await
-  detectHostingProvider: vi.fn(async () => ({
-    provider: "Hetzner",
-    isEU: true,
-    euFriendly: false,
-  })),
-  // eslint-disable-next-line @typescript-eslint/require-await
-  detectThirdPartyServices: vi.fn(async () => ({
-    services: [
-      { name: "Google Analytics", isEU: false, euFriendly: false },
-      { name: "Plausible", isEU: true, euFriendly: false },
-    ],
-    isEU: false,
-    euFriendly: false,
-  })),
-  // eslint-disable-next-line @typescript-eslint/require-await
-  detectCdn: vi.fn(async () => ({
-    provider: "Cloudflare",
-    isEU: false,
-    euFriendly: false,
-  })),
+  detectEmailProvider: vi.fn(),
+  detectDomainRegistrar: vi.fn(),
+  detectHostingProvider: vi.fn(),
+  detectThirdPartyServices: vi.fn(),
+  detectCdn: vi.fn(),
 }));
 
 // Import after mocks are set up
 const { createCaller } = await import("@/server/api/root");
 const detectors = await import("@/server/lib/detectors");
+const { hostExists } = await import("@/server/lib/dns");
 
-function getCaller() {
-  return createCaller({ redis: mockRedis as never, headers: new Headers() });
+const caller = createCaller({ redis: mockRedis as never, headers: new Headers() });
+
+type Message = { steps: AnalysisStep[]; scannedAt: string | null };
+
+async function analyze(domain: string): Promise<Message[]> {
+  const messages: Message[] = [];
+  for await (const message of await caller.domain.analyze({ domain })) {
+    // Clone each message because the router changes the steps in place
+    messages.push(structuredClone(message));
+  }
+  return messages;
 }
 
-describe("domain router", () => {
-  beforeEach(() => {
-    mockRedis._clear();
-    vi.mocked(detectors.checkDomainExists).mockResolvedValue(true);
+const neverResolves = () => new Promise<never>(() => {});
+
+beforeEach(() => {
+  mockRedis._clear();
+  vi.mocked(hostExists).mockResolvedValue(true);
+  vi.mocked(detectors.detectEmailProvider).mockResolvedValue({
+    details: "Google Workspace",
+    isEU: false,
+    euFriendly: false,
+  });
+  for (const detector of [
+    detectors.detectDomainRegistrar,
+    detectors.detectHostingProvider,
+    detectors.detectThirdPartyServices,
+  ]) {
+    vi.mocked(detector).mockResolvedValue({
+      details: "Hetzner",
+      isEU: true,
+      euFriendly: false,
+    });
+  }
+  vi.mocked(detectors.detectCdn).mockResolvedValue({
+    details: null,
+    isEU: null,
+    euFriendly: null,
+    reason: "none",
+  });
+});
+
+describe("getCached", () => {
+  it("returns null without a stored scan", async () => {
+    expect(await caller.domain.getCached({ domain: "example.com" })).toBeNull();
   });
 
-  // --- getCached ---
+  it("ignores entries in the old format", async () => {
+    await mockRedis.set("domain:example.com", "[]");
+    expect(await caller.domain.getCached({ domain: "example.com" })).toBeNull();
+  });
 
-  describe("getCached", () => {
-    it("returns null when no cached results exist", async () => {
-      const caller = getCaller();
-      const result = await caller.domain.getCached({ domain: "example.com" });
-      expect(result).toBeNull();
+  it("requires a public host name", async () => {
+    await expect(caller.domain.getCached({ domain: "" })).rejects.toThrow();
+    await expect(
+      caller.domain.getCached({ domain: "169.254.169.254" }),
+    ).rejects.toThrow();
+  });
+});
+
+describe("analyze", () => {
+  it("sends progress, then the scan with its date, and stores it for 7 days", async () => {
+    const messages = await analyze("test.com");
+    const last = messages.at(-1)!;
+
+    expect(messages.length).toBeGreaterThanOrEqual(2);
+    expect(messages.slice(0, -1).every((m) => m.scannedAt === null)).toBe(true);
+    expect(last.scannedAt).not.toBeNull();
+    expect(last.steps.every((s) => s.status === "complete")).toBe(true);
+    expect(last.steps.map((s) => s.type)).toEqual([
+      "mx_records",
+      "domain_registrar",
+      "hosting",
+      "services",
+      "cdn",
+    ]);
+    expect(last.steps[0]).toMatchObject({ details: "Google Workspace", isEU: false });
+    expect(last.steps[4]!.reason).toBe("none");
+
+    const cached: DomainScan | null = await caller.domain.getCached({
+      domain: "test.com",
     });
+    expect(cached).toEqual(last);
+    expect(mockRedis._getTtl("domain:v2:test.com")).toBe(604800);
+  });
 
-    it("returns cached analysis results", async () => {
-      const cachedSteps: AnalysisStep[] = [
-        {
-          type: "mx_records",
-          status: "complete",
-          details: "Google Workspace",
-          isEU: false,
-          euFriendly: false,
-        },
-      ];
-      await mockRedis.set(
-        "domain:example.com",
-        JSON.stringify(cachedSteps),
-      );
+  it("keeps a subdomain", async () => {
+    await analyze("docs.python.org");
+    expect(detectors.detectCdn).toHaveBeenCalledWith("docs.python.org");
+  });
 
-      const caller = getCaller();
-      const result = await caller.domain.getCached({ domain: "example.com" });
-      expect(result).toEqual(cachedSteps);
-    });
-
-    it("requires non-empty domain string", async () => {
-      const caller = getCaller();
-      await expect(
-        caller.domain.getCached({ domain: "" }),
-      ).rejects.toThrow();
+  it("throws NOT_FOUND when the domain does not exist", async () => {
+    vi.mocked(hostExists).mockResolvedValue(false);
+    await expect(analyze("missing.org")).rejects.toMatchObject({
+      code: "NOT_FOUND",
     });
   });
 
-  // --- analyze (subscription) ---
-
-  describe("analyze", () => {
-    it("streams analysis steps and caches final results", async () => {
-      const caller = getCaller();
-      const subscription = await caller.domain.analyze({ domain: "test.com" });
-
-      // Deep-clone each yield because the router mutates step objects in place
-      const yields: Array<{
-        results: AnalysisStep[];
-        complete: boolean;
-      }> = [];
-      for await (const value of subscription) {
-        yields.push(JSON.parse(JSON.stringify(value)) as { results: AnalysisStep[]; complete: boolean });
-      }
-
-      // With parallel execution the exact number of intermediate yields varies,
-      // but we always get at least: 1 initial (all pending) + 1 (all processing) + 1+ intermediate + 1 final
-      expect(yields.length).toBeGreaterThanOrEqual(4);
-
-      // First yield: all pending
-      const first = yields[0]!;
-      expect(first.complete).toBe(false);
-      expect(first.results.every((s) => s.status === "pending")).toBe(true);
-
-      // Last yield: all complete
-      const last = yields[yields.length - 1]!;
-      expect(last.complete).toBe(true);
-      expect(last.results.every((s) => s.status === "complete")).toBe(true);
-
-      // Check MX result
-      expect(last.results[0]!.details).toBe("Google Workspace");
-      expect(last.results[0]!.isEU).toBe(false);
-
-      // Check registrar result
-      expect(last.results[1]!.details).toBe("Gandi");
-      expect(last.results[1]!.isEU).toBe(true);
-
-      // Check hosting result
-      expect(last.results[2]!.details).toBe("Hetzner");
-      expect(last.results[2]!.isEU).toBe(true);
-
-      // Check services result
-      expect(last.results[3]!.details).toEqual([
-        { name: "Google Analytics", isEU: false, euFriendly: false },
-        { name: "Plausible", isEU: true, euFriendly: false },
-      ]);
-      expect(last.results[3]!.isEU).toBe(false);
-
-      // Check CDN result
-      expect(last.results[4]!.details).toBe("Cloudflare");
-      expect(last.results[4]!.isEU).toBe(false);
-
-      // Verify results were cached in Redis
-      const cached = await mockRedis.get("domain:test.com");
-      expect(cached).toBeDefined();
-      const parsed = JSON.parse(cached!) as AnalysisStep[];
-      expect(parsed).toHaveLength(5);
-      expect(parsed[0]!.details).toBe("Google Workspace");
-    });
-
-    it("throws NOT_FOUND when domain does not exist", async () => {
-      vi.mocked(detectors.checkDomainExists).mockResolvedValueOnce(false);
-
-      const caller = getCaller();
-      await expect(async () => {
-        const subscription = await caller.domain.analyze({
-          domain: "nonexistent.invalid",
-        });
-        // Must iterate to trigger the generator body
-        // eslint-disable-next-line no-unused-vars
-        for await (const _value of subscription) {
-          // should not reach here
-        }
-      }).rejects.toThrow("Domain not found");
-    });
-
-    it("calls all detector functions in parallel", async () => {
-      const caller = getCaller();
-      const subscription = await caller.domain.analyze({
-        domain: "detector-test.com",
+  it("stops after 5 seconds when the DNS does not answer", async () => {
+    vi.useFakeTimers();
+    try {
+      vi.mocked(hostExists).mockImplementation(neverResolves);
+      const result = expect(analyze("slow.org")).rejects.toMatchObject({
+        code: "TIMEOUT",
       });
+      await vi.advanceTimersByTimeAsync(5000);
+      await result;
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 
-      // Consume the full subscription
-      // eslint-disable-next-line no-unused-vars
-      for await (const _value of subscription) {
-        // drain
-      }
-
-      expect(detectors.detectEmailProvider).toHaveBeenCalledWith(
-        "detector-test.com",
-      );
-      expect(detectors.detectDomainRegistrar).toHaveBeenCalledWith(
-        "detector-test.com",
-      );
-      expect(detectors.detectHostingProvider).toHaveBeenCalledWith(
-        "detector-test.com",
-      );
-      expect(detectors.detectThirdPartyServices).toHaveBeenCalledWith(
-        "detector-test.com",
-      );
-      expect(detectors.detectCdn).toHaveBeenCalledWith("detector-test.com");
+  it("marks a check that throws as failed and stores the scan for 10 minutes", async () => {
+    vi.mocked(detectors.detectCdn).mockRejectedValue(new Error("no answer"));
+    const last = (await analyze("broken.com")).at(-1)!;
+    expect(last.steps[4]).toMatchObject({
+      status: "complete",
+      reason: "failed",
+      isEU: null,
     });
+    expect(last.steps[0]!.details).toBe("Google Workspace");
+    expect(mockRedis._getTtl("domain:v2:broken.com")).toBe(600);
+  });
 
-    it("handles detector timeout gracefully", async () => {
-      // Make CDN detector hang forever
-      vi.mocked(detectors.detectCdn).mockImplementationOnce(
-        () => new Promise(() => {}), // never resolves
-      );
-
-      const caller = getCaller();
-      const subscription = await caller.domain.analyze({
-        domain: "timeout-test.com",
-      });
-
-      const yields: Array<{
-        results: AnalysisStep[];
-        complete: boolean;
-      }> = [];
-      for await (const value of subscription) {
-        yields.push(JSON.parse(JSON.stringify(value)) as { results: AnalysisStep[]; complete: boolean });
-      }
-
-      const last = yields[yields.length - 1]!;
-      expect(last.complete).toBe(true);
-      expect(last.results.every((s) => s.status === "complete")).toBe(true);
-
-      // CDN should have null details (timed out)
-      expect(last.results[4]!.details).toBeNull();
-      expect(last.results[4]!.isEU).toBeNull();
-
-      // Other detectors should have real results
-      expect(last.results[0]!.details).toBe("Google Workspace");
-    }, 20_000);
-
-    it("sets Redis cache with TTL", async () => {
-      const caller = getCaller();
-      const subscription = await caller.domain.analyze({
-        domain: "ttl-test.com",
-      });
-      // eslint-disable-next-line no-unused-vars
-      for await (const _value of subscription) {
-        // drain
-      }
-
-      // Verify the key exists
-      const cached = await mockRedis.get("domain:ttl-test.com");
-      expect(cached).toBeDefined();
-
-      // Verify TTL was set (7 days = 604800 seconds)
-      const ttl = mockRedis._getTtl("domain:ttl-test.com");
-      expect(ttl).toBe(604800);
-    });
+  it("marks a check that does not finish as failed", async () => {
+    vi.useFakeTimers();
+    try {
+      vi.mocked(detectors.detectCdn).mockImplementation(neverResolves);
+      const result = analyze("slow.com");
+      await vi.advanceTimersByTimeAsync(15_000);
+      expect((await result).at(-1)!.steps[4]!.reason).toBe("failed");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

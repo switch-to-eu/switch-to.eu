@@ -4,8 +4,18 @@
     "nl": "Nederlands",
     "pt": "Português"
   },
+  "chrome": {
+    "by": "van",
+    "language": "Taal: {name}",
+    "skipToContent": "Ga naar de inhoud",
+    "close": "Sluiten",
+    "notifications": "Meldingen",
+    "notFoundTitle": "Pagina niet gevonden",
+    "notFoundText": "Deze pagina bestaat niet. Controleer het adres of begin opnieuw op de startpagina.",
+    "notFoundHome": "Naar de startpagina"
+  },
   "footer": {
-    "copyright": "{year} <link>switch-to.eu</link> — een project van"
+    "copyright": "{year} <link>switch-to.eu</link>, een project van"
   },
   "footerTools": {
     "sectionTitle": "Onze Tools",
@@ -15,7 +25,7 @@
     "keepfocus": "Blijf gefocust met Pomodoro",
     "privnote": "Zelfvernietigende privénotities",
     "quiz": "Live quizzen voor klassen en teams",
-    "eu-scan": "Analyseer elke website op EU-conformiteit",
+    "eu-scan": "Zie waar de diensten achter een website gevestigd zijn",
     "comingSoon": "Binnenkort beschikbaar"
   },
   "validation": {
@@ -27,7 +37,7 @@
     "arrayMinLength": "Selecteer minimaal één optie.",
     "futureDate": "Selecteer een datum in de toekomst.",
     "minQuestions": "Voeg minimaal één vraag toe.",
-    "termsRequired": "U moet de voorwaarden accepteren om door te gaan."
+    "termsRequired": "Je moet de voorwaarden accepteren om door te gaan."
   },
   "feedback": {
     "triggerButton": "Feedback",
@@ -46,6 +56,7 @@
       "otherCategory": "Overig",
       "contactInfoLabel": "E-mail (optioneel)",
       "contactInfoPlaceholder": "Je e-mail voor opvolging",
+      "contactInfoPublic": "Je feedback en dit adres komen in een openbaar issue op GitHub te staan.",
       "submitButton": "Feedback Indienen",
       "submitting": "Bezig met versturen...",
       "successMessage": "Bedankt voor je feedback! Je melding is aangemaakt.",

@@ -1,6 +1,10 @@
 import { describe, it, expect, vi } from "vitest";
 import { renderHook, act } from "@testing-library/react";
-import { TasksProvider, useTasks } from "../../hooks/use-tasks";
+import {
+  TasksProvider,
+  useTasks,
+  type RemovedTask,
+} from "../../hooks/use-tasks";
 import type { ReactNode } from "react";
 
 const wrapper = ({ children }: { children: ReactNode }) => (
@@ -23,7 +27,6 @@ describe("useTasks", () => {
       expect(result.current.tasks).toHaveLength(1);
       expect(result.current.tasks[0]!.description).toBe("Write tests");
       expect(result.current.tasks[0]!.completed).toBe(false);
-      expect(result.current.tasks[0]!.pomodoros).toBe(0);
       expect(result.current.tasks[0]!.id).toMatch(/^task_/);
       expect(result.current.tasks[0]!.createdAt).toBeInstanceOf(Date);
     });
@@ -153,47 +156,6 @@ describe("useTasks", () => {
       expect(result.current.tasks[0]!.completed).toBe(false);
     });
 
-    it("clears activeTaskId when the active task is toggled to completed", () => {
-      const { result } = renderTasksHook();
-
-      act(() => {
-        result.current.addTask("Task");
-      });
-      const id = result.current.tasks[0]!.id;
-
-      act(() => {
-        result.current.setActiveTask(id);
-      });
-      expect(result.current.activeTaskId).toBe(id);
-
-      act(() => {
-        result.current.toggleTask(id);
-      });
-      expect(result.current.activeTaskId).toBeNull();
-    });
-
-    it("does NOT clear activeTaskId when a non-active task is toggled", () => {
-      const { result } = renderTasksHook();
-
-      act(() => {
-        result.current.addTask("Task A");
-      });
-      act(() => {
-        result.current.addTask("Task B");
-      });
-      const idA = result.current.tasks[0]!.id;
-      const idB = result.current.tasks[1]!.id;
-
-      act(() => {
-        result.current.setActiveTask(idA);
-      });
-
-      act(() => {
-        result.current.toggleTask(idB);
-      });
-
-      expect(result.current.activeTaskId).toBe(idA);
-    });
   });
 
   describe("deleteTask", () => {
@@ -212,164 +174,6 @@ describe("useTasks", () => {
       expect(result.current.tasks).toHaveLength(0);
     });
 
-    it("clears activeTaskId when the active task is deleted", () => {
-      const { result } = renderTasksHook();
-
-      act(() => {
-        result.current.addTask("Task");
-      });
-      const id = result.current.tasks[0]!.id;
-
-      act(() => {
-        result.current.setActiveTask(id);
-      });
-      act(() => {
-        result.current.deleteTask(id);
-      });
-
-      expect(result.current.activeTaskId).toBeNull();
-    });
-
-    it("does NOT clear activeTaskId when a non-active task is deleted", () => {
-      const { result } = renderTasksHook();
-
-      act(() => {
-        result.current.addTask("Task A");
-      });
-      act(() => {
-        result.current.addTask("Task B");
-      });
-      const idA = result.current.tasks[0]!.id;
-      const idB = result.current.tasks[1]!.id;
-
-      act(() => {
-        result.current.setActiveTask(idA);
-      });
-      act(() => {
-        result.current.deleteTask(idB);
-      });
-
-      expect(result.current.activeTaskId).toBe(idA);
-    });
-  });
-
-  describe("setActiveTask", () => {
-    it("sets activeTaskId to a valid incomplete task", () => {
-      const { result } = renderTasksHook();
-
-      act(() => {
-        result.current.addTask("Task");
-      });
-      const id = result.current.tasks[0]!.id;
-
-      act(() => {
-        result.current.setActiveTask(id);
-      });
-
-      expect(result.current.activeTaskId).toBe(id);
-    });
-
-    it("refuses to set activeTaskId to a completed task", () => {
-      const { result } = renderTasksHook();
-
-      act(() => {
-        result.current.addTask("Task");
-      });
-      const id = result.current.tasks[0]!.id;
-
-      act(() => {
-        result.current.toggleTask(id);
-      });
-      act(() => {
-        result.current.setActiveTask(id);
-      });
-
-      expect(result.current.activeTaskId).toBeNull();
-    });
-
-    it("sets activeTaskId to null when passed null", () => {
-      const { result } = renderTasksHook();
-
-      act(() => {
-        result.current.addTask("Task");
-      });
-      const id = result.current.tasks[0]!.id;
-
-      act(() => {
-        result.current.setActiveTask(id);
-      });
-      act(() => {
-        result.current.setActiveTask(null);
-      });
-
-      expect(result.current.activeTaskId).toBeNull();
-    });
-
-    it("does not set activeTaskId for a non-existent task", () => {
-      const { result } = renderTasksHook();
-
-      act(() => {
-        result.current.setActiveTask("nonexistent");
-      });
-
-      expect(result.current.activeTaskId).toBeNull();
-    });
-  });
-
-  describe("incrementTaskPomodoros", () => {
-    it("increments pomodoros from 0 to 1", () => {
-      const { result } = renderTasksHook();
-
-      act(() => {
-        result.current.addTask("Task");
-      });
-      const id = result.current.tasks[0]!.id;
-
-      act(() => {
-        result.current.incrementTaskPomodoros(id);
-      });
-
-      expect(result.current.tasks[0]!.pomodoros).toBe(1);
-    });
-
-    it("increments correctly on repeated calls", () => {
-      const { result } = renderTasksHook();
-
-      act(() => {
-        result.current.addTask("Task");
-      });
-      const id = result.current.tasks[0]!.id;
-
-      act(() => {
-        result.current.incrementTaskPomodoros(id);
-      });
-      act(() => {
-        result.current.incrementTaskPomodoros(id);
-      });
-      act(() => {
-        result.current.incrementTaskPomodoros(id);
-      });
-
-      expect(result.current.tasks[0]!.pomodoros).toBe(3);
-    });
-
-    it("does not affect other tasks", () => {
-      const { result } = renderTasksHook();
-
-      act(() => {
-        result.current.addTask("Task A");
-      });
-      act(() => {
-        result.current.addTask("Task B");
-      });
-      const idA = result.current.tasks[0]!.id;
-
-      act(() => {
-        result.current.incrementTaskPomodoros(idA);
-      });
-
-      expect(result.current.tasks[1]!.pomodoros).toBe(0);
-    });
   });
 
   describe("reorderTasks", () => {
@@ -522,6 +326,56 @@ describe("useTasks", () => {
     });
   });
 
+  describe("restoreTasks", () => {
+    const addAll = (
+      result: ReturnType<typeof renderTasksHook>["result"],
+      descriptions: string[],
+    ) => {
+      for (const description of descriptions) {
+        act(() => result.current.addTask(description));
+      }
+    };
+    const descriptionsOf = (
+      result: ReturnType<typeof renderTasksHook>["result"],
+    ) => result.current.tasks.map((task) => task.description);
+
+    it("puts a deleted task back in its old place", () => {
+      const { result } = renderTasksHook();
+      addAll(result, ["A", "B", "C"]);
+
+      let removed: RemovedTask[] = [];
+      act(() => {
+        removed = result.current.deleteTask(result.current.tasks[1]!.id);
+      });
+      expect(descriptionsOf(result)).toEqual(["A", "C"]);
+
+      act(() => result.current.restoreTasks(removed));
+      expect(descriptionsOf(result)).toEqual(["A", "B", "C"]);
+    });
+
+    it("puts all cleared tasks back, and keeps a task that was added later", () => {
+      const { result } = renderTasksHook();
+      addAll(result, ["A", "B", "C"]);
+      act(() => result.current.toggleTask(result.current.tasks[0]!.id));
+      act(() => result.current.toggleTask(result.current.tasks[2]!.id));
+
+      let removed: RemovedTask[] = [];
+      act(() => {
+        removed = result.current.clearCompleted();
+      });
+      addAll(result, ["D"]);
+      act(() => result.current.restoreTasks(removed));
+
+      expect(descriptionsOf(result)).toEqual(["A", "B", "C", "D"]);
+      expect(result.current.tasks.map((task) => task.completed)).toEqual([
+        true,
+        false,
+        true,
+        false,
+      ]);
+    });
+  });
+
   describe("localStorage persistence", () => {
     it("saves tasks to localStorage on state change", () => {
       const { result } = renderTasksHook();
@@ -537,47 +391,7 @@ describe("useTasks", () => {
       );
     });
 
-    it("saves active task to localStorage", () => {
-      const { result } = renderTasksHook();
-
-      act(() => {
-        result.current.addTask("Task");
-      });
-      const id = result.current.tasks[0]!.id;
-
-      act(() => {
-        result.current.setActiveTask(id);
-      });
-
-      // eslint-disable-next-line @typescript-eslint/unbound-method
-      expect(localStorage.setItem).toHaveBeenCalledWith(
-        "keepfocus-active-task",
-        id,
-      );
-    });
-
-    it("removes active task key from localStorage when set to null", () => {
-      const { result } = renderTasksHook();
-
-      act(() => {
-        result.current.addTask("Task");
-      });
-      const id = result.current.tasks[0]!.id;
-
-      act(() => {
-        result.current.setActiveTask(id);
-      });
-      act(() => {
-        result.current.setActiveTask(null);
-      });
-
-      // eslint-disable-next-line @typescript-eslint/unbound-method
-      expect(localStorage.removeItem).toHaveBeenCalledWith(
-        "keepfocus-active-task",
-      );
-    });
-
-    it("loads tasks from localStorage on mount with Date deserialization", () => {
+    it("loads tasks that an older version saved, with fields that are gone now", () => {
       const dateStr = "2024-01-15T10:30:00.000Z";
       const savedTasks = [
         {
@@ -601,31 +415,6 @@ describe("useTasks", () => {
       expect(result.current.tasks).toHaveLength(1);
       expect(result.current.tasks[0]!.description).toBe("Loaded task");
       expect(result.current.tasks[0]!.createdAt).toBeInstanceOf(Date);
-      expect(result.current.tasks[0]!.pomodoros).toBe(2);
-    });
-
-    it("loads activeTaskId from localStorage on mount", () => {
-      const savedTasks = [
-        {
-          id: "task_1",
-          description: "Task",
-          completed: false,
-          createdAt: new Date().toISOString(),
-          pomodoros: 0,
-        },
-      ];
-
-      (localStorage.getItem as ReturnType<typeof vi.fn>).mockImplementation(
-        (key: string) => {
-          if (key === "keepfocus-tasks") return JSON.stringify(savedTasks);
-          if (key === "keepfocus-active-task") return "task_1";
-          return null;
-        },
-      );
-
-      const { result } = renderTasksHook();
-
-      expect(result.current.activeTaskId).toBe("task_1");
     });
 
     it("handles corrupted localStorage gracefully", () => {
@@ -639,7 +428,6 @@ describe("useTasks", () => {
       const { result } = renderTasksHook();
 
       expect(result.current.tasks).toEqual([]);
-      expect(result.current.activeTaskId).toBeNull();
     });
   });
 
@@ -654,5 +442,19 @@ describe("useTasks", () => {
 
       consoleSpy.mockRestore();
     });
+  });
+
+  it("takes over the tasks of another tab, so that no tab overwrites them", () => {
+    const { result } = renderTasksHook();
+    const other = { id: "task_other", description: "Other tab", completed: false, createdAt: "2026-01-01T10:00:00.000Z" };
+
+    act(() => {
+      localStorage.setItem("keepfocus-tasks", JSON.stringify([other]));
+      window.dispatchEvent(new StorageEvent("storage", { key: "keepfocus-tasks" }));
+    });
+    act(() => result.current.addTask("This tab"));
+
+    const saved = JSON.parse(localStorage.getItem("keepfocus-tasks")!) as { description: string }[];
+    expect(saved.map((task) => task.description)).toEqual(["Other tab", "This tab"]);
   });
 });

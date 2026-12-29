@@ -2,20 +2,30 @@ import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 
 import { parsePublicHostname } from "@/lib/domain";
-import { createTRPCRouter, publicProcedure } from "@/server/api/trpc";
-import { AnalysisStep } from "@/lib/types";
 import {
-  detectEmailProvider,
+  createAnalysisTemplate,
+  type AnalysisStep,
+  type DomainScan,
+} from "@/lib/types";
+import { createTRPCRouter, publicProcedure } from "@/server/api/trpc";
+import {
+  detectCdn,
   detectDomainRegistrar,
+  detectEmailProvider,
   detectHostingProvider,
   detectThirdPartyServices,
-  detectCdn,
-  createAnalysisTemplate,
-  checkDomainExists,
+  type DetectorResult,
 } from "@/server/lib/detectors";
+import { hostExists } from "@/server/lib/dns";
 
 const CACHE_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
+/** A failed check is not a result, so a scan with one stays for a short time. */
+const FAILED_CACHE_TTL_SECONDS = 60 * 10;
+const LOOKUP_TIMEOUT_MS = 5000;
 const DETECTOR_TIMEOUT_MS = 15_000; // 15 seconds per detector
+
+// v2: an object with the scan date. The older entries were a list of steps.
+const cacheKey = (domain: string) => `domain:v2:${domain}`;
 
 const domainInput = z.object({
   // The value goes to DNS and to a server fetch, so accept public hostnames only.
@@ -37,7 +47,7 @@ const domainInput = z.object({
 function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   return new Promise((resolve, reject) => {
     const timer = setTimeout(
-      () => { reject(new Error("Detector timed out")); },
+      () => { reject(new Error("Timed out")); },
       ms,
     );
     promise.then(
@@ -47,20 +57,40 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   });
 }
 
-type DetectorConfig = {
-  index: number;
+const DETECTORS: Record<
+  AnalysisStep["type"],
   // eslint-disable-next-line no-unused-vars
-  run: (domain: string) => Promise<void>;
+  (domain: string) => Promise<DetectorResult>
+> = {
+  mx_records: detectEmailProvider,
+  domain_registrar: detectDomainRegistrar,
+  hosting: detectHostingProvider,
+  services: detectThirdPartyServices,
+  cdn: detectCdn,
 };
+
+async function runStep(step: AnalysisStep, domain: string): Promise<void> {
+  step.status = "processing";
+  try {
+    Object.assign(
+      step,
+      await withTimeout(DETECTORS[step.type](domain), DETECTOR_TIMEOUT_MS),
+    );
+  } catch (error) {
+    console.error(`Detector ${step.type} failed:`, error);
+    step.reason = "failed";
+  }
+  step.status = "complete";
+}
 
 export const domainRouter = createTRPCRouter({
   getCached: publicProcedure
     .input(domainInput)
     .query(async ({ ctx, input }) => {
-      const cached = await ctx.redis.get(`domain:${input.domain}`);
+      const cached = await ctx.redis.get(cacheKey(input.domain));
       if (!cached) return null;
 
-      return JSON.parse(cached) as AnalysisStep[];
+      return JSON.parse(cached) as DomainScan;
     }),
 
   analyze: publicProcedure
@@ -68,8 +98,17 @@ export const domainRouter = createTRPCRouter({
     .subscription(async function* ({ ctx, input }) {
       const { domain } = input;
 
-      // Check if domain exists
-      const exists = await checkDomainExists(domain);
+      const exists = await withTimeout(
+        hostExists(domain),
+        LOOKUP_TIMEOUT_MS,
+      ).catch((cause: unknown) => {
+        // No answer does not mean that the domain does not exist.
+        throw new TRPCError({
+          code: "TIMEOUT",
+          message: "Domain lookup failed",
+          cause,
+        });
+      });
       if (!exists) {
         throw new TRPCError({
           code: "NOT_FOUND",
@@ -77,130 +116,31 @@ export const domainRouter = createTRPCRouter({
         });
       }
 
-      const analysis = createAnalysisTemplate();
-
-      // Yield initial state (all pending)
-      yield { results: [...analysis], complete: false };
-
-      // Track how many detectors have finished
-      let completedCount = 0;
-
-      // Queue to push completed step indices for the generator to consume
-      const resolved: number[] = [];
-      let notifyResolve: (() => void) | null = null;
-
-      function onStepDone(index: number) {
-        completedCount++;
-        resolved.push(index);
-        if (notifyResolve) {
-          notifyResolve();
-          notifyResolve = null;
-        }
-      }
-
-      /** Wait until at least one new step has completed */
-      function waitForNext(): Promise<void> {
-        if (resolved.length > 0) return Promise.resolve();
-        return new Promise((resolve) => {
-          notifyResolve = resolve;
-        });
-      }
-
-      // Define all detectors — each mutates its step in `analysis` then signals done
-      const detectors: DetectorConfig[] = [
-        {
-          index: 0,
-          run: async (domain) => {
-            analysis[0]!.status = "processing";
-            const result = await withTimeout(detectEmailProvider(domain), DETECTOR_TIMEOUT_MS);
-            analysis[0]!.status = "complete";
-            analysis[0]!.details = result.provider;
-            analysis[0]!.isEU = result.isEU;
-            analysis[0]!.euFriendly = result.euFriendly;
-          },
-        },
-        {
-          index: 1,
-          run: async (domain) => {
-            analysis[1]!.status = "processing";
-            const result = await withTimeout(detectDomainRegistrar(domain), DETECTOR_TIMEOUT_MS);
-            analysis[1]!.status = "complete";
-            analysis[1]!.details = result.provider?.name;
-            analysis[1]!.isEU = result.isEU;
-            analysis[1]!.euFriendly = result.euFriendly;
-          },
-        },
-        {
-          index: 2,
-          run: async (domain) => {
-            analysis[2]!.status = "processing";
-            const result = await withTimeout(detectHostingProvider(domain), DETECTOR_TIMEOUT_MS);
-            analysis[2]!.status = "complete";
-            analysis[2]!.details = result.provider;
-            analysis[2]!.isEU = result.isEU;
-            analysis[2]!.euFriendly = result.euFriendly;
-          },
-        },
-        {
-          index: 3,
-          run: async (domain) => {
-            analysis[3]!.status = "processing";
-            const result = await withTimeout(detectThirdPartyServices(domain), DETECTOR_TIMEOUT_MS);
-            analysis[3]!.status = "complete";
-            analysis[3]!.details = result.services;
-            analysis[3]!.isEU = result.isEU;
-            analysis[3]!.euFriendly = result.euFriendly;
-          },
-        },
-        {
-          index: 4,
-          run: async (domain) => {
-            analysis[4]!.status = "processing";
-            const result = await withTimeout(detectCdn(domain), DETECTOR_TIMEOUT_MS);
-            analysis[4]!.status = "complete";
-            analysis[4]!.details = result.provider;
-            analysis[4]!.isEU = result.isEU;
-            analysis[4]!.euFriendly = result.euFriendly;
-          },
-        },
-      ];
-
-      // Launch all detectors in parallel
-      for (const detector of detectors) {
-        void detector
-          .run(domain)
-          .catch((err) => {
-            // On timeout or error, mark as complete with unknown result
-            console.error(`Detector ${analysis[detector.index]!.type} failed:`, err);
-            analysis[detector.index]!.status = "complete";
-            analysis[detector.index]!.details = null;
-            analysis[detector.index]!.isEU = null;
-            analysis[detector.index]!.euFriendly = null;
-          })
-          .then(() => onStepDone(detector.index));
-      }
-
-      // Yield an initial "all processing" state
-      yield { results: [...analysis], complete: false };
-
-      // Yield each time a detector finishes
-      while (completedCount < detectors.length) {
-        await waitForNext();
-
-        // Drain all resolved steps before yielding
-        resolved.length = 0;
-
-        yield { results: [...analysis], complete: false };
-      }
-
-      // Cache final results
-      await ctx.redis.set(
-        `domain:${domain}`,
-        JSON.stringify(analysis),
+      const steps = createAnalysisTemplate();
+      const running = new Set(
+        steps.map((step) => {
+          const run: Promise<void> = runStep(step, domain).then(() => {
+            running.delete(run);
+          });
+          return run;
+        }),
       );
-      await ctx.redis.expire(`domain:${domain}`, CACHE_TTL_SECONDS);
 
-      // Yield final complete state
-      yield { results: [...analysis], complete: true };
+      // Send the state at the start and each time a check finishes
+      while (running.size > 0) {
+        yield { steps: [...steps], scannedAt: null };
+        await Promise.race(running);
+      }
+
+      const scan: DomainScan = { steps, scannedAt: new Date().toISOString() };
+      const failed = steps.some((step) => step.reason === "failed");
+      await ctx.redis.set(cacheKey(domain), JSON.stringify(scan));
+      await ctx.redis.expire(
+        cacheKey(domain),
+        failed ? FAILED_CACHE_TTL_SECONDS : CACHE_TTL_SECONDS,
+      );
+
+      // Only the last message has a date, which marks the scan as finished
+      yield scan;
     }),
 });

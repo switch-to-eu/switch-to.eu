@@ -1,10 +1,20 @@
+/** Base64 in steps: one call with all bytes as arguments fails at about 100 KB. */
+function toBase64(bytes: Uint8Array): string {
+  const chunkSize = 0x8000;
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+  }
+  return btoa(binary);
+}
+
 // eslint-disable-next-line @typescript-eslint/require-await
 export async function generateEncryptionKey(): Promise<string> {
   // Generate a random 256-bit key for AES-GCM
   const key = crypto.getRandomValues(new Uint8Array(32));
 
   // Convert to base64 for easy transmission
-  return btoa(String.fromCharCode(...key));
+  return toBase64(key);
 }
 
 export async function encryptData(
@@ -51,7 +61,7 @@ export async function encryptData(
     combined.set(iv);
     combined.set(encryptedBytes, iv.length);
 
-    return btoa(String.fromCharCode(...combined));
+    return toBase64(combined);
   } catch {
     throw new Error("Failed to encrypt data");
   }

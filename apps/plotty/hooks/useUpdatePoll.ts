@@ -1,8 +1,12 @@
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { api } from "@/lib/trpc-client";
 import { encryptData } from "@switch-to-eu/db/crypto";
-import type { DecryptedPoll, EncryptedPollStructure } from "@/lib/interfaces";
-import type { ProcessedPollFormData } from "@components/poll-form";
+import type { DecryptedPoll } from "@/lib/interfaces";
+import type { PollFormData } from "@/lib/schemas";
+import { pickExpiryDays } from "@/lib/expiry";
+import { toPollStructure } from "@/lib/poll-structure";
+import { isConflict } from "@/lib/trpc-errors";
 
 interface UseUpdatePollOptions {
   pollId: string;
@@ -15,46 +19,32 @@ export function useUpdatePoll({
   adminToken,
   encryptionKey,
 }: UseUpdatePollOptions) {
+  const t = useTranslations("Toasts");
   const updatePollMutation = api.poll.update.useMutation();
 
-  const updatePoll = async (poll: DecryptedPoll, formData: ProcessedPollFormData) => {
-    if (!poll) return;
-
+  /** `poll` is the poll as it was when editing started. Throws when the change is not saved. */
+  const updatePoll = async (poll: DecryptedPoll, formData: PollFormData) => {
     try {
-      // Encrypt only the poll structure (no participants)
-      const structure: EncryptedPollStructure = {
-        title: formData.title,
-        description: formData.description,
-        location: formData.location,
-        dates: formData.selectedDates.map(
-          (date: Date) => date.toISOString().split("T")[0]!
-        ),
-        fixedDuration: formData.fixedDuration,
-        selectedStartTimes: formData.selectedStartTimes,
-        allowHourSelection: formData.enableTimeSelection,
-      };
-
-      const encryptedData = await encryptData(structure, encryptionKey);
+      const encryptedData = await encryptData(
+        toPollStructure(formData),
+        encryptionKey,
+      );
 
       await updatePollMutation.mutateAsync({
         id: pollId,
         adminToken,
         encryptedData,
         expectedVersion: poll.version,
+        expiryDays: pickExpiryDays(
+          new Date(poll.createdAt),
+          formData.selectedDates,
+        ),
       });
 
-      toast.success("Poll updated successfully!");
+      toast.success(t("pollUpdated"));
     } catch (error) {
-      if (
-        error instanceof Error &&
-        error.message.includes("modified")
-      ) {
-        toast.error(
-          "Poll was modified by someone else. Please refresh and try again."
-        );
-      } else {
-        toast.error("Failed to update poll");
-      }
+      toast.error(isConflict(error) ? t("updateConflict") : t("updateFailed"));
+      throw error;
     }
   };
 

@@ -1,47 +1,34 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 
 interface UseCountdownOptions {
   startedAt: string;
   timerSeconds: number;
+  /** Clock of the server minus the clock of this device, in ms */
+  clockOffset: number;
   enabled: boolean;
-  onExpire?: () => void;
 }
 
-export function useCountdown({ startedAt, timerSeconds, enabled, onExpire }: UseCountdownOptions) {
-  const noTimer = timerSeconds === 0;
-  const [secondsLeft, setSecondsLeft] = useState(timerSeconds);
-  const [isExpired, setIsExpired] = useState(false);
-
-  const calculate = useCallback(() => {
-    if (noTimer || !startedAt || !enabled) return timerSeconds;
-    const elapsed = (Date.now() - new Date(startedAt).getTime()) / 1000;
-    return Math.max(0, Math.ceil(timerSeconds - elapsed));
-  }, [startedAt, timerSeconds, enabled, noTimer]);
+export function useCountdown({ startedAt, timerSeconds, clockOffset, enabled }: UseCountdownOptions) {
+  const isRunning = enabled && timerSeconds > 0 && !!startedAt;
+  const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
-    if (noTimer || !enabled || !startedAt) {
-      setSecondsLeft(timerSeconds);
-      setIsExpired(false);
-      return;
-    }
-
-    const update = () => {
-      const left = calculate();
-      setSecondsLeft(left);
-      if (left <= 0 && !isExpired) {
-        setIsExpired(true);
-        onExpire?.();
-      }
-    };
-
-    update();
-    const interval = setInterval(update, 200);
+    if (!isRunning) return;
+    const interval = setInterval(() => setNow(Date.now()), 200);
     return () => clearInterval(interval);
-  }, [enabled, startedAt, timerSeconds, calculate, isExpired, onExpire, noTimer]);
+  }, [isRunning]);
 
-  const progress = timerSeconds > 0 ? secondsLeft / timerSeconds : 0;
+  const elapsed = (now + clockOffset - new Date(startedAt).getTime()) / 1000;
+  const secondsLeft = isRunning
+    ? Math.min(timerSeconds, Math.max(0, Math.ceil(timerSeconds - elapsed)))
+    : timerSeconds;
 
-  return { secondsLeft, isExpired, progress, noTimer };
+  return {
+    secondsLeft,
+    isExpired: isRunning && secondsLeft === 0,
+    progress: timerSeconds > 0 ? secondsLeft / timerSeconds : 0,
+    noTimer: timerSeconds === 0,
+  };
 }

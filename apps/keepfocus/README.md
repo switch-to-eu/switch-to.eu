@@ -1,40 +1,9 @@
-# keepfocus
+# KeepFocus
 
-A Next.js application in the tools-mono monorepo.
-
-## Development
-
-From the monorepo root:
+Pomodoro timer and task list, served at [focus.switch-to.eu](https://focus.switch-to.eu). There is no backend: tasks, settings, the running session and the count of today are in `localStorage`.
 
 ```bash
-# Install dependencies
-pnpm install
-
-# Start development server
-pnpm --filter=@workspace/keepfocus dev
-
-# Build the app
-pnpm --filter=@workspace/keepfocus build
-
-# Run database commands
-pnpm --filter=@workspace/keepfocus db:push
-pnpm --filter=@workspace/keepfocus db:studio
+pnpm --filter @switch-to-eu/keepfocus dev       # http://localhost:5011
+pnpm --filter @switch-to-eu/keepfocus test
+pnpm --filter @switch-to-eu/keepfocus test:e2e
 ```
-
-## Environment Variables
-
-Create a `.env.local` file in this directory with:
-
-```
-DATABASE_URL="postgresql://..."
-```
-
-## Features
-
-- Next.js 15 with App Router
-- TypeScript
-- Tailwind CSS
-- tRPC for type-safe APIs
-- Drizzle ORM with PostgreSQL
-- Internationalization with next-intl
-- Shared UI components from @switch-to-eu/ui

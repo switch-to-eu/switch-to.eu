@@ -7,7 +7,7 @@
  * simulated players participate.
  *
  * Usage:
- *   JOIN_URL="http://localhost:5018/en/join/ABC123#key=..." PLAYERS=8 \
+ *   JOIN_URL="http://localhost:5018/en/quiz/ABCdef2345#key=..." PLAYERS=8 \
  *     pnpm --filter @switch-to-eu/quiz test:e2e:players
  *
  * Environment variables:
@@ -15,7 +15,7 @@
  *   PLAYERS   — Number of simulated players (default: 5)
  */
 import { test, chromium, type BrowserContext, type Page } from "@playwright/test";
-import { QUIZ_STATE_TITLES, type QuizState } from "../server/db/types";
+import type { QuizState } from "../server/db/types";
 
 // ── Configuration ──────────────────────────────────────────────────────────
 
@@ -61,25 +61,15 @@ function log(player: string, msg: string) {
   console.log(`[${ts}] 🎮 ${player}: ${msg}`);
 }
 
-// ── State detection via document.title ──────────────────────────────────────
+// ── State detection via data-quiz-state ────────────────────────────────────
 
-// Build a reverse lookup: title string → QuizState
-const TITLE_TO_STATE = new Map(
-  Object.entries(QUIZ_STATE_TITLES).map(([state, title]) => [title, state as QuizState]),
-);
-
-const ANSWER_BUTTON_SELECTOR =
-  "button.bg-red-500, button.bg-blue-500, button.bg-yellow-500, button.bg-green-500, button.bg-purple-500, button.bg-orange-500";
+const ANSWER_BUTTON_SELECTOR = "button[data-answer]";
 
 const POLL_INTERVAL = 1_000; // check state every second
 
-/**
- * Read the current quiz state from the page's document.title.
- * Returns undefined if the title doesn't match any known state.
- */
-async function detectState(page: Page): Promise<QuizState | undefined> {
-  const title = await page.title();
-  return TITLE_TO_STATE.get(title);
+/** Read the current quiz state from the page. */
+async function detectState(page: Page): Promise<string | null> {
+  return page.locator("main").getAttribute("data-quiz-state");
 }
 
 /**
@@ -93,7 +83,8 @@ async function waitForState(
   const deadline = Date.now() + timeout;
   while (Date.now() < deadline) {
     const state = await detectState(page);
-    if (state && targets.includes(state)) return state;
+    const target = targets.find((t) => t === state);
+    if (target) return target;
     await new Promise((r) => setTimeout(r, POLL_INTERVAL));
   }
   return "timeout";
@@ -114,8 +105,8 @@ async function runPlayer(context: BrowserContext, nickname: string) {
   await nicknameInput.fill(nickname);
   await page.locator('button[type="submit"]').click();
 
-  // 3. Wait for redirect to quiz page (URL changes to /quiz/{id})
-  await page.waitForURL(/\/quiz\/[a-zA-Z0-9]+/, { timeout: 30_000 });
+  // 3. The form disappears when the player is in
+  await nicknameInput.waitFor({ state: "hidden", timeout: 30_000 });
   log(nickname, "Joined! Waiting in lobby...");
 
   // 4. Main loop — poll state and react accordingly
@@ -187,7 +178,7 @@ async function runPlayer(context: BrowserContext, nickname: string) {
   }
 
   // Read final score if visible
-  const scoreEl = page.locator("p.text-2xl.font-black");
+  const scoreEl = page.locator("p.text-4xl.font-black");
   if (await scoreEl.isVisible().catch(() => false)) {
     const score = await scoreEl.textContent().catch(() => "?");
     log(nickname, `Final score: ${score}`);

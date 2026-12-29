@@ -3,12 +3,13 @@
 export interface CustomCategory {
   id: string; // stable identifier (preset key or nanoid)
   label: string; // display name
+  isDefault?: boolean; // name not changed: show it in the language of the reader
 }
 
 export interface ListSettings {
   enableCategories: boolean;
   enableClaims: boolean;
-  categories?: CustomCategory[]; // present when enableCategories is true
+  categories?: CustomCategory[]; // kept when categories are switched off
 }
 
 export interface DecryptedListData {
@@ -19,8 +20,8 @@ export interface DecryptedListData {
 
 export interface DecryptedItemData {
   text: string;
-  claimedBy?: string; // potluck only
-  category?: string; // shopping only
+  claimedBy?: string;
+  category?: string;
 }
 
 // --- Server-side (Redis) types ---

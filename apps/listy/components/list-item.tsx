@@ -1,145 +1,256 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Check, EllipsisVertical, GripVertical, Hand, Pencil, Trash2, X } from "lucide-react";
+import type { DraggableSyntheticListeners } from "@dnd-kit/core";
 import { Checkbox } from "@switch-to-eu/ui/components/checkbox";
 import { Button } from "@switch-to-eu/ui/components/button";
-import { Badge } from "@switch-to-eu/ui/components/badge";
-import { Trash2, Hand, X, GripVertical } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { Input } from "@switch-to-eu/ui/components/input";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@switch-to-eu/ui/components/dropdown-menu";
 import { cn } from "@switch-to-eu/ui/lib/utils";
-import type { DraggableAttributes, DraggableSyntheticListeners } from "@dnd-kit/core";
 import type { DecryptedItem } from "@hooks/use-list";
+import type { CustomCategory } from "@/lib/types";
+
+/* eslint-disable no-unused-vars */
+export interface ItemActions {
+  onToggle: (item: DecryptedItem) => void;
+  /** Resolves to false when the text was not saved */
+  onEdit: (item: DecryptedItem, text: string) => Promise<boolean>;
+  onRemove: (item: DecryptedItem) => void;
+  onClaim: (item: DecryptedItem) => void;
+  onUnclaim: (item: DecryptedItem) => void;
+  onRemoveClaimOfOther: (item: DecryptedItem) => void;
+  onMove: (item: DecryptedItem, category: string) => void;
+}
+/* eslint-enable no-unused-vars */
 
 interface ListItemProps {
   item: DecryptedItem;
-  preset: string;
-  compact?: boolean;
-  // eslint-disable-next-line no-unused-vars
-  onToggle: (itemId: string, completed: boolean) => Promise<void>;
-  // eslint-disable-next-line no-unused-vars
-  onRemove: (itemId: string) => Promise<void>;
-  // eslint-disable-next-line no-unused-vars
-  onClaim?: (itemId: string) => void;
-  // eslint-disable-next-line no-unused-vars
-  onUnclaim?: (itemId: string) => Promise<void>;
-  dragHandleProps?: {
-    attributes: DraggableAttributes;
-    listeners: DraggableSyntheticListeners;
-  };
+  actions: ItemActions;
+  /** Name of the user on this list. Undefined when the list has no claims. */
+  claimName?: string;
+  /** Only for a list with categories */
+  category?: { options: CustomCategory[]; value: string };
+  dragListeners?: DraggableSyntheticListeners;
   isDragging?: boolean;
 }
 
+export function getCheckboxId(itemId: string): string {
+  return `item-${itemId}`;
+}
+
+const menuItemClass = "max-md:min-h-11";
+const iconButtonClass = "size-11 text-muted-foreground md:size-9";
+
 export function ListItem({
   item,
-  // eslint-disable-next-line no-unused-vars, @typescript-eslint/no-unused-vars
-  preset,
-  compact = false,
-  onToggle,
-  onRemove,
-  onClaim,
-  onUnclaim,
-  dragHandleProps,
+  actions,
+  claimName,
+  category,
+  dragListeners,
   isDragging,
 }: ListItemProps) {
   const t = useTranslations("ListPage");
-  const [isToggling, setIsToggling] = useState(false);
+  /** Text in the edit field, or null when the item is not being edited */
+  const [draft, setDraft] = useState<string | null>(null);
+  const isStartingEdit = useRef(false);
 
-  const showClaims = !!(onClaim || onUnclaim);
+  const hasClaims = claimName !== undefined;
+  const isMine = !!item.claimedBy && item.claimedBy === claimName;
+  const checkboxId = getCheckboxId(item.id);
 
-  const handleToggle = async () => {
-    setIsToggling(true);
-    try {
-      await onToggle(item.id, !item.completed);
-    } finally {
-      setIsToggling(false);
-    }
+  const stopEditing = () => {
+    setDraft(null);
+    requestAnimationFrame(() => document.getElementById(checkboxId)?.focus());
   };
 
-  const handleUnclaim = async () => {
-    if (!onUnclaim) return;
-    await onUnclaim(item.id);
+  const saveEdit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const text = draft?.trim();
+    if (!text) return;
+    stopEditing();
+    if (text === item.text) return;
+    if (!(await actions.onEdit(item, text))) setDraft(text);
   };
+
+  if (draft !== null) {
+    return (
+      <form onSubmit={saveEdit} className="flex items-center gap-1 px-3 py-1.5">
+        <Input
+          autoFocus
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") stopEditing();
+          }}
+          aria-label={t("editItemLabel", { item: item.text })}
+          maxLength={500}
+          autoComplete="off"
+          className="flex-1"
+        />
+        <Button
+          type="submit"
+          variant="ghost"
+          size="icon"
+          disabled={!draft.trim()}
+          aria-label={t("saveItem")}
+          className="size-11 text-tool-primary md:size-9"
+        >
+          <Check aria-hidden="true" />
+        </Button>
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          onClick={stopEditing}
+          aria-label={t("cancel")}
+          className={iconButtonClass}
+        >
+          <X aria-hidden="true" />
+        </Button>
+      </form>
+    );
+  }
 
   return (
-    <div
-      className={cn(
-        "group flex items-center gap-3 transition-colors",
-        compact
-          ? cn("px-3 py-2.5", item.completed && "bg-tool-surface/5")
-          : cn("rounded-lg border bg-card p-3", item.completed && "bg-tool-surface/10 border-tool-primary/20"),
-        isDragging && "opacity-50",
-      )}
-    >
-      {dragHandleProps && (
-        <button
-          type="button"
-          className="shrink-0 touch-none text-muted-foreground hover:text-foreground cursor-grab active:cursor-grabbing"
-          {...dragHandleProps.attributes}
-          {...dragHandleProps.listeners}
+    <div className={cn("flex items-center gap-1 pr-1.5 pl-3", isDragging && "opacity-50")}>
+      {dragListeners && (
+        // For the mouse only. With touch or a keyboard, use "Move to" in the menu.
+        <span
+          aria-hidden="true"
+          className="hidden size-6 shrink-0 cursor-grab items-center justify-center text-muted-foreground active:cursor-grabbing pointer-fine:flex"
+          {...dragListeners}
         >
-          <GripVertical className="h-4 w-4" />
-        </button>
+          <GripVertical className="size-4" />
+        </span>
       )}
 
       <Checkbox
+        id={checkboxId}
         checked={item.completed}
-        onCheckedChange={() => handleToggle()}
-        disabled={isToggling}
-        className="shrink-0 size-5 rounded-md border-2 border-border transition-colors duration-150 data-[state=checked]:bg-tool-primary data-[state=checked]:border-tool-primary"
+        onCheckedChange={() => actions.onToggle(item)}
+        className="size-5 rounded-[5px] border-2"
       />
 
-      <div className="flex-1 min-w-0">
+      <label
+        htmlFor={checkboxId}
+        className="flex min-h-11 min-w-0 flex-1 cursor-pointer flex-col justify-center py-2.5 pl-2 text-sm"
+      >
         <span
           className={cn(
-            "block text-sm",
-            item.completed && "line-through text-muted-foreground",
+            "wrap-anywhere",
+            item.completed && "text-muted-foreground line-through",
           )}
         >
           {item.text}
         </span>
-
-        {showClaims && item.claimedBy && (
-          <Badge variant="secondary" className="mt-1 text-xs">
+        {hasClaims && item.claimedBy && (
+          <span className="mt-1 w-fit rounded-xl bg-tool-surface/50 px-2.5 py-0.5 text-xs font-medium text-tool-primary wrap-anywhere">
             {t("claimedBy", { name: item.claimedBy })}
-          </Badge>
+          </span>
         )}
-      </div>
+      </label>
 
-      <div className="flex items-center gap-1 shrink-0">
-        {showClaims && !item.completed && (
-          <>
-            {item.claimedBy ? (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={handleUnclaim}
-                className="h-8 px-2 text-xs text-muted-foreground hover:text-destructive"
-              >
-                <X className="h-3.5 w-3.5" />
-              </Button>
-            ) : (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => onClaim?.(item.id)}
-                className="h-8 px-2 text-xs text-tool-primary hover:text-tool-primary"
-              >
-                <Hand className="mr-1 h-3.5 w-3.5" />
-                {t("claim")}
-              </Button>
-            )}
-          </>
-        )}
-
+      {hasClaims && !item.completed && !item.claimedBy && (
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => actions.onClaim(item)}
+          aria-label={t("claimLabel", { item: item.text })}
+          className="border-tool-primary text-tool-primary max-md:my-1 max-md:h-11 max-md:px-4"
+        >
+          <Hand aria-hidden="true" />
+          {t("claim")}
+        </Button>
+      )}
+      {hasClaims && !item.completed && isMine && (
         <Button
           variant="ghost"
           size="sm"
-          onClick={() => onRemove(item.id)}
-          className="h-8 px-2 text-muted-foreground opacity-0 group-hover:opacity-100 hover:text-destructive transition-opacity"
+          onClick={() => actions.onUnclaim(item)}
+          aria-label={t("unclaimLabel", { item: item.text })}
+          className="text-muted-foreground max-md:h-11"
         >
-          <Trash2 className="h-3.5 w-3.5" />
+          {t("unclaim")}
         </Button>
-      </div>
+      )}
+
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={t("itemActions", { item: item.text })}
+            className={iconButtonClass}
+          >
+            <EllipsisVertical aria-hidden="true" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent
+          align="end"
+          className="min-w-44"
+          onCloseAutoFocus={(e) => {
+            // The edit field has the focus now, so do not give it back to the menu button
+            if (isStartingEdit.current) e.preventDefault();
+            isStartingEdit.current = false;
+          }}
+        >
+          <DropdownMenuItem
+            className={menuItemClass}
+            onSelect={() => {
+              isStartingEdit.current = true;
+              setDraft(item.text);
+            }}
+          >
+            <Pencil aria-hidden="true" />
+            {t("editItem")}
+          </DropdownMenuItem>
+          {hasClaims && item.claimedBy && !isMine && (
+            <DropdownMenuItem
+              className={cn(menuItemClass, "max-w-72 wrap-anywhere")}
+              onSelect={() => actions.onRemoveClaimOfOther(item)}
+            >
+              <Hand aria-hidden="true" />
+              {t("removeClaim", { name: item.claimedBy })}
+            </DropdownMenuItem>
+          )}
+          <DropdownMenuItem
+            variant="destructive"
+            className={menuItemClass}
+            onSelect={() => actions.onRemove(item)}
+          >
+            <Trash2 aria-hidden="true" />
+            {t("removeItem")}
+          </DropdownMenuItem>
+          {category && category.options.length > 1 && (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuLabel>{t("moveTo")}</DropdownMenuLabel>
+              <DropdownMenuRadioGroup
+                aria-label={t("moveTo")}
+                value={category.value}
+                onValueChange={(id) => actions.onMove(item, id)}
+              >
+                {category.options.map(({ id, label }) => (
+                  <DropdownMenuRadioItem key={id} value={id} className={menuItemClass}>
+                    {label}
+                  </DropdownMenuRadioItem>
+                ))}
+              </DropdownMenuRadioGroup>
+            </>
+          )}
+        </DropdownMenuContent>
+      </DropdownMenu>
     </div>
   );
 }

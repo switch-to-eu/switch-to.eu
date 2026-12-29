@@ -1,351 +1,388 @@
 "use client";
 
-import { useForm, Controller } from "react-hook-form";
+import { useEffect, useRef, useState } from "react";
+import { useForm, Controller, type FieldErrors } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Users, Calendar, FileText, Clock } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { addDays, startOfToday } from "date-fns";
+import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@switch-to-eu/i18n/navigation";
 import { Button } from "@switch-to-eu/ui/components/button";
+import { Checkbox } from "@switch-to-eu/ui/components/checkbox";
 import { Input } from "@switch-to-eu/ui/components/input";
 import { Textarea } from "@switch-to-eu/ui/components/textarea";
-import { Form, FormField, FormItem, FormLabel, FormControl, FormMessage } from "@switch-to-eu/ui/components/form";
+import {
+  Form,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormControl,
+  FormMessage,
+} from "@switch-to-eu/ui/components/form";
 import { LoadingButton } from "@switch-to-eu/ui/components/loading-button";
-import { Calendar as CalendarComponent } from "@switch-to-eu/blocks/components/calendar";
-import { SectionCard, SectionHeader, SectionContent } from "@switch-to-eu/blocks/components/section-card";
-import { TimeSelectionToggle } from "@components/ui/time-selection-toggle";
-import { TimeSlotsManager } from "@components/ui/time-slots-manager";
+import { Calendar } from "@switch-to-eu/blocks/components/calendar";
+import { useHydrated } from "@switch-to-eu/blocks/hooks/use-hydrated";
+import {
+  SectionCard,
+  SectionHeader,
+  SectionContent,
+} from "@switch-to-eu/blocks/components/section-card";
+import { PillRadioGroup } from "@components/ui/pill-radio-group";
+import {
+  RemovePill,
+  StartTimePicker,
+} from "@components/ui/start-time-picker";
+import { formatDate, formatLongDate, toDateKey } from "@/lib/dates";
+import { MAX_DAYS_AHEAD } from "@/lib/expiry";
+import { createSingleFlight } from "@/lib/single-flight";
 import { createPollSchema, type PollFormData } from "@/lib/schemas";
+import { formatHours } from "@/lib/time-utils";
 
-// Type for processed form data that gets sent to the onSubmit handler
-export type ProcessedPollFormData = Omit<PollFormData, 'selectedStartTimes'> & {
-  selectedStartTimes?: string[]; // Converted to string format
-};
+const DURATIONS = [0.5, 1, 1.5, 2, 3, 4];
 
 interface PollFormProps {
   // eslint-disable-next-line no-unused-vars
-  onSubmit: (data: ProcessedPollFormData) => Promise<void>;
+  onSubmit: (data: PollFormData) => Promise<void>;
+  isLoading: boolean;
+  /** Only when you edit a poll: */
   onCancel?: () => void;
-  isLoading?: boolean;
-  disabled?: boolean;
-  submitText?: string;
-  initialData?: Partial<PollFormData>;
-  hideMobileSubmit?: boolean;
-  formRef?: React.RefObject<HTMLFormElement | null>;
+  title?: string;
+  createdAt?: Date;
+  initialData?: Omit<PollFormData, "acceptTerms">;
 }
 
 export function PollForm({
   onSubmit,
   onCancel,
-  isLoading = false,
-  disabled = false,
-  submitText,
+  title,
+  isLoading,
+  createdAt,
   initialData,
-  hideMobileSubmit = false,
-  formRef
 }: PollFormProps) {
-  const t = useTranslations('PollForm');
-  const v = useTranslations('validation');
+  const t = useTranslations("PollForm");
+  const v = useTranslations("validation");
+  const locale = useLocale();
+  const isEdit = initialData !== undefined;
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const datesRef = useRef<HTMLHeadingElement>(null);
+  const [submitOnce] = useState(createSingleFlight);
+  // Until React runs, a submit would send this text to the server unencrypted
+  const isHydrated = useHydrated();
+  const [firstPollDay] = useState(() => createdAt ?? new Date());
+
+  useEffect(() => titleRef.current?.focus(), []);
 
   const form = useForm<PollFormData>({
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-    resolver: zodResolver(createPollSchema({
-      required: v("required"),
-      maxLength: v("maxLength"),
-      arrayMinLength: v("arrayMinLength"),
-      futureDate: v("futureDate"),
-      min: v("min"),
-      max: v("max"),
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    })) as any,
+    resolver: zodResolver(
+      createPollSchema(
+        {
+          required: v("required"),
+          maxLength: v("maxLength"),
+          arrayMinLength: v("arrayMinLength"),
+          futureDate: v("futureDate"),
+          termsRequired: v("termsRequired"),
+          tooFarAhead: t("errors.tooFarAhead", { days: MAX_DAYS_AHEAD }),
+          startTimeRequired: t("errors.startTimeRequired"),
+        },
+        {
+          existingDates: initialData?.selectedDates,
+          createdAt: firstPollDay,
+          requireTerms: !isEdit,
+        },
+      ),
+    ),
     defaultValues: {
-      title: initialData?.title ?? "",
-      description: initialData?.description ?? "",
-      location: initialData?.location ?? "",
-      selectedDates: initialData?.selectedDates ?? [],
-      expirationDays: initialData?.expirationDays ?? 30,
-      enableTimeSelection: initialData?.enableTimeSelection ?? false,
-      fixedDuration: initialData?.fixedDuration ?? 1,
-      selectedStartTimes: initialData?.selectedStartTimes ?? [],
+      title: "",
+      description: "",
+      location: "",
+      selectedDates: [],
+      enableTimeSelection: false,
+      fixedDuration: 1,
+      selectedStartTimes: [],
+      ...initialData,
+      acceptTerms: false,
     },
   });
 
-  const { control, watch, setValue, formState: { errors } } = form;
-
-  const selectedDates = watch("selectedDates");
+  const { control, watch, formState } = form;
+  const errors: FieldErrors<PollFormData> = formState.errors;
   const enableTimeSelection = watch("enableTimeSelection");
+  const fixedDuration = watch("fixedDuration");
 
-  const handleFormSubmit = async (data: PollFormData) => {
-    // Convert start times from {hour, minutes} objects to "HH:MM" strings for backend
-    const processedData: ProcessedPollFormData = {
-      ...data,
-      selectedStartTimes: data.selectedStartTimes?.map(startTime => {
-        const hour = startTime.hour.toString().padStart(2, '0');
-        const minutes = startTime.minutes.toString().padStart(2, '0');
-        return `${hour}:${minutes}`;
-      }) || [],
-    };
-    
-    await onSubmit(processedData);
-  };
-
-  // Use provided submitText or fall back to translation
-  const buttonText = submitText || t('buttons.createPoll');
-  const loadingText = onCancel ? t('buttons.savingText') : t('buttons.creatingText');
+  // An older poll can have a duration that is not in the list
+  const durations = [
+    ...new Set([...DURATIONS, initialData?.fixedDuration ?? 1]),
+  ].sort((a, b) => a - b);
+  const lastDay = addDays(firstPollDay, MAX_DAYS_AHEAD);
 
   return (
     <Form {...form}>
-    <form ref={formRef} onSubmit={form.handleSubmit(handleFormSubmit)} className="">
-      {/* Event Section - Separate Box */}
-      <SectionCard className="mb-6">
-        <SectionHeader
-          icon={<FileText className="h-5 w-5" />}
-          title={t('sections.event.title')}
-          description={t('sections.event.description')}
-        />
-        <SectionContent>
-          <div className="space-y-5">
+      <form
+        onSubmit={form.handleSubmit((data) => submitOnce(() => onSubmit(data)))}
+        noValidate
+        className="space-y-6"
+      >
+        {title && (
+          <h2
+            ref={titleRef}
+            tabIndex={-1}
+            className="scroll-mt-20 px-6 pt-4 font-heading text-3xl text-tool-primary uppercase outline-none sm:px-0"
+          >
+            {title}
+          </h2>
+        )}
+
+        <SectionCard>
+          <SectionHeader as={title ? "h3" : "h2"} title={t("event.title")} />
+          <SectionContent className="space-y-5">
             <FormField
               control={control}
               name="title"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t('fields.title.label')}</FormLabel>
+                  <FormLabel>{t("event.name")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={t('fields.title.placeholder')} {...field} />
+                    <Input
+                      placeholder={t("event.namePlaceholder")}
+                      {...field}
+                      name={undefined}
+                      readOnly={!isHydrated}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
-
             <FormField
               control={control}
               name="location"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t('fields.location.label')}</FormLabel>
+                  <FormLabel>{t("event.location")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={t('fields.location.placeholder')} {...field} />
+                    <Input
+                      placeholder={t("event.locationPlaceholder")}
+                      {...field}
+                      name={undefined}
+                      readOnly={!isHydrated}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
-
             <FormField
               control={control}
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t('fields.description.label')}</FormLabel>
+                  <FormLabel>{t("event.description")}</FormLabel>
                   <FormControl>
-                    <Textarea placeholder={t('fields.description.placeholder')} rows={4} {...field} />
+                    <Textarea
+                      rows={3}
+                      {...field}
+                      name={undefined}
+                      readOnly={!isHydrated}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
-          </div>
-        </SectionContent>
-      </SectionCard>
+          </SectionContent>
+        </SectionCard>
 
-      {/* Calendar Section - Separate Box */}
-      <SectionCard className="mb-6">
-        <SectionHeader
-          icon={<Calendar className="h-5 w-5" />}
-          title={t('sections.calendar.title')}
-          description={t('sections.calendar.description')}
-        />
-        <SectionContent>
-          {errors.selectedDates && (
-            <p className="mb-4 text-sm text-destructive">
-              {errors.selectedDates.message}
-            </p>
-          )}
+        <SectionCard>
+          <SectionHeader as={title ? "h3" : "h2"} title={t("dates.title")} />
+          <SectionContent className="px-4 sm:px-6">
+            <Controller
+              name="selectedDates"
+              control={control}
+              render={({ field }) => {
+                const dates = [...field.value].sort(
+                  (a, b) => a.getTime() - b.getTime(),
+                );
+                return (
+                  <div ref={field.ref} tabIndex={-1} className="outline-none">
+                    <FieldError message={errors.selectedDates?.message} />
+                    <div className="grid gap-6 lg:grid-cols-[auto_1fr] lg:gap-8">
+                      <Calendar
+                        mode="multiple"
+                        selected={field.value}
+                        onSelect={(selected) => field.onChange(selected ?? [])}
+                        defaultMonth={initialData?.selectedDates[0]}
+                        disabled={[{ before: startOfToday() }, { after: lastDay }]}
+                        endMonth={lastDay}
+                        className="mx-auto w-fit p-2 sm:mx-0 sm:p-3"
+                      />
+                      <div className="px-2 lg:px-0">
+                        <h3
+                          ref={datesRef}
+                          tabIndex={-1}
+                          className="mb-3 font-sans text-sm font-semibold outline-none"
+                        >
+                          {t("dates.chosen", { count: dates.length })}
+                        </h3>
+                        {dates.length > 0 ? (
+                          <ul className="flex flex-wrap gap-2">
+                            {dates.map((date) => (
+                              <li key={toDateKey(date)}>
+                                <RemovePill
+                                  text={formatDate(date, locale, {
+                                    weekday: "short",
+                                    day: "numeric",
+                                    month: "short",
+                                  })}
+                                  label={t("dates.remove", {
+                                    date: formatLongDate(date, locale),
+                                  })}
+                                  onRemove={() => {
+                                    field.onChange(
+                                      field.value.filter((d) => d !== date),
+                                    );
+                                    datesRef.current?.focus();
+                                  }}
+                                />
+                              </li>
+                            ))}
+                          </ul>
+                        ) : (
+                          <p className="text-sm">{t("dates.empty")}</p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              }}
+            />
+          </SectionContent>
+        </SectionCard>
 
-          {/* Two-column layout: Calendar + Selected Dates */}
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-            {/* Left Column: Calendar - Fixed width */}
-            <div className="space-y-4 lg:col-span-1">
-              <div className="w-fit">
+        <SectionCard>
+          <SectionHeader as={title ? "h3" : "h2"} title={t("times.title")} />
+          <SectionContent className="space-y-6">
+            <Controller
+              name="enableTimeSelection"
+              control={control}
+              render={({ field }) => (
+                <PillRadioGroup
+                  legend={t("times.title")}
+                  hideLegend
+                  options={[
+                    { value: "day", label: t("times.wholeDay") },
+                    { value: "times", label: t("times.setTimes") },
+                  ]}
+                  value={field.value ? "times" : "day"}
+                  onChange={(value) => field.onChange(value === "times")}
+                />
+              )}
+            />
+
+            {enableTimeSelection && (
+              <>
+                <p className="text-sm">{t("times.help")}</p>
                 <Controller
-                  name="selectedDates"
+                  name="fixedDuration"
                   control={control}
                   render={({ field }) => (
-                    <CalendarComponent
-                      mode="multiple"
-                      selected={field.value}
-                      onSelect={(dates) => field.onChange(dates ?? [])}
-                      className="rounded-md border-primary"
+                    <PillRadioGroup
+                      legend={t("times.duration")}
+                      options={durations.map((hours) => ({
+                        value: hours,
+                        label: t("times.hours", {
+                          hours: formatHours(hours, locale),
+                        }),
+                      }))}
+                      value={field.value}
+                      onChange={field.onChange}
                     />
                   )}
                 />
-              </div>
-
-              {/* Today Button */}
-              <div className="flex justify-start">
                 <Controller
-                  name="selectedDates"
+                  name="selectedStartTimes"
                   control={control}
                   render={({ field }) => (
-                    <Button
-                      type="button"
-                      variant="secondary"
-                      onClick={() => {
-                        const today = new Date();
-                        if (
-                          !field.value.some(
-                            (date) =>
-                              date.toDateString() === today.toDateString(),
-                          )
-                        ) {
-                          field.onChange([...field.value, today]);
-                        }
-                      }}
-                      className="px-6 text-sm shadow-card hover:shadow-card-hover transition-all"
-                    >
-                      <Clock className="mr-2 h-4 w-4" />
-                      {t('calendar.todayButton')}
-                    </Button>
+                    <div ref={field.ref} tabIndex={-1} className="outline-none">
+                      <FieldError message={errors.selectedStartTimes?.message} />
+                      <StartTimePicker
+                        value={field.value}
+                        onChange={field.onChange}
+                        duration={fixedDuration}
+                      />
+                    </div>
                   )}
                 />
-              </div>
-            </div>
-
-            {/* Right Column: Selected Dates - Scalable */}
-            <div className="space-y-4 lg:col-span-2">
-              <div className="space-y-4">
-                <h3 className="text-lg font-medium text-foreground">{t('calendar.selectedDates')}</h3>
-
-                {selectedDates && selectedDates.length > 0 ? (
-                  <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 gap-3">
-                    {selectedDates
-                      .sort((a, b) => a.getTime() - b.getTime())
-                      .map((date, index) => (
-                        <Controller
-                          key={index}
-                          name="selectedDates"
-                          control={control}
-                          render={({ field }) => (
-                            <div
-                              className="group flex aspect-square cursor-pointer flex-col items-center justify-center rounded-lg border-primary p-3 shadow-card hover:shadow-card-hover bg-card transition-all hover:scale-105"
-                              onClick={() => {
-                                field.onChange(
-                                  field.value.filter((_, i) => i !== index),
-                                );
-                              }}
-                            >
-                              <div className="text-center text-xs font-medium tracking-wide uppercase text-primary-color group-hover:text-tool-primary">
-                                {date
-                                  .toLocaleDateString("en-US", {
-                                    month: "short",
-                                  })
-                                  .toUpperCase()}
-                              </div>
-                              <div className="text-xl leading-none font-bold text-tool-primary group-hover:text-tool-primary">
-                                {date.getDate()}
-                              </div>
-                              <div className="text-xs font-medium text-primary-color group-hover:text-tool-primary">
-                                {date
-                                  .toLocaleDateString("en-US", {
-                                    weekday: "short",
-                                  })
-                                  .toUpperCase()}
-                              </div>
-                            </div>
-                          )}
-                        />
-                      ))}
-                  </div>
-                ) : (
-                  <div className="text-center py-8 px-4 rounded-lg bg-tool-surface/10 border-2 border-dashed border-tool-accent/30">
-                    <Calendar className="h-8 w-8 text-tool-accent mx-auto mb-2" />
-                    <p className="text-sm text-primary-color font-medium">
-                      {t('calendar.noDatesSelected')}
-                    </p>
-                    <p className="text-xs text-tool-accent mt-1">
-                      {t('calendar.chooseDates')}
-                    </p>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        </SectionContent>
-      </SectionCard>
-
-      {/* Time Section - Always present */}
-      <SectionCard className="mb-6">
-        <SectionHeader
-          icon={<Clock className="h-5 w-5" />}
-          title="Time"
-          description="Configure timing for your event"
-        />
-        <SectionContent>
-          <div className="space-y-6">
-            {/* All Day / Time Slots Toggle */}
-            <TimeSelectionToggle<PollFormData>
-              name="enableTimeSelection"
-              control={control}
-              error={errors.enableTimeSelection}
-              description={t('sections.timing.toggleDescription')}
-            />
-
-            {/* Time Slots Manager - Only shown when time selection is enabled */}
-            {enableTimeSelection && (
-              <TimeSlotsManager<PollFormData>
-                name="selectedStartTimes"
-                setValue={setValue}
-                watch={watch}
-                // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-explicit-any
-                error={errors.selectedStartTimes as any}
-                label={t('sections.timeSlots.title')}
-                description={t('sections.timeSlots.startTimesDescription')}
-                selectedTimesFieldName="selectedStartTimes"
-                durationFieldName="fixedDuration"
-              />
+              </>
             )}
-          </div>
-        </SectionContent>
-      </SectionCard>
+          </SectionContent>
+        </SectionCard>
 
-      {/* Action Buttons */}
-      <div className={`pt-4 sm:pt-6 ${hideMobileSubmit ? "hidden sm:block" : ""}`}>
-        {onCancel ? (
-          <div className="flex gap-3">
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={onCancel}
-              className="flex-1"
-            >
-              {t('buttons.cancel')}
+        {isEdit ? (
+          <div className="flex justify-end gap-3 px-6 sm:px-0">
+            <Button type="button" variant="secondary" onClick={onCancel}>
+              {t("buttons.cancel")}
             </Button>
-
-            <LoadingButton
-              type="submit"
-              loading={isLoading}
-              disabled={disabled}
-              loadingText={loadingText}
-              className="flex-1"
-            >
-              <Users className="mr-2 h-5 w-5" />
-              {buttonText}
+            <LoadingButton type="submit" loading={isLoading}>
+              {t("buttons.saveChanges")}
             </LoadingButton>
           </div>
         ) : (
-          <LoadingButton
-            type="submit"
-            loading={isLoading}
-            disabled={disabled}
-            loadingText={loadingText}
-            className="w-full"
-          >
-            <Users className="mr-2 h-5 w-5" />
-            {buttonText}
-          </LoadingButton>
+          <div className="space-y-5 px-6 sm:px-0">
+            <FormField
+              control={control}
+              name="acceptTerms"
+              render={({ field }) => (
+                <FormItem>
+                  <div className="flex items-start gap-3">
+                    <FormControl>
+                      <Checkbox
+                        ref={field.ref}
+                        checked={field.value}
+                        onCheckedChange={(checked) =>
+                          field.onChange(checked === true)
+                        }
+                        className="mt-0.5 bg-card"
+                      />
+                    </FormControl>
+                    <FormLabel className="block cursor-pointer leading-normal font-normal">
+                      {t.rich("terms", {
+                        link: (chunks) => (
+                          <Link
+                            href="/privacy"
+                            target="_blank"
+                            className="text-tool-primary underline"
+                          >
+                            {chunks}
+                          </Link>
+                        ),
+                      })}
+                    </FormLabel>
+                  </div>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <LoadingButton
+              type="submit"
+              size="lg"
+              disabled={!isHydrated}
+              loading={isLoading}
+              loadingText={t("buttons.creating")}
+              className="w-full sm:w-auto"
+            >
+              {t("buttons.createPoll")}
+            </LoadingButton>
+          </div>
         )}
-      </div>
-    </form>
+      </form>
     </Form>
+  );
+}
+
+function FieldError({ message }: { message?: string }) {
+  if (!message) return null;
+  return (
+    <p role="alert" className="mb-4 text-sm font-medium text-destructive">
+      {message}
+    </p>
   );
 }

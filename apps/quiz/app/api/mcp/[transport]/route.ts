@@ -6,20 +6,14 @@ import {
   encryptData,
   decryptData,
 } from "@switch-to-eu/db/crypto";
+import { buildKeyLink, parseFragment } from "@switch-to-eu/blocks/lib/fragment";
 import { createCaller } from "@/server/api/root";
 import { createTRPCContext } from "@/server/api/trpc";
 import { getMcpBaseUrl } from "@switch-to-eu/trpc/mcp-base-url";
-
-interface QuizMetadata {
-  title: string;
-  description: string;
-}
-
-interface QuestionData {
-  text: string;
-  options: string[];
-  correctIndex: number;
-}
+import type { DecryptedQuizData } from "@/lib/interfaces";
+import { MAX_OPTIONS, MAX_QUESTIONS, MIN_OPTIONS } from "@/lib/limits";
+import { decryptQuestion, encryptQuestion } from "@/lib/question-crypto";
+import { getOptionLabel } from "@/lib/questions";
 
 /**
  * Parse an admin URL to extract quizId, adminToken, and encryptionKey.
@@ -30,38 +24,18 @@ function parseAdminUrl(adminUrl: string): {
   adminToken: string;
   encryptionKey: string;
 } {
-  // Extract quizId from path: /en/quiz/{quizId}/admin or /{locale}/quiz/{quizId}/admin
-  const pathMatch = adminUrl.match(/\/quiz\/([A-Za-z0-9]+)\/admin/);
-  if (!pathMatch?.[1]) {
+  const quizId = adminUrl.match(/\/quiz\/([A-Za-z0-9]+)\/admin/)?.[1];
+  if (!quizId) {
     throw new Error(
       "Invalid admin URL format. Expected: https://host/{locale}/quiz/{quizId}/admin#token=...&key=...",
     );
   }
-  const quizId = pathMatch[1];
 
-  // Extract fragment (after #)
-  const fragmentIndex = adminUrl.indexOf("#");
-  if (fragmentIndex === -1) {
-    throw new Error("Admin URL missing fragment (#token=...&key=...)");
-  }
-  const fragment = adminUrl.slice(fragmentIndex + 1);
-  const params = new URLSearchParams(fragment);
+  const { token, key } = parseFragment(adminUrl.split("#")[1] ?? "");
+  if (!token) throw new Error("Admin URL missing token in fragment");
+  if (!key) throw new Error("Admin URL missing key in fragment");
 
-  const adminToken = params.get("token");
-  const encryptionKey = params.get("key");
-
-  if (!adminToken) {
-    throw new Error("Admin URL missing token in fragment");
-  }
-  if (!encryptionKey) {
-    throw new Error("Admin URL missing key in fragment");
-  }
-
-  return {
-    quizId,
-    adminToken,
-    encryptionKey: decodeURIComponent(encryptionKey),
-  };
+  return { quizId, adminToken: token, encryptionKey: key };
 }
 
 async function getCaller() {
@@ -69,6 +43,73 @@ async function getCaller() {
   const ctx = await createTRPCContext({ headers: reqHeaders });
   return createCaller(ctx);
 }
+
+/** Run a tool and return its lines as text, or the error message. */
+async function respond(action: string, getLines: () => Promise<Array<string | null>>) {
+  try {
+    const lines = await getLines();
+    const text = lines.filter((line) => line !== null).join("\n");
+    return { content: [{ type: "text" as const, text }] };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Unknown error";
+    return {
+      content: [{ type: "text" as const, text: `Failed to ${action}: ${message}` }],
+      isError: true,
+    };
+  }
+}
+
+// --- Input fields ---
+
+const adminUrlField = z
+  .string()
+  .describe(
+    "The admin URL returned when the quiz was created. " +
+      "Format: https://host/{locale}/quiz/{id}/admin#token=...&key=...",
+  );
+
+const indexField = z.number().int().min(0).describe("0-based index of the question.");
+
+const questionFields = {
+  text: z.string().min(1).max(500).describe("The question text."),
+  options: z
+    .array(z.string().min(1).max(200))
+    .min(MIN_OPTIONS)
+    .max(MAX_OPTIONS)
+    .describe(`${MIN_OPTIONS} to ${MAX_OPTIONS} answer options.`),
+  correctIndex: z
+    .number()
+    .int()
+    .min(0)
+    .describe("0-based index of the correct answer in the options array."),
+  timerOverride: z
+    .number()
+    .int()
+    .min(5)
+    .max(120)
+    .optional()
+    .describe("Optional timer for this question in seconds (5 to 120). Overrides the quiz default."),
+};
+
+interface QuestionInput {
+  text: string;
+  options: string[];
+  correctIndex: number;
+  timerOverride?: number;
+}
+
+async function encryptInput({ timerOverride, ...question }: QuestionInput, encryptionKey: string) {
+  if (question.correctIndex >= question.options.length) {
+    throw new Error(
+      `correctIndex ${question.correctIndex} does not exist in "${question.text}", which has ${question.options.length} options`,
+    );
+  }
+  return { ...(await encryptQuestion(question, encryptionKey)), timerOverride };
+}
+
+const ENCRYPTION_NOTE =
+  "This server reads the quiz and its key, encrypts the quiz, and then stores it. " +
+  "A quiz that is created in the browser is end-to-end encrypted, a quiz created with this tool is not.";
 
 const handler = createMcpHandler(
   (server) => {
@@ -78,63 +119,39 @@ const handler = createMcpHandler(
       {
         description:
           "Create a new quiz with questions. Returns an admin URL that contains " +
-          "the admin token and encryption key — save this URL to manage the quiz later. " +
+          "the admin token and encryption key. Save this URL to manage the quiz later. " +
           "Also returns a participant URL to share with players. " +
-          "The quiz starts in draft state — use the admin UI to open the lobby when ready. " +
-          "All data is E2E encrypted with AES-256-GCM before storage.",
+          "The quiz starts in draft state. Open the admin URL in a browser to open the lobby. " +
+          ENCRYPTION_NOTE,
         inputSchema: {
           title: z.string().min(1).max(200).describe("The quiz title."),
           description: z
             .string()
             .max(500)
             .default("")
-            .describe("Optional quiz description."),
+            .describe("Optional notes for the host."),
           questions: z
-            .array(
-              z.object({
-                text: z.string().min(1).describe("The question text."),
-                options: z
-                  .array(z.string().min(1))
-                  .min(2)
-                  .max(4)
-                  .describe("2–4 answer options."),
-                correctIndex: z
-                  .number()
-                  .int()
-                  .min(0)
-                  .describe(
-                    "0-based index of the correct answer in the options array.",
-                  ),
-                timerOverride: z
-                  .number()
-                  .int()
-                  .min(5)
-                  .max(120)
-                  .optional()
-                  .describe(
-                    "Optional per-question timer in seconds (5–120). Overrides the quiz default.",
-                  ),
-              }),
-            )
+            .array(z.object(questionFields))
             .min(1)
-            .max(50)
-            .describe("Array of questions (1–50)."),
+            .max(MAX_QUESTIONS)
+            .describe(`Array of questions (1 to ${MAX_QUESTIONS}).`),
           timerSeconds: z
             .number()
             .int()
             .min(0)
             .max(120)
             .default(0)
-            .describe(
-              "Default timer per question in seconds (0 = no timer). Default: 0 (no timer).",
-            ),
+            .describe("Default timer per question in seconds. Default: 0 (no timer)."),
           expirationHours: z
             .number()
             .int()
             .min(0)
             .max(168)
-            .default(0)
-            .describe("Hours until the quiz expires (0 = no expiration, 1–168). Default: 0 (no expiration)."),
+            .default(168)
+            .describe(
+              "Hours until the quiz is deleted (1 to 168). Default: 168. " +
+                "0 = never, the quiz stays until the host deletes it.",
+            ),
           scoringEnabled: z
             .boolean()
             .default(true)
@@ -142,10 +159,12 @@ const handler = createMcpHandler(
           leaderboardEnabled: z
             .boolean()
             .default(true)
-            .describe("Whether to show the leaderboard and podium. Default: true."),
+            .describe(
+              "Whether to show the leaderboard and podium to participants. Needs scoring. Default: true.",
+            ),
         },
       },
-      async ({
+      ({
         title,
         description,
         questions,
@@ -153,86 +172,42 @@ const handler = createMcpHandler(
         expirationHours,
         scoringEnabled,
         leaderboardEnabled,
-      }) => {
-        try {
+      }) =>
+        respond("create quiz", async () => {
           const encryptionKey = await generateEncryptionKey();
           const caller = await getCaller();
+          const metadata: DecryptedQuizData = { title, description };
 
-          // Encrypt quiz metadata
-          const quizMetadata: QuizMetadata = { title, description };
-          const encryptedData = await encryptData(quizMetadata, encryptionKey);
-
-          // Create the quiz
-          const result = await caller.quiz.create({
-            encryptedData,
+          const { quiz, adminToken } = await caller.quiz.create({
+            encryptedData: await encryptData(metadata, encryptionKey),
             timerSeconds,
             expirationHours,
             scoringEnabled,
-            leaderboardEnabled,
+            leaderboardEnabled: scoringEnabled && leaderboardEnabled,
+            questions: await Promise.all(questions.map((q) => encryptInput(q, encryptionKey))),
           });
 
-          // Encrypt all questions in parallel
-          const encryptedQuestions = await Promise.all(
-            questions.map(async (q) => ({
-              encryptedQuestion: await encryptData(
-                { text: q.text, options: q.options, correctIndex: q.correctIndex } satisfies QuestionData,
-                encryptionKey,
-              ),
-              timerOverride: q.timerOverride,
-            })),
-          );
+          const quizUrl = `${await getMcpBaseUrl(5018)}/en/quiz/${quiz.id}`;
 
-          // Add questions sequentially (addQuestion uses questionCount as index)
-          for (const eq of encryptedQuestions) {
-            await caller.quiz.addQuestion({
-              quizId: result.quiz.id,
-              adminToken: result.adminToken,
-              encryptedQuestion: eq.encryptedQuestion,
-              timerOverride: eq.timerOverride,
-            });
-          }
-
-          const baseUrl = await getMcpBaseUrl(5018);
-          const keyFragment = encodeURIComponent(encryptionKey);
-          const adminUrl = `${baseUrl}/en/quiz/${result.quiz.id}/admin#token=${encodeURIComponent(result.adminToken)}&key=${keyFragment}`;
-          const participantUrl = `${baseUrl}/en/quiz/${result.quiz.id}#key=${keyFragment}`;
-
-          const lines = [
+          return [
             `Quiz created successfully!`,
             ``,
-            `Admin URL (save this!): ${adminUrl}`,
-            `Participant URL (share this with players!): ${participantUrl}`,
+            `Admin URL (save this!): ${buildKeyLink(`${quizUrl}/admin`, { key: encryptionKey, token: adminToken })}`,
+            `Participant URL (share this with players!): ${buildKeyLink(quizUrl, { key: encryptionKey })}`,
             ``,
             `Details:`,
             `- Title: ${title}`,
             `- Questions: ${questions.length}`,
             `- Timer: ${timerSeconds === 0 ? "No timer" : `${timerSeconds}s per question`}`,
-            `- Scoring: ${scoringEnabled ? "Enabled" : "Disabled"}`,
-            `- Leaderboard: ${leaderboardEnabled ? "Enabled" : "Disabled"}`,
-            `- Expires: ${result.quiz.expiresAt}`,
+            `- Scoring: ${quiz.scoringEnabled ? "Enabled" : "Disabled"}`,
+            `- Leaderboard: ${quiz.leaderboardEnabled ? "Enabled" : "Disabled"}`,
+            `- Expires: ${quiz.expiresAt || "Never"}`,
             ``,
             `IMPORTANT: The admin URL above contains the encryption key and admin ` +
               `token. Save it to manage this quiz later. Without it, you cannot ` +
               `edit or control the quiz.`,
           ];
-
-          return {
-            content: [{ type: "text" as const, text: lines.join("\n") }],
-          };
-        } catch (error) {
-          const message =
-            error instanceof Error ? error.message : "Unknown error";
-          return {
-            content: [
-              {
-                type: "text" as const,
-                text: `Failed to create quiz: ${message}`,
-              },
-            ],
-            isError: true,
-          };
-        }
-      },
+        }),
     );
 
     // --- get_quiz ---
@@ -242,57 +217,36 @@ const handler = createMcpHandler(
         description:
           "Get the full details of a quiz including all decrypted questions. " +
           "Requires the admin URL returned during creation.",
-        inputSchema: {
-          adminUrl: z
-            .string()
-            .describe(
-              "The admin URL returned when the quiz was created. " +
-                "Format: https://host/{locale}/quiz/{id}/admin#token=...&key=...",
-            ),
-        },
+        inputSchema: { adminUrl: adminUrlField },
       },
-      async ({ adminUrl }) => {
-        try {
-          const { quizId, adminToken: _adminToken, encryptionKey } =
-            parseAdminUrl(adminUrl);
+      ({ adminUrl }) =>
+        respond("get quiz", async () => {
+          const { quizId, adminToken, encryptionKey } = parseAdminUrl(adminUrl);
           const caller = await getCaller();
 
-          const quiz = await caller.quiz.get({ quizId });
-          const participants = await caller.quiz.getParticipants({ quizId });
-
-          // Decrypt quiz metadata
-          const metadata = await decryptData<QuizMetadata>(
-            quiz.encryptedData,
-            encryptionKey,
-          );
-
-          // Fetch and decrypt all questions in parallel
-          const questions = await Promise.all(
-            Array.from({ length: quiz.questionCount }, async (_, i) => {
-              const q = await caller.quiz.getQuestion({ quizId, index: i });
-              const qData = await decryptData<QuestionData>(
-                q.encryptedQuestion,
-                encryptionKey,
-              );
-              return {
-                index: i,
-                text: qData.text,
-                options: qData.options,
-                correctIndex: qData.correctIndex,
+          const [quiz, participants, { questions: encryptedQuestions }] = await Promise.all([
+            caller.quiz.get({ quizId }),
+            caller.quiz.getParticipants({ quizId }),
+            caller.quiz.getQuestions({ quizId, adminToken }),
+          ]);
+          const [metadata, questions] = await Promise.all([
+            decryptData<DecryptedQuizData>(quiz.encryptedData, encryptionKey),
+            Promise.all(
+              encryptedQuestions.map(async (q) => ({
+                ...(await decryptQuestion(q, encryptionKey)),
+                index: q.index,
                 timerOverride: q.timerOverride,
-              };
-            }),
-          );
+              })),
+            ),
+          ]);
 
-          const baseUrl = await getMcpBaseUrl(5018);
-          const keyFragment = encodeURIComponent(encryptionKey);
-          const participantUrl = `${baseUrl}/en/quiz/${quizId}#key=${keyFragment}`;
+          const participantUrl = buildKeyLink(`${await getMcpBaseUrl(5018)}/en/quiz/${quizId}`, {
+            key: encryptionKey,
+          });
 
-          const lines = [
+          return [
             `Quiz: ${metadata.title}`,
-            metadata.description
-              ? `Description: ${metadata.description}`
-              : null,
+            metadata.description ? `Description: ${metadata.description}` : null,
             ``,
             `State: ${quiz.state}`,
             `Participant URL: ${participantUrl}`,
@@ -304,41 +258,19 @@ const handler = createMcpHandler(
             participants.length > 0
               ? `  ${participants.map((p) => p.nickname).join(", ")}`
               : null,
-            `Expires: ${quiz.expiresAt}`,
+            `Expires: ${quiz.expiresAt || "Never"}`,
             ``,
             `Questions (${questions.length}):`,
             ...questions.flatMap((q) => [
               ``,
               `  ${q.index + 1}. ${q.text}${q.timerOverride ? ` (timer: ${q.timerOverride}s)` : ""}`,
               ...q.options.map(
-                (opt, i) =>
-                  `     ${i === q.correctIndex ? "✓" : " "} ${String.fromCharCode(65 + i)}) ${opt}`,
+                (option, i) =>
+                  `     ${i === q.correctIndex ? "✓" : " "} ${getOptionLabel(i)}) ${option}`,
               ),
             ]),
           ];
-
-          return {
-            content: [
-              {
-                type: "text" as const,
-                text: lines.filter((l) => l !== null).join("\n"),
-              },
-            ],
-          };
-        } catch (error) {
-          const message =
-            error instanceof Error ? error.message : "Unknown error";
-          return {
-            content: [
-              {
-                type: "text" as const,
-                text: `Failed to get quiz: ${message}`,
-              },
-            ],
-            isError: true,
-          };
-        }
-      },
+        }),
     );
 
     // --- add_question ---
@@ -349,77 +281,23 @@ const handler = createMcpHandler(
           "Add a single new question to an existing quiz (must be in draft state). " +
           "For adding or editing 2+ questions at once, use upsert_questions instead. " +
           "Requires the admin URL.",
-        inputSchema: {
-          adminUrl: z
-            .string()
-            .describe("The admin URL returned when the quiz was created."),
-          text: z.string().min(1).describe("The question text."),
-          options: z
-            .array(z.string().min(1))
-            .min(2)
-            .max(4)
-            .describe("2–4 answer options."),
-          correctIndex: z
-            .number()
-            .int()
-            .min(0)
-            .describe(
-              "0-based index of the correct answer in the options array.",
-            ),
-          timerOverride: z
-            .number()
-            .int()
-            .min(5)
-            .max(120)
-            .optional()
-            .describe("Optional per-question timer override in seconds (5–120)."),
-        },
+        inputSchema: { adminUrl: adminUrlField, ...questionFields },
       },
-      async ({ adminUrl, text, options, correctIndex, timerOverride }) => {
-        try {
-          const { quizId, adminToken, encryptionKey } =
-            parseAdminUrl(adminUrl);
+      ({ adminUrl, ...question }) =>
+        respond("add question", async () => {
+          const { quizId, adminToken, encryptionKey } = parseAdminUrl(adminUrl);
           const caller = await getCaller();
-
-          const questionData: QuestionData = { text, options, correctIndex };
-          const encryptedQuestion = await encryptData(
-            questionData,
-            encryptionKey,
-          );
-
-          const result = await caller.quiz.addQuestion({
+          const { index } = await caller.quiz.addQuestion({
             quizId,
             adminToken,
-            encryptedQuestion,
-            timerOverride,
+            ...(await encryptInput(question, encryptionKey)),
           });
-
-          return {
-            content: [
-              {
-                type: "text" as const,
-                text: [
-                  `Question added at index ${result.index} (question #${result.index + 1}).`,
-                  ``,
-                  `Admin URL: ${adminUrl}`,
-                ].join("\n"),
-              },
-            ],
-          };
-        } catch (error) {
-          const message =
-            error instanceof Error ? error.message : "Unknown error";
-          return {
-            content: [
-              {
-                type: "text" as const,
-                text: `Failed to add question: ${message}`,
-              },
-            ],
-            isError: true,
-          };
-        }
-      },
+          return [
+            `Question added at index ${index} (question #${index + 1}).`,
+            ``,
+            `Admin URL: ${adminUrl}`,
+          ];
+        }),
     );
 
     // --- update_question ---
@@ -430,90 +308,20 @@ const handler = createMcpHandler(
           "Update a single existing question in a quiz (must be in draft state). " +
           "For adding or editing 2+ questions at once, use upsert_questions instead. " +
           "Requires the admin URL.",
-        inputSchema: {
-          adminUrl: z
-            .string()
-            .describe("The admin URL returned when the quiz was created."),
-          index: z
-            .number()
-            .int()
-            .min(0)
-            .describe("0-based index of the question to update."),
-          text: z.string().min(1).describe("The updated question text."),
-          options: z
-            .array(z.string().min(1))
-            .min(2)
-            .max(4)
-            .describe("2–4 updated answer options."),
-          correctIndex: z
-            .number()
-            .int()
-            .min(0)
-            .describe(
-              "0-based index of the correct answer in the options array.",
-            ),
-          timerOverride: z
-            .number()
-            .int()
-            .min(5)
-            .max(120)
-            .optional()
-            .describe("Optional per-question timer override in seconds (5–120)."),
-        },
+        inputSchema: { adminUrl: adminUrlField, index: indexField, ...questionFields },
       },
-      async ({
-        adminUrl,
-        index,
-        text,
-        options,
-        correctIndex,
-        timerOverride,
-      }) => {
-        try {
-          const { quizId, adminToken, encryptionKey } =
-            parseAdminUrl(adminUrl);
+      ({ adminUrl, index, ...question }) =>
+        respond("update question", async () => {
+          const { quizId, adminToken, encryptionKey } = parseAdminUrl(adminUrl);
           const caller = await getCaller();
-
-          const questionData: QuestionData = { text, options, correctIndex };
-          const encryptedQuestion = await encryptData(
-            questionData,
-            encryptionKey,
-          );
-
           await caller.quiz.updateQuestion({
             quizId,
             adminToken,
             index,
-            encryptedQuestion,
-            timerOverride,
+            ...(await encryptInput(question, encryptionKey)),
           });
-
-          return {
-            content: [
-              {
-                type: "text" as const,
-                text: [
-                  `Question #${index + 1} updated successfully.`,
-                  ``,
-                  `Admin URL: ${adminUrl}`,
-                ].join("\n"),
-              },
-            ],
-          };
-        } catch (error) {
-          const message =
-            error instanceof Error ? error.message : "Unknown error";
-          return {
-            content: [
-              {
-                type: "text" as const,
-                text: `Failed to update question: ${message}`,
-              },
-            ],
-            isError: true,
-          };
-        }
-      },
+          return [`Question #${index + 1} updated successfully.`, ``, `Admin URL: ${adminUrl}`];
+        }),
     );
 
     // --- remove_question ---
@@ -523,54 +331,19 @@ const handler = createMcpHandler(
         description:
           "Remove a question from a quiz (must be in draft state). " +
           "Remaining questions are re-indexed. Requires the admin URL.",
-        inputSchema: {
-          adminUrl: z
-            .string()
-            .describe("The admin URL returned when the quiz was created."),
-          index: z
-            .number()
-            .int()
-            .min(0)
-            .describe("0-based index of the question to remove."),
-        },
+        inputSchema: { adminUrl: adminUrlField, index: indexField },
       },
-      async ({ adminUrl, index }) => {
-        try {
+      ({ adminUrl, index }) =>
+        respond("remove question", async () => {
           const { quizId, adminToken } = parseAdminUrl(adminUrl);
           const caller = await getCaller();
-
-          const result = await caller.quiz.removeQuestion({
-            quizId,
-            adminToken,
-            index,
-          });
-
-          return {
-            content: [
-              {
-                type: "text" as const,
-                text: [
-                  `Question #${index + 1} removed. Quiz now has ${result.newCount} question(s).`,
-                  ``,
-                  `Admin URL: ${adminUrl}`,
-                ].join("\n"),
-              },
-            ],
-          };
-        } catch (error) {
-          const message =
-            error instanceof Error ? error.message : "Unknown error";
-          return {
-            content: [
-              {
-                type: "text" as const,
-                text: `Failed to remove question: ${message}`,
-              },
-            ],
-            isError: true,
-          };
-        }
-      },
+          const { newCount } = await caller.quiz.removeQuestion({ quizId, adminToken, index });
+          return [
+            `Question #${index + 1} removed. Quiz now has ${newCount} question(s).`,
+            ``,
+            `Admin URL: ${adminUrl}`,
+          ];
+        }),
     );
 
     // --- upsert_questions ---
@@ -579,85 +352,46 @@ const handler = createMcpHandler(
       {
         description:
           "Bulk add and/or update multiple questions in a single operation. " +
-          "Much more efficient than calling add_question/update_question individually — " +
-          "use this when adding or editing more than 1 question. " +
-          "Questions with an index are updates; questions without an index are appended as new. " +
-          "All encryption and database writes happen in parallel. " +
+          "Use this when adding or editing more than 1 question. " +
+          "Questions with an index are updates. Questions without an index are appended as new. " +
           "Requires the admin URL.",
         inputSchema: {
-          adminUrl: z
-            .string()
-            .describe("The admin URL returned when the quiz was created."),
+          adminUrl: adminUrlField,
           questions: z
             .array(
               z.object({
-                index: z
-                  .number()
-                  .int()
-                  .min(0)
+                index: indexField
                   .optional()
                   .describe(
                     "0-based index of an existing question to update. " +
                       "Omit to append as a new question.",
                   ),
-                text: z.string().min(1).describe("The question text."),
-                options: z
-                  .array(z.string().min(1))
-                  .min(2)
-                  .max(4)
-                  .describe("2–4 answer options."),
-                correctIndex: z
-                  .number()
-                  .int()
-                  .min(0)
-                  .describe(
-                    "0-based index of the correct answer in the options array.",
-                  ),
-                timerOverride: z
-                  .number()
-                  .int()
-                  .min(5)
-                  .max(120)
-                  .optional()
-                  .describe(
-                    "Optional per-question timer in seconds (5–120).",
-                  ),
+                ...questionFields,
               }),
             )
             .min(1)
-            .max(50)
+            .max(MAX_QUESTIONS)
             .describe(
               "Array of questions to add or update. " +
                 "Include 'index' to update an existing question, omit it to append a new one.",
             ),
         },
       },
-      async ({ adminUrl, questions }) => {
-        try {
-          const { quizId, adminToken, encryptionKey } =
-            parseAdminUrl(adminUrl);
+      ({ adminUrl, questions }) =>
+        respond("upsert questions", async () => {
+          const { quizId, adminToken, encryptionKey } = parseAdminUrl(adminUrl);
           const caller = await getCaller();
-
-          // Encrypt all questions in parallel
-          const encrypted = await Promise.all(
-            questions.map(async (q) => ({
-              index: q.index,
-              encryptedQuestion: await encryptData(
-                { text: q.text, options: q.options, correctIndex: q.correctIndex } satisfies QuestionData,
-                encryptionKey,
-              ),
-              timerOverride: q.timerOverride,
-            })),
-          );
-
-          // Single bulk upsert call
           const result = await caller.quiz.upsertQuestions({
             quizId,
             adminToken,
-            questions: encrypted,
+            questions: await Promise.all(
+              questions.map(async ({ index, ...question }) => ({
+                index,
+                ...(await encryptInput(question, encryptionKey)),
+              })),
+            ),
           });
-
-          const lines = [
+          return [
             `Upserted ${questions.length} question(s):`,
             `- Updated: ${result.updatedCount}`,
             `- Added: ${result.addedCount}`,
@@ -665,24 +399,7 @@ const handler = createMcpHandler(
             ``,
             `Admin URL: ${adminUrl}`,
           ];
-
-          return {
-            content: [{ type: "text" as const, text: lines.join("\n") }],
-          };
-        } catch (error) {
-          const message =
-            error instanceof Error ? error.message : "Unknown error";
-          return {
-            content: [
-              {
-                type: "text" as const,
-                text: `Failed to upsert questions: ${message}`,
-              },
-            ],
-            isError: true,
-          };
-        }
-      },
+        }),
     );
 
     // --- delete_quiz ---
@@ -692,41 +409,15 @@ const handler = createMcpHandler(
         description:
           "Permanently delete a quiz and all its data. This cannot be undone. " +
           "Requires the admin URL.",
-        inputSchema: {
-          adminUrl: z
-            .string()
-            .describe("The admin URL returned when the quiz was created."),
-        },
+        inputSchema: { adminUrl: adminUrlField },
       },
-      async ({ adminUrl }) => {
-        try {
+      ({ adminUrl }) =>
+        respond("delete quiz", async () => {
           const { quizId, adminToken } = parseAdminUrl(adminUrl);
           const caller = await getCaller();
-
           await caller.quiz.delete({ quizId, adminToken });
-
-          return {
-            content: [
-              {
-                type: "text" as const,
-                text: `Quiz deleted successfully. All data has been permanently removed.`,
-              },
-            ],
-          };
-        } catch (error) {
-          const message =
-            error instanceof Error ? error.message : "Unknown error";
-          return {
-            content: [
-              {
-                type: "text" as const,
-                text: `Failed to delete quiz: ${message}`,
-              },
-            ],
-            isError: true,
-          };
-        }
-      },
+          return [`Quiz deleted successfully. All data has been permanently removed.`];
+        }),
     );
   },
   {

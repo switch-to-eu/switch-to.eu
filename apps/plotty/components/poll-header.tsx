@@ -1,100 +1,105 @@
-import { format } from "date-fns";
-import { Calendar, Users, CheckCircle, FileText, Clock } from "lucide-react";
-import { useTranslations } from "next-intl";
-import { SectionCard, SectionHeader, SectionContent } from "@switch-to-eu/blocks/components/section-card";
+import { Calendar, Clock, MapPin, Users } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import {
+  SectionCard,
+  SectionContent,
+  SectionHeader,
+} from "@switch-to-eu/blocks/components/section-card";
 import type { DecryptedPoll } from "@/lib/interfaces";
-import { formatTimeSlotRange } from "@/lib/time-utils";
+import { formatLongDate } from "@/lib/dates";
+import { getBestSlots, getPollSlots, isTimedPoll } from "@/lib/slots";
+import { formatHours, formatTimeSlotRange } from "@/lib/time-utils";
 
-interface BestTime {
-  date: string;
-  count: number;
-  percentage: number;
-}
+export function PollInfo({ poll }: { poll: DecryptedPoll }) {
+  const t = useTranslations("PollHeader");
+  const locale = useLocale();
+  const isTimed = isTimedPoll(poll);
 
-interface PollInfoProps {
-  poll: DecryptedPoll;
-}
-
-interface BestTimeHighlightProps {
-  poll: DecryptedPoll;
-  bestTime?: BestTime | null;
-}
-
-export function PollInfo({ poll }: PollInfoProps) {
-  const t = useTranslations('PollHeader');
+  const facts = [
+    { icon: MapPin, text: poll.location },
+    {
+      icon: Calendar,
+      text: isTimed
+        ? t("timeSlots", { count: getPollSlots(poll).length })
+        : t("dates", { count: poll.dates.length }),
+    },
+    {
+      icon: Clock,
+      text:
+        isTimed && poll.fixedDuration
+          ? t("duration", { hours: formatHours(poll.fixedDuration, locale) })
+          : undefined,
+    },
+    {
+      icon: Users,
+      text: t("responses", { count: poll.participants.length }),
+    },
+  ];
 
   return (
     <SectionCard>
-      <SectionHeader
-        icon={<FileText className="h-5 w-5" />}
-        title={poll.title}
-        description={poll.description ?? t('eventDetails')}
-      />
-      <SectionContent className="text-center">
-        {poll.location && (
-          <p className="mb-6 text-base text-foreground">
-            📍 {poll.location}
+      <div className="space-y-3 px-6 py-6">
+        <h1 className="font-heading text-3xl text-balance break-words text-tool-primary uppercase sm:text-4xl">
+          {poll.title}
+        </h1>
+        {poll.description && (
+          <p className="max-w-[70ch] break-words whitespace-pre-line">
+            {poll.description}
           </p>
         )}
-        <div className="flex items-center justify-center gap-6 text-sm">
-          <div className="flex items-center gap-2 text-muted-foreground">
-            <Users className="h-4 w-4" />
-            <span>{poll.participants.length} {t('responses')}</span>
-          </div>
-          <div className="flex items-center gap-2 text-muted-foreground">
-            <Calendar className="h-4 w-4" />
-            {poll.allowHourSelection && poll.selectedStartTimes && poll.fixedDuration && poll.selectedStartTimes.length > 0 ? (
-              <span>{poll.dates.length * poll.selectedStartTimes.length} {t('timeSlots')}</span>
-            ) : (
-              <span>{poll.dates.length} {t('dates')}</span>
-            )}
-          </div>
-          {poll.allowHourSelection && poll.fixedDuration && (
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <Clock className="h-4 w-4" />
-              <span>{poll.fixedDuration}h {t('duration')}</span>
-            </div>
+        <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          {facts.map(
+            ({ icon: Icon, text }, index) =>
+              text && (
+                <li key={index} className="flex min-w-0 items-center gap-2">
+                  <Icon
+                    aria-hidden="true"
+                    className="size-4 shrink-0 text-tool-primary"
+                  />
+                  <span className="min-w-0 break-words">{text}</span>
+                </li>
+              ),
           )}
-        </div>
-      </SectionContent>
+        </ul>
+      </div>
     </SectionCard>
   );
 }
 
-export function BestTimeHighlight({ poll, bestTime }: BestTimeHighlightProps) {
-  const t = useTranslations('PollHeader.bestTime');
+export function BestTimeHighlight({ poll }: { poll: DecryptedPoll }) {
+  const t = useTranslations("PollHeader.bestTime");
+  const locale = useLocale();
+  const { slots, count } = getBestSlots(poll);
 
-  if (!bestTime || poll.participants.length === 0) {
-    return null;
-  }
+  if (poll.participants.length === 0) return null;
 
   return (
     <SectionCard>
       <SectionHeader
-        icon={<CheckCircle className="h-5 w-5" />}
-        title={t('title')}
-        description={t('description', {
-          count: bestTime.count,
-          total: poll.participants.length,
-          percentage: bestTime.percentage
-        })}
+        title={t("title", { count: slots.length })}
+        description={
+          count > 0
+            ? t("description", { count, total: poll.participants.length })
+            : undefined
+        }
       />
-      <SectionContent className="text-center">
-        <h3 className="text-xl font-semibold text-foreground">
-          {bestTime.date.includes('T') ? (
-            // For timed polls: show date + time range
-            <>
-              {format(new Date(bestTime.date.split('T')[0]!), "EEEE, MMMM d")}
-              <br />
-              <span className="text-lg text-primary-color font-medium">
-                {formatTimeSlotRange(bestTime.date.split('T')[1]!, poll.fixedDuration || 1)}
-              </span>
-            </>
-          ) : (
-            // For date-only polls: show just the date
-            format(new Date(bestTime.date), "EEEE, MMMM d")
-          )}
-        </h3>
+      <SectionContent>
+        {count === 0 ? (
+          <p>{t("none")}</p>
+        ) : (
+          <ul className="flex flex-wrap gap-2">
+            {slots.map((slot) => (
+              <li
+                key={slot.id}
+                className="rounded-2xl bg-tool-surface/20 px-4 py-2 font-semibold"
+              >
+                {formatLongDate(slot.date, locale)}
+                {slot.startTime &&
+                  `, ${formatTimeSlotRange(slot.startTime, poll.fixedDuration ?? 1)}`}
+              </li>
+            ))}
+          </ul>
+        )}
       </SectionContent>
     </SectionCard>
   );

@@ -1,109 +1,102 @@
 {
-  "common": {
-    "loading": "A carregar..."
-  },
   "layout": {
     "metadata": {
-      "title": "EU-Scan: vê se um site usa serviços europeus | switch-to.eu",
-      "description": "Escreve um domínio e vê onde estão sediados o alojamento, o email, a CDN, o registador do domínio e outros serviços. O EU-Scan mostra se um site usa serviços europeus."
-    },
-    "header": {
-      "home": "Início"
+      "title": "EU-Scan: vê onde estão os fornecedores de um site | switch-to.eu",
+      "description": "Escreve um domínio e vê onde estão sediados os fornecedores do alojamento, do email, da CDN, do registo do domínio e das ferramentas da página."
     },
     "nav": {
       "tools": "Ferramentas"
     },
     "footer": {
       "privacy": "Privacidade",
-      "terms": "Termos",
-      "copyright": "{year} switch-to.eu. Todos os direitos reservados."
+      "terms": "Termos"
     }
   },
-  "tools": {
-    "title": "Ferramentas",
-    "description": "Ferramentas para te ajudar a mudar para serviços europeus",
-    "euScan": {
-      "title": "EU-Scan",
-      "description": "Analisa um site e vê se usa serviços da UE"
-    },
-    "websiteAnalyzer": {
-      "pageTitle": "Vê se o teu site usa serviços europeus",
-      "urlInputPlaceholder": "p. ex. oteusite.pt",
-      "checkButton": "Verificar o meu site",
-      "urlError": "Introduz o URL de um site",
-      "invalidUrlError": "Introduz um URL válido",
-      "emptyStateTitle": "Introduz um URL para começar",
-      "emptyStateDescription": "Vê que serviços de terceiros o teu site usa e se estão sediados na UE.",
-      "howItWorksTitle": "Como funciona",
-      "step1": {
-        "number": "1",
-        "title": "Introduz o URL do teu site",
-        "description": "Escreve ou cola o domínio que queres verificar."
-      },
-      "step2": {
-        "number": "2",
-        "title": "Verificação imediata do domínio",
-        "description": "A análise detecta os serviços de terceiros e verifica onde estão sediados."
-      },
-      "step3": {
-        "number": "3",
-        "title": "Vê os resultados",
-        "description": "Vê o que o teu site usa, onde está sediado cada serviço e que alternativas europeias existem."
-      },
-      "ctaTitle": "Encontraste serviços de fora da UE?",
-      "ctaDescription": "Vê as alternativas europeias e segue os guias de migração passo a passo para mudares.",
-      "ctaButton": "Ver alternativas europeias"
+  "home": {
+    "pageTitle": "Vê se um site usa serviços europeus",
+    "checksTitle": "O que a análise verifica",
+    "checks": {
+      "mx_records": "A empresa que recebe o email do domínio, segundo os registos públicos do servidor de email.",
+      "domain_registrar": "A empresa onde o domínio está registado, segundo os dados públicos de registo.",
+      "hosting": "A empresa responsável pela rede onde o site está alojado.",
+      "services": "Ferramentas conhecidas de estatísticas, publicidade e consentimento no código da página.",
+      "cdn": "Uma rede que fica à frente do site e entrega as páginas, como a Cloudflare."
     }
+  },
+  "domainForm": {
+    "label": "Endereço do site",
+    "labelAnother": "Analisar outro domínio",
+    "placeholder": "p. ex. oteusite.pt",
+    "submit": "Analisar",
+    "empty": "Escreve o endereço de um site.",
+    "invalid": "Isto não é o endereço de um site. Escreve um domínio, como example.com."
   },
   "domainAnalyzer": {
-    "results": {
-      "howEuFriendly": "Até que ponto {domain} usa serviços europeus?",
-      "statusExcellent": "Excelente",
-      "statusImprovement": "Pode melhorar",
-      "statusAttention": "Precisa de atenção",
-      "pending": "À espera de ser processado...",
-      "complete": "Concluído",
-      "notFound": "Não encontrado",
-      "eu": "UE",
-      "euFriendly": "Recomendado fora da UE",
-      "nonEu": "Fora da UE",
-      "detectedServices": "Serviços detectados:",
-      "congratulations": "Parabéns. O teu site usa só serviços sediados na UE."
-    },
-    "domainNotFound": {
-      "title": "Domínio não encontrado",
-      "message": "Não encontrámos o domínio {domain}. Confirma se o domínio existe ou experimenta outro.",
-      "tryAgain": "Experimentar outro domínio"
-    },
-    "recommendations": {
-      "switchToEu": "Pensa em mudar para uma alternativa sediada na UE.",
-      "emailProviders": "Experimenta estes fornecedores de email:",
-      "domainRegistrars": "Experimenta estes registadores de domínios:",
-      "hostingProviders": "Experimenta estes fornecedores de alojamento:",
-      "services": "Experimenta estes serviços:",
-      "cdnProviders": "Experimenta estes fornecedores de CDN europeus:",
-      "analyticsProviders": "Experimenta estes fornecedores de estatísticas europeus:",
-      "fontProviders": "Experimenta estes fornecedores de tipos de letra europeus:",
-      "selfHosting": "ou aloja os tipos de letra no teu próprio servidor",
-      "checkAlternatives": "Vê o nosso directório de alternativas europeias."
+    "metadata": {
+      "title": "{domain}: onde estão os fornecedores | switch-to.eu",
+      "description": "Vê onde estão sediados os fornecedores do alojamento, do email, do registo do domínio, da CDN e das ferramentas da página de {domain}.",
+      "imageResult": "Resultado do EU-Scan: {counts}."
     },
     "services": {
       "mx_records": "Email",
-      "domain_registrar": "Registador do domínio",
+      "domain_registrar": "Registo do domínio",
       "hosting": "Alojamento",
-      "services": "Serviços",
+      "services": "Ferramentas da página",
       "cdn": "CDN"
     },
-    "buttons": {
-      "shareResults": "Partilhar resultados",
-      "checkAgain": "Verificar outra vez"
+    "progress": "{done} de {total} verificações concluídas",
+    "summary": {
+      "eu": "{count} da UE ou {count, plural, one {recomendado} other {recomendados}} fora da UE",
+      "nonEu": "{count} de fora da UE",
+      "unknown": "{count} sem sede conhecida",
+      "none": "{count} não {count, plural, one {detectado} other {detectados}}",
+      "failed": "{count} com falha"
     },
-    "analyze": {
-      "analyzing": "A analisar {domain}...",
-      "checkingAspects": "Estamos a verificar vários aspectos deste domínio. Pode demorar um pouco."
+    "allEu": "As {total} verificações encontraram um fornecedor da UE ou recomendado fora da UE.",
+    "scannedAt": "Analisado em {date}",
+    "outcome": {
+      "eu": "UE",
+      "euFriendly": "Recomendado fora da UE",
+      "nonEu": "Fora da UE",
+      "unknown": "Desconhecido",
+      "none": "Não detectado",
+      "failed": "Verificação falhou"
+    },
+    "details": {
+      "checking": "A verificar",
+      "serverLocation": "Localização do servidor: {country}",
+      "unknownOrigin": "Não sabemos onde este fornecedor está sediado.",
+      "unknownProvider": "Não conseguimos identificar o fornecedor.",
+      "failed": "Não conseguimos terminar esta verificação, por isso não diz nada sobre o fornecedor.",
+      "retry": "Analisar outra vez",
+      "none": {
+        "mx_records": "Este domínio não tem servidor de email.",
+        "domain_registrar": "Não conseguimos identificar o fornecedor.",
+        "hosting": "Este domínio não tem servidor web.",
+        "services": "O código da página não tem nenhuma das ferramentas que procuramos.",
+        "cdn": "Não encontrámos sinais de uma CDN."
+      }
+    },
+    "legend": "Recomendado fora da UE quer dizer que a sede fica fora da UE, num país como a Suíça ou o Reino Unido, ou que recomendamos o fornecedor na mesma.",
+    "limits": "A análise lê registos públicos e o código de uma página. Não vê ferramentas que carregam mais tarde, por exemplo depois de aceitares cookies.",
+    "alternatives": {
+      "label": "Alternativas:",
+      "compareEmail": "Comparar serviços de email",
+      "gmailGuide": "Mudar do Gmail para o Proton Mail"
+    },
+    "buttons": {
+      "share": "Partilhar resultados",
+      "shared": "Ligação copiada",
+      "shareFailed": "Não foi possível copiar. Copia a ligação da barra de endereço.",
+      "rescan": "Analisar outra vez"
+    },
+    "notFound": {
+      "title": "Domínio não encontrado",
+      "message": "Não encontrámos {domain}. Confirma se está bem escrito ou analisa outro domínio."
     },
     "error": {
-      "title": "Erro na análise",
+      "title": "A análise parou",
+      "message": "A análise de {domain} parou antes de terminar. Tenta outra vez daqui a um minuto.",
       "tryAgain": "Tentar outra vez"
     }
   }

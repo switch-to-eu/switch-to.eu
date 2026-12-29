@@ -93,6 +93,10 @@ describe("admin", () => {
       expect(result).toEqual({ token: "", key: "" });
     });
 
+    it("keeps a plain + in the key", () => {
+      expect(parseAdminFragment("#token=t&key=a+b/c=").key).toBe("a+b/c=");
+    });
+
     it("round-trips with generateAdminUrl", () => {
       const token = generateAdminToken();
       const key = "base64key+/=";

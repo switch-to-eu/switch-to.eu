@@ -2,92 +2,76 @@
   "layout": {
     "metadata": {
       "title": "PrivNote: zelfvernietigende notities | switch-to.eu",
-      "description": "Verstuur privénotities die zichzelf verwijderen na het lezen, of na een tijd die je kiest van 5 minuten tot 30 dagen. End-to-end versleuteld, zonder account."
+      "description": "Verstuur privénotities die zichzelf verwijderen na het lezen, of na een tijd die je kiest van 5 minuten tot 7 dagen. End-to-end versleuteld, zonder account."
+    },
+    "pages": {
+      "create": {
+        "title": "Schrijf een notitie | PrivNote | switch-to.eu",
+        "description": "Schrijf een privénotitie en deel de link. Je hebt geen account nodig."
+      },
+      "note": {
+        "title": "Privénotitie | PrivNote | switch-to.eu",
+        "description": "Open de link om de notitie te lezen. Je hebt geen account nodig."
+      },
+      "privacy": {
+        "title": "Privacybeleid | PrivNote | switch-to.eu",
+        "description": "Wat PrivNote bewaart over jou en je notities, en wanneer we het verwijderen."
+      },
+      "mcp": {
+        "title": "MCP-integratie | PrivNote | switch-to.eu",
+        "description": "Laat een AI-assistent een PrivNote-link voor je maken, en lees wat dat betekent voor de versleuteling."
+      }
     },
     "header": {
-      "createNote": "Nieuwe Notitie",
-      "about": "Over",
-      "mcp": "MCP"
+      "createNote": "Nieuwe notitie"
     },
     "nav": {
-      "about": "Over",
-      "mcp": "MCP",
       "tools": "Tools"
     },
     "footer": {
-      "about": "Over",
       "privacy": "Privacybeleid",
-      "mcp": "MCP Integratie",
-      "copyright": "{year} <link>switch-to.eu</link> — een project van"
+      "mcp": "MCP-integratie"
     }
   },
   "HomePage": {
     "hero": {
-      "title": "Stuur notities die",
-      "subtitle": "zichzelf vernietigen",
-      "description": "Maak versleutelde, zelfvernietigende notities. Eenmaal gelezen, verwijderd van de server. Geen account nodig.",
-      "cta": "Maak Privénotitie",
-      "ctaMobile": "Nieuwe Notitie",
-      "disclaimer": "Geen registratie nodig",
-      "floatingBadge": "Eenmaal lezen, dan weg"
-    },
-    "benefits": {
-      "title": "Hoe je notities privé blijven",
-      "description": "",
-      "selfDestruct": {
-        "title": "Zelfvernietigend",
-        "description": "Notities worden permanent verwijderd na het lezen of wanneer de timer afloopt. Geen sporen achtergelaten."
-      },
-      "encrypted": {
-        "title": "End-to-End Versleuteld",
-        "description": "Notities worden in uw browser versleuteld voordat ze naar de server worden verzonden. Alleen de ontvanger met de link kan ze ontcijferen."
-      },
-      "timer": {
-        "title": "Timer Verloop",
-        "description": "Stel een aangepast verloop in van 5 minuten tot 7 dagen. Notities worden automatisch verwijderd, zelfs als ze nooit worden geopend."
-      }
+      "title": "Stuur notities die zichzelf vernietigen",
+      "description": "Schrijf een notitie en deel de link. Na de eerste keer lezen is de notitie verwijderd. Je hebt geen account nodig.",
+      "cta": "Schrijf een privénotitie"
     },
     "howItWorks": {
-      "title": "Hoe het werkt",
-      "description": "Geen ingewikkelde setup, geen account nodig",
+      "title": "Zo werkt het",
       "step1": {
         "title": "Schrijf",
-        "description": "Typ uw privénotitie en stel een verlooptijd in"
+        "description": "Typ je notitie en kies wanneer die verloopt, van 5 minuten tot 7 dagen. Je browser versleutelt de tekst voordat die wordt verstuurd."
       },
       "step2": {
         "title": "Deel",
-        "description": "Stuur de unieke link naar uw ontvanger"
+        "description": "Je krijgt een link om te versturen. De sleutel staat in het deel na het #, en browsers sturen dat deel niet naar onze server. Wij kunnen de notitie dus niet lezen."
       },
       "step3": {
         "title": "Weg",
-        "description": "Eenmaal gelezen wordt de notitie permanent vernietigd"
+        "description": "De lezer drukt op Toon notitie en de server verwijdert de notitie. Je kunt de notitie ook open laten voor meer mensen, tot de tijd om is."
       }
     },
-    "trust": {
-      "badges": {
-        "noEmail": "Geen e-mail nodig",
-        "autoDelete": "Automatisch verwijderd",
-        "encrypted": "End-to-end versleuteld",
-        "european": "Open source"
-      }
+    "limits": {
+      "title": "Wat PrivNote niet kan",
+      "copy": "De lezer kan de tekst nog steeds kopiëren of er een schermafbeelding van maken.",
+      "link": "Iedereen die de link krijgt, kan de notitie openen. Kunnen anderen meelezen in de chat? Stel dan een wachtwoord in en stuur dat via een andere weg.",
+      "recover": "Een verwijderde notitie of een verloren link kunnen we niet terughalen."
     },
     "mcp": {
-      "title": "MCP Integratie",
-      "description": "Maak zelfvernietigende notities vanuit elke AI-assistent die het Model Context Protocol ondersteunt. Geen browser nodig."
-    },
-    "cta": {
-      "title": "Probeer het nu",
-      "description": "Schrijf een notitie, deel de link. De notitie verdwijnt na het lezen.",
-      "button": "Maak Privénotitie",
-      "buttonMobile": "Aan de slag"
+      "title": "Gebruik het vanuit een AI-assistent",
+      "description": "Koppel PrivNote via MCP en laat je assistent de link maken. Het versleutelen gebeurt dan op onze server en niet in je browser."
     }
   },
   "CreatePage": {
-    "title": "Maak een Privénotitie",
-    "description": "Schrijf hieronder uw notitie. Deze wordt versleuteld en vernietigd na het lezen of wanneer de timer afloopt.",
-    "contentLabel": "Uw Notitie",
-    "contentPlaceholder": "Typ hier uw privénotitie...",
-    "expiryLabel": "Zelfvernietigen na",
+    "title": "Schrijf een privénotitie",
+    "description": "Je browser versleutelt de notitie voordat die wordt verstuurd. Daarna krijg je een link om te delen.",
+    "contentLabel": "Je notitie",
+    "contentPlaceholder": "Typ of plak je notitie",
+    "characterCount": "{count} van {max} tekens",
+    "expiryLabel": "Verwijder de notitie na",
     "expiryOptions": {
       "5m": "5 minuten",
       "30m": "30 minuten",
@@ -95,193 +79,147 @@
       "24h": "24 uur",
       "7d": "7 dagen"
     },
-    "burnAfterReading": "Vernietigen na lezen",
-    "burnAfterReadingDescription": "Notitie wordt permanent verwijderd direct na het openen",
-    "passwordLabel": "Wachtwoordbeveiliging (optioneel)",
-    "passwordPlaceholder": "Voer een wachtwoord in",
-    "termsLabel": "Ik ga akkoord met het <privacy>Privacybeleid</privacy> en de <terms>Servicevoorwaarden</terms>",
-    "createButton": "Notitie Aanmaken",
-    "creatingButton": "Aanmaken...",
-    "createError": "Er is iets misgegaan. Probeer het opnieuw."
+    "burnAfterReading": "Verwijder na de eerste keer lezen",
+    "burnOn": "De notitie wordt verwijderd zodra iemand op Toon notitie drukt.",
+    "burnOff": "Iedereen met de link kan de notitie openen tot de tijd om is.",
+    "passwordLabel": "Wachtwoord (optioneel)",
+    "passwordDescription": "De lezer heeft dit nodig om de notitie te openen. Stuur het zelf door, wij kunnen het niet opzoeken.",
+    "termsLabel": "Ik ga akkoord met het <privacy>privacybeleid</privacy> en de <terms>servicevoorwaarden</terms>",
+    "createButton": "Maak notitie",
+    "creatingButton": "Notitie wordt gemaakt",
+    "createError": "Dat is niet gelukt, dus er is nog geen link. Controleer je verbinding en probeer het opnieuw.",
+    "tooMany": "Te veel verzoeken. Wacht een minuut en probeer het opnieuw."
   },
   "SharePage": {
-    "title": "Uw notitie is klaar!",
-    "description": "Deel deze link met uw ontvanger. De notitie wordt vernietigd na het lezen.",
-    "linkLabel": "Privénotitie link",
-    "copyButton": "Kopieer Link",
-    "copiedButton": "Gekopieerd!",
-    "createAnother": "Maak Nog Een Notitie",
-    "warning": "Deze link werkt slechts één keer. Nadat de notitie is gelezen, is deze voor altijd verdwenen.",
-    "expiresIn": "Verloopt over {time}",
-    "burnWarning": "Deze notitie wordt direct na het openen vernietigd."
+    "title": "Je notitie is klaar",
+    "descriptionBurn": "Stuur deze link naar één persoon. Wie de notitie als eerste opent, verwijdert die ook.",
+    "descriptionKeep": "Iedereen met deze link kan de notitie lezen, ook vaker, tot de tijd om is.",
+    "linkLabel": "Link naar je notitie",
+    "copyButton": "Kopieer link",
+    "copiedButton": "Gekopieerd",
+    "copyFailed": "Kopiëren is mislukt. Selecteer de link en kopieer die zelf.",
+    "shareButton": "Deel",
+    "createAnother": "Schrijf nog een notitie",
+    "burnWarning": "Druk niet zelf op Toon notitie om de link te testen. Dan wordt de notitie verwijderd en kan de ander die niet meer lezen.",
+    "passwordReminder": "De lezer heeft ook het wachtwoord nodig. Stuur dat via een andere weg, bijvoorbeeld telefonisch.",
+    "expires": "De notitie wordt verwijderd op {date}.",
+    "expiresUnread": "Als niemand de notitie opent, wordt die verwijderd op {date}.",
+    "onlyHere": "Kopieer de link voordat je deze pagina verlaat. Wij hebben de sleutel niet, dus we kunnen de link niet nog eens tonen.",
+    "noKeyTitle": "De sleutel ontbreekt",
+    "noKeyText": "In dit adres staat geen volledige sleutel, dus de link zou je notitie niet openen. Ga terug naar het volledige adres of schrijf de notitie opnieuw.",
+    "expiredTitle": "Deze notitie is verlopen",
+    "expiredText": "De tijd is om, dus de link werkt niet meer."
   },
   "ViewNote": {
     "title": "Privénotitie",
-    "revealButton": "Toon Notitie",
-    "revealWarning": "Deze notitie wordt permanent vernietigd nadat u hem hebt gelezen.",
-    "passwordRequired": "Deze notitie is beveiligd met een wachtwoord",
-    "passwordPlaceholder": "Voer het wachtwoord in",
-    "unlockButton": "Ontgrendel",
-    "wrongPassword": "Onjuist wachtwoord. Probeer het opnieuw.",
-    "destroyed": "Deze notitie is vernietigd.",
-    "expired": "Deze notitie is verlopen en verwijderd.",
-    "notFound": "Notitie niet gevonden",
-    "notFoundDescription": "Deze notitie bestaat niet, is al gelezen of is verlopen.",
-    "returnHome": "Maak een Nieuwe Notitie",
-    "noteContent": "Notitie Inhoud",
-    "noteDestroyed": "Deze notitie is permanent vernietigd.",
-    "copyContent": "Kopieer Notitie",
-    "copiedContent": "Gekopieerd!"
-  },
-  "AboutPage": {
-    "hero": {
-      "title": "Over PrivNote",
-      "subtitle": "Zelfvernietigende privénotities gebouwd met privacy als kern. Onderdeel van het Switch-to.eu initiatief.",
-      "badges": {
-        "european": "Open Source",
-        "encrypted": "End-to-End Versleuteld",
-        "noTracking": "Geen Tracking"
-      }
-    },
-    "howItWorks": {
-      "title": "Hoe Het Werkt",
-      "encrypt": {
-        "title": "Versleutelen",
-        "description": "Uw notitie wordt in uw browser versleuteld met AES-256-GCM voordat deze uw apparaat verlaat. De encryptiesleutel is onderdeel van de link — wordt nooit naar onze server gestuurd."
-      },
-      "store": {
-        "title": "Tijdelijk Opslaan",
-        "description": "De versleutelde gegevens worden opgeslagen in Redis met een vervaltijd. Onze server kan uw notitie niet lezen — het bevat alleen versleutelde gegevens."
-      },
-      "destroy": {
-        "title": "Vernietigen",
-        "description": "Zodra de ontvanger de link opent en de notitie leest, wordt deze permanent van onze servers verwijderd. Als niemand het leest, verwijdert de timer het automatisch."
-      }
-    },
-    "security": {
-      "title": "Privacy & Beveiliging",
-      "e2e": {
-        "title": "End-to-End Encryptie",
-        "description": "Notities worden versleuteld met AES-256-GCM in de browser. De decryptiesleutel is ingebed in het URL-fragment, dat nooit naar de server wordt verzonden."
-      },
-      "zeroKnowledge": {
-        "title": "Zero-Knowledge Architectuur",
-        "description": "Onze servers slaan alleen versleutelde gegevens op. Wij kunnen de inhoud van uw notities niet lezen, inspecteren of loggen."
-      },
-      "ephemeral": {
-        "title": "Standaard Vergankelijk",
-        "description": "Notities worden verwijderd na het lezen (burn-after-reading) of verlopen automatisch op basis van de timer die u instelt."
-      },
-      "password": {
-        "title": "Optionele Wachtwoordbeveiliging",
-        "description": "Voeg een extra beveiligingslaag toe met een wachtwoord. Zelfs als iemand de link onderschept, kan diegene de notitie niet openen zonder het wachtwoord."
-      }
-    },
-    "cta": "Maak een Privénotitie"
+    "checking": "De link wordt gecontroleerd",
+    "revealButton": "Toon notitie",
+    "opening": "Notitie wordt geopend",
+    "burnWarning": "Als je op Toon notitie drukt, opent de notitie hier en wordt die van onze server verwijderd. De link werkt daarna niet meer, ook niet voor jou.",
+    "availableUntil": "Je kunt deze link opnieuw openen tot {date}. Daarna wordt de notitie verwijderd.",
+    "unopenedUntil": "Als niemand de notitie opent, wordt die verwijderd op {date}.",
+    "passwordLabel": "Wachtwoord",
+    "passwordHint": "De afzender heeft dit wachtwoord ingesteld. Een verkeerd wachtwoord verwijdert de notitie niet.",
+    "wrongPassword": "Dit wachtwoord klopt niet. Probeer het opnieuw.",
+    "tooMany": "Te veel pogingen. Wacht een minuut en probeer het opnieuw. De notitie is niet geopend.",
+    "noAnswer": "We kregen geen antwoord van de server. Controleer je verbinding en probeer het opnieuw.",
+    "noAnswerBurn": "We kregen geen antwoord van de server. De notitie kan er nog zijn, dus controleer je verbinding en probeer het opnieuw. Is de notitie weg, dan is die verwijderd voordat het antwoord je bereikte.",
+    "noConnectionTitle": "We kunnen de server niet bereiken",
+    "noConnectionText": "De notitie is niet geopend. Controleer je verbinding en probeer het opnieuw.",
+    "retry": "Probeer opnieuw",
+    "goneTitle": "Deze notitie is weg",
+    "goneText": "Iemand heeft de notitie al geopend, de tijd is om of er staat een fout in het adres. Wij kunnen niet zien wat het is. Heb je de notitie niet gelezen? Laat het de afzender weten.",
+    "incompleteTitle": "Deze link is niet compleet",
+    "incompleteText": "Het deel na het # ontbreekt of is afgekapt. Vraag de afzender om de volledige link. De notitie is niet geopend.",
+    "wrongKeyTitle": "Deze link is beschadigd",
+    "wrongKeyText": "De sleutel in de link past niet bij deze notitie. De notitie is niet verwijderd. Vraag de afzender om de volledige link opnieuw te kopiëren.",
+    "wrongKeyDeletedText": "De sleutel in de link past niet bij deze notitie, dus we kunnen de tekst niet tonen. De notitie is bij het openen verwijderd. Vraag de afzender om een nieuwe.",
+    "revealedTitle": "Je notitie",
+    "deletedNotice": "De notitie is nu van onze server verwijderd en de link werkt niet meer. Kopieer wat je nodig hebt voordat je deze pagina sluit of opnieuw laadt.",
+    "leaveConfirm": "Je kunt deze notitie niet meer openen als je deze pagina verlaat. Toch verlaten?",
+    "copyContent": "Kopieer notitie",
+    "copiedContent": "Gekopieerd",
+    "copyFailed": "Kopiëren is mislukt. Selecteer de tekst en kopieer die zelf.",
+    "writeNote": "Schrijf een notitie"
   },
   "PrivacyPage": {
     "hero": {
       "title": "Privacybeleid",
-      "subtitle": "PrivNote is gebouwd om standaard privé te zijn. Zo gaan wij om met uw gegevens.",
-      "lastUpdated": "Laatst bijgewerkt: februari 2026"
+      "lastUpdated": "Laatst bijgewerkt: december 2026"
     },
     "summary": {
-      "title": "Privacy in een Oogopslag",
-      "points": [
-        "Alle notities zijn end-to-end versleuteld — wij kunnen ze niet lezen",
-        "Geen accounts, geen e-mail, geen persoonlijke gegevens verzameld",
-        "Notities worden automatisch verwijderd na lezen of verloop",
-        "Geen analytics, geen tracking cookies, geen scripts van derden",
-        "Open source — inspecteer de code zelf"
-      ]
+      "title": "In het kort",
+      "encrypted": "Je browser versleutelt de notities die je op deze site schrijft. Wij kunnen ze niet lezen.",
+      "account": "Er zijn geen accounts, en je geeft ons geen naam of e-mailadres om een notitie te schrijven of te lezen.",
+      "deleted": "Een notitie wordt verwijderd na de eerste keer lezen of als de tijd om is. Jij kiest.",
+      "tracking": "Geen analytics, geen trackingcookies en geen scripts van derden.",
+      "source": "De code is openbaar. <code>Lees die op GitHub</code>."
     },
     "dataCollection": {
-      "title": "Gegevensverzameling",
-      "content": "PrivNote verzamelt minimale gegevens om te functioneren. Wij slaan versleutelde notitie-inhoud op, een optionele wachtwoord-hash, vervalmetadata en burn-after-reading voorkeuren. Wij verzamelen geen e-mailadressen, namen, IP-adressen of andere persoonlijke informatie. Er worden geen cookies gebruikt voor tracking."
+      "title": "Wat we bewaren",
+      "content": "Per notitie bewaren we de versleutelde tekst, het moment waarop die is gemaakt, het moment waarop die verloopt en of die na de eerste keer lezen wordt verwijderd. We bewaren ook een controlewaarde die laat zien of een link de juiste sleutel heeft, en een hash van het wachtwoord als je er een instelt. Om misbruik te beperken bewaren we je IP-adres één minuut na een verzoek. We koppelen dat niet aan een notitie."
     },
     "encryption": {
-      "title": "Encryptie",
-      "content": "Alle notities worden in uw browser versleuteld met AES-256-GCM voordat ze naar onze server worden gestuurd. De encryptiesleutel is ingebed in het URL-fragment (het deel na #), dat nooit door uw browser naar onze server wordt verzonden. Dit betekent dat wij fysiek niet in staat zijn uw notities te ontcijferen of te lezen."
+      "title": "Versleuteling",
+      "content": "Je browser versleutelt de notitie met AES-256-GCM voordat die wordt verstuurd. De sleutel staat in het deel van de link na het #, en browsers sturen dat deel niet naar een server. Notities die via MCP zijn gemaakt, zijn de uitzondering: een AI-assistent stuurt de tekst en het wachtwoord naar onze server, en de server versleutelt de notitie voordat die wordt opgeslagen."
     },
     "dataRetention": {
-      "title": "Gegevensbewaring",
-      "content": "Notities worden direct verwijderd na het lezen als burn-after-reading is ingeschakeld. Anders worden notities automatisch verwijderd wanneer hun vervaltimer afloopt (tussen 5 minuten en 7 dagen). Er worden geen back-ups of kopieën van verwijderde notities bewaard."
+      "title": "Wanneer we het verwijderen",
+      "content": "Kies je voor verwijderen na de eerste keer lezen, dan verwijdert de server de notitie als iemand op Toon notitie drukt. Anders wordt de notitie verwijderd als de tijd om is, tussen 5 minuten en 7 dagen nadat je die hebt gemaakt."
     },
     "thirdParty": {
-      "title": "Diensten van Derden",
-      "content": "PrivNote maakt geen gebruik van analytics-, advertentie- of trackingdiensten van derden. De applicatie is op zichzelf staand en deelt geen gegevens met externe partijen."
+      "title": "Andere bedrijven",
+      "content": "PrivNote gebruikt geen diensten voor analytics, advertenties of tracking. Stuur je feedback met het formulier op deze site, dan wordt dat een issue op GitHub, samen met je e-mailadres als je dat invult. Om misbruik te beperken houden we dan ook kort een hash van je IP-adres in het geheugen."
     },
     "userRights": {
-      "title": "Uw Rechten",
-      "content": "Aangezien wij geen persoonlijke gegevens verzamelen, zijn er doorgaans geen persoonlijke gegevens om in te zien, te wijzigen of te verwijderen. Als u vragen heeft over uw gegevens, kunt u contact met ons opnemen via het Switch-to.eu project."
+      "title": "Je rechten",
+      "content": "Je kunt vragen wat we over je hebben, en ons vragen om dat te corrigeren of te verwijderen. Op een notitie staat geen naam en wij kunnen die niet lezen, dus we kunnen je notities niet voor je opzoeken. In het <policy>privacybeleid van switch-to.eu</policy> staat wie verantwoordelijk is en hoe je een klacht indient."
     },
     "contact": {
       "title": "Contact",
-      "content": "PrivNote is onderdeel van het Switch-to.eu initiatief, een open-source project dat gebruikers helpt over te stappen naar privacyvriendelijke Europese digitale diensten. Voor privacygerelateerde vragen, bezoek switch-to.eu."
+      "content": "PrivNote is onderdeel van switch-to.eu. Stuur vragen over privacy naar <email>hi@switch-to.eu</email>."
     }
   },
   "McpPage": {
+    "copy": "Kopieer",
+    "copied": "Gekopieerd",
+    "copyFailed": "Kopiëren is mislukt. Selecteer de tekst en kopieer die zelf.",
     "hero": {
-      "title": "MCP Integratie",
-      "subtitle": "Maak privénotities rechtstreeks vanuit elke MCP-compatibele AI-assistent of tool.",
-      "badges": {
-        "aiPowered": "AI-Aangedreven",
-        "encrypted": "End-to-End Versleuteld",
-        "open": "Open Protocol"
-      }
+      "title": "MCP-integratie",
+      "subtitle": "Laat je AI-assistent een PrivNote-link voor je maken."
     },
     "whatIsMcp": {
-      "title": "Wat is MCP?",
-      "description": "Het Model Context Protocol (MCP) is een open standaard waarmee AI-assistenten kunnen communiceren met externe tools en diensten. PrivNote biedt een MCP-endpoint waarmee AI-agents versleutelde, zelfvernietigende notities kunnen aanmaken en de deel-URL kunnen retourneren — allemaal zonder uw AI-workflow te verlaten."
-    },
-    "tools": {
-      "title": "Beschikbare Tools",
-      "createPrivnote": {
-        "description": "Maak een versleutelde, zelfvernietigende privénotitie. Retourneert een deel-URL met de decryptiesleutel.",
-        "params": {
-          "content": "(vereist) — De platte tekst van de notitie om te versleutelen",
-          "expiry": "(optioneel, standaard: 24u) — 5m, 30m, 1u, 24u of 7d",
-          "burnAfterReading": "(optioneel, standaard: true) — Verwijderen na eerste lezing",
-          "password": "(optioneel) — Beveilig de notitie met een wachtwoord"
-        }
-      }
-    },
-    "setup": {
-      "title": "Installatie-instructies",
-      "streamableHttp": {
-        "title": "Streamable HTTP (aanbevolen)",
-        "description": "Als uw MCP-client streamable HTTP ondersteunt, voeg dan de server-URL rechtstreeks toe aan uw MCP-configuratiebestand."
-      },
-      "stdio": {
-        "title": "Stdio Bridge",
-        "description": "Voor MCP-clients die alleen stdio-transport ondersteunen, gebruik de mcp-remote bridge om via HTTP te verbinden.",
-        "note": "Vereist mcp-remote (automatisch geïnstalleerd via npx) om stdio naar HTTP te bridgen."
-      }
+      "description": "MCP, het Model Context Protocol, is een open standaard waarmee AI-assistenten andere tools kunnen gebruiken. Koppel je PrivNote, dan kun je je assistent vragen om een tekst in een notitie te zetten. Je krijgt de link terug."
     },
     "security": {
-      "title": "Beveiligingsopmerking",
-      "description": "Bij het aanmaken van notities via MCP wordt de encryptiesleutel opgenomen in de geretourneerde deel-URL. De notitie-inhoud wordt versleuteld met AES-256-GCM vóór opslag — de server ziet nooit de platte tekst. De encryptiesleutel gaat echter wel via het MCP-protocol, dus gebruik dit alleen met vertrouwde tools en deel de resulterende URL via beveiligde kanalen."
+      "title": "Dit is niet end-to-end versleuteld",
+      "description": "Via MCP gaan je tekst en je wachtwoord leesbaar naar onze server. De server versleutelt de notitie en bewaart alleen de versleutelde versie. Je AI-assistent ziet ook de tekst en de link met de sleutel. Mag niemand anders de tekst zien? Schrijf de notitie dan in je browser.",
+      "cta": "Schrijf een notitie in de browser"
     },
-    "cta": "Maak een Privénotitie"
-  },
-  "tools": {
-    "plotty": {
-      "tagline": "Plan vergaderingen privé",
-      "description": "Een privacy-first planningtool met end-to-end encryptie. Geen accounts, geen tracking, gewoon eenvoudig plannen.",
-      "cta": "Probeer Plotty"
+    "setup": {
+      "title": "Instellen",
+      "serverUrl": "Server-URL",
+      "streamableHttp": {
+        "title": "Streamable HTTP (aanbevolen)",
+        "description": "Zet dit in het MCP-configuratiebestand van je client."
+      },
+      "stdio": {
+        "title": "Stdio-brug",
+        "description": "Voor een client die alleen stdio ondersteunt. Dit gebruikt mcp-remote, dat npx voor je installeert."
+      }
     },
-    "privnote": {
-      "tagline": "Zelfvernietigende notities",
-      "description": "Stuur privénotities die zichzelf vernietigen na het lezen. Geen accounts, geen tracking, gewoon vergankelijke berichten.",
-      "cta": "Probeer PrivNote"
-    },
-    "keepfocus": {
-      "tagline": "Focus met Pomodoro",
-      "description": "Een privacy-first Pomodoro timer en taakbeheerder die volledig in uw browser draait.",
-      "cta": "Probeer KeepFocus"
-    },
-    "more": {
-      "cta": "Binnenkort beschikbaar"
+    "tools": {
+      "title": "Wat de assistent kan gebruiken",
+      "createPrivnote": {
+        "description": "Maakt een notitie en geeft de link terug om te delen.",
+        "params": {
+          "content": "Verplicht. De tekst van de notitie, maximaal 50.000 tekens.",
+          "expiry": "Wanneer de notitie wordt verwijderd: <code>5m</code>, <code>30m</code>, <code>1h</code>, <code>24h</code> of <code>7d</code>. Standaard: <code>24h</code>.",
+          "burnAfterReading": "Verwijderen na de eerste keer lezen: <code>true</code> of <code>false</code>. Standaard: <code>true</code>.",
+          "password": "Een wachtwoord dat de lezer moet invullen.",
+          "language": "Taal van de pagina voor de lezer: <code>en</code>, <code>nl</code> of <code>pt</code>. Standaard: <code>en</code>."
+        }
+      }
     }
   }
 }

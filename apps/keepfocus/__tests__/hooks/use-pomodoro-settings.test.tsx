@@ -72,21 +72,25 @@ describe("usePomodoroSettings", () => {
     );
   });
 
-  it("resetSettings restores DEFAULT_SETTINGS", () => {
+  it("corrects saved values outside the limits", () => {
+    localStorage.setItem(
+      "keepfocus-pomodoro-settings",
+      JSON.stringify({
+        workDuration: 0,
+        shortBreakDuration: 500,
+        longBreakDuration: "ten",
+        longBreakInterval: 1,
+      }),
+    );
+
     const { result } = renderSettingsHook();
 
-    act(() => {
-      result.current.updateSettings({
-        workDuration: 99,
-        shortBreakDuration: 99,
-      });
+    expect(result.current.settings).toMatchObject({
+      workDuration: 1,
+      shortBreakDuration: 30,
+      longBreakDuration: DEFAULT_SETTINGS.longBreakDuration,
+      longBreakInterval: 2,
     });
-
-    act(() => {
-      result.current.resetSettings();
-    });
-
-    expect(result.current.settings).toEqual(DEFAULT_SETTINGS);
   });
 
   it("persists settings to localStorage on change", () => {
@@ -124,5 +128,16 @@ describe("usePomodoroSettings", () => {
     );
 
     consoleSpy.mockRestore();
+  });
+
+  it("follows the settings of another tab", () => {
+    const { result } = renderSettingsHook();
+
+    act(() => {
+      localStorage.setItem("keepfocus-pomodoro-settings", JSON.stringify({ workDuration: 40 }));
+      window.dispatchEvent(new StorageEvent("storage", { key: "keepfocus-pomodoro-settings" }));
+    });
+
+    expect(result.current.settings.workDuration).toBe(40);
   });
 });

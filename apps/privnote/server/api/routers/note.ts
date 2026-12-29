@@ -1,7 +1,11 @@
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { nanoid } from "nanoid";
-import { createTRPCRouter, publicProcedure } from "@/server/api/trpc";
+import {
+  createTRPCRouter,
+  publicProcedure,
+  readProcedure,
+} from "@/server/api/trpc";
 
 const EXPIRY_OPTIONS: Record<string, number> = {
   "5m": 5 * 60,
@@ -13,14 +17,24 @@ const EXPIRY_OPTIONS: Record<string, number> = {
 
 const NOTE_PREFIX = "privnote:note:";
 
+// 50,000 characters take at most 150 KB in UTF-8, which is 200,000 in base64.
+// The rest is room for the JSON escapes of quotes and line breaks.
+const MAX_ENCRYPTED_LENGTH = 270_000;
+
+/** SHA-256 in hex, see deriveKeyCheck in lib/crypto.ts */
+const keyCheckSchema = z.string().regex(/^[0-9a-f]{64}$/);
+
 export const noteRouter = createTRPCRouter({
   create: publicProcedure
     .input(
       z.object({
-        encryptedContent: z.string().min(1).max(100_000),
+        encryptedContent: z.string().min(1).max(MAX_ENCRYPTED_LENGTH),
         expiry: z.enum(["5m", "30m", "1h", "24h", "7d"]),
         burnAfterReading: z.boolean().default(true),
-        passwordHash: z.string().optional(),
+        passwordHash: z.string().max(200).optional(),
+        /** 2: the hash includes the note key. Absent: plain SHA-256. */
+        passwordVersion: z.literal(2).optional(),
+        keyCheck: keyCheckSchema.optional(),
       }),
     )
     .mutation(async ({ ctx, input }) => {
@@ -35,6 +49,11 @@ export const noteRouter = createTRPCRouter({
         passwordHash: input.passwordHash ?? "",
         expiresAt,
         createdAt: new Date().toISOString(),
+        ...(input.keyCheck && { keyCheck: input.keyCheck }),
+        ...(input.passwordHash &&
+          input.passwordVersion && {
+            passwordVersion: String(input.passwordVersion),
+          }),
       });
 
       await ctx.redis.expire(key, ttlSeconds);
@@ -57,21 +76,30 @@ export const noteRouter = createTRPCRouter({
       const note = await ctx.redis.hGetAll(key);
 
       if (!note || Object.keys(note).length === 0) {
-        return { exists: false, hasPassword: false, burnAfterReading: false };
+        return {
+          exists: false,
+          hasPassword: false,
+          passwordVersion: 1,
+          burnAfterReading: false,
+          expiresAt: null,
+        };
       }
 
       return {
         exists: true,
         hasPassword: !!note.passwordHash && note.passwordHash.length > 0,
+        passwordVersion: note.passwordVersion === "2" ? 2 : 1,
         burnAfterReading: note.burnAfterReading === "1",
+        expiresAt: note.expiresAt ?? null,
       };
     }),
 
-  read: publicProcedure
+  read: readProcedure
     .input(
       z.object({
         id: z.string().min(1).max(20),
-        passwordHash: z.string().optional(),
+        passwordHash: z.string().max(200).optional(),
+        keyCheck: keyCheckSchema.optional(),
       }),
     )
     .mutation(async ({ ctx, input }) => {
@@ -82,6 +110,14 @@ export const noteRouter = createTRPCRouter({
         throw new TRPCError({
           code: "NOT_FOUND",
           message: "Note not found. It may have already been read or expired.",
+        });
+      }
+
+      // A damaged link must not delete the note. Older notes have no key check.
+      if (note.keyCheck && input.keyCheck !== note.keyCheck) {
+        throw new TRPCError({
+          code: "FORBIDDEN",
+          message: "The key in the link does not match this note.",
         });
       }
 
@@ -98,15 +134,20 @@ export const noteRouter = createTRPCRouter({
       const encryptedContent = note.encryptedContent;
       const burnAfterReading = note.burnAfterReading === "1";
 
-      // If burn after reading, delete the note immediately
-      if (burnAfterReading) {
-        await ctx.redis.del(key);
+      // The delete decides who reads the note: with two readers at the same
+      // moment, only the one whose delete succeeds gets the content.
+      if (burnAfterReading && (await ctx.redis.del(key)) === 0) {
+        throw new TRPCError({
+          code: "NOT_FOUND",
+          message: "Note not found. It may have already been read or expired.",
+        });
       }
 
       return {
         encryptedContent,
         burnAfterReading,
         destroyed: burnAfterReading,
+        expiresAt: note.expiresAt ?? null,
       };
     }),
 

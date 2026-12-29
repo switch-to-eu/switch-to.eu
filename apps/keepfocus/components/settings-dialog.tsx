@@ -1,264 +1,229 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Settings, RotateCcw } from 'lucide-react';
+import { Volume2 } from 'lucide-react';
+import { Button } from '@switch-to-eu/ui/components/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@switch-to-eu/ui/components/dialog';
 import { Label } from '@switch-to-eu/ui/components/label';
 import { Input } from '@switch-to-eu/ui/components/input';
 import { Switch } from '@switch-to-eu/ui/components/switch';
 import { usePomodoroSettings } from '../hooks/use-pomodoro-settings';
+import {
+  getNotificationStatus,
+  playChime,
+  requestNotifications,
+  unlockSound,
+  type NotificationStatus,
+} from '../lib/alerts';
+import { NUMBER_SETTINGS, SETTING_LIMITS, clampSetting, type NumberSetting } from '../lib/settings';
 import { PomodoroSettings, DEFAULT_SETTINGS } from '../lib/types';
 
 interface SettingsDialogProps {
-  trigger?: React.ReactNode;
+  trigger: React.ReactNode;
+  /** The current session is running or paused, so it keeps its duration */
+  isTimerStarted: boolean;
 }
 
-export function SettingsDialog({ trigger }: SettingsDialogProps = {}) {
-  const t = useTranslations();
+type NumberTexts = Record<NumberSetting, string>;
+type SwitchSetting = Exclude<keyof PomodoroSettings, NumberSetting>;
+
+const toTexts = (settings: PomodoroSettings) =>
+  Object.fromEntries(
+    NUMBER_SETTINGS.map((key) => [key, String(settings[key])])
+  ) as NumberTexts;
+
+export function SettingsDialog({ trigger, isTimerStarted }: SettingsDialogProps) {
+  const t = useTranslations('pomodoro.settings');
+  const tChrome = useTranslations('chrome');
   const { settings, updateSettings } = usePomodoroSettings();
-  const [localSettings, setLocalSettings] = useState<PomodoroSettings>(settings);
   const [isOpen, setIsOpen] = useState(false);
+  const [form, setForm] = useState<PomodoroSettings>(settings);
+  // The fields keep the raw text, so that a visitor can empty one and type again
+  const [texts, setTexts] = useState<NumberTexts>(() => toTexts(settings));
+  const [notificationStatus, setNotificationStatus] = useState<NotificationStatus>('default');
+  const [isSoundBlocked, setIsSoundBlocked] = useState(false);
 
-  // Sync local settings when dialog opens or settings change
-  useEffect(() => {
-    setLocalSettings(settings);
-  }, [settings, isOpen]);
+  const handleOpenChange = (open: boolean) => {
+    if (open) {
+      const status = getNotificationStatus();
+      setForm({
+        ...settings,
+        desktopNotifications: settings.desktopNotifications && status === 'granted',
+      });
+      setTexts(toTexts(settings));
+      // Explain a block only to a visitor who turned notifications on
+      setNotificationStatus(settings.desktopNotifications ? status : 'default');
+      setIsSoundBlocked(false);
+    }
+    setIsOpen(open);
+  };
 
-  const handleSave = () => {
-    updateSettings(localSettings);
+  const readNumber = (key: NumberSetting) =>
+    clampSetting(key, parseFloat(texts[key]), settings[key]);
+
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    // The dialog is in a portal, but React events still bubble to its parents
+    event.stopPropagation();
+    if (form.soundEnabled) unlockSound();
+    updateSettings({
+      ...form,
+      ...Object.fromEntries(NUMBER_SETTINGS.map((key) => [key, readNumber(key)])),
+    });
     setIsOpen(false);
   };
 
-  const handleReset = () => {
-    setLocalSettings(DEFAULT_SETTINGS);
-    updateSettings(DEFAULT_SETTINGS);
+  const setSwitch = (key: SwitchSetting, checked: boolean) => {
+    setForm((prev) => ({ ...prev, [key]: checked }));
   };
 
-  const handleCancel = () => {
-    setLocalSettings(settings);
-    setIsOpen(false);
+  const handleNotificationsChange = async (checked: boolean) => {
+    if (!checked) {
+      setSwitch('desktopNotifications', false);
+      return;
+    }
+    const status = await requestNotifications();
+    setNotificationStatus(status);
+    setSwitch('desktopNotifications', status === 'granted');
   };
 
-  const updateLocalSetting = <K extends keyof PomodoroSettings>(
-    key: K,
-    value: PomodoroSettings[K]
-  ) => {
-    setLocalSettings(prev => ({ ...prev, [key]: value }));
+  const handleTestSound = async () => {
+    setIsSoundBlocked(!(await playChime()));
   };
+
+  const handleRestoreDefaults = () => {
+    setForm(DEFAULT_SETTINGS);
+    setTexts(toTexts(DEFAULT_SETTINGS));
+  };
+
+  const renderSwitch = (
+    key: SwitchSetting,
+    onChange = (checked: boolean) => setSwitch(key, checked),
+    describedBy?: string
+  ) => (
+    <div className="flex items-center justify-between gap-4">
+      <Label htmlFor={key} className="flex-1 leading-snug">
+        {t(key === 'soundEnabled' ? 'sound' : key)}
+      </Label>
+      <Switch
+        id={key}
+        checked={form[key]}
+        onCheckedChange={onChange}
+        aria-describedby={describedBy}
+      />
+    </div>
+  );
+
+  const notificationMessage =
+    notificationStatus === 'denied'
+      ? t('notificationsDenied')
+      : notificationStatus === 'unsupported'
+        ? t('notificationsUnsupported')
+        : null;
 
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger asChild>
-        {trigger || (
-          <button className="w-full flex items-center justify-center gap-2 rounded-full border border-white/20 text-white/60 hover:text-white/90 hover:border-white/40 px-6 py-2.5 text-sm transition-colors">
-            <Settings className="w-4 h-4" />
-            {t('pomodoro.settings.openSettings')}
-          </button>
-        )}
-      </DialogTrigger>
-      <DialogContent className="sm:max-w-[700px] max-h-[90vh] overflow-y-auto rounded-3xl bg-white border-0">
-        <DialogHeader className="pb-2">
-          <DialogTitle className="font-heading text-2xl uppercase text-brand-navy">
-            {t('pomodoro.settings.title')}
+    <Dialog open={isOpen} onOpenChange={handleOpenChange}>
+      <DialogTrigger asChild>{trigger}</DialogTrigger>
+      <DialogContent
+        closeLabel={tChrome('close')}
+        className="max-h-[90dvh] overflow-y-auto rounded-3xl bg-card sm:max-w-2xl"
+      >
+        <DialogHeader className="pe-8 text-start">
+          <DialogTitle className="font-heading text-2xl uppercase text-tool-primary">
+            {t('title')}
           </DialogTitle>
-          <DialogDescription className="text-muted-foreground">
-            {t('pomodoro.settings.description')}
-          </DialogDescription>
+          <DialogDescription>{t('description')}</DialogDescription>
         </DialogHeader>
 
-        {/* Two-column layout on desktop */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 py-6">
-          {/* Left Column - Timer Durations */}
-          <div className="space-y-6">
-            <div className="space-y-5">
-              <h3 className="font-heading text-sm uppercase tracking-wider text-brand-navy border-b border-border/50 pb-2">
-                {t('pomodoro.settings.timerDurations')}
-              </h3>
+        <form onSubmit={handleSubmit} noValidate>
+          <div className="grid gap-8 py-4 md:grid-cols-2">
+            <fieldset className="space-y-4">
+              <legend className="mb-4 font-semibold text-tool-primary">{t('durations')}</legend>
+              {isTimerStarted && <p className="text-sm">{t('appliesNext')}</p>}
+              {NUMBER_SETTINGS.map((key) => {
+                const { min, max } = SETTING_LIMITS[key];
+                return (
+                  <div key={key} className="space-y-1.5">
+                    <Label htmlFor={key}>{t(key)}</Label>
+                    <div className="flex items-center gap-3">
+                      <Input
+                        id={key}
+                        type="number"
+                        inputMode="numeric"
+                        min={min}
+                        max={max}
+                        value={texts[key]}
+                        onChange={(e) => setTexts((prev) => ({ ...prev, [key]: e.target.value }))}
+                        onBlur={() => setTexts((prev) => ({ ...prev, [key]: String(readNumber(key)) }))}
+                        aria-describedby={`${key}-range`}
+                        className="w-24"
+                      />
+                      <p id={`${key}-range`} className="text-sm text-muted-foreground">
+                        {t('range', { min, max })}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </fieldset>
 
-              <div className="space-y-2">
-                <Label htmlFor="work-duration" className="text-sm font-medium">
-                  {t('pomodoro.settings.workSession')} ({t('pomodoro.settings.units.minutes')})
-                </Label>
-                <Input
-                  id="work-duration"
-                  type="number"
-                  min="1"
-                  max="60"
-                  value={localSettings.workDuration}
-                  onChange={(e) => updateLocalSetting('workDuration', parseInt(e.target.value) || 25)}
-                  className="w-full rounded-xl"
-                />
-                <p className="text-xs text-muted-foreground">
-                  {t('pomodoro.settings.workSessionHint')}
-                </p>
-              </div>
+            <div className="space-y-8">
+              <fieldset className="space-y-5">
+                <legend className="mb-4 font-semibold text-tool-primary">{t('autoStart')}</legend>
+                {renderSwitch('autoStartBreaks')}
+                {renderSwitch('autoStartWork')}
+              </fieldset>
 
-              <div className="space-y-2">
-                <Label htmlFor="short-break" className="text-sm font-medium">
-                  {t('pomodoro.settings.shortBreak')} ({t('pomodoro.settings.units.minutes')})
-                </Label>
-                <Input
-                  id="short-break"
-                  type="number"
-                  min="1"
-                  max="30"
-                  value={localSettings.shortBreakDuration}
-                  onChange={(e) => updateLocalSetting('shortBreakDuration', parseInt(e.target.value) || 5)}
-                  className="w-full rounded-xl"
-                />
-                <p className="text-xs text-muted-foreground">
-                  {t('pomodoro.settings.shortBreakHint')}
-                </p>
-              </div>
+              <fieldset className="space-y-5">
+                <legend className="mb-4 font-semibold text-tool-primary">{t('alerts')}</legend>
+                {renderSwitch('soundEnabled')}
+                <div>
+                  <Button type="button" variant="secondary" onClick={() => void handleTestSound()}>
+                    <Volume2 />
+                    {t('testSound')}
+                  </Button>
+                  <div role="status">
+                    {isSoundBlocked && (
+                      <p className="mt-2 text-sm text-destructive">{t('soundBlocked')}</p>
+                    )}
+                  </div>
+                </div>
+                <div>
+                  {renderSwitch(
+                    'desktopNotifications',
+                    (checked) => void handleNotificationsChange(checked),
+                    'notification-status'
+                  )}
+                  <div id="notification-status" role="status">
+                    {notificationMessage && (
+                      <p className="mt-2 text-sm text-destructive">{notificationMessage}</p>
+                    )}
+                  </div>
+                </div>
+              </fieldset>
 
-              <div className="space-y-2">
-                <Label htmlFor="long-break" className="text-sm font-medium">
-                  {t('pomodoro.settings.longBreak')} ({t('pomodoro.settings.units.minutes')})
-                </Label>
-                <Input
-                  id="long-break"
-                  type="number"
-                  min="1"
-                  max="60"
-                  value={localSettings.longBreakDuration}
-                  onChange={(e) => updateLocalSetting('longBreakDuration', parseInt(e.target.value) || 15)}
-                  className="w-full rounded-xl"
-                />
-                <p className="text-xs text-muted-foreground">
-                  {t('pomodoro.settings.longBreakHint')}
-                </p>
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="long-break-interval" className="text-sm font-medium">
-                  {t('pomodoro.settings.longBreakInterval')} ({t('pomodoro.settings.units.sessions')})
-                </Label>
-                <Input
-                  id="long-break-interval"
-                  type="number"
-                  min="2"
-                  max="10"
-                  value={localSettings.longBreakInterval}
-                  onChange={(e) => updateLocalSetting('longBreakInterval', parseInt(e.target.value) || 4)}
-                  className="w-full rounded-xl"
-                />
-                <p className="text-xs text-muted-foreground">
-                  {t('pomodoro.settings.longBreakIntervalHint')}
-                </p>
-              </div>
+              <fieldset>
+                <legend className="mb-4 font-semibold text-tool-primary">{t('keyboard')}</legend>
+                {renderSwitch('keyboardShortcuts')}
+              </fieldset>
             </div>
           </div>
 
-          {/* Right Column - Auto-start & Notifications */}
-          <div className="space-y-6">
-            {/* Auto-start Settings */}
-            <div className="space-y-5">
-              <h3 className="font-heading text-sm uppercase tracking-wider text-brand-navy border-b border-border/50 pb-2">
-                {t('pomodoro.settings.autoStart')}
-              </h3>
-
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex-1">
-                  <Label htmlFor="auto-start-breaks" className="text-sm font-medium">
-                    {t('pomodoro.settings.autoStartBreaks')}
-                  </Label>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    {t('pomodoro.settings.autoStartBreaksHint')}
-                  </p>
-                </div>
-                <Switch
-                  id="auto-start-breaks"
-                  checked={localSettings.autoStartBreaks}
-                  onCheckedChange={(checked) => updateLocalSetting('autoStartBreaks', checked)}
-                />
-              </div>
-
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex-1">
-                  <Label htmlFor="auto-start-work" className="text-sm font-medium">
-                    {t('pomodoro.settings.autoStartWork')}
-                  </Label>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    {t('pomodoro.settings.autoStartWorkHint')}
-                  </p>
-                </div>
-                <Switch
-                  id="auto-start-work"
-                  checked={localSettings.autoStartWork}
-                  onCheckedChange={(checked) => updateLocalSetting('autoStartWork', checked)}
-                />
-              </div>
-            </div>
-
-            <div className="border-t border-border/50" />
-
-            {/* Notification Settings */}
-            <div className="space-y-5">
-              <h3 className="font-heading text-sm uppercase tracking-wider text-brand-navy border-b border-border/50 pb-2">
-                {t('pomodoro.settings.notifications')}
-              </h3>
-
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex-1">
-                  <Label htmlFor="sound-enabled" className="text-sm font-medium">
-                    {t('pomodoro.settings.soundNotifications')}
-                  </Label>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    {t('pomodoro.settings.soundNotificationsHint')}
-                  </p>
-                </div>
-                <Switch
-                  id="sound-enabled"
-                  checked={localSettings.soundEnabled}
-                  onCheckedChange={(checked) => updateLocalSetting('soundEnabled', checked)}
-                />
-              </div>
-
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex-1">
-                  <Label htmlFor="desktop-notifications" className="text-sm font-medium">
-                    {t('pomodoro.settings.desktopNotifications')}
-                  </Label>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    {t('pomodoro.settings.desktopNotificationsHint')}
-                  </p>
-                </div>
-                <Switch
-                  id="desktop-notifications"
-                  checked={localSettings.desktopNotifications}
-                  onCheckedChange={(checked) => updateLocalSetting('desktopNotifications', checked)}
-                />
-              </div>
+          <div className="mt-2 flex flex-col-reverse gap-3 border-t border-black/10 pt-6 sm:flex-row sm:justify-between">
+            <Button type="button" variant="ghost" onClick={handleRestoreDefaults} className="text-tool-primary">
+              {t('reset')}
+            </Button>
+            <div className="flex gap-3">
+              <Button type="button" variant="secondary" onClick={() => setIsOpen(false)} className="flex-1">
+                {t('cancel')}
+              </Button>
+              <Button type="submit" className="flex-1">
+                {t('save')}
+              </Button>
             </div>
           </div>
-        </div>
-
-        {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row justify-between gap-3 pt-6 border-t border-border/50">
-          <button
-            onClick={handleReset}
-            className="flex items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm text-brand-sky hover:text-brand-navy border border-border/50 hover:border-brand-navy/20 transition-colors w-full sm:w-auto"
-          >
-            <RotateCcw className="w-4 h-4" />
-            {t('pomodoro.settings.actions.reset')}
-          </button>
-
-          <div className="flex gap-2 w-full sm:w-auto">
-            <button
-              onClick={handleCancel}
-              className="flex-1 sm:flex-none rounded-full px-6 py-2.5 text-sm text-brand-navy border border-brand-navy/20 hover:border-brand-navy/40 transition-colors"
-            >
-              {t('pomodoro.settings.actions.cancel')}
-            </button>
-            <button
-              onClick={handleSave}
-              className="flex-1 sm:flex-none rounded-full px-8 py-2.5 text-sm font-semibold bg-brand-yellow text-brand-navy hover:opacity-90 transition-opacity"
-            >
-              {t('pomodoro.settings.actions.save')}
-            </button>
-          </div>
-        </div>
+        </form>
       </DialogContent>
     </Dialog>
   );

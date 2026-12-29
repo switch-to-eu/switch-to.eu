@@ -43,6 +43,19 @@ describe("crypto", () => {
       expect(await decryptData(await encryptData(true, key), key)).toBe(true);
     });
 
+    it("round-trips a large payload", async () => {
+      const key = await generateEncryptionKey();
+      const data = "漢".repeat(200_000);
+      const encrypted = await encryptData(data, key);
+      expect(await decryptData<string>(encrypted, key)).toBe(data);
+    });
+
+    it("still decrypts data from before the chunked encoding", async () => {
+      const key = "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=";
+      const old = "yGDYaGeWFc2TWx9XgxxdPTiiwxwIFkWye2YdQ1oF8z8zTQVaMF1ZZtPuS9XX+dotm9ISdA==";
+      expect(await decryptData(old, key)).toEqual({ title: "Café + kaas" });
+    });
+
     it("produces different ciphertext for same plaintext (random IV)", async () => {
       const key = await generateEncryptionKey();
       const a = await encryptData("same", key);

@@ -1,13 +1,13 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, useRef, ReactNode } from 'react';
 import { PomodoroSettings, DEFAULT_SETTINGS } from '../lib/types';
+import { normalizeSettings } from '../lib/settings';
 
 interface SettingsContextType {
   settings: PomodoroSettings;
   // eslint-disable-next-line no-unused-vars
   updateSettings: (newSettings: Partial<PomodoroSettings>) => void;
-  resetSettings: () => void;
   isLoading: boolean;
 }
 
@@ -15,35 +15,44 @@ const SettingsContext = createContext<SettingsContextType | undefined>(undefined
 
 const SETTINGS_STORAGE_KEY = 'keepfocus-pomodoro-settings';
 
+function loadSettings(): PomodoroSettings {
+  try {
+    return normalizeSettings(
+      JSON.parse(localStorage.getItem(SETTINGS_STORAGE_KEY) ?? '{}') as Partial<PomodoroSettings>
+    );
+  } catch (error) {
+    console.error('Failed to parse saved pomodoro settings:', error);
+    return DEFAULT_SETTINGS;
+  }
+}
+
 export const PomodoroSettingsProvider = ({ children }: { children: ReactNode }) => {
   const [settings, setSettings] = useState<PomodoroSettings>(DEFAULT_SETTINGS);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Load settings from localStorage on mount
-  useEffect(() => {
-    const loadSettings = () => {
-      try {
-        const savedSettings = localStorage.getItem(SETTINGS_STORAGE_KEY);
-        if (savedSettings) {
-          const parsed = JSON.parse(savedSettings) as Partial<PomodoroSettings>;
-          // Merge with defaults to handle missing properties in saved settings
-          setSettings({ ...DEFAULT_SETTINGS, ...parsed });
-        }
-      } catch (error) {
-        console.error('Failed to parse saved pomodoro settings:', error);
-        // On error, use defaults
-        setSettings(DEFAULT_SETTINGS);
-      } finally {
-        setIsLoading(false);
-      }
-    };
+  // As they came from storage, so there is no need to save them again
+  const loadedSettings = useRef<PomodoroSettings | null>(null);
 
-    loadSettings();
+  // Load settings on mount, and again when another tab changes them. The tabs
+  // show the same timer, so they need the same durations.
+  useEffect(() => {
+    const load = () => {
+      loadedSettings.current = loadSettings();
+      setSettings(loadedSettings.current);
+    };
+    load();
+    setIsLoading(false);
+
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === SETTINGS_STORAGE_KEY) load();
+    };
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
   }, []);
 
   // Save settings to localStorage when they change
   useEffect(() => {
-    if (!isLoading) {
+    if (!isLoading && settings !== loadedSettings.current) {
       try {
         localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
       } catch (error) {
@@ -53,15 +62,11 @@ export const PomodoroSettingsProvider = ({ children }: { children: ReactNode }) 
   }, [settings, isLoading]);
 
   const updateSettings = (newSettings: Partial<PomodoroSettings>) => {
-    setSettings(prev => ({ ...prev, ...newSettings }));
-  };
-
-  const resetSettings = () => {
-    setSettings(DEFAULT_SETTINGS);
+    setSettings(prev => normalizeSettings({ ...prev, ...newSettings }));
   };
 
   return (
-    <SettingsContext.Provider value={{ settings, updateSettings, resetSettings, isLoading }}>
+    <SettingsContext.Provider value={{ settings, updateSettings, isLoading }}>
       {children}
     </SettingsContext.Provider>
   );

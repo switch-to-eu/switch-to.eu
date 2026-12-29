@@ -3,9 +3,6 @@ import { getTranslations } from "next-intl/server";
 import { hasLocale } from "next-intl";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { Link } from "@switch-to-eu/i18n/navigation";
-import { Bot, Terminal, AlertTriangle } from "lucide-react";
-import { Button } from "@switch-to-eu/ui/components/button";
 import { routing } from "@switch-to-eu/i18n/routing";
 import { createPageMetadata } from "@switch-to-eu/i18n/seo";
 
@@ -15,48 +12,47 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-  return createPageMetadata(parent, "mcp", locale);
+  const t = await getTranslations({ locale, namespace: "layout.pages.mcp" });
+  return createPageMetadata(parent, "mcp", locale, {
+    title: t("title"),
+    description: t("description"),
+  });
 }
 
-function CodeBlock({ children }: { children: string }) {
+const QUESTION = { text: "text", options: "options", correctIndex: "correctIndex", "timerOverride?": "timerOverride" } as const;
+
+/** Parameter name to its description. A "?" marks an optional parameter. */
+const TOOLS = {
+  create_quiz: {
+    title: "title",
+    questions: "questions",
+    "description?": "description",
+    "timerSeconds?": "timerSeconds",
+    "expirationHours?": "expirationHours",
+    "scoringEnabled?": "scoringEnabled",
+    "leaderboardEnabled?": "leaderboardEnabled",
+  },
+  get_quiz: { adminUrl: "adminUrl" },
+  upsert_questions: { adminUrl: "adminUrl", questions: "upsertQuestions" },
+  add_question: { adminUrl: "adminUrl", ...QUESTION },
+  update_question: { adminUrl: "adminUrl", index: "index", ...QUESTION },
+  remove_question: { adminUrl: "adminUrl", index: "index" },
+  delete_quiz: { adminUrl: "adminUrl" },
+} as const;
+
+type ToolName = keyof typeof TOOLS;
+type ParamKey = { [T in ToolName]: (typeof TOOLS)[T][keyof (typeof TOOLS)[T]] }[ToolName];
+
+const HEADING = "font-heading text-3xl uppercase text-tool-primary";
+
+function CodeBlock({ children }: { children: object }) {
   return (
-    <pre className="overflow-x-auto rounded-lg bg-gray-900 p-4 text-sm text-gray-100">
-      <code>{children}</code>
+    <pre
+      tabIndex={0}
+      className="overflow-x-auto rounded-2xl border border-black/10 bg-card p-4 font-mono text-sm"
+    >
+      <code>{JSON.stringify(children, null, 2)}</code>
     </pre>
-  );
-}
-
-function ToolCard({
-  name,
-  description,
-  params,
-}: {
-  name: string;
-  description: string;
-  params: { name: string; description: string }[];
-}) {
-  return (
-    <div className="rounded-xl border border-border bg-muted p-6">
-      <div className="flex items-start gap-4">
-        <Bot className="mt-1 h-8 w-8 flex-shrink-0 text-tool-primary" />
-        <div>
-          <h3 className="mb-2 text-lg font-semibold text-foreground">{name}</h3>
-          <p className="mb-4 text-sm text-muted-foreground">{description}</p>
-          {params.length > 0 && (
-            <div className="space-y-2">
-              {params.map((param) => (
-                <div key={param.name} className="flex gap-2 text-sm">
-                  <code className="rounded bg-muted px-2 py-0.5 font-mono text-foreground">
-                    {param.name}
-                  </code>
-                  <span className="text-muted-foreground">{param.description}</span>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -67,178 +63,64 @@ export default async function McpPage() {
   const protocol = headersList.get("x-forwarded-proto") ?? "http";
   const mcpUrl = `${protocol}://${host}/api/mcp/mcp`;
 
-  const tools = [
-    {
-      name: "create_quiz",
-      descriptionKey: "tools.createQuiz.description" as const,
-      params: ["title", "description", "questions", "timerSeconds", "expirationHours"] as const,
-    },
-    {
-      name: "get_quiz",
-      descriptionKey: "tools.getQuiz.description" as const,
-      params: ["adminUrl"] as const,
-    },
-    {
-      name: "add_question",
-      descriptionKey: "tools.addQuestion.description" as const,
-      params: ["adminUrl", "text", "options", "correctIndex", "timerOverride"] as const,
-    },
-    {
-      name: "update_question",
-      descriptionKey: "tools.updateQuestion.description" as const,
-      params: ["adminUrl", "index", "text", "options", "correctIndex", "timerOverride"] as const,
-    },
-    {
-      name: "remove_question",
-      descriptionKey: "tools.removeQuestion.description" as const,
-      params: ["adminUrl", "index"] as const,
-    },
-    {
-      name: "delete_quiz",
-      descriptionKey: "tools.deleteQuiz.description" as const,
-      params: ["adminUrl"] as const,
-    },
-  ];
-
   return (
-    <div className="bg-card">
-      <div className="container mx-auto max-w-4xl px-6 py-16">
-        {/* Hero */}
-        <div className="mb-12 text-center">
-          <h1 className="font-heading text-4xl sm:text-5xl uppercase text-tool-primary">
-            {t("hero.title")}
-          </h1>
-          <p className="mt-4 text-lg text-muted-foreground">{t("hero.subtitle")}</p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            {(["aiPowered", "encrypted", "open"] as const).map((badge) => (
-              <span
-                key={badge}
-                className="rounded-full bg-tool-primary/10 px-4 py-1.5 text-sm font-medium text-tool-primary border border-tool-primary/20"
-              >
-                {t(`hero.badges.${badge}`)}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* What is MCP */}
-        <div className="mb-16">
-          <h2 className="mb-4 font-heading text-2xl sm:text-3xl uppercase text-tool-primary">
-            {t("whatIsMcp.title")}
-          </h2>
-          <p className="text-muted-foreground leading-relaxed">
-            {t("whatIsMcp.description")}
-          </p>
-        </div>
-
-        {/* Available Tools */}
-        <div className="mb-16">
-          <h2 className="mb-8 font-heading text-2xl sm:text-3xl uppercase text-tool-primary">
-            {t("tools.title")}
-          </h2>
-          <div className="space-y-4">
-            {tools.map((tool) => (
-              <ToolCard
-                key={tool.name}
-                name={tool.name}
-                description={t(tool.descriptionKey)}
-                params={tool.params.map((param) => ({
-                  name: param,
-                  description: t(`tools.params.${param}`),
-                }))}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Admin Key Warning */}
-        <div className="mb-16 rounded-xl border border-tool-primary/20 bg-tool-primary/10/50 p-6">
-          <div className="flex items-start gap-3">
-            <AlertTriangle className="mt-0.5 h-5 w-5 flex-shrink-0 text-tool-primary" />
-            <div>
-              <h3 className="mb-2 font-semibold text-tool-primary">
-                {t("adminKey.title")}
-              </h3>
-              <p className="text-sm text-tool-primary leading-relaxed">
-                {t("adminKey.description")}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Setup Instructions */}
-        <div className="mb-16 space-y-10">
-          <h2 className="mb-8 font-heading text-2xl sm:text-3xl uppercase text-tool-primary">
-            {t("setup.title")}
-          </h2>
-
-          {/* Streamable HTTP */}
-          <div>
-            <div className="mb-4 flex items-center gap-3">
-              <Terminal className="h-6 w-6 text-tool-primary" />
-              <h3 className="text-xl font-semibold text-foreground">
-                {t("setup.streamableHttp.title")}
-              </h3>
-            </div>
-            <p className="mb-4 text-sm text-muted-foreground">
-              {t("setup.streamableHttp.description")}
-            </p>
-            <CodeBlock>{`{
-  "mcpServers": {
-    "quiz": {
-      "url": "${mcpUrl}"
-    }
-  }
-}`}</CodeBlock>
-          </div>
-
-          {/* Stdio bridge */}
-          <div>
-            <div className="mb-4 flex items-center gap-3">
-              <Terminal className="h-6 w-6 text-tool-primary" />
-              <h3 className="text-xl font-semibold text-foreground">
-                {t("setup.stdio.title")}
-              </h3>
-            </div>
-            <p className="mb-4 text-sm text-muted-foreground">
-              {t("setup.stdio.description")}
-            </p>
-            <CodeBlock>{`{
-  "mcpServers": {
-    "quiz": {
-      "command": "npx",
-      "args": [
-        "mcp-remote",
-        "${mcpUrl}"
-      ]
-    }
-  }
-}`}</CodeBlock>
-            <p className="mt-3 text-xs text-muted-foreground">
-              {t("setup.stdio.note")}
-            </p>
-          </div>
-        </div>
-
-        {/* Security Note */}
-        <div className="mb-16 rounded-xl border border-tool-primary/20 bg-tool-primary/10/50 p-6">
-          <h3 className="mb-2 font-semibold text-tool-primary">
-            {t("security.title")}
-          </h3>
-          <p className="text-sm text-tool-primary leading-relaxed">
-            {t("security.description")}
-          </p>
-        </div>
-
-        {/* CTA */}
-        <div className="text-center">
-          <Link href="/create">
-            <Button size="lg" className="bg-tool-primary border-0 text-white hover:bg-tool-primary/90">
-              {t("cta")}
-            </Button>
-          </Link>
-        </div>
+    <main className="mx-auto max-w-3xl space-y-12 px-4 py-8 sm:py-12">
+      <div>
+        <h1 className="mb-4 font-heading text-4xl uppercase text-tool-primary text-balance sm:text-5xl">
+          {t("title")}
+        </h1>
+        <p className="text-lg">{t("intro")}</p>
       </div>
-    </div>
+
+      <div className="space-y-6 rounded-3xl bg-tool-surface p-6 text-tool-surface-foreground">
+        {(["privacy", "hostLink"] as const).map((key) => (
+          <section key={key}>
+            <h2 className="mb-1 font-heading text-2xl uppercase">{t(`${key}.title`)}</h2>
+            <p>{t(`${key}.description`)}</p>
+          </section>
+        ))}
+      </div>
+
+      <section className="space-y-8">
+        <h2 className={HEADING}>{t("setup.title")}</h2>
+        <div>
+          <h3 className="font-sans text-lg font-extrabold">{t("setup.http.title")}</h3>
+          <p className="mb-3">{t("setup.http.description")}</p>
+          <CodeBlock>{{ mcpServers: { quiz: { url: mcpUrl } } }}</CodeBlock>
+        </div>
+        <div>
+          <h3 className="font-sans text-lg font-extrabold">{t("setup.stdio.title")}</h3>
+          <p className="mb-3">{t("setup.stdio.description")}</p>
+          <CodeBlock>
+            {{ mcpServers: { quiz: { command: "npx", args: ["mcp-remote", mcpUrl] } } }}
+          </CodeBlock>
+        </div>
+      </section>
+
+      <section>
+        <h2 className={`${HEADING} mb-4`}>{t("tools.title")}</h2>
+        <div className="divide-y divide-black/10 rounded-3xl border border-black/10 bg-card px-4 sm:px-6">
+          {(Object.keys(TOOLS) as ToolName[]).map((tool) => (
+            <section key={tool} className="py-6">
+              <h3 className="font-mono text-lg font-extrabold wrap-anywhere">{tool}</h3>
+              <p className="mb-4">{t(`tools.${tool}`)}</p>
+              <dl className="space-y-3 text-sm">
+                {(Object.entries(TOOLS[tool]) as Array<[string, ParamKey]>).map(([param, key]) => (
+                  <div key={param}>
+                    <dt>
+                      <code className="font-mono font-semibold">{param.replace("?", "")}</code>{" "}
+                      <span className="text-muted-foreground">
+                        {t(param.endsWith("?") ? "optional" : "required")}
+                      </span>
+                    </dt>
+                    <dd>{t(`params.${key}`)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          ))}
+        </div>
+      </section>
+    </main>
   );
 }

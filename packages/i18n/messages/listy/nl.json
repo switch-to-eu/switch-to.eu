@@ -4,171 +4,266 @@
             "title": "Listy: privé gedeelde lijsten, geen account | switch-to.eu",
             "description": "Maak en deel end-to-end versleutelde lijsten voor boodschappen, potlucks en taken. Geen account en geen registratie: je deelt een link met wie je kiest."
         },
+        "pages": {
+            "create": {
+                "title": "Maak een lijst | Listy | switch-to.eu",
+                "description": "Kies een soort lijst en deel de link. Je hebt geen account nodig."
+            },
+            "list": {
+                "title": "Gedeelde lijst | Listy | switch-to.eu",
+                "description": "Open de link om de lijst te bekijken. Je hebt geen account nodig."
+            },
+            "privacy": {
+                "title": "Privacy | Listy | switch-to.eu",
+                "description": "Wat Listy bewaart, wat we niet kunnen lezen en wanneer een lijst wordt verwijderd."
+            }
+        },
         "header": {
-            "createList": "Maak Lijst",
-            "about": "Over"
+            "createList": "Lijst maken"
         },
         "nav": {
             "about": "Over"
         },
         "footer": {
             "about": "Over",
-            "privacy": "Privacybeleid",
-            "copyright": "{year} <link>switch-to.eu</link> — een project van"
+            "privacy": "Privacybeleid"
         }
     },
     "HomePage": {
         "hero": {
-            "title": "Jouw lijsten",
-            "subtitle": "jouw privacy",
-            "description": "Maak direct gedeelde lijsten — boodschappen, wie-brengt-wat, taken. Geen account, geen tracking, end-to-end versleuteld.",
-            "cta": "Maak Privé Lijst",
-            "disclaimer": "Geen registratie vereist"
+            "title": "Maak een lijst. Deel de link.",
+            "description": "Iedereen met de link kan items toevoegen en afvinken. Niemand heeft een account nodig. De tekst wordt in je browser versleuteld, dus wij kunnen die niet lezen.",
+            "cta": "Lijst maken"
         },
-        "trust": {
-            "badges": {
-                "noAccount": "Geen account nodig",
-                "encrypted": "End-to-end versleuteld",
-                "autoDelete": "Automatisch verwijderd na 30 dagen",
-                "openSource": "Open source"
-            }
-        },
-        "benefits": {
-            "title": "Waarom Listy",
-            "description": "Eenvoudige gedeelde lijsten die jouw privacy respecteren",
-            "privacy": {
-                "title": "Privacy Eerst",
-                "description": "Geen tracking, geen advertenties, geen datamining. Je lijsten worden versleuteld in je browser voordat ze onze servers bereiken."
+        "examples": {
+            "plain": {
+                "cta": "Begin een checklist",
+                "rows": {
+                    "a": "Camping boeken",
+                    "b": "Tent lenen",
+                    "c": "Auto voltanken"
+                }
             },
-            "encrypted": {
-                "title": "End-to-End Versleuteld",
-                "description": "Alleen mensen met de link kunnen je lijst zien. Wij kunnen je data nooit lezen — zelfs niet als we dat zouden willen."
+            "shopping": {
+                "cta": "Begin een boodschappenlijst",
+                "rows": {
+                    "a": "Appels",
+                    "b": "Melk",
+                    "c": "Haveryoghurt"
+                }
+            },
+            "potluck": {
+                "cta": "Begin een wie-brengt-wat-lijst",
+                "names": {
+                    "a": "Emma",
+                    "b": "Tom"
+                },
+                "rows": {
+                    "a": "Aardappelsalade",
+                    "b": "Brood met dips",
+                    "c": "Klapstoelen"
+                }
             }
-        },
-        "cta": {
-            "title": "Probeer het nu",
-            "description": "Geen registratie, geen spam, geen tracking — gewoon lijsten die werken.",
-            "button": "Maak Privé Lijst"
         }
     },
     "CreatePage": {
-        "title": "Maak een Nieuwe Lijst",
-        "subtitle": "Kies een type, geef het een naam en deel de link.",
-        "presetLabel": "Wat voor soort lijst?",
+        "title": "Lijst maken",
+        "presetLabel": "Wat voor lijst?",
         "presets": {
             "plain": {
                 "title": "Checklist",
-                "description": "Een eenvoudige lijst met vakjes"
+                "description": "Items om af te vinken"
             },
             "shopping": {
                 "title": "Boodschappenlijst",
-                "description": "Boodschappen en items om te kopen"
+                "description": "Items per categorie"
             },
             "potluck": {
-                "title": "Wie Brengt Wat",
-                "description": "Claim items voor een bijeenkomst"
+                "title": "Wie brengt wat",
+                "description": "Mensen zetten hun naam bij een item"
             }
         },
-        "titleLabel": "Lijsttitel",
-        "titlePlaceholder": "bijv. Weekend BBQ, Boodschappen, Kampeertrip",
+        "titleLabel": "Naam van de lijst",
+        "titlePlaceholder": "Bijvoorbeeld: barbecue zaterdag",
         "descriptionLabel": "Beschrijving",
-        "descriptionPlaceholder": "Optionele details over deze lijst",
+        "descriptionPlaceholder": "Een datum, een adres of een opmerking",
         "optional": "optioneel",
-        "expirationLabel": "Automatisch verwijderen na",
-        "terms": "Ik begrijp dat de lijstgegevens versleuteld zijn en de link de enige manier is om toegang te krijgen. Als ik de link kwijtraak, kan de lijst niet worden hersteld.",
-        "submit": "Maak Privé Lijst",
-        "creating": "Aanmaken...",
-        "success": "Lijst aangemaakt! Deel de link met anderen.",
-        "error": "Lijst aanmaken mislukt. Probeer het opnieuw."
+        "expirationLabel": "Lijst verwijderen na",
+        "expiration": {
+            "1": "1 dag",
+            "3": "3 dagen",
+            "7": "1 week",
+            "14": "2 weken",
+            "30": "1 maand",
+            "90": "3 maanden"
+        },
+        "linkNotice": "Je komt alleen met de link bij de lijst. Raak je de link kwijt, dan kunnen we de lijst niet terughalen.",
+        "submit": "Lijst maken",
+        "creating": "Lijst wordt gemaakt...",
+        "error": "We konden de lijst niet maken. Probeer het opnieuw."
     },
     "ListPage": {
         "presets": {
             "plain": "Checklist",
-            "shopping": "Boodschappen",
-            "potluck": "Wie-brengt-wat",
+            "shopping": "Boodschappenlijst",
+            "potluck": "Wie brengt wat",
             "custom": "Aangepast"
         },
-        "progress": "{completed}/{total} klaar",
+        "loading": "Lijst wordt geladen",
+        "progress": "{completed} van {total} klaar",
+        "expires": "Wordt verwijderd op {date}",
+        "addItem": "Item toevoegen",
         "addItemPlaceholder": "Voeg een item toe...",
+        "add": "Toevoegen",
         "categorySelect": "Categorie",
+        "addToCategory": "Item toevoegen aan {category}",
         "categories": {
-            "produce": "Groente & Fruit",
-            "bakery": "Brood & Bakkerij",
-            "dairy": "Zuivel & Eieren",
-            "meat": "Vlees & Vis",
-            "pantry": "Voorraadkast & Conserven",
+            "produce": "Groente en fruit",
+            "bakery": "Brood en gebak",
+            "dairy": "Zuivel en eieren",
+            "meat": "Vlees en vis",
+            "pantry": "Voorraadkast en conserven",
             "drinks": "Dranken",
-            "snacks": "Snacks & Snoep",
+            "snacks": "Snacks en snoep",
             "frozen": "Diepvries",
-            "household": "Huishouden & Verzorging",
+            "household": "Huishouden en verzorging",
             "other": "Overig"
         },
-        "emptyList": "Nog geen items. Voeg hierboven je eerste item toe!",
+        "empty": {
+            "plain": "Nog niets hier. Voeg het eerste item toe.",
+            "shopping": "Nog niets hier. Typ een item en kies de categorie.",
+            "potluck": "Nog niets hier. Voeg toe wat er nodig is. Daarna kan iedereen zijn naam bij een item zetten.",
+            "custom": "Nog niets hier. Voeg het eerste item toe."
+        },
+        "itemActions": "Meer acties voor {item}",
+        "editItem": "Bewerken",
+        "editItemLabel": "{item} bewerken",
+        "saveItem": "Opslaan",
+        "removeItem": "Verwijderen",
+        "moveTo": "Verplaatsen naar",
         "claim": "Claimen",
-        "claimPlaceholder": "Jouw naam",
+        "claimLabel": "{item} claimen",
+        "unclaim": "Claim weghalen",
+        "unclaimLabel": "Je naam weghalen bij {item}",
         "claimedBy": "Geclaimd door {name}",
-        "claimingAs": "Claimen als {name}",
+        "claimingAs": "Je claimt items als {name}",
+        "changeName": "Naam wijzigen",
+        "claimPlaceholder": "Je naam",
         "nameDialogTitle": "Wat is je naam?",
-        "nameDialogDescription": "Je naam wordt getoond wanneer je items claimt.",
+        "nameDialogDescription": "Iedereen met de link ziet je naam bij de items die je claimt.",
+        "nameDialogChange": "De nieuwe naam geldt voor items die je vanaf nu claimt. Bij je eerdere claims blijft de oude naam staan.",
         "nameDialogConfirm": "Opslaan",
-        "copyShareLink": "Kopieer Deellink",
-        "deleteList": "Lijst Verwijderen",
+        "removeClaim": "Claim van {name} weghalen",
+        "removeClaimTitle": "Claim van {name} weghalen?",
+        "removeClaimDescription": "{name} staat bij \"{item}\". {name} krijgt hier geen bericht over.",
+        "removeClaimConfirm": "Claim weghalen",
+        "claimTaken": "{name} was je net voor.",
+        "itemRemoved": "Verwijderd: {item}",
+        "clearCompleted": "{count, plural, one {# afgevinkt item verwijderen} other {# afgevinkte items verwijderen}}",
+        "itemsCleared": "{count, plural, one {# afgevinkt item verwijderd} other {# afgevinkte items verwijderd}}",
+        "undo": "Ongedaan maken",
+        "restoreError": "We konden het niet terugzetten. Probeer het opnieuw.",
+        "share": {
+            "title": "Deel deze lijst",
+            "guestLink": "Link voor iedereen",
+            "copyGuest": "Link kopiëren",
+            "guestHint": "Iedereen met deze link kan de lijst zien en items wijzigen.",
+            "adminLink": "Jouw beheerlink",
+            "copyAdmin": "Beheerlink kopiëren",
+            "adminHint": "Bewaar deze voor jezelf. Hiermee open je ook de instellingen en kun je de lijst verwijderen.",
+            "copied": "Gekopieerd",
+            "copyFailed": "Je browser stond kopiëren niet toe. Selecteer de link en kopieer hem zelf."
+        },
+        "shareButton": "Delen",
+        "invalidAdmin": "Deze beheerlink klopt niet. Je kunt de lijst gebruiken, maar de instellingen niet wijzigen en de lijst niet verwijderen.",
+        "deleteList": "Lijst verwijderen",
         "deleteConfirmTitle": "Deze lijst verwijderen?",
-        "deleteConfirmDescription": "Dit verwijdert de lijst en alle items permanent. Deze actie kan niet ongedaan worden gemaakt.",
+        "deleteConfirmDescription": "De lijst en alle items worden voor iedereen verwijderd. Je kunt dit niet ongedaan maken.",
         "cancel": "Annuleren",
         "confirmDelete": "Verwijderen",
-        "linkCopied": "Deellink gekopieerd naar klembord!",
-        "deleteSuccess": "Lijst succesvol verwijderd.",
-        "missingKey": "Ongeldige Link",
-        "missingKeyDescription": "Deze link mist de versleutelingssleutel. Vraag de lijstmaker om de juiste link.",
-        "errorTitle": "Er ging iets mis",
-        "addItemError": "Item toevoegen mislukt.",
-        "toggleError": "Item bijwerken mislukt.",
-        "removeError": "Item verwijderen mislukt.",
-        "claimError": "Item claimen mislukt.",
-        "unclaimError": "Claim ongedaan maken mislukt.",
-        "moveError": "Item verplaatsen mislukt.",
-        "deleteError": "Lijst verwijderen mislukt.",
+        "deleteSuccess": "De lijst is verwijderd.",
+        "problems": {
+            "missingKey": {
+                "title": "Deze link is niet compleet",
+                "description": "Het laatste deel van de link, na de #, ontbreekt. Vraag de afzender om de hele link."
+            },
+            "decrypt": {
+                "title": "Deze link opent de lijst niet",
+                "description": "De sleutel aan het eind van de link klopt niet. Vraag de afzender om de hele link."
+            },
+            "gone": {
+                "title": "Deze lijst is er niet",
+                "description": "De lijst is verwijderd, de einddatum is voorbij of de link is niet compleet."
+            },
+            "network": {
+                "title": "Geen verbinding",
+                "description": "We kunnen de lijst niet bereiken. Controleer je internetverbinding en probeer het opnieuw."
+            }
+        },
+        "createNew": "Nieuwe lijst maken",
+        "retry": "Opnieuw proberen",
+        "offline": "Geen verbinding. Je ziet de laatste versie die we kregen.",
+        "errors": {
+            "add": "We konden het item niet toevoegen. Probeer het opnieuw.",
+            "update": "We konden de wijziging niet opslaan. Probeer het opnieuw.",
+            "remove": "We konden het niet verwijderen. Probeer het opnieuw.",
+            "claim": "We konden je claim niet opslaan. Probeer het opnieuw.",
+            "conflict": "Iemand anders heeft dit item net gewijzigd. Bekijk de nieuwe tekst en probeer het opnieuw.",
+            "tooMany": "Te veel wijzigingen in korte tijd. Wacht een minuut en probeer het opnieuw.",
+            "delete": "We konden de lijst niet verwijderen. Probeer het opnieuw.",
+            "settings": "We konden de instellingen niet opslaan. Probeer het opnieuw."
+        },
         "settings": {
             "title": "Instellingen",
-            "presetLabel": "Lijsttype",
-            "enableCategories": "Categorieën inschakelen",
-            "enableClaims": "Items claimen inschakelen",
+            "presetLabel": "Soort lijst",
+            "enableCategories": "Categorieën",
+            "enableClaims": "Mensen kunnen items claimen",
             "categoriesTitle": "Categorieën",
-            "addCategory": "Categorie toevoegen...",
-            "updateError": "Instellingen bijwerken mislukt."
+            "addCategory": "Voeg een categorie toe...",
+            "addCategoryLabel": "Nieuwe categorie",
+            "renameCategory": "Naam van {category} wijzigen",
+            "categoryName": "Naam van de categorie",
+            "deleteCategory": "{category} verwijderen",
+            "save": "Opslaan",
+            "deleteCategoryTitle": "{category} verwijderen?",
+            "deleteCategoryDescription": "{count, plural, one {# item gaat} other {# items gaan}} naar {target}.",
+            "categoryDeleted": "{category} verwijderd"
         }
-    },
-    "AdminPage": {
-        "title": "Lijst Beheer",
-        "placeholder": "Beheerderspaneel komt binnenkort..."
     },
     "PrivacyPage": {
-        "title": "Privacybeleid",
-        "placeholder": "Privacybeleid komt binnenkort..."
-    },
-    "AboutPage": {
-        "title": "Over Listy",
-        "placeholder": "Over pagina komt binnenkort..."
-    },
-    "tools": {
-        "plotty": {
-            "tagline": "Plan afspraken privé",
-            "description": "Een privacy-first planningstool met end-to-end versleuteling. Geen accounts, geen tracking, gewoon eenvoudig plannen.",
-            "cta": "Probeer Plotty"
+        "title": "Privacy",
+        "sections": {
+            "stored": {
+                "title": "Wat we bewaren",
+                "body": "Je browser versleutelt de naam van de lijst, de beschrijving, de items, de namen van categorieën en de namen van mensen. We bewaren die versleutelde tekst en kunnen die niet lezen.",
+                "extra": "Dit kunnen we wel lezen: het soort lijst dat je koos, welke items zijn afgevinkt, wanneer de lijst en de items zijn gemaakt of gewijzigd en de einddatum. Van de beheerlink bewaren we alleen een hash. Daarmee kunnen we de link controleren, maar niet teruglezen."
+            },
+            "access": {
+                "title": "Wie een lijst kan lezen",
+                "body": "De sleutel staat in het laatste deel van de link, na de #. Je browser stuurt dat deel niet naar ons.",
+                "extra": "Iedereen met de link kan de lijst lezen en items toevoegen, wijzigen of verwijderen. Raak je de link kwijt, dan kunnen we de lijst niet terughalen."
+            },
+            "deletion": {
+                "title": "Wanneer een lijst wordt verwijderd",
+                "body": "Je kiest de tijd als je de lijst maakt, van 1 dag tot 3 maanden. Op die datum worden de lijst en de items automatisch verwijderd.",
+                "extra": "Met de beheerlink kun je de lijst eerder verwijderen."
+            },
+            "ip": {
+                "title": "Je IP-adres",
+                "body": "Om misbruik te voorkomen tellen we de verzoeken per IP-adres. Die telling wordt na een minuut verwijderd.",
+                "extra": "Onze host is Vercel, een Amerikaans bedrijf. Vercel verwerkt je IP-adres om je de pagina te sturen."
+            },
+            "browser": {
+                "title": "Wat in je browser blijft",
+                "body": "Als je een item claimt, onthoudt je browser je naam voor die lijst. Een cookie kan je taal onthouden.",
+                "extra": "Listy heeft geen statistieken en geen advertenties."
+            },
+            "feedback": {
+                "title": "Feedback",
+                "body": "Als je de knop Feedback gebruikt, wordt je bericht een openbare issue op GitHub, met je e-mailadres als je dat invult.",
+                "extra": "Zet er geen link naar een lijst in."
+            }
         },
-        "listy": {
-            "tagline": "Deel lijsten privé",
-            "description": "End-to-end versleutelde gedeelde lijsten. Boodschappen, wie-brengt-wat, taken — geen accounts nodig, geen tracking.",
-            "cta": "Probeer Listy"
-        },
-        "keepfocus": {
-            "tagline": "Focus met Pomodoro",
-            "description": "Een privacy-first Pomodoro timer en taakbeheerder die volledig in je browser draait.",
-            "cta": "Probeer KeepFocus"
-        },
-        "more": {
-            "cta": "Binnenkort beschikbaar"
-        }
+        "more": "Lees over je rechten en hoe je contact opneemt in het <link>privacybeleid van switch-to.eu</link>."
     }
 }

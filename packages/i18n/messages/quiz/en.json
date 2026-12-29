@@ -4,321 +4,359 @@
             "title": "Quiz: Create Live Quizzes with Scoring | switch-to.eu",
             "description": "Host live quiz sessions for classrooms and teams, with live scoring. End-to-end encrypted, and players join without an account or registration."
         },
+        "pages": {
+            "create": {
+                "title": "Create a quiz | Quiz | switch-to.eu",
+                "description": "Write your questions, then share the link with the players. No account needed."
+            },
+            "quiz": {
+                "title": "Live quiz | Quiz | switch-to.eu",
+                "description": "Open the link to join the quiz. No account needed."
+            },
+            "privacy": {
+                "title": "Privacy policy | Quiz | switch-to.eu",
+                "description": "What Quiz encrypts, what it stores in readable form, and when a quiz is deleted."
+            },
+            "mcp": {
+                "title": "Create a quiz with an AI assistant (MCP) | Quiz | switch-to.eu",
+                "description": "Connect an AI assistant to Quiz over MCP to write and change the questions of a quiz."
+            }
+        },
         "header": {
-            "createQuiz": "Create Quiz",
-            "about": "About",
-            "mcp": "MCP"
+            "createQuiz": "Create quiz"
         },
         "nav": {
-            "about": "About",
-            "mcp": "MCP",
             "tools": "Tools"
         },
         "footer": {
-            "about": "About",
-            "privacy": "Privacy Policy",
-            "mcp": "MCP Integration",
-            "copyright": "{year} <link>switch-to.eu</link> — a project by"
+            "privacy": "Privacy policy",
+            "mcp": "MCP integration"
         }
     },
     "ErrorStates": {
         "missingKey": {
-            "title": "Missing Encryption Key",
-            "message": "This quiz requires an encryption key to view. The key should be included in the URL after the # symbol.",
-            "urlFormat": "Expected URL format:",
-            "urlExample": "/quiz/[id]#key=[encryption-key]"
+            "title": "This link is incomplete",
+            "message": "The part after the # is missing. Ask the host for the full link, or scan the QR code again."
         },
-        "quizNotFound": {
-            "title": "Quiz Not Found",
-            "titleAdmin": "Quiz Not Found or Access Denied",
-            "message": "This quiz doesn't exist or may have been removed.",
-            "messageAdmin": "This quiz doesn't exist, has expired, or you don't have admin access.",
-            "returnHome": "Return to Home"
+        "notFound": {
+            "title": "Quiz not found",
+            "message": "This quiz was deleted, has expired, or the link has a mistake in it."
         },
         "decryption": {
-            "title": "Decryption Failed",
-            "message": "Unable to decrypt the quiz data. This could be due to an invalid encryption key or corrupted data.",
-            "technicalDetails": "Technical details:",
-            "returnHome": "Return to Home"
-        }
+            "title": "This link has the wrong key",
+            "message": "The quiz exists, but this link can't open it. Ask the host for the full link and copy all of it."
+        },
+        "hostLink": {
+            "title": "This host link is incomplete",
+            "message": "Open the full link that you got when you created the quiz."
+        },
+        "accessDenied": {
+            "title": "No access",
+            "message": "This is not the right host link for this quiz. Open the link that you got when you created it."
+        },
+        "returnHome": "Go to the home page",
+        "loading": "Loading",
+        "reconnecting": "No connection. Trying again."
+    },
+    "copy": {
+        "copied": "Copied",
+        "blocked": "Your browser blocked the copy. Copy the link from this field."
     },
     "home": {
         "hero": {
-            "title": "Live Quizzes,",
-            "titleHighlight": "No Sign-Up Required",
-            "badge": "Live & Interactive",
-            "subtitle": "Create interactive quizzes in seconds. Participants join with a link or QR code. Compete on a real-time leaderboard. All fully encrypted.",
-            "createQuiz": "Create a Quiz"
+            "title": "Live quizzes without accounts",
+            "subtitle": "Write your questions and share a link. Up to 50 players answer on their own phones.",
+            "createQuiz": "Create a quiz"
         },
-        "features": {
+        "sample": {
+            "question": "What is the longest river in the EU?",
+            "a": "Rhine",
+            "b": "Danube",
+            "c": "Loire",
+            "d": "Elbe"
+        },
+        "steps": {
             "title": "How it works",
-            "create": {
-                "title": "Create Your Quiz",
-                "description": "Add multiple-choice questions with a timer. Set the correct answers and customize the experience."
+            "write": {
+                "title": "Write the questions",
+                "description": "Two to six answers per question, one of them correct. Add a timer if you want pressure."
             },
             "share": {
-                "title": "Share the Link",
-                "description": "Share a link or scan a QR code. Participants join instantly — no accounts, no downloads."
+                "title": "Share the link",
+                "description": "Players open the link or scan the QR code, and choose a nickname."
             },
             "play": {
-                "title": "Play Live",
-                "description": "Control the quiz flow. Participants answer in real-time and compete on a speed-based leaderboard."
-            },
-            "results": {
-                "title": "See Results",
-                "description": "View answer distributions, scores, and the final podium. All computed client-side for privacy."
+                "title": "Play together",
+                "description": "You set the pace. A faster correct answer earns more points, or you turn scoring off."
             }
         },
         "privacy": {
-            "title": "Privacy First",
-            "description": "All quiz content is end-to-end encrypted. The server never sees your questions or answers. Quizzes auto-expire after the time you choose."
+            "title": "What our server can read",
+            "encrypted": "Encrypted in your browser: the title, the questions and every answer.",
+            "readable": "Readable for us: nicknames, times and the quiz settings.",
+            "deleted": "Deleted after 7 days, unless you choose another time.",
+            "link": "Read the privacy policy"
         },
-        "trust": {
-            "badges": {
-                "encrypted": "End-to-end encrypted",
-                "realtime": "Real-time gameplay",
-                "european": "European hosted"
-            }
-        },
-        "mcp": {
-            "title": "MCP Integration",
-            "description": "Create and manage quizzes programmatically with AI assistants using the Model Context Protocol."
-        },
-        "cta": {
-            "title": "Ready to Quiz?",
-            "description": "Create a live quiz in seconds. No sign-up required.",
-            "button": "Create Your Quiz"
-        }
+        "mcp": "Let an AI assistant write the questions, over MCP"
     },
     "create": {
-        "title": "Create a Quiz",
-        "subtitle": "Add questions and configure your quiz settings",
-        "quizTitle": "Quiz Title",
-        "quizTitlePlaceholder": "e.g., Geography Challenge",
-        "quizDescription": "Description (optional)",
-        "quizDescriptionPlaceholder": "e.g., Test your knowledge of world capitals",
+        "heading": "Create a quiz",
+        "title": {
+            "label": "Title",
+            "placeholder": "e.g. Rivers and capitals"
+        },
+        "description": {
+            "label": "Notes for yourself (optional)",
+            "placeholder": "e.g. Class 3B, end of term"
+        },
         "questions": "Questions",
-        "addQuestion": "Add Question",
-        "duplicateQuestion": "Duplicate question",
-        "questionPlaceholder": "Enter your question",
-        "optionPlaceholder": "Option {number}",
-        "correctAnswer": "Correct answer",
-        "removeQuestion": "Remove question",
+        "addQuestion": "Add question",
+        "questionLimit": "A quiz has at most {max} questions",
+        "questionNumber": "Question {number}",
+        "questionPlaceholder": "Your question",
+        "dragQuestion": "Drag question {number}",
+        "moveUp": "Move question {number} up",
+        "moveDown": "Move question {number} down",
+        "duplicateQuestion": "Duplicate question {number}",
+        "removeQuestion": "Remove question {number}",
+        "optionsOf": "Answers to question {number}",
+        "correctAnswerHint": "Press the letter of the correct answer.",
+        "markCorrect": "Mark option {letter} as correct",
+        "optionLabel": "Question {number}, option {letter}",
+        "optionPlaceholder": "Option {letter}",
         "addOption": "Add option",
-        "removeOption": "Remove option",
+        "removeOption": "Remove option {letter}",
+        "fillQuestionText": "Write the question.",
+        "fillAllOptions": "Fill in all options, or remove the empty ones.",
+        "chooseCorrectAnswer": "Choose the correct answer.",
+        "drag": {
+            "instructions": "Press space to pick up a question, move it with the arrow keys, and press space again to drop it. Press escape to cancel.",
+            "start": "Picked up question {number}.",
+            "over": "Now at position {number}.",
+            "end": "Dropped at position {number}.",
+            "cancel": "Move cancelled."
+        },
         "settings": "Settings",
-        "timerPerQuestion": "Timer per question",
+        "timerPerQuestion": "Time per question",
         "noTimer": "No timer",
-        "seconds": "{count} seconds",
-        "expiration": "Quiz expires after",
+        "seconds": "{count, plural, one {# second} other {# seconds}}",
+        "expiration": "Delete the quiz after",
         "noExpiration": "Never",
-        "hours": "{count} hours",
-        "days": "{count} days",
-        "scoring": "Scoring",
-        "scoringDescription": "Show points and correct/incorrect feedback per question",
-        "leaderboard": "Leaderboard",
-        "leaderboardDescription": "Show rankings and podium to participants",
-        "createQuiz": "Create Quiz",
+        "noExpirationHint": "The quiz stays on our server until you delete it with your host link.",
+        "hours": "{count, plural, one {# hour} other {# hours}}",
+        "days": "{count, plural, one {# day} other {# days}}",
+        "scoringEnabled": {
+            "label": "Scoring",
+            "hint": "Players see their points and if their answer was correct."
+        },
+        "leaderboardEnabled": {
+            "label": "Leaderboard",
+            "hint": "Players see the ranking after each question, and a podium at the end."
+        },
+        "leaderboardNeedsScoring": "The leaderboard needs scoring.",
+        "createQuiz": "Create quiz",
         "creating": "Creating...",
-        "needAtLeastOneQuestion": "Add at least one question",
-        "fillAllOptions": "Fill in all options for each question",
-        "fillQuestionText": "Fill in the question text for each question"
+        "error": {
+            "rateLimit": "You sent too many requests. Wait a minute and try again. Your questions are still here.",
+            "failed": "The quiz was not created. Check your connection and try again. Your questions are still here."
+        }
     },
     "quiz": {
-        "missingEncryptionKey": "Invalid link. Ask the quiz host for the full link including the encryption key.",
-        "draft": {
-            "notOpenYet": "Quiz Not Open Yet",
-            "waitingForLobby": "The host hasn't opened the lobby yet. Please wait."
-        },
         "join": {
-            "title": "Join a Quiz",
-            "subtitle": "Enter your nickname to join",
-            "nickname": "Your Nickname",
-            "nicknamePlaceholder": "e.g., Alex",
-            "joinButton": "Join Quiz",
+            "nickname": "Your nickname",
+            "nicknameHint": "Everyone in the quiz sees it, and our server can read it. <link>Privacy policy</link>",
+            "joinButton": "Join quiz",
             "joining": "Joining...",
-            "quizAlreadyStarted": "This quiz has already started.",
-            "error": "Failed to join quiz. Please try again."
+            "error": {
+                "nicknameTaken": "Someone in this quiz already has that nickname. Choose another one.",
+                "full": "This quiz is full. It has 50 players.",
+                "closed": "The host just closed the lobby. This page changes when you can join.",
+                "rateLimit": "Too many people are joining at once. Wait a minute and try again.",
+                "failed": "That did not work. Check your connection and try again."
+            }
+        },
+        "notJoined": {
+            "draft": {
+                "title": "Not open yet",
+                "message": "Keep this page open. You can join as soon as the host opens the lobby."
+            },
+            "active": {
+                "title": "Already started",
+                "message": "You can't join a quiz after the start. If the host plays it again, you can join on this page."
+            },
+            "finished": {
+                "title": "This quiz is over",
+                "message": "If the host plays it again, you can join on this page."
+            }
         },
         "lobby": {
-            "title": "Waiting for the quiz to start...",
-            "participants": "Participants",
-            "noParticipants": "No participants yet",
-            "waitingForHost": "Waiting for the host to start the quiz",
-            "shareLink": "Share this link to join:",
-            "copyLink": "Copy Link",
-            "linkCopied": "Link copied!",
-            "startQuiz": "Start Quiz",
-            "needParticipants": "Need at least 1 participant to start",
-            "needQuestions": "Need at least 1 question to start"
+            "participants": "{count, plural, one {# player} other {# players}}",
+            "noParticipants": "Nobody has joined yet.",
+            "waitingForHost": "You're in. The host starts the quiz.",
+            "scanToJoin": "Scan to join",
+            "qrCode": "QR code with the link to the quiz",
+            "copyLink": "Copy player link",
+            "startQuiz": "Start quiz",
+            "needParticipants": "You can start when one player has joined."
         },
         "active": {
             "question": "Question {current} of {total}",
-            "timeLeft": "Time left",
-            "answered": "Answer submitted!",
-            "waitingForResults": "Waiting for results..."
+            "secondsLeft": "{count, plural, one {# second left} other {# seconds left}}",
+            "sending": "Sending your answer...",
+            "answered": "Answer sent.",
+            "waitingForResults": "Waiting for the results.",
+            "timeUp": "Time's up.",
+            "notSent": "Your answer was not sent. Choose it again."
         },
         "results": {
             "title": "Results",
-            "correct": "Correct!",
+            "correct": "Correct",
             "incorrect": "Incorrect",
-            "yourAnswer": "Your answer",
-            "correctAnswer": "Correct answer",
-            "points": "{points} points",
-            "position": "#{position}",
-            "nextQuestion": "Next Question",
-            "showResults": "Show Results",
-            "finishQuiz": "Finish Quiz",
-            "waitingForNext": "Waiting for the host to continue..."
+            "noAnswer": "You didn't answer in time",
+            "yourAnswer": "your answer",
+            "correctAnswer": "correct answer",
+            "answerCount": "{count, plural, one {# answer} other {# answers}}",
+            "points": "{points, plural, one {# point} other {# points}}",
+            "showResults": "Show results",
+            "nextQuestion": "Next question",
+            "finishQuiz": "Finish quiz",
+            "waitingForNext": "Waiting for the host to continue."
         },
         "leaderboard": {
             "title": "Leaderboard",
-            "rank": "Rank",
-            "player": "Player",
-            "score": "Score",
-            "points": "pts"
+            "rank": "Place",
+            "you": "you",
+            "points": "{points, plural, one {# point} other {# points}}"
         },
         "finished": {
-            "title": "Quiz Complete!",
-            "podium": "Final Results",
+            "title": "That was the quiz",
             "first": "1st",
             "second": "2nd",
             "third": "3rd",
-            "yourScore": "Your Score",
-            "totalPoints": "{points} points",
-            "playAgain": "Create Another Quiz",
-            "backHome": "Back to Home"
+            "yourScore": "Your score",
+            "yourPlace": "Place {rank} of {total}",
+            "totalPoints": "{points, plural, one {# point} other {# points}}",
+            "playAgainHint": "If the host plays again, you can join on this page.",
+            "createQuiz": "Create a quiz"
         }
     },
     "admin": {
-        "title": "Quiz Admin",
-        "controlPanel": "Control Panel",
-        "editQuestions": "Questions",
+        "hostLinkHint": "Save your host link. It is the only way back to this page.",
+        "copyHostLink": "Copy host link",
+        "questions": "{count, plural, one {# question} other {# questions}}",
         "editButton": "Edit",
         "doneButton": "Done",
-        "addQuestionLobby": "Add Question",
         "saving": "Saving...",
-        "openLobby": "Open Lobby",
-        "backToDraft": "Back to Editing",
-        "resetQuiz": "Play Again",
-        "resetTitle": "Reset Quiz?",
-        "resetConfirm": "This will reset the quiz to editing mode. All answers and participants will be cleared.",
-        "deleteQuiz": "Delete Quiz",
-        "deleteTitle": "Delete Quiz?",
-        "deleteConfirm": "Are you sure you want to delete this quiz? This cannot be undone.",
-        "quizDeleted": "Quiz deleted successfully",
+        "saved": "Saved",
+        "saveFailed": "Your last changes are not saved. Check your connection and try again.",
+        "saveConflict": "The questions were changed in another window. Your last changes are not saved.",
+        "loadOther": "Discard mine and load the other version",
+        "loadFailed": "The questions did not load. Check your connection and try again.",
+        "tryAgain": "Try again",
+        "noQuestions": "No questions yet.",
+        "emptyQuestion": "Empty question",
+        "emptyOption": "Empty option",
+        "correctAnswer": "Correct answer",
+        "incompleteQuestion": "Not complete: each question needs a text, filled-in options and a correct answer.",
+        "needQuestions": "Add a question to open the lobby.",
+        "needCompleteQuestions": "{count, plural, one {Complete # question to open the lobby.} other {Complete # questions to open the lobby.}}",
+        "openLobby": "Open lobby",
+        "backToDraft": "Back to editing",
+        "backToDraftTitle": "Remove the players?",
+        "backToDraftConfirm": "{count, plural, one {# player has joined and must join again later.} other {# players have joined and must join again later.}}",
+        "answeredCount": "{count} of {total} answered.",
+        "everyoneAnswered": "That is everyone.",
+        "showAnswer": "Show answer",
+        "hideAnswer": "Hide answer",
+        "finishTitle": "Finish early?",
+        "finishConfirm": "{count, plural, one {There is # question left. You can't continue the quiz after this.} other {There are # questions left. You can't continue the quiz after this.}}",
+        "onlyHostSeesScores": "Only you see these scores, because the leaderboard is off.",
+        "resultsPerQuestion": "Results per question",
+        "resetQuiz": "Play again",
+        "resetTitle": "Play again?",
+        "resetConfirm": "This erases all scores, answers and players. Your questions stay.",
+        "resetAction": "Erase results",
+        "deleteQuiz": "Delete quiz",
+        "deleteTitle": "Delete this quiz?",
+        "deleteConfirm": "This deletes the questions, players and results. You can't undo it.",
         "cancel": "Cancel",
-        "confirm": "Confirm"
-    },
-    "about": {
-        "title": "About Quiz",
-        "description": "Quiz is a free, privacy-first live quiz tool. Create interactive quizzes, share a link, and compete in real-time — all without accounts or tracking.",
-        "howItWorks": "How it works",
-        "step1Title": "Create",
-        "step1": "Create a quiz with multiple-choice questions",
-        "step2Title": "Share",
-        "step2": "Share the link or QR code with participants",
-        "step3Title": "Play",
-        "step3": "Control the quiz flow as the presenter",
-        "step4Title": "Results",
-        "step4": "Participants answer in real-time and see the leaderboard",
-        "privacy": "Privacy & Security",
-        "privacyEncryptionTitle": "End-to-End Encrypted",
-        "privacyEncryption": "All quiz content is encrypted in your browser. The server never sees your questions or answers.",
-        "privacyNoTrackingTitle": "No Tracking",
-        "privacyNoTracking": "No cookies, no analytics, no accounts required. Quizzes auto-expire after the time you choose.",
-        "openSource": "Open Source",
-        "openSourceText": "Quiz is part of the switch-to.eu platform, helping users find and use EU-based digital tools.",
-        "ctaButton": "Create a Quiz"
+        "error": {
+            "rateLimit": "Too many requests. Wait a minute and try again.",
+            "failed": "That did not work. Check your connection and try again."
+        }
     },
     "privacy": {
-        "title": "Privacy Policy",
-        "intro": "Quiz is designed with privacy at its core. Here's how we handle your data.",
+        "title": "Privacy policy",
         "encryption": {
-            "title": "End-to-End Encryption",
-            "description": "All quiz content (questions, answers, options) is encrypted in your browser before being sent to our servers. We never see or store your quiz content in readable form."
+            "title": "What is encrypted",
+            "description": "Your browser encrypts the title, your notes, the questions, the correct answers and each player's choice before it sends them. The key is in the link after the #, and browsers do not send that part to a server."
         },
-        "data": {
-            "title": "What We Store",
-            "description": "We store encrypted quiz data, participant nicknames, and answer timestamps. All data is automatically deleted when the quiz expires."
+        "readable": {
+            "title": "What we can read",
+            "description": "Nicknames, the time that someone joined or answered, the order of the answers, and the settings and progress of the quiz. We keep your IP address for about a minute, to stop floods of requests."
         },
-        "noTracking": {
-            "title": "No Tracking",
-            "description": "We don't use cookies, analytics, or any form of tracking. No accounts are required."
+        "deletion": {
+            "title": "When a quiz is deleted",
+            "description": "After the time that the host chose, from 1 hour to 7 days. If the host chose Never, the quiz stays until the host deletes it. A host can delete a quiz at any time."
         },
-        "expiration": {
-            "title": "Automatic Expiration",
-            "description": "All quizzes are automatically deleted after the expiration time you choose (1 hour to 7 days)."
+        "browser": {
+            "title": "What stays in your browser",
+            "description": "A cookie with your language. If you play, an id that keeps your place after a reload. If you write a quiz, the unfinished text, until you create the quiz or close the tab. There is no analytics or tracking."
+        },
+        "mcp": {
+            "title": "If you use an AI assistant",
+            "description": "With MCP, the questions and the key pass through our server in readable form before the quiz is encrypted and stored. The company behind the assistant can read them too. Create the quiz in your browser if you want end-to-end encryption."
         }
     },
     "McpPage": {
-        "hero": {
-            "title": "MCP Integration",
-            "subtitle": "Create and manage quizzes directly from any MCP-compatible AI assistant or tool.",
-            "badges": {
-                "aiPowered": "AI-Powered",
-                "encrypted": "End-to-End Encrypted",
-                "open": "Open Protocol"
-            }
+        "title": "Create a quiz with an AI assistant",
+        "intro": "Quiz has an endpoint for the Model Context Protocol (MCP), an open standard that lets AI assistants use other software. Your assistant can write a quiz, change its questions and delete it. You run the game yourself in the browser.",
+        "privacy": {
+            "title": "Not end-to-end encrypted",
+            "description": "With MCP, your quiz and its key pass through our server in readable form before the quiz is encrypted and stored. For end-to-end encryption, create the quiz in the browser."
         },
-        "whatIsMcp": {
-            "title": "What is MCP?",
-            "description": "The Model Context Protocol (MCP) is an open standard that lets AI assistants interact with external tools and services. Quiz exposes an MCP endpoint that allows AI agents to create quizzes, add and edit questions, and manage the full quiz lifecycle — all without leaving your AI workflow."
-        },
-        "tools": {
-            "title": "Available Tools",
-            "createQuiz": {
-                "description": "Create a new quiz with questions. Returns an admin URL (containing the encryption key and admin token) plus a participant URL."
-            },
-            "getQuiz": {
-                "description": "Get the full details of a quiz including all decrypted questions, participants, and state. Requires the admin URL."
-            },
-            "addQuestion": {
-                "description": "Add a new question to an existing quiz (must be in draft state). Requires the admin URL."
-            },
-            "updateQuestion": {
-                "description": "Update an existing question in a quiz (must be in draft state). Requires the admin URL."
-            },
-            "removeQuestion": {
-                "description": "Remove a question from a quiz (must be in draft state). Remaining questions are re-indexed. Requires the admin URL."
-            },
-            "deleteQuiz": {
-                "description": "Permanently delete a quiz and all its data. This cannot be undone. Requires the admin URL."
-            },
-            "params": {
-                "title": "(required) — The quiz title",
-                "description": "(optional) — Quiz description",
-                "questions": "(required) — Array of questions with text, options, correctIndex, and optional timerOverride",
-                "timerSeconds": "(optional, default: 0) — Default timer per question in seconds (0 = no timer)",
-                "expirationHours": "(optional, default: 0) — Hours until the quiz expires (0 = no expiration, 1–168)",
-                "adminUrl": "(required) — The admin URL returned when the quiz was created",
-                "text": "(required) — The question text",
-                "options": "(required) — 2–4 answer options",
-                "correctIndex": "(required) — 0-based index of the correct answer",
-                "timerOverride": "(optional) — Per-question timer override in seconds (5–120)",
-                "index": "(required) — 0-based index of the question"
-            }
-        },
-        "adminKey": {
-            "title": "About the Admin URL",
-            "description": "When you create a quiz via MCP, the AI assistant receives the admin URL which contains both the encryption key and admin token. This URL is not stored on the server — it only exists in the AI's conversation memory. Depending on which tool you use, be aware that the admin URL may persist in your conversation history. Only create quizzes through trusted tools and treat the admin URL like a password."
+        "hostLink": {
+            "title": "Your host link is in the chat",
+            "description": "The assistant gets the host link, with the key and the token. It can stay in your chat history, so treat it as a password. Give players the other link."
         },
         "setup": {
-            "title": "Setup Instructions",
-            "streamableHttp": {
-                "title": "Streamable HTTP (recommended)",
-                "description": "If your MCP client supports streamable HTTP, add the server URL directly to your MCP configuration file."
+            "title": "Set it up",
+            "http": {
+                "title": "Clients with streamable HTTP",
+                "description": "Add the address to the MCP configuration of your client."
             },
             "stdio": {
-                "title": "Stdio Bridge",
-                "description": "For MCP clients that only support stdio transport, use the mcp-remote bridge to connect over HTTP.",
-                "note": "Requires mcp-remote (installed automatically via npx) to bridge stdio to HTTP."
+                "title": "Clients with stdio only",
+                "description": "Use mcp-remote as a bridge. npx installs it the first time."
             }
         },
-        "security": {
-            "title": "Security Note",
-            "description": "All quiz content is encrypted with AES-256-GCM before storage — the server never sees the plaintext. When creating or managing quizzes via MCP, the encryption key and admin token travel through the MCP protocol. Only use this with trusted tools and share quiz join links (not admin links) with participants."
+        "tools": {
+            "title": "What the assistant can do",
+            "create_quiz": "Create a quiz with its questions. Returns the host link and the player link.",
+            "get_quiz": "Read the questions, players and state of a quiz.",
+            "add_question": "Add one question while the lobby is closed.",
+            "update_question": "Change one question while the lobby is closed.",
+            "upsert_questions": "Add and change several questions in one step.",
+            "remove_question": "Remove one question while the lobby is closed.",
+            "delete_quiz": "Delete a quiz and all its data. This can't be undone."
         },
-        "cta": "Create a Quiz"
+        "required": "required",
+        "optional": "optional",
+        "params": {
+            "title": "The title.",
+            "description": "Notes for the host.",
+            "questions": "A list of 1 to 50 questions. Each has text, options, correctIndex and an optional timerOverride.",
+            "upsertQuestions": "A list of questions, as in create_quiz. A question with an index replaces that question.",
+            "timerSeconds": "Seconds per question. 0 means no timer, which is the default.",
+            "expirationHours": "Hours until the quiz is deleted, up to 168. The default is 168. 0 means never.",
+            "scoringEnabled": "Show points to the players. On by default.",
+            "leaderboardEnabled": "Show the leaderboard and podium. On by default.",
+            "adminUrl": "The host link of the quiz.",
+            "text": "The question.",
+            "options": "2 to 6 answers.",
+            "correctIndex": "The place of the correct answer, counted from 0.",
+            "timerOverride": "Seconds for this question only, from 5 to 120.",
+            "index": "The place of the question, counted from 0."
+        }
     }
 }

@@ -5,243 +5,116 @@
       "description": "Work in 25-minute Pomodoro sessions with 5-minute breaks and a task list. KeepFocus runs in your browser, with no account and no tracking."
     },
     "nav": {
-      "about": "About",
       "tools": "Tools"
     },
     "footer": {
-      "about": "About",
       "privacy": "Privacy Policy",
-      "terms": "Terms of Service",
-      "copyright": "{year} switch-to.eu — a project by"
+      "terms": "Terms of Service"
     }
   },
   "homepage": {
-    "heroTitle": "Pomodoro, without the fuss",
-    "heroDescription": "Work in 25-minute blocks. Take short breaks. Track what you get done. No account needed, nothing to install.",
+    "title": "Pomodoro, without the fuss",
+    "description": "Work for 25 minutes, then take a short break. No account, and your tasks stay in your browser.",
     "howItWorks": {
-      "title": "How Pomodoro Works",
-      "focus": {
-        "title": "Focus",
-        "description": "Work for 25 minutes with full concentration. One task, no distractions — just deep work."
-      },
-      "break": {
-        "title": "Break",
-        "description": "Take a 5-minute break to recharge. After 4 sessions, enjoy a longer 15-minute break."
-      },
-      "repeat": {
-        "title": "Repeat",
-        "description": "Keep the cycle going. Each session builds momentum and trains your focus muscle."
-      }
+      "title": "How Pomodoro works",
+      "focus": "Pick one task, start the timer and work on it for 25 minutes.",
+      "break": "When the timer ends, take a 5-minute break.",
+      "repeat": "After four sessions in a day, take a longer break of 15 minutes.",
+      "settings": "Other times suit you better? Change them in the timer settings."
     }
   },
   "pomodoro": {
     "timer": {
+      "timeLeft": "Time left",
       "start": "Start",
       "pause": "Pause",
       "reset": "Reset",
-      "pomodorosToday": "pomodoros today",
+      "skip": "Skip",
+      "completedToday": "{count, plural, one {# pomodoro today} other {# pomodoros today}}",
       "phases": {
-        "work": "Focus Time",
-        "shortBreak": "Short Break",
-        "longBreak": "Long Break"
+        "work": "Focus",
+        "shortBreak": "Short break",
+        "longBreak": "Long break"
+      },
+      "resetDone": "Timer reset",
+      "skipDone": "{phase} skipped",
+      "undo": "Undo",
+      "shortcuts": {
+        "label": "Keyboard shortcuts",
+        "space": "Space",
+        "startPause": "start or pause",
+        "reset": "reset",
+        "skip": "skip"
       }
     },
     "tasks": {
       "title": "Tasks",
-      "placeholder": "Add a new task...",
-      "empty": "No tasks yet. Add one above to get started!",
+      "placeholder": "Add a task",
+      "addTask": "Add task",
+      "editTask": "Edit task: {task}",
+      "completeTask": "Complete: {task}",
+      "deleteTask": "Delete task: {task}",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
       "loading": "Loading tasks...",
-      "completed": "Completed",
-      "clearCompleted": "Clear All Completed",
-      "charactersRemaining": "characters remaining",
-      "setActive": "Set as active task",
-      "deactivate": "Deactivate task",
-      "dragToReorder": "Drag to reorder tasks",
-      "emptyState": {
-        "readyToFocus": "Ready to focus?",
-        "addFirstTask": "Add your first task above to get started",
-        "allTasksCompleted": "Congratulations! All tasks completed",
-        "tasksFinished": "Great job finishing your tasks!"
-      },
-      "actions": {
-        "moveUp": "Move up",
-        "moveDown": "Move down",
-        "deleteTask": "Delete task"
-      },
-      "pomodoro": "pomodoro",
-      "pomodoros": "pomodoros"
+      "empty": "No tasks yet",
+      "emptyHint": "Add the first thing you want to work on.",
+      "allDone": "All tasks done",
+      "allDoneHint": "Add the next one when you are ready.",
+      "completed": "Completed ({count})",
+      "clearCompleted": "Clear completed",
+      "charactersRemaining": "{count, plural, one {# character left} other {# characters left}}",
+      "deleted": "Task deleted",
+      "cleared": "{count, plural, one {# completed task cleared} other {# completed tasks cleared}}",
+      "undo": "Undo",
+      "drag": {
+        "label": "Drag to reorder: {task}",
+        "role": "sortable task",
+        "instructions": "Press space or enter to pick up the task. Use the arrow keys to move it. Press space or enter again to drop it, or escape to cancel.",
+        "lifted": "Picked up task {position} of {total}.",
+        "moved": "Task is now at position {position} of {total}.",
+        "dropped": "Task dropped at position {position} of {total}.",
+        "cancelled": "Move cancelled."
+      }
     },
     "settings": {
-      "title": "Pomodoro Settings",
-      "description": "Customize your pomodoro timer preferences.",
-      "openSettings": "Open Settings",
-      "timerDurations": "Timer Durations",
-      "workSession": "Work Session",
-      "workSessionHint": "Duration of focus sessions (1-60 minutes)",
-      "shortBreak": "Short Break",
-      "shortBreakHint": "Duration of short breaks (1-30 minutes)",
-      "longBreak": "Long Break",
-      "longBreakHint": "Duration of long breaks (1-60 minutes)",
-      "longBreakInterval": "Long Break Interval",
-      "longBreakIntervalHint": "After how many work sessions (2-10 sessions)",
-      "autoStart": "Auto-start Options",
-      "autoStartBreaks": "Auto-start breaks",
-      "autoStartBreaksHint": "Automatically start break timers after work sessions",
-      "autoStartWork": "Auto-start work sessions",
-      "autoStartWorkHint": "Automatically start work sessions after breaks",
-      "notifications": "Notification Settings",
-      "soundNotifications": "Sound notifications",
-      "soundNotificationsHint": "Play sound when timer phases complete",
-      "desktopNotifications": "Desktop notifications",
-      "desktopNotificationsHint": "Show browser notifications for timer events",
-      "actions": {
-        "save": "Save Changes",
-        "cancel": "Cancel",
-        "reset": "Reset to Defaults"
-      },
-      "units": {
-        "minutes": "minutes",
-        "sessions": "sessions"
-      }
+      "title": "Timer settings",
+      "description": "Saved in this browser only.",
+      "open": "Timer settings",
+      "durations": "Durations",
+      "workDuration": "Focus (minutes)",
+      "shortBreakDuration": "Short break (minutes)",
+      "longBreakDuration": "Long break (minutes)",
+      "longBreakInterval": "Focus sessions before a long break",
+      "range": "{min} to {max}",
+      "appliesNext": "The timer has started, so new durations apply from the next session.",
+      "autoStart": "Start automatically",
+      "autoStartBreaks": "Start breaks automatically",
+      "autoStartWork": "Start focus sessions automatically",
+      "alerts": "When a session ends",
+      "sound": "Play a sound",
+      "testSound": "Test sound",
+      "soundBlocked": "Your browser blocked the sound. Allow sound for this site in your browser settings.",
+      "desktopNotifications": "Show a browser notification",
+      "notificationsDenied": "Your browser blocks notifications for this site. Allow them in your browser settings, then turn this on again.",
+      "notificationsUnsupported": "This browser can't show notifications from this page.",
+      "keyboard": "Keyboard",
+      "keyboardShortcuts": "Use keyboard shortcuts",
+      "save": "Save",
+      "cancel": "Cancel",
+      "reset": "Restore defaults"
     },
     "notifications": {
-      "workCompleteTitle": "Pomodoro Complete!",
-      "shortBreakStart": "Time for a short break.",
-      "longBreakStart": "Time for a long break.",
-      "breakCompleteTitle": "Break Complete!",
-      "breakComplete": "Time to get back to work.",
-      "permissionDenied": "Desktop notifications are disabled. Enable them in your browser settings for better productivity tracking."
-    }
-  },
-  "tools": {
-    "plotty": {
-      "tagline": "Plan your week visually",
-      "description": "A simple, privacy-first weekly planner that helps you organize your time and stay on track.",
-      "cta": "Try Plotty"
-    },
-    "keepfocus": {
-      "tagline": "Focus with Pomodoro",
-      "description": "A privacy-first Pomodoro timer and task manager that runs entirely in your browser.",
-      "cta": "Try KeepFocus"
-    },
-    "more": {
-      "cta": "Coming soon"
-    }
-  },
-  "AboutPage": {
-    "hero": {
-      "title": "About KeepFocus",
-      "subtitle": "The privacy-first Pomodoro timer that helps you focus better, work smarter, and achieve more without compromising your data.",
-      "badges": {
-        "european": "European-built",
-        "localData": "Local data only",
-        "noTracking": "No tracking"
-      }
-    },
-    "keepfocus": {
-      "title": "What is KeepFocus?",
-      "subtitle": "KeepFocus is a modern Pomodoro timer and task management app that runs entirely in your browser. Built with privacy in mind, it helps you focus using the proven Pomodoro technique.",
-      "features": {
-        "pomodoro": {
-          "title": "Pomodoro Technique",
-          "description": "25-minute focus sessions followed by 5-minute breaks. Proven method to improve concentration and productivity."
-        },
-        "tasks": {
-          "title": "Task Management",
-          "description": "Organize your work with a simple task list. Track pomodoros completed per task and stay organized."
-        },
-        "focus": {
-          "title": "Distraction-Free",
-          "description": "Clean, minimal interface designed to reduce distractions and help you maintain focus on what matters most."
-        }
-      }
-    },
-    "technical": {
-      "title": "Built for Privacy & Performance",
-      "subtitle": "KeepFocus is designed with your privacy and productivity in mind. All data stays on your device, with no accounts or tracking required.",
-      "architecture": {
-        "title": "How KeepFocus Works",
-        "localStorage": {
-          "title": "Local Storage",
-          "description": "All your tasks and settings are stored locally in your browser. No cloud sync, no data collection."
-        },
-        "webWorkers": {
-          "title": "Background Timers",
-          "description": "Uses Web Workers to ensure timers continue running even when the tab is in the background."
-        },
-        "privacy": {
-          "title": "Privacy First",
-          "description": "No analytics, no tracking, no accounts. Your productivity data belongs to you alone."
-        }
+      "completed": {
+        "work": "Pomodoro complete",
+        "shortBreak": "Break over",
+        "longBreak": "Break over"
       },
-      "details": {
-        "privacy": {
-          "title": "Privacy & Security",
-          "localData": "All data stored locally in your browser",
-          "noAnalytics": "No analytics or tracking scripts",
-          "noAccounts": "No user accounts or registration required",
-          "offline": "Works completely offline after first load"
-        },
-        "performance": {
-          "title": "Performance & Reliability",
-          "webWorkers": "Background Web Workers for accurate timing",
-          "notifications": "Native browser notifications",
-          "responsive": "Responsive design for all devices",
-          "instant": "Instant loading and smooth interactions"
-        },
-        "pomodoro": {
-          "title": "Pomodoro Features",
-          "customizable": "Fully customizable timer durations",
-          "autoStart": "Auto-start options for seamless workflow",
-          "notifications": "Sound and desktop notifications",
-          "statistics": "Track daily pomodoro completion stats"
-        },
-        "modern": {
-          "title": "Modern Technology",
-          "nextjs": "Built with Next.js 14 and App Router",
-          "typescript": "Full TypeScript for reliability",
-          "tailwind": "Tailwind CSS for beautiful styling",
-          "pwa": "Progressive Web App capabilities"
-        }
+      "next": {
+        "work": "Time to get back to work.",
+        "shortBreak": "Time for a short break.",
+        "longBreak": "Time for a long break."
       }
-    },
-    "openSource": {
-      "title": "Open Source & Transparent",
-      "description": "KeepFocus is completely open source. You can inspect the code, contribute improvements, or run your own instance.",
-      "cta": "View Source Code",
-      "benefits": {
-        "transparency": {
-          "title": "Full Transparency",
-          "description": "Every line of code is open for inspection. No hidden tracking or data collection."
-        },
-        "community": {
-          "title": "Community Driven",
-          "description": "Built by and for the community. Contributions and feedback are always welcome."
-        },
-        "security": {
-          "title": "Security First",
-          "description": "Open source means security experts can audit the code for vulnerabilities."
-        }
-      }
-    },
-    "platform": {
-      "title": "Part of Switch-to.eu",
-      "description": "KeepFocus is part of the Switch-to.eu platform - promoting European digital sovereignty and privacy-first alternatives to Big Tech.",
-      "benefits": {
-        "sovereignty": {
-          "title": "Digital Sovereignty",
-          "description": "European-built tools that respect EU privacy laws and digital rights"
-        },
-        "privacy": {
-          "title": "Privacy by Design",
-          "description": "No data harvesting, no surveillance capitalism, just tools that work for you"
-        },
-        "innovation": {
-          "title": "Innovation",
-          "description": "Proving that European software can be beautiful, functional, and privacy-first"
-        }
-      },
-      "cta": "Explore Switch-to.eu"
     }
   }
 }

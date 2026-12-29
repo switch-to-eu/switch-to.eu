@@ -25,6 +25,7 @@ import {
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -84,6 +85,7 @@ interface FeedbackDialogProps {
 
 export function FeedbackDialog({ toolId, trigger }: FeedbackDialogProps) {
   const t = useTranslations("feedback");
+  const chrome = useTranslations("chrome");
   const isMobile = useIsMobile();
   const [open, setOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -230,6 +232,7 @@ export function FeedbackDialog({ toolId, trigger }: FeedbackDialogProps) {
                   {...field}
                 />
               </FormControl>
+              <FormDescription>{t("form.contactInfoPublic")}</FormDescription>
               <FormMessage />
             </FormItem>
           )}
@@ -254,7 +257,7 @@ export function FeedbackDialog({ toolId, trigger }: FeedbackDialogProps) {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="min-w-[120px] bg-tool-primary text-tool-primary-foreground hover:bg-tool-primary/90"
+            className="min-w-[120px]"
           >
             {isSubmitting ? t("form.submitting") : t("form.submitButton")}
           </Button>
@@ -285,7 +288,10 @@ export function FeedbackDialog({ toolId, trigger }: FeedbackDialogProps) {
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
-      <DialogContent className="sm:max-w-[500px] max-h-[90vh] overflow-y-auto">
+      <DialogContent
+        closeLabel={chrome("close")}
+        className="sm:max-w-[500px] max-h-[90vh] overflow-y-auto"
+      >
         <DialogHeader>
           <DialogTitle>{t("dialogTitle")}</DialogTitle>
           <DialogDescription>{t("dialogDescription")}</DialogDescription>

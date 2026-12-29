@@ -4,197 +4,210 @@
             "title": "Plotty: Schedule Meetings with a Poll | switch-to.eu",
             "description": "Create a poll, let people vote on times and find the slot that suits most of them. Plotty needs no account, no email and no sign-up."
         },
+        "pages": {
+            "create": {
+                "title": "Create a poll | Plotty | switch-to.eu",
+                "description": "Choose the dates and times, then share the link. No account needed."
+            },
+            "poll": {
+                "title": "Vote in a poll | Plotty | switch-to.eu",
+                "description": "Open the link and choose the times that suit you. No account needed."
+            },
+            "privacy": {
+                "title": "Privacy policy | Plotty | switch-to.eu",
+                "description": "What Plotty stores about a poll, how long it stays online and what we can't read."
+            }
+        },
         "header": {
-            "createPoll": "Create Poll",
-            "about": "About"
+            "createPoll": "Create poll"
         },
         "nav": {
             "about": "About"
         },
         "footer": {
             "about": "About",
-            "privacy": "Privacy Policy",
-            "copyright": "{year} <link>switch-to.eu</link> — a project by"
+            "privacy": "Privacy Policy"
         }
     },
+    "Toasts": {
+        "voteSaved": "Your answers are saved.",
+        "voteFailed": "Your answers are not saved. Check your connection and try again.",
+        "voteConflict": "You changed these answers in another tab. Check them and save again.",
+        "pollUpdated": "Your changes are saved.",
+        "updateFailed": "Your changes are not saved. Check your connection and try again.",
+        "updateConflict": "Someone else changed this poll while you were editing. Cancel to see their version, then make your changes again.",
+        "pollDeleted": "The poll is deleted.",
+        "deleteFailed": "The poll is not deleted. Check your connection and try again."
+    },
     "ErrorStates": {
-        "missingKey": {
-            "title": "Missing Encryption Key",
-            "message": "This poll requires an encryption key to view. The key should be included in the URL after the # symbol.",
-            "urlFormat": "Expected URL format:",
-            "urlExample": "/poll/[id]#[encryption-key]"
+        "home": "Go to the home page",
+        "tryAgain": "Try again",
+        "offline": "No connection. You see the last version we got.",
+        "incompleteLink": {
+            "title": "This link is incomplete",
+            "message": "Part of the link is missing or wrong, so we can't open the poll. Ask the person who sent it to copy the link again."
         },
-        "pollNotFound": {
-            "title": "Poll Not Found",
-            "titleAdmin": "Poll Not Found or Access Denied",
-            "message": "This poll doesn't exist or may have been removed.",
-            "messageAdmin": "This poll doesn't exist, has expired, or you don't have admin access.",
-            "returnHome": "Return to Home"
+        "notFound": {
+            "title": "This poll is gone",
+            "message": "It is deleted or expired, or the address is wrong. Ask the person who sent the link if there is a new poll."
         },
-        "decryption": {
-            "title": "Decryption Failed",
-            "message": "Unable to decrypt the poll data. This could be due to an invalid encryption key or corrupted data.",
-            "technicalDetails": "Technical details:",
-            "returnHome": "Return to Home"
+        "adminRefused": {
+            "title": "This admin link doesn't work",
+            "message": "Part of the link is missing or wrong. Open the admin link that you saved when you made the poll."
+        },
+        "failed": {
+            "title": "We can't load this poll now",
+            "message": "Wait a minute, then try again."
         }
     },
     "PollHeader": {
-        "eventDetails": "Event details and information",
-        "responses": "responses",
-        "dates": "dates",
-        "timeSlots": "time slots",
-        "duration": "duration",
+        "responses": "{count, plural, one {# response} other {# responses}}",
+        "dates": "{count, plural, one {# date} other {# dates}}",
+        "timeSlots": "{count, plural, one {# time} other {# times}}",
+        "duration": "{hours} h each",
         "bestTime": {
-            "title": "Best Available Time",
-            "description": "{count} out of {total} people available ({percentage}%)"
+            "title": "{count, plural, =0 {No option works yet} one {Best option so far} other {# options tie}}",
+            "description": "{count} of {total} can make it",
+            "none": "Nobody can make any of these options."
         }
     },
     "AvailabilityGrid": {
-        "participants": "Participants",
-        "options": "options",
+        "titleDates": "Which dates can you make?",
+        "titleTimes": "Which times can you make?",
+        "hint": "Tap the options you can make, then save. The options you leave open count as no.",
+        "caption": "Answers per person and per option",
+        "responses": "{count, plural, one {# response} other {# responses}}",
+        "yesCount": "{count} can make it",
         "you": "You",
-        "you_label": "you",
-        "allDay": "All day",
-        "clearAll": "Clear All",
-        "unsavedChanges": "Unsaved changes",
+        "notAnswered": "{option}, not answered",
+        "answers": {
+            "yes": "Yes",
+            "no": "No",
+            "unanswered": "Not answered"
+        },
+        "clear": "Clear",
+        "unsavedChanges": "Not saved yet",
         "save": "Save",
         "nameDialog": {
-            "titleNew": "Enter Your Name",
-            "titleEdit": "Edit Your Name",
-            "descriptionNew": "Please enter your name to save your availability.",
-            "descriptionEdit": "Update your name for this poll.",
+            "titleNew": "What's your name?",
+            "titleEdit": "Change your name",
+            "description": "You can make {count} of {total} options. Everyone with the link sees your name and answers.",
             "nameLabel": "Name",
-            "placeholder": "Enter your name",
-            "cancel": "Cancel",
-            "update": "Update",
-            "save": "Save"
+            "required": "Type your name.",
+            "taken": "Someone already answered as {name}. Add an initial.",
+            "notSaved": "Not saved. Try again.",
+            "cancel": "Cancel"
         }
     },
     "PollLoading": {
-        "eventDetails": "Loading event details",
-        "yourAvailability": "Your Availability",
-        "loadingAvailabilityForm": "Loading availability form",
-        "currentResponses": "Current Responses",
-        "loadingResponses": "Loading participant responses"
+        "loading": "Loading the poll"
+    },
+    "AdminSection": {
+        "title": "Share your poll",
+        "pollLink": {
+            "label": "Link for your guests",
+            "description": "Anyone with this link can read the poll and answer.",
+            "copy": "Copy poll link"
+        },
+        "adminLink": {
+            "label": "Save your admin link",
+            "description": "This link is the only way back to this page. If you lose it, we can't restore it. Don't share it, because it lets people edit and delete the poll.",
+            "copy": "Copy admin link"
+        },
+        "copied": "Copied",
+        "copyFailed": "Your browser blocked the copy. The link is selected, so you can copy it yourself.",
+        "expires": "The poll is online until {date}. We delete the data 7 days later.",
+        "edit": "Edit poll",
+        "editTitle": "Edit poll",
+        "viewAsGuest": "Open as a guest",
+        "delete": "Delete poll",
+        "deleteDialog": {
+            "title": "Delete \"{title}\"?",
+            "description": "{count, plural, =0 {Nobody has answered yet.} one {You also delete # response.} other {You also delete # responses.}} You can't undo this.",
+            "cancel": "Keep poll"
+        }
     },
     "CreatePage": {
-        "submitText": "Create Poll",
-        "loadingText": "Creating your poll...",
-        "successMessage": "Poll created successfully!",
-        "errorMessage": "Failed to create poll. Please try again.",
-        "termsLabel": "I agree to the <link>privacy policy</link>"
+        "title": "New poll",
+        "errorMessage": "Your poll is not created. Check your connection and try again."
     },
     "PollForm": {
-        "sections": {
-            "event": {
-                "title": "Event",
-                "description": "Describe what you're planning"
-            },
-            "calendar": {
-                "title": "Calendar",
-                "description": "Select potential dates or times for your event"
-            },
-            "timing": {
-                "title": "Time Selection",
-                "description": "Optional: Specify time ranges for all selected dates",
-                "toggleDescription": "Choose specific hours instead of all-day events",
-                "durationDescription": "How long should each time slot be?",
-                "startTimesDescription": "Select the start times for your time slots"
-            },
-            "timeSlots": {
-                "title": "Time Slots",
-                "description": "Select specific start times for your {duration}h slots",
-                "startTimesDescription": "Add the times when your event could start"
-            }
+        "event": {
+            "title": "What are you planning?",
+            "name": "Title",
+            "namePlaceholder": "Dinner with the team",
+            "location": "Location (optional)",
+            "locationPlaceholder": "Café on the corner",
+            "description": "Description (optional)"
         },
-        "fields": {
-            "title": {
-                "label": "Title",
-                "placeholder": "Monthly team meeting"
-            },
-            "location": {
-                "label": "Location",
-                "placeholder": "Coffee shop Joe's"
-            },
-            "description": {
-                "label": "Description",
-                "placeholder": "Hello everyone! Choose here the dates that work best for you."
-            }
+        "dates": {
+            "title": "Dates",
+            "chosen": "{count, plural, =0 {Your dates} one {# date chosen} other {# dates chosen}}",
+            "empty": "Choose dates in the calendar.",
+            "remove": "Remove {date}"
         },
-        "calendar": {
-            "todayButton": "Today",
-            "selectedDates": "Selected Dates",
-            "noDatesSelected": "No dates selected",
-            "chooseDates": "Choose dates in the calendar to get started"
+        "times": {
+            "title": "Times",
+            "wholeDay": "Whole day",
+            "setTimes": "Set times",
+            "help": "The times apply to all dates you choose.",
+            "duration": "How long does it take?",
+            "hours": "{hours} h",
+            "startTimes": "When can it start?",
+            "otherTime": "Another start time",
+            "add": "Add",
+            "chosen": "Your times",
+            "remove": "Remove {time}"
+        },
+        "terms": "I agree to the <link>privacy policy</link>",
+        "errors": {
+            "tooFarAhead": "Choose dates at most {days} days after the day you make the poll.",
+            "startTimeRequired": "Add at least one start time, or choose whole days."
         },
         "buttons": {
             "cancel": "Cancel",
-            "saveChanges": "Save Changes",
-            "savingText": "Saving...",
-            "createPoll": "Create Poll",
-            "creatingText": "Creating your poll..."
-        },
-        "timeFields": {
-            "hour": "Hour",
-            "minutes": "Minutes"
+            "saveChanges": "Save changes",
+            "createPoll": "Create poll",
+            "creating": "Creating your poll"
         }
     },
     "HomePage": {
         "hero": {
-            "title": "Your meetings",
-            "subtitle": "your privacy",
-            "description": "Create polls instantly - no registration, no email, no hassle. Just simple scheduling that respects your privacy.",
-            "cta": "Create Private Poll",
-            "ctaMobile": "Create Poll",
-            "disclaimer": "No signup required",
-            "floatingBadge": "30 seconds to create"
+            "title": "Find a date that suits most people",
+            "description": "Pick a few dates, share the link and see who can make it. Nobody needs an account.",
+            "cta": "Create a poll"
         },
-        "benefits": {
-            "title": "Why you should choose Plotty",
-            "description": "Simple scheduling that respects your privacy",
-            "privacy": {
-                "title": "Privacy First",
-                "description": "No tracking, no ads, no data mining. Your data stays private and is automatically deleted after 30 days after the event is ended."
-            },
-            "european": {
-                "title": "End-to-End Encrypted",
-                "description": "Your data is encrypted in your browser before it ever reaches our servers. We can never see your poll content."
-            }
+        "example": {
+            "label": "Example",
+            "title": "Dinner with the neighbours"
         },
         "howItWorks": {
-            "title": "Simple as 1-2",
-            "description": "No complicated setup, no account needed",
+            "title": "How it works",
             "step1": {
-                "title": "Create",
-                "description": "Add your meeting options in 30 seconds",
-                "caption": "Optional: Add specific time slots"
+                "title": "Choose dates",
+                "description": "Whole days, or start times such as 09:30. Dates can be up to 335 days away."
             },
             "step2": {
-                "title": "Share",
-                "description": "Send the link - participants vote instantly",
-                "caption": "See results in real-time"
+                "title": "Share the link",
+                "description": "Guests tap what they can make and type their name. You see each answer as it comes in."
+            },
+            "step3": {
+                "title": "The poll expires",
+                "description": "It stays online for 30, 90, 180 or 365 days after you make it: the shortest that covers your last date plus 30 days. We delete the data 7 days later."
             }
         },
-        "trust": {
-            "badges": {
-                "noEmail": "No email required",
-                "autoDelete": "Auto-deleted after event",
-                "encrypted": "Private & secure",
-                "european": "Open source"
-            }
-        },
-        "cta": {
-            "title": "Try it now",
-            "description": "No signup, no spam, no tracking - just scheduling that works.",
-            "button": "Create Private Poll",
-            "buttonMobile": "Get Started"
+        "privacy": {
+            "title": "What we can see",
+            "content": "Your browser encrypts the title, dates, names and answers before it sends them. The key is in the link, in a part that browsers don't send to us. So we can't read your poll, but anyone with the link can.",
+            "metadata": "We do see when a poll was made, when it expires and how many people answered.",
+            "link": "Read the privacy policy"
         }
     },
     "PrivacyPage": {
         "hero": {
             "title": "Privacy Policy",
             "subtitle": "Your privacy is our priority. This policy explains how Plotty handles your data with complete transparency.",
-            "lastUpdated": "Last updated: January 31, 2025"
+            "lastUpdated": "Last updated: December 29, 2026"
         },
         "sections": {
             "whoWeAre": {
@@ -210,15 +223,15 @@
                 },
                 "participantData": {
                     "title": "Participant Responses",
-                    "description": "Names and availability selections provided by poll participants"
+                    "description": "Names and answers of the people who respond. Your browser also remembers a random ID, so you can change your answers later."
                 },
                 "technicalData": {
                     "title": "Technical Information",
-                    "description": "Basic server logs for security and performance monitoring (no personal identification)"
+                    "description": "Basic server logs for security and performance. We also store your IP address for about one minute, to limit the number of requests from one address. We can see when a poll was made, when it expires and how many people answered."
                 },
                 "noData": {
                     "title": "What We Don't Collect",
-                    "description": "No email addresses, no IP tracking, no behavioral analytics, no advertising profiles, no cookies for tracking"
+                    "description": "No email addresses, no behavioral analytics, no advertising profiles, no cookies for tracking"
                 }
             },
             "dataProtection": {
@@ -244,7 +257,7 @@
                 "title": "Data Retention",
                 "automatic": {
                     "title": "Automatic Deletion",
-                    "description": "All poll data is automatically deleted 30 days after the event date. This includes all participant responses and poll details."
+                    "description": "A poll stays online for 30, 90, 180 or 365 days, counted from the day you make it. Your browser picks the shortest that covers your last date plus 30 days, and sends us only that number of days, not your dates. If you add a later date, we extend the time when needed. After that time nobody can open the poll, and 7 days later we delete the encrypted poll and all responses."
                 },
                 "immediate": {
                     "title": "Immediate Deletion",
@@ -259,7 +272,7 @@
                 "title": "Third-Party Services",
                 "hosting": {
                     "title": "Secure Hosting",
-                    "description": "Hosted on Vercel with GDPR-compliant infrastructure. All poll data is end-to-end encrypted."
+                    "description": "Hosted on Vercel, which says it follows the GDPR. All poll data is end-to-end encrypted."
                 },
                 "noTracking": {
                     "title": "No Third-Party Tracking",
@@ -278,11 +291,11 @@
                 },
                 "deletion": {
                     "title": "Right to Deletion",
-                    "description": "Delete your polls instantly using the admin link, or wait for automatic deletion after 30 days."
+                    "description": "Delete your poll at any time with the admin link, or wait until it expires. We then delete the data 7 days later."
                 },
                 "portability": {
                     "title": "Data Portability",
-                    "description": "Export your poll data as JSON through the admin interface."
+                    "description": "The poll page shows all the data in your poll, so you can copy it from there. We can't make an export for you, because we can't read the poll."
                 },
                 "noConsent": {
                     "title": "No Consent Required",
@@ -324,184 +337,11 @@
             "points": [
                 "Zero-knowledge, client-side encryption",
                 "No tracking, analytics, or advertising",
-                "Automatic data deletion after 30 days",
+                "Online for at most 365 days, deleted 7 days after it expires",
                 "End-to-end encrypted storage",
                 "Open source and fully transparent",
                 "No accounts or email addresses required"
             ]
-        }
-    },
-    "tools": {
-        "plotty": {
-            "tagline": "Schedule meetings privately",
-            "description": "A privacy-first scheduling tool with end-to-end encryption. No accounts, no tracking, just simple scheduling.",
-            "cta": "Try Plotty"
-        },
-        "nully": {
-            "tagline": "Share files securely",
-            "description": "End-to-end encrypted file sharing built in Europe. No accounts needed, no tracking, just secure transfers.",
-            "cta": "Try Nully"
-        },
-        "keepfocus": {
-            "tagline": "Focus with Pomodoro",
-            "description": "A privacy-first Pomodoro timer and task manager that runs entirely in your browser.",
-            "cta": "Try KeepFocus"
-        },
-        "more": {
-            "cta": "Coming soon"
-        }
-    },
-    "AboutPage": {
-        "hero": {
-            "title": "About Plotty",
-            "subtitle": "The privacy-first alternative to big tech scheduling. Built for privacy, designed for simplicity, fully open source.",
-            "badges": {
-                "european": "Open Source",
-                "encrypted": "End-to-End Encrypted",
-                "noTracking": "No Tracking"
-            }
-        },
-        "platform": {
-            "title": "Part of Switch-to.eu",
-            "description": "Plotty is proudly part of the Switch-to.eu initiative - a growing platform of European digital tools that put your privacy first. We're building alternatives to big tech surveillance capitalism, one tool at a time.",
-            "benefits": {
-                "sovereignty": {
-                    "title": "Digital Sovereignty",
-                    "description": "Your data is encrypted before it leaves your device. No one — not even us — can read your poll content."
-                },
-                "privacy": {
-                    "title": "Privacy by Design",
-                    "description": "Every tool is built from the ground up with privacy as the foundation, not an afterthought."
-                },
-                "innovation": {
-                    "title": "European Innovation",
-                    "description": "Proving that European tech can be both privacy-respecting and cutting-edge."
-                }
-            },
-            "cta": "Explore Switch-to.eu"
-        },
-        "plotty": {
-            "title": "What is Plotty?",
-            "subtitle": "Plotty makes scheduling meetings as simple as it should be - without sacrificing your privacy or requiring yet another account.",
-            "features": {
-                "instant": {
-                    "title": "Instant Setup",
-                    "description": "Create polls in 30 seconds. No signup, no email verification, no hassle."
-                },
-                "realtime": {
-                    "title": "Real-time Collaboration",
-                    "description": "Watch responses come in live. Everyone sees updates instantly."
-                },
-                "private": {
-                    "title": "Truly Private",
-                    "description": "End-to-end encrypted data that automatically deletes after your event."
-                }
-            },
-            "perfectFor": {
-                "title": "Perfect for",
-                "teams": {
-                    "title": "Remote Teams",
-                    "description": "Quick standup scheduling across time zones"
-                },
-                "events": {
-                    "title": "Event Planning",
-                    "description": "Family gatherings, meetups, conferences"
-                },
-                "privacy": {
-                    "title": "Privacy-Conscious",
-                    "description": "Anyone who values data protection"
-                }
-            }
-        },
-        "technical": {
-            "title": "How Plotty Works",
-            "subtitle": "Modern technology stack designed for privacy, performance, and user experience.",
-            "architecture": {
-                "title": "Privacy-First Architecture",
-                "encryption": {
-                    "title": "Client-Side Encryption",
-                    "description": "Your data is encrypted in your browser before it ever leaves your device"
-                },
-                "realtime": {
-                    "title": "Real-Time Updates",
-                    "description": "Server-sent events keep everyone synchronized without polling"
-                },
-                "storage": {
-                    "title": "Minimal Storage",
-                    "description": "Only encrypted data stored, automatically deleted after expiration"
-                }
-            },
-            "details": {
-                "security": {
-                    "title": "Security & Privacy",
-                    "encryption": "AES-GCM 256-bit encryption with WebCrypto API",
-                    "zeroKnowledge": "Zero-knowledge architecture - we can't see your data",
-                    "autoDelete": "Automatic deletion after 30 days post-event",
-                    "noTracking": "No analytics, cookies, or tracking scripts"
-                },
-                "performance": {
-                    "title": "Real-Time Performance",
-                    "sse": "Server-Sent Events for instant live updates",
-                    "trpc": "tRPC for type-safe, efficient API communication",
-                    "optimistic": "Optimistic updates for instant UI feedback",
-                    "responsive": "Mobile-first responsive design"
-                },
-                "scheduling": {
-                    "title": "Advanced Scheduling",
-                    "flexible": "All-day or specific time range options",
-                    "multiple": "Multiple start times with fixed durations",
-                    "granular": "30-minute granularity for precise scheduling",
-                    "optimal": "Automatic best time detection and highlighting"
-                },
-                "modern": {
-                    "title": "Modern Tech Stack",
-                    "nextjs": "Next.js 15 with app router and internationalization",
-                    "database": "Redis for fast, encrypted data storage",
-                    "typescript": "Full TypeScript for reliability and maintainability",
-                    "hosting": "Vercel hosting with global edge network"
-                }
-            }
-        },
-        "openSource": {
-            "title": "Open Source & Transparent",
-            "description": "Plotty is completely open source. Every line of code is available for inspection, contribution, and verification. Because privacy tools should be transparent.",
-            "cta": "View Source Code",
-            "benefits": {
-                "transparency": {
-                    "title": "Full Transparency",
-                    "description": "Audit every feature, verify our privacy claims, see exactly how your data is handled"
-                },
-                "community": {
-                    "title": "Community Driven",
-                    "description": "Built by the community, for the community. Contribute features, report issues, shape the future"
-                },
-                "security": {
-                    "title": "Security Through Openness",
-                    "description": "Open source means vulnerabilities are found and fixed faster, making Plotty more secure"
-                }
-            }
-        },
-        "europe": {
-            "title": "Why Europe Matters",
-            "subtitle": "Your data deserves better than surveillance capitalism. Privacy-first tools offer real alternatives.",
-            "gdpr": {
-                "title": "GDPR Compliance",
-                "description": "Built with the world's strongest privacy regulations in mind. Your rights are protected by design, not by accident."
-            },
-            "sovereignty": {
-                "title": "Data Sovereignty",
-                "description": "Your data is encrypted end-to-end. No one can read your content — not us, not any third party."
-            },
-            "infrastructure": {
-                "title": "Open Source",
-                "description": "Fully open source and auditable. Verify our privacy claims by reading the code yourself."
-            }
-        },
-        "cta": {
-            "title": "Ready to try Plotty?",
-            "description": "Join thousands who've switched to privacy-respecting scheduling. No signup required, instant setup.",
-            "createPoll": "Create Your First Poll",
-            "learnMore": "Back to Home"
         }
     }
 }

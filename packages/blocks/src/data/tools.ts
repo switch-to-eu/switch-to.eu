@@ -13,7 +13,7 @@ export const tools: Tool[] = [
     {
         id: 'eu-scan',
         name: 'EU-Scan',
-        description: 'Scan any website to check its EU compliance and data practices',
+        description: 'See where the services behind a website are based',
         url: isDev ? 'https://scan.switch-to.test' : 'https://scan.switch-to.eu',
         status: 'active',
         icon: 'globe'

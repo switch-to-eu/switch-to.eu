@@ -32,23 +32,45 @@ export const timingProcedure = t.procedure.use(async ({ next }) => {
   return next();
 });
 
+interface RateLimitKeyOptions {
+  /** IP address of the client, or "unknown" */
+  ip: string;
+  /** Input of the call before validation. It comes from the client: check its shape. */
+  rawInput: unknown;
+  headers: Headers;
+}
+
 /**
- * Creates a rate-limiting procedure using Redis sliding window.
+ * Creates a rate-limiting procedure that counts calls per window in Redis.
  * Compose onto your procedure with `.concat(createRateLimitProcedure({...}))`.
+ *
+ * The limit is per IP address. Pass `key` to count something else, for example a
+ * session or a quiz, so that people on one network do not share a limit. Return
+ * `undefined` to use the IP address. A client can make up a new key for each
+ * call, so also keep a higher limit per IP address on the same procedure.
+ *
+ * Two limits with the same `prefix` and `windowMs` share a counter for the same key.
  */
 export function createRateLimitProcedure(opts: {
   prefix: string;
   windowMs: number;
   maxRequests: number;
+  // eslint-disable-next-line no-unused-vars
+  key?: (opts: RateLimitKeyOptions) => string | undefined;
 }) {
-  return t.procedure.use(async ({ ctx, next }) => {
+  return t.procedure.use(async ({ ctx, next, getRawInput }) => {
     if (process.env.NODE_ENV === "development" || process.env.NODE_ENV === "test") return next();
 
     const ip =
       ctx.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
       ctx.headers.get("x-real-ip") ??
       "unknown";
-    const key = `ratelimit:${opts.prefix}:${ip}:${opts.windowMs}`;
+    const customKey =
+      opts.key &&
+      opts.key({ ip, rawInput: await getRawInput(), headers: ctx.headers });
+    // The client can control the custom key, so limit what it can store in Redis.
+    const client = customKey ? `key:${customKey.slice(0, 200)}` : ip;
+    const key = `ratelimit:${opts.prefix}:${client}:${opts.windowMs}`;
 
     const current = await ctx.redis.incr(key);
     if (current === 1) {

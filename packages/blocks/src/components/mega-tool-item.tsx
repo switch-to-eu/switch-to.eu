@@ -59,7 +59,7 @@ export function MegaToolItem({ child, onClose }: MegaToolItemProps) {
     <Link
       href={child.href}
       onClick={onClose}
-      className="group/item flex items-start gap-3 rounded-xl px-4 py-3.5 text-tool-primary hover:bg-white focus:bg-white outline-none"
+      className="group/item flex items-start gap-3 rounded-xl px-4 py-3.5 text-tool-primary hover:bg-white focus:bg-white focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-tool-primary"
       {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
       <div className="relative mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center">

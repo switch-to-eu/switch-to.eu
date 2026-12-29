@@ -1,10 +1,12 @@
-import { describe, it, expect, beforeEach, vi } from "vitest";
+import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import { MockRedis } from "@switch-to-eu/db/mock-redis";
 import {
   generateEncryptionKey,
   encryptData,
   decryptData,
 } from "@switch-to-eu/db/crypto";
+
+import { deriveKeyCheck, hashPassword, hashPasswordV1 } from "@/lib/crypto";
 
 // Shared mock instance — reset between tests
 const mockRedis = new MockRedis();
@@ -217,6 +219,145 @@ describe("note router", () => {
       await expect(
         caller.note.read({ id: "needspass" }),
       ).rejects.toThrow();
+    });
+  });
+
+  // --- key check ---
+
+  describe("key check", () => {
+    it("refuses a damaged key and keeps the note", async () => {
+      const caller = getCaller();
+      const key = await generateEncryptionKey();
+      const keyCheck = await deriveKeyCheck(key);
+      const { noteId } = await caller.note.create({
+        encryptedContent: "secret",
+        expiry: "24h",
+        keyCheck,
+      });
+
+      const wrongCheck = await deriveKeyCheck(await generateEncryptionKey());
+      await expect(
+        caller.note.read({ id: noteId, keyCheck: wrongCheck }),
+      ).rejects.toMatchObject({ code: "FORBIDDEN" });
+      await expect(caller.note.read({ id: noteId })).rejects.toMatchObject({
+        code: "FORBIDDEN",
+      });
+
+      const result = await caller.note.read({ id: noteId, keyCheck });
+      expect(result.encryptedContent).toBe("secret");
+      expect(result.destroyed).toBe(true);
+    });
+
+    it("checks the key before the password", async () => {
+      const caller = getCaller();
+      const { noteId } = await caller.note.create({
+        encryptedContent: "secret",
+        expiry: "24h",
+        passwordHash: "right",
+        keyCheck: "a".repeat(64),
+      });
+
+      await expect(
+        caller.note.read({
+          id: noteId,
+          passwordHash: "wrong",
+          keyCheck: "b".repeat(64),
+        }),
+      ).rejects.toMatchObject({ code: "FORBIDDEN" });
+    });
+
+    it("opens an older note that has no key check", async () => {
+      await seedNote("oldnote");
+      const result = await getCaller().note.read({
+        id: "oldnote",
+        keyCheck: "a".repeat(64),
+      });
+      expect(result.encryptedContent).toBe("encrypted-test-data");
+    });
+  });
+
+  describe("password version", () => {
+    it("tells the reader which hash to send", async () => {
+      const caller = getCaller();
+      const key = await generateEncryptionKey();
+      const { noteId } = await caller.note.create({
+        encryptedContent: "secret",
+        expiry: "24h",
+        passwordHash: await hashPassword("pw", key),
+        passwordVersion: 2,
+      });
+      await seedNote("oldnote", { passwordHash: await hashPasswordV1("pw") });
+
+      expect((await caller.note.exists({ id: noteId })).passwordVersion).toBe(2);
+      expect((await caller.note.exists({ id: "oldnote" })).passwordVersion).toBe(
+        1,
+      );
+      await expect(
+        caller.note.read({
+          id: "oldnote",
+          passwordHash: await hashPasswordV1("pw"),
+        }),
+      ).resolves.toMatchObject({ encryptedContent: "encrypted-test-data" });
+    });
+  });
+
+  describe("limits", () => {
+    afterEach(() => {
+      vi.unstubAllEnvs();
+    });
+
+    it("accepts 50,000 characters of a script with 3 bytes per character", async () => {
+      const key = await generateEncryptionKey();
+      const content = "\u6f22\n\"".repeat(16_666);
+      const { noteId } = await getCaller().note.create({
+        encryptedContent: await encryptData("\u6f22".repeat(50_000), key),
+        expiry: "24h",
+      });
+      expect(noteId).toBeDefined();
+      await expect(
+        getCaller().note.create({
+          encryptedContent: await encryptData(content, key),
+          expiry: "24h",
+        }),
+      ).resolves.toBeDefined();
+    });
+
+    it("returns the end date before and after reading", async () => {
+      const caller = getCaller();
+      const { noteId, expiresAt } = await caller.note.create({
+        encryptedContent: "secret",
+        expiry: "7d",
+        burnAfterReading: false,
+      });
+      expect((await caller.note.exists({ id: noteId })).expiresAt).toBe(
+        expiresAt,
+      );
+      expect((await caller.note.read({ id: noteId })).expiresAt).toBe(expiresAt);
+    });
+
+    it("gives the content only to the reader whose delete succeeds", async () => {
+      await seedNote("race");
+      vi.spyOn(mockRedis, "del").mockResolvedValueOnce(0);
+      await expect(getCaller().note.read({ id: "race" })).rejects.toMatchObject({
+        code: "NOT_FOUND",
+      });
+    });
+
+    it("limits password guesses per note, also from other addresses", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      await seedNote("locked", { passwordHash: "right" });
+      const guess = (ip: number) =>
+        createCaller({
+          redis: mockRedis as never,
+          headers: new Headers({ "x-forwarded-for": `10.0.0.${ip}` }),
+        }).note.read({ id: "locked", passwordHash: "wrong" });
+
+      for (let ip = 0; ip < 10; ip++) {
+        await expect(guess(ip)).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+      }
+      await expect(guess(10)).rejects.toMatchObject({
+        code: "TOO_MANY_REQUESTS",
+      });
     });
   });
 
