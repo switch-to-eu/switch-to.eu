@@ -4,16 +4,18 @@ import { findPage } from "@/lib/content/loader";
 import { RichText } from "@/components/rich-text";
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata, ResolvingMetadata } from "next";
-import { getTranslations, getLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import type { Locale } from "next-intl";
 
 import { notFound } from "next/navigation";
 
 export async function generateMetadata(
-  _props: unknown,
+  { params }: { params: Promise<{ locale: Locale }> },
   parent: ResolvingMetadata
 ): Promise<Metadata> {
+  const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations("terms");
-  const locale = await getLocale();
 
   return pageMetadata({
     parent,
@@ -21,6 +23,7 @@ export async function generateMetadata(
     locale,
     title: t("title"),
     description: t("description"),
+    locales: findPage("terms", locale)?.locales,
   });
 }
 
@@ -30,6 +33,7 @@ export default async function TermsPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  setRequestLocale(locale as Locale);
 
   const page = findPage("terms", locale);
 
@@ -43,7 +47,7 @@ export default async function TermsPage({
         <Container>
           <div className="max-w-4xl mx-auto">
             <div className="mdx-content prose prose-lg max-w-none">
-              <RichText data={page.content} />
+              <RichText data={page.content} locales={page.locales} />
             </div>
           </div>
         </Container>

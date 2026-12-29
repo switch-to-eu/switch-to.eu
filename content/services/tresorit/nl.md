@@ -1,5 +1,5 @@
 ---
-startingPrice: Gratis (3 GB)
+startingPriceNote: 3 GB
 description: Bewaar en deel bestanden met zero-knowledge encryptie die je data privat houdt, zelfs voor Tresorit zelf.
 features:
 - End-to-end encryptie
@@ -13,55 +13,41 @@ specs:
   e2eEncryption: Alle bestanden
   storageLocation: Standaard Ierland (EU)
 pricingTiers:
-- name: Basic
-  price: Gratis
-  features:
+- features:
   - 3 GB versleutelde opslag
   - Bestanden tot 500 MB
   - Synchronisatie op 2 apparaten
   - Veilig delen via links
-- name: Personal Lite
-  price: €3,99/maand
-  billingNote: Jaarlijks gefactureerd
+- billingNote: Jaarlijks gefactureerd
   features:
   - 50 GB versleutelde opslag
   - Bestanden tot 2 GB
   - Veilig bestanden delen
-- name: Personal Essential
-  price: €9,99/maand
-  billingNote: Jaarlijks gefactureerd
+- billingNote: Jaarlijks gefactureerd
   features:
   - 1 TB versleutelde opslag
   - Bestanden tot 10 GB
   - Veilig bestanden delen
   - Toegang vanaf al je apparaten
-- name: Professional
-  price: €23,99/maand
-  billingNote: Jaarlijks gefactureerd
+- billingNote: Jaarlijks gefactureerd
   features:
   - 4 TB versleutelde opslag
   - Bestanden tot 10 GB
   - Documenten bewerken
   - Eigen huisstijl
-- name: Business
-  price: €16/gebruiker/maand
-  billingNote: Jaarlijks gefactureerd, min. 3 gebruikers
+- billingNote: 'Jaarlijks gefactureerd, min. 3 gebruikers'
   features:
   - Vanaf 6 TB opslag (2 TB per gebruiker)
   - Bestanden tot 15 GB
   - Keuze voor datalocatie
   - Single sign-on
-- name: Business Pro
-  price: €20/gebruiker/maand
-  billingNote: Jaarlijks gefactureerd, min. 5 gebruikers
+- billingNote: 'Jaarlijks gefactureerd, min. 5 gebruikers'
   features:
   - Vanaf 15 TB opslag
   - Bestanden tot 20 GB
   - Datalocatie per gebruiker
   - Active Directory
-- name: Enterprise
-  price: Prijs op aanvraag
-  billingNote: Jaarlijks gefactureerd, neem contact op met sales
+- billingNote: 'Jaarlijks gefactureerd, neem contact op met sales'
   features:
   - Aantal gebruikers en opslag naar wens
   - Persoonlijke accountmanager

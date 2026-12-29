@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "next-intl";
 import { Banner } from "@switch-to-eu/blocks/components/banner";
 import { Container } from "@switch-to-eu/blocks/components/container";
@@ -21,11 +21,14 @@ import type { Article } from "@/lib/content/types";
 import { markdownToPlainText } from "@/lib/markdown";
 import {
   ARTICLE_LOCALE_NAMES,
+  NEWS_INDEX_ENABLED,
   formatArticleDate,
   sourceHost,
 } from "@/lib/news";
 import { ArticleMeta } from "@/components/news/FrontPage";
 import { getCategorySlug } from "@/lib/services";
+import { getAuthor } from "@/lib/authors";
+import { Byline } from "@/components/news/Byline";
 
 const siteUrl = process.env.NEXT_PUBLIC_URL || "https://www.switch-to.eu";
 
@@ -42,10 +45,6 @@ export function generateStaticParams() {
   );
 }
 
-// Every article is known at build time. Any other slug (a draft, a removed
-// article) is a real 404, not an on-demand render that fails with a 500.
-export const dynamicParams = false;
-
 export async function generateMetadata(
   {
     params,
@@ -55,6 +54,7 @@ export async function generateMetadata(
   parent: ResolvingMetadata
 ): Promise<Metadata> {
   const { locale, slug } = await params;
+  setRequestLocale(locale);
   const article = findArticle(slug, locale);
   if (!article) return { title: "Not Found" };
 
@@ -92,6 +92,7 @@ export default async function NewsArticlePage({
   params: Promise<{ locale: Locale; slug: string }>;
 }) {
   const { locale, slug } = await params;
+  setRequestLocale(locale);
   const article = findArticle(slug, locale);
   if (!article) notFound();
 
@@ -108,6 +109,8 @@ export default async function NewsArticlePage({
       ? article.updatedAt
       : null;
 
+  const author = getAuthor(article.author);
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
@@ -116,7 +119,9 @@ export default async function NewsArticlePage({
     datePublished: article.date,
     dateModified: article.updatedAt || article.date,
     inLanguage: locale,
-    author: { "@type": "Organization", name: article.author, url: siteUrl },
+    author: author
+      ? { "@type": "Person", name: article.author }
+      : { "@type": "Organization", name: article.author, url: siteUrl },
     publisher: { "@type": "Organization", name: "switch-to.eu", url: siteUrl },
     mainEntityOfPage: `${siteUrl}/${locale}/news/${slug}`,
     articleBody: markdownToPlainText(article.content),
@@ -130,18 +135,20 @@ export default async function NewsArticlePage({
   const tNav = await getTranslations({ locale, namespace: "navigation" });
   const breadcrumbs = breadcrumbJsonLd(locale, [
     { name: tNav("home"), path: "" },
-    { name: tNav("news"), path: "news" },
+    ...(NEWS_INDEX_ENABLED ? [{ name: tNav("news"), path: "news" }] : []),
     { name: article.title, path: `news/${slug}` },
   ]);
 
   const header = (
     <div className="max-w-3xl">
+      {NEWS_INDEX_ENABLED && (
       <Link
         href="/news"
         className="inline-block py-1 mb-5 text-sm font-semibold text-brand-green hover:underline rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green"
       >
-        ← {t("backToNews")}
+        {t("backToNews")}
       </Link>
+      )}
       <div className="text-[#1a1a1a] mb-5">
         <ArticleMeta article={article} locale={locale} t={t} />
         {updated && (
@@ -156,6 +163,11 @@ export default async function NewsArticlePage({
       <p className="text-[#1a1a1a] text-lg sm:text-xl leading-relaxed max-w-[60ch]">
         {article.description}
       </p>
+      <Byline
+        name={article.author}
+        label={t("byline", { name: article.author })}
+        className="mt-5 text-[#1a1a1a]"
+      />
     </div>
   );
 

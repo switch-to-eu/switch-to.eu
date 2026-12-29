@@ -3,7 +3,6 @@ title: Navigation
 shortTitle: navigation
 headline: European navigation apps compared
 description: Turn-by-turn navigation and offline maps from European companies, most of them built on OpenStreetMap.
-icon: map-pin
 picks:
 - label: Best overall
   service: organic-maps
@@ -29,8 +28,6 @@ compare:
 # SEO
 metaTitle: 'European navigation apps: Google Maps alternatives compared'
 metaDescription: Organic Maps, HERE WeGo, OsmAnd and Magic Earth compared on price, offline maps, live traffic and public transport. Our three picks, with their trade-offs.
-# Workflow
-updatedAt: '2026-11-03'
 ---
 
 ### Do you need live traffic?

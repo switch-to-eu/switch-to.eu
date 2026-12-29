@@ -1,5 +1,5 @@
 ---
-startingPrice: Gratis (tot 5 GB)
+startingPriceNote: tot 5 GB
 description: Sla bestanden op en deel ze met end-to-end encryptie van een Zwitsers bedrijf. Volgens Proton heeft zelfs het bedrijf zelf geen toegang tot je bestanden.
 features:
 - End-to-end versleutelde opslag
@@ -15,36 +15,27 @@ specs:
   storageLocation: Zwitserland, Duitsland
 pricingTiers:
 - name: Gratis
-  price: Gratis
   features:
-  - 2 GB opslag, 5 GB na instelstappen
+  - '2 GB opslag, 5 GB na instelstappen'
   - Toegang tot Proton Docs
   - Eenvoudig bestanden delen
-  - 10 bestandsversies, 7 dagen bewaard
-- name: Drive Plus
-  price: €3,99/maand
-  billingNote: jaarlijks gefactureerd
+  - '10 bestandsversies, 7 dagen bewaard'
+- billingNote: jaarlijks gefactureerd
   features:
   - 200 GB opslag
-  - 200 bestandsversies, 10 jaar bewaard
-- name: Proton Unlimited
-  price: €9,99/maand
-  billingNote: jaarlijks gefactureerd
+  - '200 bestandsversies, 10 jaar bewaard'
+- billingNote: jaarlijks gefactureerd
   features:
   - 500 GB opslag
-  - Alle Proton-apps (Mail, VPN, Calendar, Pass)
+  - 'Alle Proton-apps (Mail, VPN, Calendar, Pass)'
   - Voorrang bij support
   - Alles uit Drive Plus
-- name: Proton Duo
-  price: €14,99/maand
-  billingNote: jaarlijks gefactureerd
+- billingNote: jaarlijks gefactureerd
   features:
   - 2 TB gedeelde opslag
   - Tot 2 gebruikers
   - Alles uit Unlimited
-- name: Proton Family
-  price: €23,99/maand
-  billingNote: jaarlijks gefactureerd
+- billingNote: jaarlijks gefactureerd
   features:
   - 3 TB gedeelde opslag
   - Tot 6 gebruikers

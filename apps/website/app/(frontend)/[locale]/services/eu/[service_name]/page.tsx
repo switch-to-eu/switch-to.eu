@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata, ResolvingMetadata } from "next";
 
 import { Link } from "@switch-to-eu/i18n/navigation";
-import { RegionBadge } from "@switch-to-eu/ui/components/region-badge";
+import { RegionBadge } from "@/components/ui/RegionBadge";
 import { Container } from "@switch-to-eu/blocks/components/container";
 import { Banner } from "@switch-to-eu/blocks/components/banner";
 import { PageLayout } from "@switch-to-eu/blocks/components/page-layout";
@@ -18,7 +18,7 @@ import { RecommendedPill } from "@/components/ui/RecommendedPill";
 import { SuggestServiceCard } from "@/components/ui/SuggestServiceCard";
 import { RichText } from "@/components/rich-text";
 
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Locale } from "next-intl";
 
 import {
@@ -39,6 +39,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
 import { generateServiceMetadata } from "@/lib/service-metadata";
 import type { Service, Guide } from "@/lib/content/types";
+import { formatPrice, isFree, isPaid, type PriceTranslator } from "@/lib/pricing";
 
 const OVERVIEW_KEY = "overview";
 
@@ -55,6 +56,7 @@ export async function generateMetadata(
   parent: ResolvingMetadata
 ): Promise<Metadata> {
   const { service_name, locale } = await params;
+  setRequestLocale(locale as Locale);
   return generateServiceMetadata({ serviceName: service_name, locale, parent });
 }
 
@@ -65,14 +67,6 @@ interface TabSpec {
 
 // eslint-disable-next-line no-unused-vars
 type Translator = (key: string, values?: Record<string, string>) => string;
-
-// Free tiers are written per locale: "Free" (en), "Gratis" (nl), or a zero price
-// such as "€0", "€0,00" or "$0/maand".
-const FREE_PRICE = /^(free|gratis|[€$]\s?0(?:[.,]00)?(?:\/\S+)?)$/i;
-
-function isFreePrice(price: string): boolean {
-  return FREE_PRICE.test(price.trim());
-}
 
 function buildTabs(
   service: Service,
@@ -154,7 +148,9 @@ export default async function ServiceDetailPage({
   params: Promise<{ locale: Locale; service_name: string }>;
 }) {
   const { service_name, locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations("services.detail");
+  const tPrice = (await getTranslations("price")) as unknown as PriceTranslator;
 
   const service = await getServiceBySlug(service_name, locale);
 
@@ -162,9 +158,16 @@ export default async function ServiceDetailPage({
     notFound();
   }
 
+  const startingPrice = formatPrice(
+    service.startingPrice,
+    locale,
+    tPrice,
+    service.startingPriceNote,
+  );
+  // "From …" and "Paid plans start at …" only make sense for a paid price.
+  const paidFrom = isPaid(service.startingPrice) ? startingPrice : "";
+
   const categorySlug = getCategorySlug(service.category);
-  const categoryFormatted =
-    categorySlug.charAt(0).toUpperCase() + categorySlug.slice(1);
 
   const screenshotUrl = getScreenshotUrl(service.screenshot);
   const relatedGuides = await getRelatedGuides(service.id, locale);
@@ -191,12 +194,8 @@ export default async function ServiceDetailPage({
   // Pre-compute overview fields
   const hasPricing = hasPricingData(service);
   const hasSecurity = hasSecurityData(service);
-  const freeTier = service.pricingTiers?.find((tier) =>
-    isFreePrice(tier.price)
-  );
-  const cheapestPaid = service.pricingTiers?.find(
-    (tier) => !isFreePrice(tier.price)
-  );
+  const freeTier = service.pricingTiers?.find(isFree);
+  const cheapestPaid = service.pricingTiers?.find(isPaid);
 
   const gdprLabel =
     service.gdprCompliance === "compliant"
@@ -207,13 +206,7 @@ export default async function ServiceDetailPage({
           ? t("gdprNonCompliant")
           : null;
 
-  // Comparison data — fetch full source services + matching guides for any
-  // vs-X tabs the relatedGuides expose. The depth:1 on relatedGuides already
-  // gives us a populated source service, but we need the missingFeatures off
-  // the guide itself which is on the guide doc.
-  const filteredFeatures = service.features?.filter(
-    (f) => !/free|gratis/i.test(f)
-  );
+  const filteredFeatures = service.features;
 
   // `relatedGuides` is fetched with depth: 1, which already populates the
   // source service with the fields the comparison table renders (issues,
@@ -241,8 +234,7 @@ export default async function ServiceDetailPage({
           href={`/services/${categorySlug}`}
           className="inline-flex items-center gap-1.5 text-brand-green/80 text-sm mb-3 px-4 sm:px-0 pt-2 no-underline hover:text-brand-green transition-colors"
         >
-          <span>&larr;</span>
-          <span>{categoryFormatted}</span>
+          {t("nonEu.redesign.heroBack", { category: service.category.shortTitle })}
         </Link>
 
         <Banner
@@ -284,9 +276,9 @@ export default async function ServiceDetailPage({
                     {t("freePlanPill")}
                   </span>
                 )}
-                {service.startingPrice && (
+                {paidFrom && (
                   <span className="inline-flex items-center gap-1.5 bg-black/5 text-[#1a1a1a] rounded-full px-3 py-1 text-sm">
-                    {t("fromPrice", { price: service.startingPrice })}
+                    {t("fromPrice", { price: paidFrom })}
                   </span>
                 )}
               </div>
@@ -313,7 +305,7 @@ export default async function ServiceDetailPage({
                   rel={service.affiliateUrl ? "sponsored noopener noreferrer" : "noopener noreferrer"}
                   className="inline-block px-4 sm:px-6 py-2 bg-brand-green text-white font-semibold rounded-full hover:opacity-90 transition-opacity text-xs sm:text-sm no-underline whitespace-nowrap"
                 >
-                  {t("tryService", { service: service.name })} &rarr;
+                  {t("tryService", { service: service.name })}
                 </a>
                 {firstGuide && firstGuideCategory && (
                   <Link
@@ -371,7 +363,7 @@ export default async function ServiceDetailPage({
               <Container>
                 <div className="max-w-[38rem]">
                   <div className="mdx-content prose prose-sm sm:prose max-w-none">
-                    <RichText data={service.content} />
+                    <RichText data={service.content} locales={service.locales} />
                   </div>
                 </div>
               </Container>
@@ -391,12 +383,11 @@ export default async function ServiceDetailPage({
                       </span>
                       <span className="block text-base sm:text-lg font-semibold text-brand-navy group-hover:text-brand-green transition-colors">
                         {freeTier && cheapestPaid
-                          ? `${t("snippetFree")} – ${cheapestPaid.price}`
+                          ? `${t("snippetFree")} – ${formatPrice(cheapestPaid, locale, tPrice)}`
                           : freeTier
                             ? t("snippetFree")
-                            : service.startingPrice ||
-                              t("snippetViewPlans")}{" "}
-                        <span aria-hidden="true">&rarr;</span>
+                            : startingPrice ||
+                              t("snippetViewPlans")}
                       </span>
                     </Link>
                   )}
@@ -411,8 +402,7 @@ export default async function ServiceDetailPage({
                         {t("tabs.security")}
                       </span>
                       <span className="block text-base sm:text-lg font-semibold text-brand-navy group-hover:text-brand-green transition-colors">
-                        {gdprLabel || t("snippetViewDetails")}{" "}
-                        <span aria-hidden="true">&rarr;</span>
+                        {gdprLabel || t("snippetViewDetails")}
                       </span>
                     </Link>
                   )}
@@ -432,8 +422,8 @@ export default async function ServiceDetailPage({
                     {service.freeOption
                       ? t("pricing.freeIntro", { service: service.name })
                       : t("pricing.paidIntro", { service: service.name })}
-                    {service.startingPrice &&
-                      ` ${t("pricing.startingAt", { price: service.startingPrice })}`}
+                    {paidFrom &&
+                      ` ${t("pricing.startingAt", { price: paidFrom })}`}
                   </p>
                 </div>
               </Container>
@@ -450,7 +440,7 @@ export default async function ServiceDetailPage({
                           {tier.name}
                         </h3>
                         <div className="text-3xl font-bold text-brand-navy">
-                          {tier.price}
+                          {formatPrice(tier, locale, tPrice, tier.priceNote)}
                         </div>
                         <p className="text-xs text-brand-navy/40 mt-1 mb-5 min-h-[1rem]">
                           {tier.billingNote ?? " "}
@@ -559,7 +549,7 @@ export default async function ServiceDetailPage({
                           rel="noopener noreferrer"
                           className="block text-brand-navy text-xs font-medium hover:underline mt-1"
                         >
-                          {t("security.viewSource")} &rarr;
+                          {t("security.viewSource")}
                         </a>
                       )}
                     </div>
@@ -677,9 +667,14 @@ export default async function ServiceDetailPage({
                         />
                         <CompareRow
                           label={t("compare.startingPrice")}
-                          euValue={service.startingPrice || t("compare.free")}
+                          euValue={startingPrice || t("compare.free")}
                           nonEuValue={
-                            nonEuService.startingPrice || t("compare.free")
+                            formatPrice(
+                              nonEuService.startingPrice,
+                              locale,
+                              tPrice,
+                              nonEuService.startingPriceNote,
+                            ) || t("compare.free")
                           }
                           highlight="neutral"
                         />

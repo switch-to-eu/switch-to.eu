@@ -1,3 +1,4 @@
+import { NEWS_INDEX_ENABLED } from "@/lib/news";
 import { getAllCategories } from "@/lib/content/loader";
 import { getAllToolsSorted, getToolUrl } from "@switch-to-eu/blocks/data/tools";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -7,11 +8,12 @@ const i18nKeyMap: Record<string, string> = {
   "eu-scan": "euScan",
 };
 
-const getNavCategories = () =>
-  getAllCategories("en").sort((a, b) => a.title.localeCompare(b.title));
+const getNavCategories = (locale: string) =>
+  getAllCategories(locale).sort((a, b) => a.title.localeCompare(b.title));
 
 export async function getNavItems(): Promise<MainNavItem[]> {
-  const categoryDocs = getNavCategories();
+  const locale = await getLocale();
+  const categoryDocs = getNavCategories(locale);
   const categories = categoryDocs.map((category) => ({
     title: category.title,
     href: `/services/${category.slug}`,
@@ -21,7 +23,6 @@ export async function getNavItems(): Promise<MainNavItem[]> {
 
   const t = await getTranslations("navigation");
   const tTools = await getTranslations("tools.items");
-  const locale = await getLocale();
 
   const allTools = getAllToolsSorted();
   const toolChildren = allTools.map((tool) => {
@@ -42,10 +43,7 @@ export async function getNavItems(): Promise<MainNavItem[]> {
       dropdown: "mega",
       children: [...categories],
     },
-    {
-      title: t("news"),
-      href: `/news`,
-    },
+    ...(NEWS_INDEX_ENABLED ? [{ title: t("news"), href: `/news` }] : []),
     {
       title: t("tools"),
       href: `/tools`,

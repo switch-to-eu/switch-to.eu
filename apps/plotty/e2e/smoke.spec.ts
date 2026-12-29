@@ -33,7 +33,7 @@ async function expectOgTags(
   expect(image.headers()["content-type"]).toBe("image/png");
 }
 
-const locales = ["en", "nl"];
+const locales = ["en", "nl", "pt"];
 const sitemapPaths = ["", "/create", "/privacy"];
 
 for (const locale of locales) {

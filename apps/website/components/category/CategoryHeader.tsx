@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Container } from "@switch-to-eu/blocks/components/container";
 import { DecorativeShape } from "@switch-to-eu/blocks/components/decorative-shape";
-import { RegionBadge } from "@switch-to-eu/ui/components/region-badge";
+import { RegionBadge } from "@/components/ui/RegionBadge";
 import { Link } from "@switch-to-eu/i18n/navigation";
 import { CategoryFacts } from "@/components/category/CategoryFacts";
 import { AffiliateDisclosure } from "@/components/ui/AffiliateDisclosure";
@@ -83,7 +83,7 @@ export async function CategoryHeader({
                     rel={service.affiliateUrl ? "sponsored noopener noreferrer" : "noopener noreferrer"}
                     className={`inline-block rounded-full bg-brand-green px-5 py-2.5 text-sm font-semibold text-white no-underline hover:opacity-90 transition-opacity ${FOCUS}`}
                   >
-                    {tDetail("tryService", { service: service.name })} &rarr;
+                    {tDetail("tryService", { service: service.name })}
                   </a>
                   <Link
                     href={serviceHref(service)}

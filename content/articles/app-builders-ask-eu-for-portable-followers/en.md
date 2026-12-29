@@ -1,7 +1,7 @@
 ---
-title: Social app builders ask the EU for a right to take your network with you
-description: More than 35 social app builders want the EU's Digital Fairness Act, expected on 11 November, to let you leave a platform without losing your followers.
-date: '2026-11-03'
+title: You keep your phone number when you switch. Why not your followers?
+description: 45 app builders want the EU to give you a right to take your followers with you when you leave. What they ask for, and the catches.
+date: '2026-11-04'
 type: news
 story: eu-digital-fairness-act-social-switching
 entities: [digital-fairness-act, european-commission, digital-markets-act]
@@ -11,44 +11,54 @@ guides: [x-to-bluesky]
 sources:
   - {title: 'EU urged to ease social media switching', publisher: Rapporteur, url: 'https://www.rapporteur.com/news/eu-urged-to-ease-social-media-switching/', date: '2026-11-03'}
   - {title: 'Freedom of movement in digital Europe (joint position paper)', publisher: Modal Foundation, url: 'https://digitalfreedomofmovement.eu/', date: '2026-11-03'}
+  - {title: 'Freedom of movement in digital Europe (full paper)', publisher: Modal Foundation, url: 'https://digitalfreedomofmovement.eu/paper.html', date: '2026-11-04'}
   - {title: 'Digital Fairness Act targeted for 11 November 2026', publisher: Digital Fairness Act newsletter, url: 'https://newsletter.digitalfairnessact.com/p/digital-fairness-act-targeted-for', date: '2026-09-29'}
-author: Switch-to.eu
-image: /images/articles/app-builders-ask-eu-for-portable-followers.jpg
-imageAlt: 'The Berlaymont building in Brussels, headquarters of the European Commission, with EU flags in front'
-imageCredit: 'Photo: Euro Pictures, CC BY 2.0, via Wikimedia Commons'
-imageCreditUrl: 'https://commons.wikimedia.org/w/index.php?curid=124902101'
+author: Simon Peters
+image: /images/articles/app-builders-ask-eu-for-portable-followers-fediverse.jpg
+imageAlt: 'A hand holds a phone with a folder of Fediverse apps on its screen: Friendica, Lemmy, Loops, Mastodon, PeerTube and Pixelfed'
+imageCredit: 'Photo: Elena Rossini, CC BY-SA 4.0, via Wikimedia Commons'
+imageCreditUrl: 'https://commons.wikimedia.org/wiki/File:Fediverse_smartphone_apps_(photo_by_Elena_Rossini).jpg'
 # SEO
-metaTitle: EU urged to let you take your social network to new apps
+metaTitle: 'Take your followers with you: app builders ask the EU'
 keywords: [Digital Fairness Act, social media portability, take your followers with you, personal data server, leave Instagram, leave X, Mastodon, Bluesky]
 # Workflow
-draft: true
-updatedAt: '2026-11-03'
+updatedAt: '2026-11-04'
 ---
 
-More than 35 builders of alternative social apps have asked the European Commission for a right to take your social network with you when you leave a platform. They signed a joint statement ahead of the Digital Fairness Act, the EU's planned update of online consumer law, [Rapporteur reports](https://www.rapporteur.com/news/eu-urged-to-ease-social-media-switching/). The Commission is expected to present that proposal on 11 November, [according to its provisional agenda](https://newsletter.digitalfairnessact.com/p/digital-fairness-act-targeted-for).
+Change mobile provider and you keep your number. Leave Instagram and you lose everyone who follows you.
 
-The core idea: every social platform would keep each account in a "personal data server" built to one common standard. Any app you authorise would read and write to the same account, and you'd be able to move the server to another host without losing your network, according to [the coalition's position paper](https://digitalfreedomofmovement.eu/).
+A group of 45 app builders wants the EU to fix that. In [a paper](https://digitalfreedomofmovement.eu/paper.html) dated this month, they ask the European Commission for a right to take your network with you when you leave a social platform. They want it in the Digital Fairness Act, the EU's planned update of online consumer law, which is on the Commission's [provisional agenda for 11 November](https://newsletter.digitalfairnessact.com/p/digital-fairness-act-targeted-for).
 
-## Why your followers stay behind
+We hope they get it. Today, an app like [Flashes](https://www.flashes.blue), which the paper calls a European Instagram alternative, doesn't only have to beat Instagram's app. It has to beat the fact that everyone you know is on Instagram.
 
-Platforms already let you download your data. According to the coalition, a download isn't enough: the GDPR and the Digital Markets Act require platforms to hand over data, but not your connections in a form another service understands.
+## Try leaving today
 
-The coalition's own test from September 2026 shows the gap. Exporting from Instagram took 16 steps, from X 10 and from LinkedIn 9. X handed over followers as numeric IDs without usernames. In none of the three cases did followers move with the user.
+The builders [tested it in September](https://digitalfreedomofmovement.eu/paper.html). Getting your data out of Instagram took 16 steps. X gave them followers as numbers, with a link to each profile but no names. LinkedIn's file listed 1,710 connections, and only 18 came with an email address.
 
-The group also wants the EU to ban practices that stop people finding each other elsewhere, such as removing or suppressing links to your profiles on other services. Today's rules leave gaps here. The Digital Markets Act's interoperability rules don't cover every large social network, so X's ban on "account matching" tools falls outside EU enforcement, the signatories say.
+On all three, your followers stay behind. You get a file, not a working account. One builder calls it "dead data". According to the paper, the GDPR and the Digital Markets Act let you ask for your data, but they don't move your connections in a form another service can use.
 
-## Who is asking
+## What they want instead
 
-The Modal Foundation coordinates the paper. On 3 November its site listed 70 signatories, 45 of them builders, from 15 countries. Rapporteur named Sherif Elsayed-Ali of the alternative social network Eurosky and Robin Berjon of the IPFS Project among them.
+Your account would sit in a "personal data server" that holds your posts and your connections, built to one standard that every platform must follow. You could use any app you allow with the same account. You could also switch to another host, the way you keep your number when you change provider. The paper says your contacts wouldn't see a difference.
 
-One detail matters. The proposed standard starts from the personal data server of the AT Protocol, and a builder from the US company Bluesky PBC signed the paper. The coalition says apps on the AT Protocol already reach more than 45 million users.
+They also want a simple rule: quitting should take no more effort than signing up.
 
-The Commission hasn't presented its proposal yet. We won't know whether the Digital Fairness Act says anything about followers or connections until then.
+And they want a ban on tricks that keep you from finding your contacts on other apps, such as hiding links to your profiles on other services. X bans "account matching" tools, which help you find people you follow on other platforms. The builders say EU enforcement can't reach that ban, because the Digital Markets Act's interoperability rules don't cover every large social network.
 
-## What this means for you
+## The catches
 
-For now, leaving a big platform still means rebuilding your network by hand.
+**It isn't only about Europe.** The standard they propose starts from the AT Protocol, which Bluesky runs on, and a builder from the US company Bluesky PBC [signed](https://digitalfreedomofmovement.eu/). Bluesky reports more than 45 million registered users. The Modal Foundation, which coordinates the paper, is also home to the European network Eurosky. So the builders have a stake in this, and a right to move would help every challenger, American ones too.
 
-If you want to start somewhere else today, [Mastodon](/services/eu/mastodon) is the EU-based option in our [social media list](/services/social-media). A German nonprofit builds the software, and thousands of independent servers connect through the ActivityPub protocol. The trade-off is a smaller audience: about 800,000 to 1 million monthly active users.
+**The technology isn't finished.** The paper says the AT Protocol's data server handles only public data in production today. Private data is in testing, and the paper expects it in late 2026 or early 2027.
 
-[Bluesky](/services/eu/bluesky) runs on the AT Protocol the coalition wants as the starting point. The company is based in Seattle and stores your data in the United States. Moving from X? Our [X to Bluesky guide](/guides/social-media/x-to-bluesky) shows how to find the people you already follow with a browser extension.
+**Nothing is decided.** The Commission hasn't presented its proposal, we don't know whether it covers followers, and a proposal isn't a law.
+
+On 3 November, the paper's site listed 70 signatories from 15 countries, 45 of them builders. [They include](https://www.rapporteur.com/news/eu-urged-to-ease-social-media-switching/) Sherif Elsayed-Ali of Eurosky and Robin Berjon of the IPFS Project.
+
+## Start now
+
+Don't wait for Brussels if you already want to leave. Moving is manual for now: open an account on another network and tell your followers where to find you. If your work depends on your reach on a big platform, keep that account and build the new one next to it.
+
+[Mastodon](/services/eu/mastodon) is the EU-based option in our [social media list](/services/social-media). A German nonprofit builds the software, and thousands of independent servers connect through the ActivityPub protocol. The trade-off is a smaller audience: about 800,000 to 1 million monthly active users.
+
+[Bluesky](/services/eu/bluesky) runs on the AT Protocol. The company is based in Seattle, its servers are in the United States, and its privacy policy says your data can be stored anywhere. Moving from X? Our [X to Bluesky guide](/guides/social-media/x-to-bluesky) shows how to find the people you already follow with a browser extension.

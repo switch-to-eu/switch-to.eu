@@ -1,5 +1,4 @@
 ---
-startingPrice: $17/maand
 description: AI-assistent van Anthropic (VS) voor analyse, coderen en schrijven. Gratis versie beschikbaar, Pro vanaf $17/maand. Traint op gesprekken van consumenten, tenzij je je afmeldt.
 features:
 - Groot contextvenster (tot 1M tokens, verschilt per model)
@@ -9,60 +8,48 @@ features:
 - Uitgebreid denken voor complexe taken
 pricingTiers:
 - name: Gratis
-  price: Gratis
   features:
   - Sonnet- en Haiku-modellen
   - Gebruikslimieten die elke 5 uur en elke week opnieuw beginnen
-  - Zoeken op het web, geheugen, bestanden maken en artefacten
-  - Gesprekken gebruikt voor training, tenzij je je afmeldt
-- name: Pro
-  price: $17/maand
-  billingNote: Jaarlijks gefactureerd ($200 vooraf), of $20 bij maandelijkse betaling
+  - 'Zoeken op het web, geheugen, bestanden maken en artefacten'
+  - 'Gesprekken gebruikt voor training, tenzij je je afmeldt'
+- billingNote: 'Jaarlijks gefactureerd ($200 vooraf), of $20 bij maandelijkse betaling'
   features:
   - Voegt Opus-modellen toe (waaronder Opus 5.5)
   - Fable-model te gebruiken met gebruikstegoed
   - Meer gebruik dan Gratis
   - Toegang tot Claude Code
   - Claude in Chrome en Microsoft 365
-  - Gesprekken gebruikt voor training, tenzij je je afmeldt
-- name: Max
-  price: $100/maand
-  billingNote: Maandelijks gefactureerd
+  - 'Gesprekken gebruikt voor training, tenzij je je afmeldt'
+- billingNote: Maandelijks gefactureerd
   features:
-  - 5x het gebruik van Pro, elke 5 uur en elke week
-  - Fable inbegrepen, tot de helft van je weeklimiet
+  - '5x het gebruik van Pro, elke 5 uur en elke week'
+  - 'Fable inbegrepen, tot de helft van je weeklimiet'
   - $100/maand aan API-tegoed
   - Voorrang bij drukte
   - Alle Pro-functies inbegrepen
-- name: Ultra
-  price: $200/maand
-  billingNote: Maandelijks gefactureerd. Voorheen Max 20x.
+- billingNote: Maandelijks gefactureerd. Voorheen Max 20x.
   features:
   - 10x het weekgebruik van Pro
   - Geen 5-uurslimiet voor geverifieerde accounts
-  - Fable inbegrepen, tot de helft van je weeklimiet
+  - 'Fable inbegrepen, tot de helft van je weeklimiet'
   - $200/maand aan API-tegoed
   - Alle Max-functies inbegrepen
-- name: Team Standard
-  price: $20/gebruiker/maand
-  billingNote: Jaarlijks gefactureerd, of $25 bij maandelijkse betaling. Teams van 2 tot 150.
+- billingNote: 'Jaarlijks gefactureerd, of $25 bij maandelijkse betaling. Teams van 2 tot 150.'
   features:
   - Meer gebruik dan Pro per gebruiker
   - Claude Code en Claude Cowork
-  - Beheertools, centrale facturering en SSO
+  - 'Beheertools, centrale facturering en SSO'
   - Contextvenster tot 1M tokens (verschilt per model)
   - Standaard geen training op je content
-- name: Team Premium
-  price: $100/gebruiker/maand
-  billingNote: Jaarlijks gefactureerd, of $125 bij maandelijkse betaling. Teams van 2 tot 150.
+- billingNote: 'Jaarlijks gefactureerd, of $125 bij maandelijkse betaling. Teams van 2 tot 150.'
   features:
   - 5x het gebruik van Team Standard
-  - Fable inbegrepen, tot de helft van je weeklimiet
-  - Alle functies van Team Standard, inclusief beheertools
+  - 'Fable inbegrepen, tot de helft van je weeklimiet'
+  - 'Alle functies van Team Standard, inclusief beheertools'
   - Standaard geen training op je content
-- name: Enterprise
-  price: $20/gebruiker/maand plus gebruik
-  billingNote: Jaarlijks gefactureerd, minimaal 20 gebruikers. Gebruik tegen API-tarieven.
+- priceNote: plus gebruik
+  billingNote: 'Jaarlijks gefactureerd, minimaal 20 gebruikers. Gebruik tegen API-tarieven.'
   features:
   - Contextvenster tot 1M tokens (verschilt per model)
   - SSO en SCIM-provisioning

@@ -1,5 +1,4 @@
 ---
-startingPrice: Gratis
 description: Neem de controle over je sociale feed met een open, gedecentraliseerd netwerk waar je zelf het algoritme kiest.
 features:
 - Open protocol (AT Protocol)

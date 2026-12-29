@@ -1,0 +1,10 @@
+category: storage
+sourceService: google-drive
+targetService: pcloud
+difficulty: beginner
+timeRequired: 60 minutes
+date: '2025-04-10'
+author: Switch-to.EU Team
+# Workflow
+contentPipelineStatus: not-started
+updatedAt: '2026-04-20'

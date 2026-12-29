@@ -8,6 +8,7 @@ export const contentType = ogContentType;
 const badges: Record<string, string> = {
   en: "News",
   nl: "Nieuws",
+  pt: "Notícias",
 };
 
 export default async function Image({

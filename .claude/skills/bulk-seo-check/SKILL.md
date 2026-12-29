@@ -26,22 +26,22 @@ Run SEO audits on multiple items in parallel by dispatching one subagent per ite
 
 ### Step 1: Build the item list
 
-Grep the frontmatter of the content files (format: `../_shared/content-files.md`). The slug is the directory name.
+Grep the facts in the content files' `data.yml` (format: `../_shared/content-files.md`). The slug is the directory name.
 
 **For `service unchecked`** (never reviewed):
 ```bash
-grep -L '^lastSeoReviewAt:' content/services/*/en.md
+grep -L '^lastSeoReviewAt:' content/services/*/data.yml
 ```
 
 **For `service below 70`:**
 ```bash
-grep -H '^seoScore:' content/services/*/en.md | awk '$2 < 70 {split($1, a, ":"); print a[1]}'
+grep -H '^seoScore:' content/services/*/data.yml | awk '$2 < 70 {split($1, a, ":"); print a[1]}'
 ```
-Services with no `seoScore` at all count as below any threshold: add `grep -L '^seoScore:' content/services/*/en.md`.
+Services with no `seoScore` at all count as below any threshold: add `grep -L '^seoScore:' content/services/*/data.yml`.
 
-**For `service category Email`:** `grep -l '^category: email$' content/services/*/en.md`.
+**For `service category Email`:** `grep -l '^category: email$' content/services/*/data.yml`.
 
-**For `all`:** list `content/services/*/en.md`, `content/guides/*/en.md`, `content/categories/*/en.md`, `content/pages/*/en.md` and `content/landing-pages/*/en.md`. Combine the lists.
+**For `all`:** list the item folders under `content/services/`, `content/guides/`, `content/categories/`, `content/pages/` and `content/landing-pages/`. Combine the lists. Each item has a `data.yml` and an `en.md`.
 
 ### Step 2: Confirm with user
 
@@ -59,7 +59,7 @@ Use the /seo-check skill. Process:
 Read .claude/skills/seo-check-{TYPE}/SKILL.md (or seo-check/SKILL.md for pages and landing pages),
 .claude/skills/_shared/seo-checklist.md and .claude/skills/_shared/content-files.md first.
 
-1. Read the item's file in full: {FILE_PATH}
+1. Read the item's files in full: {ITEM_DIR}/data.yml (facts, workflow) and {ITEM_DIR}/en.md (words, SEO fields, body)
 
 2. Run the 10-point SEO checklist. Score each PASS (10), PARTIAL (5), FAIL (0):
    1. Meta Title: present, 40-60 chars, contains keyword
@@ -75,12 +75,13 @@ Read .claude/skills/seo-check-{TYPE}/SKILL.md (or seo-check/SKILL.md for pages a
 
 3. Calculate total score (max 100).
 
-4. Save by editing {FILE_PATH} (targeted Edit calls, keep group comments and key order):
-   - seoScore: [number]                        (# Workflow group)
-   - seoNotes: [formatted summary with PASS/ISSUES/suggestions, as a |- block scalar]   (# Workflow group)
-   - lastSeoReviewAt: '[today YYYY-MM-DD]'     (# Workflow group)
-   - If metaTitle or metaDescription empty, populate with suggestions (# SEO group)
-   Don't add or remove `draft`. Run the validation snippet. Only edit this one file. Don't touch git.
+4. Save with targeted Edit calls (keep group comments and key order):
+   - {ITEM_DIR}/data.yml, # Workflow group:
+     - seoScore: [number]
+     - seoNotes: [formatted summary with PASS/ISSUES/suggestions, as a |- block scalar]
+     - lastSeoReviewAt: '[today YYYY-MM-DD]'
+   - {ITEM_DIR}/en.md: if metaTitle or metaDescription empty, populate with suggestions (# SEO group)
+   Don't add or remove `draft`. Run the validation snippet on every file you changed. Only edit this item's data.yml and en.md. Don't touch git.
 
 Return: item name, score, rating, top 3 issues.
 ```

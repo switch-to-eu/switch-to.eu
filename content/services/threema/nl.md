@@ -1,5 +1,4 @@
 ---
-startingPrice: €6 eenmalig
 description: Stuur privéberichten zonder je telefoonnummer te delen. Zwitsers, open source en ontworpen om zo min mogelijk data te verzamelen.
 features:
 - End-to-end versleuteling
@@ -13,31 +12,23 @@ specs:
   calls: Ja, groepen tot 16
   serverLocation: Zwitserland
 pricingTiers:
-- name: Threema Private
-  price: €6 eenmalig
-  billingNote: hangt af van de appstore en het land
+- billingNote: hangt af van de appstore en het land
   features:
   - End-to-end versleutelde chats en gesprekken
   - Te gebruiken zonder telefoonnummer
   - Groepsgesprekken tot 16 mensen
   - Apps voor alle platforms
-- name: Threema Work Core
-  price: €3/gebruiker/maand
-  billingNote: jaarlijks gefactureerd
+- billingNote: jaarlijks gefactureerd
   features:
   - Centraal beheer van medewerkers
   - Gemaakt voor kleine teams
-- name: Threema Work Professional
-  price: €5/gebruiker/maand
-  billingNote: jaarlijks gefactureerd
+- billingNote: jaarlijks gefactureerd
   features:
   - Alles uit Core
   - Threema Broadcast voor berichten aan veel mensen tegelijk
   - Automatisering en API-toegang
   - Premium support
-- name: Threema OnPrem
-  price: Prijs op maat
-  features:
+- features:
   - Alles uit Professional
   - Draait op je eigen infrastructuur
   - Apps onder je eigen merk
@@ -53,7 +44,7 @@ keywords:
 - WhatsApp alternatief EU
 ogTitle: 'Threema: Privéberichten zonder je telefoonnummer'
 ogDescription: Zwitserse beveiligde messenger met end-to-end versleuteling. Geen telefoonnummer nodig. Open source. Eenmalig €6, geen abonnementen.
-gdprNotes: Threema voldoet volledig aan de GDPR en valt onder de Zwitserse Federale Wet op de Gegevensbescherming, die door de EU als gelijkwaardig wordt erkend. Alle data wordt verwerkt op servers in Zwitserland. De app verzamelt zo min mogelijk gegevens en berichten worden na aflevering van de servers verwijderd.
+gdprNotes: Volgens Threema voldoet het aan de eisen van de GDPR, en het valt onder de Zwitserse Federale Wet op de Gegevensbescherming, die door de EU als gelijkwaardig wordt erkend. Alle data wordt verwerkt op servers in Zwitserland. De app verzamelt zo min mogelijk gegevens en berichten worden na aflevering van de servers verwijderd.
 ---
 
 Threema pakt berichten anders aan. In plaats van je account aan een telefoonnummer te koppelen, genereert het een willekeurig ID. Je kunt beginnen met chatten zonder persoonlijke gegevens te delen.

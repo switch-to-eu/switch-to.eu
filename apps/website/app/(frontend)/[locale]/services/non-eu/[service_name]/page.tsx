@@ -14,13 +14,13 @@ import { FaqAccordion } from "@/components/non-eu/FaqAccordion";
 import { Sources } from "@/components/non-eu/Sources";
 import { RichText } from "@/components/rich-text";
 
-import { getTranslations, getFormatter } from "next-intl/server";
+import { getTranslations, getFormatter, setRequestLocale } from "next-intl/server";
 import type { Metadata, ResolvingMetadata } from "next";
 import { Locale } from "next-intl";
 import { pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
-import { RegionBadge } from "@switch-to-eu/ui/components/region-badge";
+import { RegionBadge } from "@/components/ui/RegionBadge";
 import { Container } from "@switch-to-eu/blocks/components/container";
 import { SectionHeading } from "@switch-to-eu/blocks/components/section-heading";
 import { Banner } from "@switch-to-eu/blocks/components/banner";
@@ -96,6 +96,7 @@ export async function generateMetadata(
   parent: ResolvingMetadata
 ): Promise<Metadata> {
   const { service_name, locale } = await params;
+  setRequestLocale(locale as Locale);
 
   const service = await getServiceBySlugAnyRegion(service_name, locale);
 
@@ -121,6 +122,7 @@ export async function generateMetadata(
       locale,
       title,
       description,
+      locales: service.locales,
     })),
     keywords: [
       service.name,
@@ -139,6 +141,7 @@ export default async function ServiceDetailPage({
   params: Promise<{ locale: Locale; service_name: string }>;
 }) {
   const { service_name, locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations("services.detail.nonEu");
   const tTabs = await getTranslations("services.detail.tabs");
   const format = await getFormatter();
@@ -164,8 +167,6 @@ export default async function ServiceDetailPage({
     : [];
 
   const categorySlug = getCategorySlug(service.category);
-  const categoryFormatted =
-    categorySlug.charAt(0).toUpperCase() + categorySlug.slice(1);
 
   const categoryDoc = categorySlug
     ? await getCategoryBySlug(categorySlug, locale)
@@ -215,9 +216,8 @@ export default async function ServiceDetailPage({
           href={`/services/${categorySlug}`}
           className="inline-flex items-center gap-1.5 text-brand-green/80 text-sm mb-3 px-4 sm:px-0 pt-2 no-underline hover:text-brand-green transition-colors"
         >
-          <span aria-hidden>&larr;</span>
           <span>
-            {t("redesign.heroBack", { category: categoryFormatted })}
+            {t("redesign.heroBack", { category: service.category.shortTitle })}
           </span>
         </Link>
 
@@ -266,8 +266,7 @@ export default async function ServiceDetailPage({
                 >
                   {t("redesign.trustStrip.sourcesCount", {
                     count: service.sourceUrls?.length ?? 0,
-                  })}{" "}
-                  &rarr;
+                  })}
                 </a>
               )}
             </div>
@@ -319,7 +318,7 @@ export default async function ServiceDetailPage({
                     )}
                     {service.content && (
                       <div className="mdx-content prose prose-sm sm:prose max-w-[38rem]">
-                        <RichText data={service.content} />
+                        <RichText data={service.content} locales={service.locales} />
                       </div>
                     )}
                   </section>

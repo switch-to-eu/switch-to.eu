@@ -1,0 +1,174 @@
+{
+    "layout": {
+        "metadata": {
+            "title": "Listy: listas partilhadas privadas, sem conta | switch-to.eu",
+            "description": "Cria e partilha listas com encriptação ponta a ponta para compras, jantares partilhados e tarefas. Sem conta e sem registo: partilhas um link com quem escolheres."
+        },
+        "header": {
+            "createList": "Criar lista",
+            "about": "Sobre"
+        },
+        "nav": {
+            "about": "Sobre"
+        },
+        "footer": {
+            "about": "Sobre",
+            "privacy": "Política de privacidade",
+            "copyright": "{year} <link>switch-to.eu</link>, um projecto de"
+        }
+    },
+    "HomePage": {
+        "hero": {
+            "title": "As tuas listas",
+            "subtitle": "a tua privacidade",
+            "description": "Cria listas partilhadas num instante: compras, jantares partilhados, tarefas. Sem conta, sem rastreio, com encriptação ponta a ponta.",
+            "cta": "Criar lista privada",
+            "disclaimer": "Sem registo"
+        },
+        "trust": {
+            "badges": {
+                "noAccount": "Não precisas de conta",
+                "encrypted": "Encriptação ponta a ponta",
+                "autoDelete": "Apagada ao fim de 30 dias",
+                "openSource": "Código aberto"
+            }
+        },
+        "benefits": {
+            "title": "Porquê o Listy",
+            "description": "Listas partilhadas simples que respeitam a tua privacidade",
+            "privacy": {
+                "title": "Privacidade primeiro",
+                "description": "Sem rastreio, sem anúncios, sem exploração de dados. As tuas listas são encriptadas no teu browser antes de chegarem aos nossos servidores."
+            },
+            "encrypted": {
+                "title": "Encriptação ponta a ponta",
+                "description": "Só quem tem o link vê a tua lista. Nunca conseguimos ler os teus dados, nem que quiséssemos."
+            }
+        },
+        "cta": {
+            "title": "Experimenta já",
+            "description": "Sem registo, sem spam, sem rastreio. Só listas que funcionam.",
+            "button": "Criar lista privada"
+        }
+    },
+    "CreatePage": {
+        "title": "Criar uma lista nova",
+        "subtitle": "Escolhe um tipo, dá-lhe um nome e partilha o link.",
+        "presetLabel": "Que tipo de lista?",
+        "presets": {
+            "plain": {
+                "title": "Lista de verificação",
+                "description": "Uma lista simples com caixas para marcar"
+            },
+            "shopping": {
+                "title": "Lista de compras",
+                "description": "Mercearia e coisas para comprar"
+            },
+            "potluck": {
+                "title": "Quem leva o quê",
+                "description": "Reserva o que vais levar a um encontro"
+            }
+        },
+        "titleLabel": "Título da lista",
+        "titlePlaceholder": "ex.: Churrasco de fim-de-semana, Compras, Campismo",
+        "descriptionLabel": "Descrição",
+        "descriptionPlaceholder": "Detalhes opcionais sobre esta lista",
+        "optional": "opcional",
+        "expirationLabel": "Apagar automaticamente ao fim de",
+        "terms": "Percebo que os dados da lista são encriptados e que o link é a única forma de lhe aceder. Se perder o link, não é possível recuperar a lista.",
+        "submit": "Criar lista privada",
+        "creating": "A criar...",
+        "success": "Lista criada. Partilha o link com outras pessoas.",
+        "error": "Não foi possível criar a lista. Tenta outra vez."
+    },
+    "ListPage": {
+        "presets": {
+            "plain": "Lista de verificação",
+            "shopping": "Compras",
+            "potluck": "Quem leva o quê",
+            "custom": "Personalizada"
+        },
+        "progress": "{completed}/{total} feitos",
+        "addItemPlaceholder": "Junta um item...",
+        "categorySelect": "Categoria",
+        "categories": {
+            "produce": "Fruta e legumes",
+            "bakery": "Pão e pastelaria",
+            "dairy": "Lacticínios e ovos",
+            "meat": "Carne e peixe",
+            "pantry": "Mercearia e conservas",
+            "drinks": "Bebidas",
+            "snacks": "Snacks e doces",
+            "frozen": "Congelados",
+            "household": "Casa e higiene",
+            "other": "Outros"
+        },
+        "emptyList": "Ainda não há itens. Junta o primeiro acima.",
+        "claim": "Eu levo",
+        "claimPlaceholder": "O teu nome",
+        "claimedBy": "{name} leva",
+        "claimingAs": "A reservar como {name}",
+        "nameDialogTitle": "Como te chamas?",
+        "nameDialogDescription": "O teu nome aparece quando reservas itens.",
+        "nameDialogConfirm": "Guardar",
+        "copyShareLink": "Copiar link de partilha",
+        "deleteList": "Apagar lista",
+        "deleteConfirmTitle": "Apagar esta lista?",
+        "deleteConfirmDescription": "A lista e todos os itens vão ser apagados de vez. Não é possível desfazer.",
+        "cancel": "Cancelar",
+        "confirmDelete": "Apagar",
+        "linkCopied": "Link de partilha copiado.",
+        "deleteSuccess": "Lista apagada.",
+        "missingKey": "Link inválido",
+        "missingKeyDescription": "Falta a chave de encriptação neste link. Pede o link certo a quem criou a lista.",
+        "errorTitle": "Algo correu mal",
+        "addItemError": "Não foi possível juntar o item.",
+        "toggleError": "Não foi possível actualizar o item.",
+        "removeError": "Não foi possível remover o item.",
+        "claimError": "Não foi possível reservar o item.",
+        "unclaimError": "Não foi possível cancelar a reserva do item.",
+        "moveError": "Não foi possível mover o item.",
+        "deleteError": "Não foi possível apagar a lista.",
+        "settings": {
+            "title": "Definições",
+            "presetLabel": "Tipo de lista",
+            "enableCategories": "Activar categorias",
+            "enableClaims": "Activar reservas de itens",
+            "categoriesTitle": "Categorias",
+            "addCategory": "Juntar categoria...",
+            "updateError": "Não foi possível actualizar as definições."
+        }
+    },
+    "AdminPage": {
+        "title": "Administração da lista",
+        "placeholder": "Painel de administração em breve..."
+    },
+    "PrivacyPage": {
+        "title": "Política de privacidade",
+        "placeholder": "Política de privacidade em breve..."
+    },
+    "AboutPage": {
+        "title": "Sobre o Listy",
+        "placeholder": "Página sobre o Listy em breve..."
+    },
+    "tools": {
+        "plotty": {
+            "tagline": "Marca reuniões em privado",
+            "description": "Uma ferramenta de agendamento com encriptação ponta a ponta, feita a pensar na privacidade. Sem contas, sem rastreio, só agendamento simples.",
+            "cta": "Experimentar o Plotty"
+        },
+        "listy": {
+            "tagline": "Partilha listas em privado",
+            "description": "Listas partilhadas com encriptação ponta a ponta. Compras, jantares partilhados, tarefas. Sem contas e sem rastreio.",
+            "cta": "Experimentar o Listy"
+        },
+        "keepfocus": {
+            "tagline": "Concentra-te com Pomodoro",
+            "description": "Um temporizador Pomodoro e gestor de tarefas feito a pensar na privacidade, que funciona todo no teu browser.",
+            "cta": "Experimentar o KeepFocus"
+        },
+        "more": {
+            "cta": "Em breve"
+        }
+    }
+}
