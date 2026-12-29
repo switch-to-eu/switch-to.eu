@@ -24,6 +24,11 @@ async function expectOgTags(
     .getAttribute("content");
   expect(new URL(ogUrl ?? "").pathname).toBe(urlPath);
 
+  const hreflangs = await page
+    .locator('link[rel="alternate"][hreflang]')
+    .evaluateAll((links) => links.map((link) => link.getAttribute("hreflang")));
+  expect(hreflangs.sort()).toEqual([...locales, "x-default"].sort());
+
   const ogImage = await page
     .locator('meta[property="og:image"]')
     .getAttribute("content");

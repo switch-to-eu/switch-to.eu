@@ -22,6 +22,11 @@ async function expectOgTags(
     .getAttribute("content");
   expect(new URL(ogUrl ?? "").pathname).toBe(urlPath);
 
+  const hreflangs = await page
+    .locator('link[rel="alternate"][hreflang]')
+    .evaluateAll((links) => links.map((link) => link.getAttribute("hreflang")));
+  expect(hreflangs.sort()).toEqual([...locales, "x-default"].sort());
+
   const ogImage = await page
     .locator('meta[property="og:image"]')
     .getAttribute("content");
@@ -40,6 +45,12 @@ for (const locale of locales) {
       await expectOgTags(page, `/${locale}${path}`);
     });
   }
+
+  test(`${locale}: private page has no og:url`, async ({ page }) => {
+    await page.goto(`/${locale}/quiz/test-id`);
+    await expect(page.locator('meta[property="og:title"]')).toHaveCount(1);
+    await expect(page.locator('meta[property="og:url"]')).toHaveCount(0);
+  });
 
   test(`${locale}: home page`, async ({ page }) => {
     await expectPageOk(page, `/${locale}`);
