@@ -54,9 +54,7 @@
       "featureCategory": "Pedir funcionalidade",
       "feedbackCategory": "Feedback geral",
       "otherCategory": "Outro",
-      "contactInfoLabel": "Email (opcional)",
-      "contactInfoPlaceholder": "O teu email, se quiseres resposta",
-      "contactInfoPublic": "O teu feedback e este endereço ficam visíveis num issue público no GitHub.",
+      "publicNote": "O teu feedback fica visível num issue público no GitHub.",
       "submitButton": "Enviar feedback",
       "submitting": "A enviar...",
       "successMessage": "Obrigado pelo teu feedback. Criámos um registo com ele.",
@@ -66,8 +64,7 @@
         "titleNoHtml": "Não são permitidas etiquetas HTML no título.",
         "descriptionMinLength": "A descrição tem de ter pelo menos 10 caracteres.",
         "descriptionNoHtml": "Não são permitidas etiquetas HTML na descrição.",
-        "categoryRequired": "Escolhe uma categoria.",
-        "invalidEmail": "Endereço de email inválido."
+        "categoryRequired": "Escolhe uma categoria."
       }
     }
   }

@@ -34,7 +34,6 @@ type ValidationMessages = {
   titleNoHtml: string;
   descriptionMinLength: string;
   descriptionNoHtml: string;
-  invalidEmail: string;
 };
 
 // Define the validation schema factory function
@@ -48,11 +47,6 @@ const createServiceRequestSchema = (validationMessages: ValidationMessages) =>
       .string()
       .min(10, validationMessages.descriptionMinLength)
       .refine((val) => !/[<>]/.test(val), validationMessages.descriptionNoHtml),
-    contactInfo: z
-      .string()
-      .email(validationMessages.invalidEmail)
-      .optional()
-      .or(z.literal("")),
   });
 
 type ServiceRequestValues = z.infer<
@@ -94,13 +88,11 @@ export function ServiceRequestModal({
         titleNoHtml: t("validation.titleNoHtml"),
         descriptionMinLength: t("validation.descriptionMinLength"),
         descriptionNoHtml: t("validation.descriptionNoHtml"),
-        invalidEmail: t("validation.invalidEmail"),
       })
     ),
     defaultValues: {
       title: "",
       description: "",
-      contactInfo: "",
     },
   });
   // Submit handler
@@ -178,23 +170,6 @@ export function ServiceRequestModal({
                     <Textarea
                       placeholder={t("serviceRequestDescriptionPlaceholder")}
                       className="min-h-[100px]"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="contactInfo"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{t("serviceRequestContactLabel")}</FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder={t("serviceRequestContactPlaceholder")}
                       {...field}
                     />
                   </FormControl>
