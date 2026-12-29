@@ -27,7 +27,7 @@ export default function HomePage() {
   return (
     <TasksProvider>
       <PomodoroSettingsProvider>
-        <PageLayout className="min-h-screen" gapMobile>
+        <PageLayout className="min-h-screen">
 
           {/* Hero Section */}
           <Container noPaddingMobile>

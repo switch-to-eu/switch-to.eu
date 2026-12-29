@@ -151,7 +151,7 @@ export default function FeedbackForm() {
                     defaultValue={field.value}
                   >
                     <FormControl>
-                      <SelectTrigger className="rounded-xl border-brand-sage/50 focus:ring-brand-green/20 focus:border-brand-green/50">
+                      <SelectTrigger className="w-full rounded-xl border-brand-sage/50 focus:ring-brand-green/20 focus:border-brand-green/50">
                         <SelectValue
                           placeholder={t("form.categoryPlaceholder")}
                         />

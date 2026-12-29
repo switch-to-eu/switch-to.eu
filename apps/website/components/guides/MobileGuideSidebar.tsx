@@ -124,8 +124,8 @@ export function MobileGuideSidebar({
 
   return (
     <>
-      {/* Mobile Toggle Button - Only visible on mobile */}
-      <div className="fixed bottom-6 right-6 z-40 block md:hidden">
+      {/* Toggle button, at every width where the sidebar is hidden */}
+      <div className="fixed bottom-6 right-6 z-40 lg:hidden">
         <Sheet open={open} onOpenChange={handleSheetOpenChange}>
           <SheetTrigger asChild>
             <Button
@@ -144,6 +144,7 @@ export function MobileGuideSidebar({
             </SheetTitle>
             <div className="h-full overflow-y-auto">
               <GuideSidebar
+                className="px-6 pb-6"
                 steps={steps}
                 stepsToCompleteText={finalStepsToCompleteText}
                 guideId={guideId}

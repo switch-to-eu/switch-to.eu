@@ -177,9 +177,9 @@ export default async function ServicesCategoryPage({
         {categoryData.content && (
           <section>
             <Container noPaddingMobile>
-              <div className="bg-white border-y md:border border-black/10 md:rounded-3xl px-6 sm:px-10 md:px-14 py-10 sm:py-12">
-                <div className="max-w-3xl">
-                  <h2 className="font-heading text-3xl sm:text-4xl text-brand-green mb-2">
+              <div className="bg-white border-y md:border border-black/10 md:rounded-3xl px-(--panel-x) py-(--panel-y)">
+                <div className="max-w-[38rem]">
+                  <h2 className="font-heading text-3xl sm:text-4xl text-brand-green mb-4 sm:mb-6">
                     {tGuide("howToChoose")}
                   </h2>
                   <RichText
@@ -201,7 +201,7 @@ export default async function ServicesCategoryPage({
           <SectionHeading>
             {tGuide("allServices", { category: categoryName })}
           </SectionHeading>
-          <div className="grid gap-0 md:gap-5 auto-rows-fr grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="card-grid">
             {euServices.map((service, index) => (
               <ServiceCard
                 key={service.name}
@@ -269,7 +269,7 @@ export default async function ServicesCategoryPage({
             {t("alternatives", { category: capitalizedCategory })}
           </SectionHeading>
 
-          <div className="grid gap-0 md:gap-5 auto-rows-fr grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="card-grid">
             {regularServices.map((service, index) => (
               <ServiceCard
                 key={service.name}

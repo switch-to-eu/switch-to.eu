@@ -70,6 +70,12 @@
 
 :root {
   --radius: 0.75rem;
+
+  /* Fluid space. Each token goes from its phone value (390px) to its full value (768px). */
+  --space-section: clamp(2rem, -1.095rem + 12.7vw, 5rem);
+  --panel-x: clamp(1.5rem, -1.08rem + 10.58vw, 4rem);
+  --panel-y: clamp(3rem, 0.936rem + 8.47vw, 5rem);
+
   --background: #fefbf9;
   --foreground: #383838;
 
@@ -222,7 +228,7 @@
 }
 
 .mdx-content h3 {
-  @apply text-xl mt-6 mb-4;
+  @apply text-xl mt-6 mb-2;
   font-family: var(--font-heading);
   font-weight: 800;
 }
@@ -284,6 +290,23 @@
 
 .mdx-content hr {
   @apply my-8 border-t border-border;
+}
+
+/* Long links and words wrap on narrow screens. */
+.mdx-content {
+  overflow-wrap: break-word;
+}
+
+/*
+ * The parent of the text sets the space around it. The first heading and the
+ * last block add no space of their own at the edges.
+ */
+.mdx-content :is(h1, h2, h3, h4):first-child {
+  margin-top: 0;
+}
+
+.mdx-content :is(p, ul, ol, blockquote, pre, .mdx-table):last-child {
+  margin-bottom: 0;
 }
 
 /*

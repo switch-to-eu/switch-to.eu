@@ -41,7 +41,7 @@ export async function CategoryHeader({
   return (
     <section>
       <Container noPaddingMobile>
-        <div className="relative overflow-hidden bg-brand-green md:rounded-3xl px-6 sm:px-10 md:px-14 py-9 sm:py-12">
+        <div className="relative overflow-hidden bg-brand-green md:rounded-3xl px-(--panel-x) py-(--panel-y)">
           <DecorativeShape
             shape="sunburst"
             className="-top-16 -left-16 w-56 h-56 sm:w-72 sm:h-72"

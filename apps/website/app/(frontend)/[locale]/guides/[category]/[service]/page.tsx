@@ -181,7 +181,7 @@ export default async function GuideServicePage({
           { name: guide.title, path: guidePath },
         ])}
       />
-      {/* Mobile sidebar drawer - Only visible on mobile */}
+      {/* Step plan drawer, below the width where the sidebar shows */}
       <MobileGuideSidebar
         steps={sidebarSteps}
         stepsToCompleteText={guidesT("stepsToComplete")}
@@ -301,7 +301,7 @@ export default async function GuideServicePage({
               </article>
 
               {missingFeatures.length > 0 && (
-                <div className="mb-0">
+                <div className="-mx-3 md:mx-0">
                   <WarningCollapsible
                     items={missingFeatures}
                     title={serviceT("missingFeaturesTitle")}
@@ -310,11 +310,11 @@ export default async function GuideServicePage({
               )}
 
               {/* Newsletter Section */}
-              <div className="mb-0 mt-12">
+              <div className="mt-12 -mx-3 md:mx-0">
                 <NewsletterCta contained={false} />
               </div>
 
-              <div className="mt-12 p-6 sm:p-8 bg-white border border-black/10 rounded-3xl">
+              <div className="mt-12 -mx-3 md:mx-0 p-6 sm:p-8 bg-white border-y md:border border-black/10 md:rounded-3xl">
                 <h2 className="font-heading text-xl text-brand-green mb-4 text-balance">
                   {serviceT("editGuide.title")}
                 </h2>
