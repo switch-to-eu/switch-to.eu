@@ -55,7 +55,6 @@ export function createRateLimitProcedure(opts: {
   prefix: string;
   windowMs: number;
   maxRequests: number;
-  // eslint-disable-next-line no-unused-vars
   key?: (opts: RateLimitKeyOptions) => string | undefined;
 }) {
   return t.procedure.use(async ({ ctx, next, getRawInput }) => {
