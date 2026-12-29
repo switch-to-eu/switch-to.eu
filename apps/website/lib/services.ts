@@ -156,7 +156,7 @@ export function getAllEuServiceSlugs() {
     .filter(isEuRegion)
     .map((s) => s.slug);
   return LOCALES.flatMap((locale) =>
-    slugs.map((slug) => ({ locale, service_name: slug })),
+    slugs.map((slug) => ({ locale, serviceName: slug })),
   );
 }
 

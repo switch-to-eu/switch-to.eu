@@ -1,11 +1,12 @@
 import { config } from "@switch-to-eu/eslint-config/react-internal";
+import { repoConfig } from "@switch-to-eu/eslint-config/repo";
 
 export default [
   ...config,
+  ...repoConfig,
   {
-    rules: {
-      // Disable rules that may not apply to a UI component library
-      "@next/next/no-html-link-for-pages": "off",
+    languageOptions: {
+      parserOptions: { tsconfigRootDir: import.meta.dirname },
     },
   },
 ];

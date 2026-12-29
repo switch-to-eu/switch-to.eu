@@ -49,7 +49,6 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
 
 type DetectorConfig = {
   index: number;
-  // eslint-disable-next-line no-unused-vars
   run: (domain: string) => Promise<void>;
 };
 

@@ -8,8 +8,8 @@ import { defineConfig } from "@playwright/test";
  * - 30 minute timeout per test
  */
 export default defineConfig({
-  testDir: "./e2e",
-  testMatch: "load-players.spec.ts",
+  testDir: "./test",
+  testMatch: "load-players.e2e.test.ts",
   timeout: 30 * 60_000,
   retries: 0,
   workers: 1,

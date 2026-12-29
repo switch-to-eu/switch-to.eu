@@ -4,30 +4,16 @@
   "private": true,
   "exports": {
     "./styles/*": "./src/styles/*",
-    "./tailwind-config": {
-      "types": "./tailwind.config.ts",
-      "default": "./tailwind.config.ts"
-    },
+    "./tailwind-config": "./tailwind.config.ts",
     "./postcss.config": "./postcss.config.mjs",
-    "./lib/*": {
-      "types": "./src/lib/*.ts",
-      "default": "./src/lib/*.ts"
-    },
-    "./components/*": {
-      "types": "./src/components/*.tsx",
-      "default": "./src/components/*.tsx"
-    },
-    "./hooks/*": {
-      "types": "./src/hooks/*.ts",
-      "default": "./src/hooks/*.ts"
-    },
-    "./fonts": {
-      "types": "./src/fonts.ts",
-      "default": "./src/fonts.ts"
-    }
+    "./lib/*": "./src/lib/*.ts",
+    "./components/*": "./src/components/*.tsx",
+    "./hooks/*": "./src/hooks/*.ts",
+    "./fonts": "./src/fonts.ts"
   },
   "scripts": {
-    "lint": "eslint .",
+    "lint": "kit-lint",
+    "typecheck": "tsc --noEmit",
     "clean": "rm -rf .turbo node_modules"
   },
   "peerDependencies": {
@@ -61,9 +47,9 @@
     "@switch-to-eu/typescript-config": "workspace:*",
     "@tailwindcss/postcss": "catalog:",
     "@tailwindcss/typography": "catalog:",
+    "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "eslint": "catalog:",
     "tailwindcss": "catalog:",
     "typescript": "catalog:"
   }

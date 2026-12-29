@@ -31,7 +31,7 @@ packages/
   content/          # Content system (Markdown, Zod schemas, Fuse.js search)
   trpc/             # Shared tRPC v11 infrastructure
   db/               # Shared database utilities (Redis)
-  eslint-config/    # Shared ESLint 9 flat configs
+  eslint-config/    # Shared lint presets
   typescript-config/ # Shared tsconfig bases
 ```
 
@@ -80,8 +80,11 @@ pnpm lint              # Lint all apps/packages
 # E2E smoke tests
 pnpm --filter website test:e2e
 
-# Unit tests (keepfocus)
-pnpm --filter @switch-to-eu/keepfocus test
+# Unit tests
+pnpm test
+
+# Redis tests (Docker must run)
+pnpm test:redis
 ```
 
 ## Contributing

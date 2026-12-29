@@ -25,7 +25,6 @@ interface AdminSectionProps {
   pollId: string;
   adminToken: string;
   encryptionKey: string;
-  // eslint-disable-next-line no-unused-vars
   onUpdatePoll: (formData: ProcessedPollFormData) => Promise<void>;
   onDeletePoll: () => Promise<void>;
   isUpdating?: boolean;

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "repository": "switch-to-eu/switch-to.eu",
+  "publisher": "simonpeters",
+  "integrationIsolation": "The suite test:redis starts one throwaway Redis container for each app (Vitest project) with Testcontainers, and stops it after the tests of that app. It reads no REDIS_URL from the shell or an .env file. It uses no shared Redis server, no Postgres database and no provider credentials. It needs Docker.",
+  "commands": [
+    { "name": "unit", "argv": ["node", "{repo}/scripts/wave/end-wave.mjs", "unit"] },
+    { "name": "check", "argv": ["node", "{repo}/scripts/wave/end-wave.mjs", "check", "{base}"] },
+    { "name": "integration", "argv": ["node", "{repo}/scripts/wave/end-wave.mjs", "integration"] }
+  ]
+}

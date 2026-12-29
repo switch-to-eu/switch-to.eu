@@ -1,4 +1,4 @@
-// eslint-disable-next-line @typescript-eslint/require-await
+// eslint-disable-next-line @typescript-eslint/require-await -- callers use this function as a promise.
 export async function generateEncryptionKey(): Promise<string> {
   // Generate a random 256-bit key for AES-GCM
   const key = crypto.getRandomValues(new Uint8Array(32));

@@ -2,8 +2,7 @@
 .git
 
 # Dev/test files
-**/__tests__
-**/e2e
+**/test
 **/*.test.ts
 **/*.test.tsx
 **/*.spec.ts

@@ -1,3 +1,3 @@
-# `@workspace/eslint-config`
+# `@switch-to-eu/eslint-config`
 
-Shared eslint configuration for the workspace.
+The lint presets of the workspace. The repository kit owns the preset files. This repository owns `package.json`, `repo.mjs` and `env-exceptions.js`.

@@ -23,6 +23,7 @@ export async function RichText({ data, className, locales }: RichTextProps) {
     <div
       className={className}
       lang={locales && !locales.includes(locale) ? "en" : undefined}
+      // eslint-disable-next-line @switch-to-eu/security/react-dangerously-set-inner-html -- the HTML comes from the markdown files in content/, which are reviewed in this repository.
       dangerouslySetInnerHTML={{ __html: renderMarkdown(data, locale) }}
     />
   );

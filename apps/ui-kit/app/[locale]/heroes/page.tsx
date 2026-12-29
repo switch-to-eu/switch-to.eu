@@ -24,7 +24,6 @@ function ColorInput({
 }: {
   label: string;
   value: string;
-  // eslint-disable-next-line no-unused-vars
   onChange: (v: string) => void;
 }) {
   return (

@@ -10,7 +10,6 @@ import type { TimerMessage, TickMessage } from './timer-worker';
 interface UsePomodoroTimerProps {
   settings: PomodoroSettings;
   onPomodoroComplete?: () => void;
-  // eslint-disable-next-line no-unused-vars
   onPhaseChange?: (phase: TimerPhase) => void;
 }
 
@@ -29,9 +28,7 @@ interface UsePomodoroTimerReturn {
   skip: () => void;
 
   // Utility functions
-  // eslint-disable-next-line no-unused-vars
   formatTime: (seconds: number) => string;
-  // eslint-disable-next-line no-unused-vars
   getPhaseEmoji: (phase: TimerPhase) => string;
 }
 
@@ -223,7 +220,7 @@ export const usePomodoroTimer = ({
     workerRef.current.postMessage(message);
     setTimeLeft(TIMER_DURATIONS[phase]);
     // isRunning intentionally omitted — we only want to reset on phase change
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only a phase change must reset the timer, not isRunning.
   }, [phase, TIMER_DURATIONS]);
 
   const start = useCallback(async () => {
