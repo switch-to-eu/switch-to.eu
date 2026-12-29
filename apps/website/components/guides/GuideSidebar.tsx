@@ -16,17 +16,15 @@ export function GuideSidebar({
 }: GuideSidebarProps) {
   return (
     <div className={className}>
-      <div className="overflow-hidden p-6 pt-0">
-        {steps.length > 0 && (
-          <div className="bg-white border border-black/10 rounded-3xl p-5 border border-brand-sky/30">
-            <StepsSummary
-              steps={steps}
-              stepsToCompleteText={stepsToCompleteText}
-              guideId={guideId}
-            />
-          </div>
-        )}
-      </div>
+      {steps.length > 0 && (
+        <div className="bg-white border border-black/10 rounded-3xl p-5">
+          <StepsSummary
+            steps={steps}
+            stepsToCompleteText={stepsToCompleteText}
+            guideId={guideId}
+          />
+        </div>
+      )}
     </div>
   );
 }

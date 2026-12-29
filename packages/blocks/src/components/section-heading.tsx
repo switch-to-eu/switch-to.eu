@@ -6,6 +6,8 @@ export interface SectionHeadingProps {
   color?: string;
   /** Extra classes (text-center, custom margin override, etc.) */
   className?: string;
+  /** Id for in-page links and aria-labelledby */
+  id?: string;
   /** HTML heading level, defaults to "h2" */
   as?: "h1" | "h2" | "h3";
 }
@@ -14,14 +16,17 @@ export function SectionHeading({
   children,
   color = "text-brand-green",
   className,
+  id,
   as: Tag = "h2",
 }: SectionHeadingProps) {
   return (
     <Tag
-      className={cn("font-heading text-3xl sm:text-4xl mb-4 mt-4 md:mt-0 sm:mb-6 px-3 md:px-0",
- color,
- className
- )}
+      id={id}
+      className={cn(
+        "font-heading text-3xl sm:text-4xl text-balance mb-4 sm:mb-6 px-3 md:px-0",
+        color,
+        className
+      )}
     >
       {children}
     </Tag>

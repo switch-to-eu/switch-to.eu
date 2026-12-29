@@ -3,6 +3,7 @@
 import {
   Suspense,
   useEffect,
+  useRef,
   useState,
   type Dispatch,
   type SetStateAction,
@@ -54,6 +55,16 @@ export function ServiceSubNav({
     ? tabParam!
     : OVERVIEW_KEY;
 
+  // Keep the selected tab in view. Only the tab row scrolls, never the page.
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const scroller = scrollerRef.current;
+    const active = scroller?.querySelector<HTMLElement>("[data-state=active]");
+    if (!scroller || !active) return;
+    scroller.scrollLeft =
+      active.offsetLeft - (scroller.clientWidth - active.clientWidth) / 2;
+  }, [value]);
+
   function handleValueChange(newValue: string) {
     setTabParam(newValue === OVERVIEW_KEY ? null : newValue);
     const url =
@@ -79,7 +90,10 @@ export function ServiceSubNav({
         // of the page, not as a separate grey band.
         <div className="sticky top-0 z-30 border-b border-black/10 bg-background py-3">
           <div className="mx-auto max-w-7xl px-3 md:px-6 lg:px-8">
-            <div className="overflow-x-auto scrollbar-none p-0.5">
+            <div
+              ref={scrollerRef}
+              className="relative overflow-x-auto scrollbar-none p-0.5"
+            >
               <TabsList
                 aria-label={label}
                 className="h-auto w-max gap-1 rounded-none bg-transparent p-0"

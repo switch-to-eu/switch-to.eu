@@ -23,7 +23,7 @@ export function Banner({
 }: BannerProps) {
   return (
     <div className={cn(color, "md:rounded-3xl overflow-hidden", className)}>
-      <div className="relative px-6 sm:px-10 md:px-16 py-12 sm:py-16 md:py-20">
+      <div className="relative px-(--panel-x) py-(--panel-y)">
         {shapes?.map((shapeProps, i) => (
           <DecorativeShape key={i} {...shapeProps} />
         ))}

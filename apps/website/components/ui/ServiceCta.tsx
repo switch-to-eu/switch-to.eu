@@ -35,19 +35,19 @@ export function ServiceCta({
           <p className="text-[#1a1a1a] text-base sm:text-lg mb-8">
             {t("cta.description")}
           </p>
-          <div className="flex flex-row gap-2 sm:gap-3 justify-center">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <a
               href={serviceUrl}
               target="_blank"
               rel={affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"}
-              className="inline-block px-4 sm:px-8 py-2 sm:py-3 bg-brand-green text-white font-semibold rounded-full hover:opacity-90 transition-opacity text-xs sm:text-sm no-underline whitespace-nowrap"
+              className="inline-block px-4 sm:px-8 py-2 sm:py-3 border-2 border-brand-green bg-brand-green text-white font-semibold rounded-full hover:opacity-90 transition-opacity text-xs sm:text-sm no-underline text-center"
             >
               {t("tryService", { service: serviceName })}
             </a>
             {guideHref && sourceServiceName && (
               <Link
                 href={guideHref}
-                className="inline-block px-4 sm:px-8 py-2 sm:py-3 border-2 border-brand-green text-brand-green font-semibold rounded-full hover:bg-brand-green hover:text-white transition-colors text-xs sm:text-sm no-underline whitespace-nowrap"
+                className="inline-block px-4 sm:px-8 py-2 sm:py-3 border-2 border-brand-green text-brand-green font-semibold rounded-full hover:bg-brand-green hover:text-white transition-colors text-xs sm:text-sm no-underline text-center"
               >
                 {t("switchFrom", { service: sourceServiceName })}
               </Link>

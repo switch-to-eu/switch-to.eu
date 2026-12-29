@@ -142,6 +142,7 @@ Locales: `en` (default), `nl`, `pt` (European Portuguese, pre-AO90 spelling, "tu
 - **Messages:** Located in `packages/i18n/messages/{appName}/{locale}.json` merged with `shared/{locale}.json`
 - **Request config:** Apps use `createRequestConfig("website")`, `createRequestConfig("keepfocus")`, `createRequestConfig("plotty")`, `createRequestConfig("privnote")`, etc. from `@switch-to-eu/i18n/request`
 - All routes are under `[locale]` dynamic segment
+- **Language banner** (website): `components/layout/LanguageSwitchBanner.tsx` offers the page in the browser language. It reads the hreflang tags of the page, so a page must list only the locales in which it is published (`pageMetadata({ locales })`). A new locale needs the `languageBanner` messages, or the build stops
 
 ## Content Workflow (AI-Assisted)
 

@@ -46,7 +46,7 @@ export default async function PrivacyPage({
       <section>
         <Container>
           <div className="max-w-4xl mx-auto">
-            <div className="mdx-content prose prose-lg max-w-none">
+            <div className="wide-tables mdx-content prose prose-lg max-w-none">
               <RichText data={page.content} locales={page.locales} />
             </div>
           </div>

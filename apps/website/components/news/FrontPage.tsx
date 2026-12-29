@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "next-intl";
 import { Container } from "@switch-to-eu/blocks/components/container";
+import { SectionHeading } from "@switch-to-eu/blocks/components/section-heading";
 import { Link } from "@switch-to-eu/i18n/navigation";
 import type { Article } from "@/lib/content/types";
 import { markdownToPlainText } from "@/lib/markdown";
@@ -47,12 +48,7 @@ export async function FrontPage({
     <section aria-labelledby={title ? "front-page-title" : undefined}>
       <Container noPaddingMobile>
         {title && (
-          <h2
-            id="front-page-title"
-            className="px-3 md:px-0 pt-10 md:pt-0 font-heading text-brand-green text-3xl sm:text-4xl mb-6 sm:mb-8"
-          >
-            {title}
-          </h2>
+          <SectionHeading id="front-page-title">{title}</SectionHeading>
         )}
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 md:gap-5">
@@ -111,7 +107,7 @@ export async function FrontPage({
           {briefing.length > 0 && (
             <aside
               aria-labelledby="briefing-title"
-              className="lg:col-span-4 bg-white md:rounded-3xl border-y md:border border-black/10 px-6 sm:px-8 py-8"
+              className="lg:col-span-4 bg-white md:rounded-3xl border-y md:border border-black/10 px-6 sm:px-10 md:px-12 lg:px-8 py-8"
             >
               <Heading
                 id="briefing-title"
@@ -121,7 +117,7 @@ export async function FrontPage({
               </Heading>
               <ol className="divide-y divide-brand-green/15">
                 {briefing.map((article) => (
-                  <li key={article.slug} className="py-4 first:pt-0 flex gap-4">
+                  <li key={article.slug} className="py-4 first:pt-0 last:pb-0 flex gap-4">
                     <div className="min-w-0 flex-1">
                       <p className="flex flex-wrap items-center gap-x-2 text-xs font-semibold text-brand-green/80 mb-1.5">
                         <time dateTime={article.date}>

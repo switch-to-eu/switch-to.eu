@@ -3,7 +3,7 @@
 
 # Privacybeleid
 
-**Ingangsdatum:** 30 mei 2025 **Laatst bijgewerkt:** 2 maart 2026
+**Ingangsdatum:** 30 mei 2025 **Laatst bijgewerkt:** 29 december 2026
 
 ## Wie wij zijn
 
@@ -67,7 +67,7 @@ Deze gegevens worden opgeslagen bij **Mailcoach** (een EU-gebaseerde e-mailservi
 
 ### Lokale Opslag
 
-We gebruiken de lokale opslag van uw browser om uw voortgang bij migratiegidsen en toolvoorkeuren (zoals KeepFocus timer-instellingen) op te slaan. Deze gegevens:
+We gebruiken de lokale opslag van uw browser om uw voortgang bij migratiegidsen, uw toolvoorkeuren (zoals KeepFocus timer-instellingen) en het sluiten van de taalsuggestie op te slaan. Deze gegevens:
 
 - Blijven alleen op uw apparaat
 - Bevatten geen persoonlijke informatie
