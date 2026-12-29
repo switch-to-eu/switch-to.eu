@@ -44,8 +44,6 @@
       "featureCategory": "Functieverzoek",
       "feedbackCategory": "Algemene Feedback",
       "otherCategory": "Overig",
-      "contactInfoLabel": "E-mail (optioneel)",
-      "contactInfoPlaceholder": "Je e-mail voor opvolging",
       "submitButton": "Feedback Indienen",
       "submitting": "Bezig met versturen...",
       "successMessage": "Bedankt voor je feedback! Je melding is aangemaakt.",
@@ -55,8 +53,7 @@
         "titleNoHtml": "HTML-tags zijn niet toegestaan in de titel.",
         "descriptionMinLength": "Beschrijving moet minimaal 10 tekens bevatten.",
         "descriptionNoHtml": "HTML-tags zijn niet toegestaan in de beschrijving.",
-        "categoryRequired": "Selecteer een categorie.",
-        "invalidEmail": "Ongeldig e-mailadres."
+        "categoryRequired": "Selecteer een categorie."
       }
     }
   }

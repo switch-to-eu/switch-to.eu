@@ -129,8 +129,6 @@
     "serviceRequestNamePlaceholder": "bijv. ProtonMail, Nextcloud, Signal",
     "serviceRequestDescriptionLabel": "Waarom zouden we deze dienst moeten toevoegen?",
     "serviceRequestDescriptionPlaceholder": "Vertel ons over deze dienst, wat het doet, waarom het een goed EU-alternatief is, en welke niet-EU dienst het zou kunnen vervangen...",
-    "serviceRequestContactLabel": "Je E-mail (optioneel)",
-    "serviceRequestContactPlaceholder": "jouw.email@voorbeeld.nl",
     "serviceRequestSubmitButton": "Dienst Aanvragen",
     "serviceRequestSubmitting": "Bezig met versturen...",
     "serviceRequestSuccessMessage": "Bedankt voor je suggestie! We bekijken het en overwegen deze dienst toe te voegen.",
@@ -140,8 +138,7 @@
       "titleMinLength": "Dienstnaam moet minimaal 5 tekens bevatten.",
       "titleNoHtml": "HTML-tags zijn niet toegestaan in de dienstnaam.",
       "descriptionMinLength": "Beschrijving moet minimaal 10 tekens bevatten.",
-      "descriptionNoHtml": "HTML-tags zijn niet toegestaan in de beschrijving.",
-      "invalidEmail": "Ongeldig e-mailadres."
+      "descriptionNoHtml": "HTML-tags zijn niet toegestaan in de beschrijving."
     },
     "buttonText": "Bijdragen aan Switch-to.EU",
     "meta": {
@@ -767,8 +764,6 @@
       "feedbackCategory": "Algemene Feedback",
       "newServiceCategory": "Nieuwe Dienst Voorstellen",
       "otherCategory": "Overig",
-      "contactInfoLabel": "E-mail (optioneel)",
-      "contactInfoPlaceholder": "Je e-mail voor opvolging",
       "submitButton": "Feedback Indienen",
       "submitting": "Bezig met versturen...",
       "successMessage": "Bedankt voor je feedback! Je melding is aangemaakt.",
@@ -779,8 +774,7 @@
         "titleNoHtml": "HTML-tags zijn niet toegestaan in de titel.",
         "descriptionMinLength": "Beschrijving moet minimaal 10 tekens bevatten.",
         "descriptionNoHtml": "HTML-tags zijn niet toegestaan in de beschrijving.",
-        "categoryRequired": "Selecteer een categorie.",
-        "invalidEmail": "Ongeldig e-mailadres."
+        "categoryRequired": "Selecteer een categorie."
       }
     }
   },

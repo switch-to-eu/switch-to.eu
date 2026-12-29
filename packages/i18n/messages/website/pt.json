@@ -135,8 +135,6 @@
     "serviceRequestNamePlaceholder": "ex.: ProtonMail, Nextcloud, Signal",
     "serviceRequestDescriptionLabel": "Porque devemos acrescentar este serviço?",
     "serviceRequestDescriptionPlaceholder": "Fala-nos deste serviço: o que faz, porque é uma boa alternativa europeia e que serviço de fora da UE pode substituir...",
-    "serviceRequestContactLabel": "O teu email (opcional)",
-    "serviceRequestContactPlaceholder": "o.teu.email@exemplo.pt",
     "serviceRequestSubmitButton": "Pedir serviço",
     "serviceRequestSubmitting": "A enviar...",
     "serviceRequestSuccessMessage": "Obrigado pela sugestão. Vamos analisá-la e ponderar acrescentar este serviço.",
@@ -146,8 +144,7 @@
       "titleMinLength": "O nome do serviço tem de ter pelo menos 5 caracteres.",
       "titleNoHtml": "Não são permitidas etiquetas HTML no nome do serviço.",
       "descriptionMinLength": "A descrição tem de ter pelo menos 10 caracteres.",
-      "descriptionNoHtml": "Não são permitidas etiquetas HTML na descrição.",
-      "invalidEmail": "Endereço de email inválido."
+      "descriptionNoHtml": "Não são permitidas etiquetas HTML na descrição."
     },
     "buttonText": "Contribuir para o Switch-to.EU",
     "meta": {
@@ -773,8 +770,6 @@
       "newServiceCategory": "Sugerir serviço novo",
       "feedbackCategory": "Feedback geral",
       "otherCategory": "Outro",
-      "contactInfoLabel": "Email (opcional)",
-      "contactInfoPlaceholder": "O teu email, se quiseres resposta",
       "submitButton": "Enviar feedback",
       "submitting": "A enviar...",
       "successMessage": "Obrigado pelo teu feedback. A tua issue foi criada.",
@@ -785,8 +780,7 @@
         "titleNoHtml": "Não são permitidas etiquetas HTML no título.",
         "descriptionMinLength": "A descrição tem de ter pelo menos 10 caracteres.",
         "descriptionNoHtml": "Não são permitidas etiquetas HTML na descrição.",
-        "categoryRequired": "Escolhe uma categoria.",
-        "invalidEmail": "Endereço de email inválido."
+        "categoryRequired": "Escolhe uma categoria."
       }
     }
   },

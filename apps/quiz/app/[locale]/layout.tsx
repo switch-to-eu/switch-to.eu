@@ -1,5 +1,4 @@
 import { type Metadata } from "next";
-import PlausibleProvider from "next-plausible";
 import { Brain, Plus } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
@@ -88,7 +87,6 @@ export default async function LocaleLayout({
   ];
 
   return (
-    <PlausibleProvider src="https://plausible.io/js/pa-xvkRFn7O6gHDQc-xj69nK.js">
     <NextIntlClientProvider>
       <TRPCReactProvider>
         <div className="min-h-screen bg-muted">
@@ -159,6 +157,5 @@ export default async function LocaleLayout({
         </div>
       </TRPCReactProvider>
     </NextIntlClientProvider>
-    </PlausibleProvider>
   );
 }

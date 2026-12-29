@@ -48,7 +48,6 @@ type ValidationMessages = {
   descriptionMinLength: string;
   descriptionNoHtml: string;
   categoryRequired: string;
-  invalidEmail: string;
 };
 
 const formSchema = (validationMessages: ValidationMessages) =>
@@ -68,11 +67,6 @@ const formSchema = (validationMessages: ValidationMessages) =>
     category: z.enum(["bug", "feature", "feedback", "other"], {
       error: validationMessages.categoryRequired,
     }),
-    contactInfo: z
-      .string()
-      .email({ message: validationMessages.invalidEmail })
-      .optional()
-      .or(z.literal("")),
   });
 
 type FormValues = z.infer<ReturnType<typeof formSchema>>;
@@ -97,7 +91,6 @@ export function FeedbackDialog({ toolId, trigger }: FeedbackDialogProps) {
     descriptionMinLength: t("form.validation.descriptionMinLength"),
     descriptionNoHtml: t("form.validation.descriptionNoHtml"),
     categoryRequired: t("form.validation.categoryRequired"),
-    invalidEmail: t("form.validation.invalidEmail"),
   };
 
   const form = useForm<FormValues>({
@@ -106,7 +99,6 @@ export function FeedbackDialog({ toolId, trigger }: FeedbackDialogProps) {
       title: "",
       description: "",
       category: undefined,
-      contactInfo: "",
     },
   });
 
@@ -210,23 +202,6 @@ export function FeedbackDialog({ toolId, trigger }: FeedbackDialogProps) {
                 <Textarea
                   placeholder={t("form.descriptionPlaceholder")}
                   className="min-h-[100px]"
-                  {...field}
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <FormField
-          control={form.control}
-          name="contactInfo"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>{t("form.contactInfoLabel")}</FormLabel>
-              <FormControl>
-                <Input
-                  placeholder={t("form.contactInfoPlaceholder")}
                   {...field}
                 />
               </FormControl>

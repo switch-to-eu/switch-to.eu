@@ -44,8 +44,6 @@
       "featureCategory": "Feature Request",
       "feedbackCategory": "General Feedback",
       "otherCategory": "Other",
-      "contactInfoLabel": "Email (optional)",
-      "contactInfoPlaceholder": "Your email for follow-up",
       "submitButton": "Submit Feedback",
       "submitting": "Submitting...",
       "successMessage": "Thank you for your feedback! Your issue has been created.",
@@ -55,8 +53,7 @@
         "titleNoHtml": "HTML tags are not allowed in the title.",
         "descriptionMinLength": "Description must be at least 10 characters.",
         "descriptionNoHtml": "HTML tags are not allowed in the description.",
-        "categoryRequired": "Please select a category.",
-        "invalidEmail": "Invalid email address."
+        "categoryRequired": "Please select a category."
       }
     }
   }
