@@ -40,6 +40,13 @@ export function parseOwner(
   };
 }
 
+/** The host in a ReferralServer value, such as "whois://whois.ripe.net:43". */
+function referralHost(value: unknown): string | undefined {
+  return firstLine(value)
+    ?.match(/^(?:r?whois:\/\/)?([a-z0-9.-]+)(?::\d+)?\/?$/i)?.[1]
+    ?.toLowerCase();
+}
+
 async function lookupOwner(ip: string) {
   const options = { timeout: 4000 };
   const data = await whoisIp(ip, options);
@@ -47,7 +54,7 @@ async function lookupOwner(ip: string) {
   if (firstLine(data["netname"])?.startsWith("NON-RIPE")) {
     return parseOwner(await whoisIp(ip, { ...options, host: "whois.arin.net" }));
   }
-  if (firstLine(data["ReferralServer"])?.includes("whois.ripe.net")) {
+  if (referralHost(data["ReferralServer"]) === "whois.ripe.net") {
     return parseOwner(await whoisIp(ip, { ...options, host: "whois.ripe.net" }));
   }
   return parseOwner(data);
