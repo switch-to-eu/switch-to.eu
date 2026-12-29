@@ -4,11 +4,6 @@
     "nl": "Dutch",
     "pt": "Portuguese"
   },
-  "languageBanner": {
-    "message": "This page is also available in {language}.",
-    "switch": "Switch to {language}",
-    "dismiss": "Dismiss"
-  },
   "footer": {
     "copyright": "{year} <link>switch-to.eu</link> — a project by"
   },

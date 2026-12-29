@@ -7,6 +7,7 @@ import PlausibleProvider from "next-plausible";
 
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { LanguageBanner } from "@/components/layout/language-banner";
 import { JsonLd } from "@/components/JsonLd";
 import { routing } from "@switch-to-eu/i18n/routing";
 import { notFound } from "next/navigation";
@@ -118,6 +119,7 @@ export default async function LocaleLayout({
             >
               {skipLabel}
             </a>
+            <LanguageBanner />
             <Header />
             {/* Pages render their own <main> (PageLayout). This wrapper is the skip-link target. */}
             <div id="main-content" tabIndex={-1} className="flex-1 flex flex-col outline-none">

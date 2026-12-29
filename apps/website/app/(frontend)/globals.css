@@ -21,6 +21,11 @@
   color: var(--brand-green);
 }
 
+/* The language banner sticks to the bottom edge. Keep a focused element above it. */
+html:has(#language-banner) {
+  scroll-padding-block-end: 8rem;
+}
+
 /*
  * News article reading column. Builds on .mdx-content: calmer type, links
  * that read as links in running text, more air above section heads.

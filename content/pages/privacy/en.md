@@ -68,7 +68,7 @@ This data is stored with **Mailcoach** (an EU-based email service provider) and 
 
 ### Local Storage
 
-We use your browser's local storage to save your progress through migration guides and tool preferences (such as KeepFocus timer settings). This data:
+We use your browser's local storage to save your progress through migration guides, your tool preferences (such as KeepFocus timer settings) and that you closed the language suggestion. This data:
 
 - Remains only on your device
 - Contains no personal information

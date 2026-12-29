@@ -124,8 +124,8 @@ export function MobileGuideSidebar({
 
   return (
     <>
-      {/* Mobile Toggle Button - Only visible on mobile */}
-      <div className="fixed bottom-6 right-6 z-40 block md:hidden">
+      {/* Mobile toggle button, only visible on mobile. It moves up while the language banner shows. */}
+      <div className="fixed bottom-6 right-6 z-40 block md:hidden [body:has(#language-banner)_&]:bottom-32">
         <Sheet open={open} onOpenChange={handleSheetOpenChange}>
           <SheetTrigger asChild>
             <Button
