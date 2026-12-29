@@ -260,7 +260,7 @@
             },
             "feedback": {
                 "title": "Feedback",
-                "body": "Als je de knop Feedback gebruikt, wordt je bericht een openbare issue op GitHub, met je e-mailadres als je dat invult.",
+                "body": "Als je de knop Feedback gebruikt, wordt je bericht een openbare issue op GitHub.",
                 "extra": "Zet er geen link naar een lijst in."
             }
         },

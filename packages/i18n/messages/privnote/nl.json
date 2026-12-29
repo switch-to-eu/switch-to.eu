@@ -169,7 +169,7 @@
     },
     "thirdParty": {
       "title": "Andere bedrijven",
-      "content": "PrivNote gebruikt geen diensten voor analytics, advertenties of tracking. Stuur je feedback met het formulier op deze site, dan wordt dat een issue op GitHub, samen met je e-mailadres als je dat invult. Om misbruik te beperken houden we dan ook kort een hash van je IP-adres in het geheugen."
+      "content": "PrivNote gebruikt geen diensten voor analytics, advertenties of tracking. Stuur je feedback met het formulier op deze site, dan wordt dat een openbaar issue op GitHub. Om misbruik te beperken houden we dan ook kort een hash van je IP-adres in het geheugen."
     },
     "userRights": {
       "title": "Je rechten",

@@ -260,7 +260,7 @@
             },
             "feedback": {
                 "title": "Feedback",
-                "body": "If you use the Feedback button, your message becomes a public issue on GitHub, with your email address if you fill it in.",
+                "body": "If you use the Feedback button, your message becomes a public issue on GitHub.",
                 "extra": "Do not put a link to a list in it."
             }
         },

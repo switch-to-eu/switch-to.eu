@@ -169,7 +169,7 @@
     },
     "thirdParty": {
       "title": "Outras empresas",
-      "content": "O PrivNote não usa serviços de estatísticas, publicidade ou rastreio. Se enviares feedback com o formulário deste site, ele passa a ser um issue no GitHub, com o teu email se o preencheres. Para limitar abusos, guardamos também por pouco tempo um hash do teu endereço IP na memória."
+      "content": "O PrivNote não usa serviços de estatísticas, publicidade ou rastreio. Se enviares feedback com o formulário deste site, ele passa a ser um issue público no GitHub. Para limitar abusos, guardamos também por pouco tempo um hash do teu endereço IP na memória."
     },
     "userRights": {
       "title": "Os teus direitos",

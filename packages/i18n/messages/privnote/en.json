@@ -169,7 +169,7 @@
     },
     "thirdParty": {
       "title": "Other companies",
-      "content": "PrivNote uses no analytics, advertising or tracking services. If you send feedback with the form on this site, it becomes an issue on GitHub, together with the email address if you fill one in. To limit abuse, we also keep a hash of your IP address in memory for a short time."
+      "content": "PrivNote uses no analytics, advertising or tracking services. If you send feedback with the form on this site, it becomes a public issue on GitHub. To limit abuse, we also keep a hash of your IP address in memory for a short time."
     },
     "userRights": {
       "title": "Your rights",
