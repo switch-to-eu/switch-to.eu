@@ -1,7 +1,8 @@
-import { unstable_cache } from "next/cache";
 import { locales, type Locale } from "@switch-to-eu/i18n/routing";
-import { getPayload } from "@/lib/payload";
+import { findService } from "@/lib/content/loader";
+import { getTranslations } from "next-intl/server";
 import { serviceToMarkdown } from "@/lib/llm-content";
+import type { PriceTranslator } from "@/lib/pricing";
 
 export async function GET(
   _request: Request,
@@ -13,33 +14,17 @@ export async function GET(
     return new Response("Not found", { status: 404 });
   }
 
-  const getService = unstable_cache(
-    async () => {
-      const payload = await getPayload();
-      const { docs } = await payload.find({
-        collection: "services",
-        where: {
-          slug: { equals: slug },
-        },
-        locale: locale as Locale,
-        depth: 1,
-        limit: 1,
-      });
-      const doc = docs[0];
-      if (!doc) return null;
-      return serviceToMarkdown(doc);
-    },
-    [`llm-service-${locale}-${slug}`],
-    { tags: ["services"] }
-  );
-
-  const markdown = await getService();
-
-  if (!markdown) {
+  const service = findService(slug, locale);
+  if (!service) {
     return new Response("Service not found", { status: 404 });
   }
 
-  return new Response(markdown, {
+  const tPrice = (await getTranslations({
+    locale: locale as Locale,
+    namespace: "price",
+  })) as unknown as PriceTranslator;
+
+  return new Response(serviceToMarkdown(service, locale, tPrice), {
     headers: { "Content-Type": "text/markdown; charset=utf-8" },
   });
 }

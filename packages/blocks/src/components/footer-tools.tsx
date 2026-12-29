@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { getAllToolsSorted } from "../data/tools";
 
 interface FooterToolsProps {
@@ -12,6 +12,7 @@ interface FooterToolsProps {
 
 export function FooterTools({ excludeToolId, title }: FooterToolsProps) {
   const t = useTranslations("footerTools");
+  const locale = useLocale();
 
   const displayTools = getAllToolsSorted().filter(
     (tool) => tool.id !== excludeToolId
@@ -27,19 +28,19 @@ export function FooterTools({ excludeToolId, title }: FooterToolsProps) {
           <li key={tool.id}>
             {tool.status === 'active' ? (
               <a
-                href={tool.url}
+                href={`${tool.url}/${locale}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-sm text-white/70 transition-colors hover:text-white"
               >
                 <span className="font-medium">{tool.name}</span>
-                <span className="text-white/30"> — </span>
+                <span aria-hidden="true" className="text-white/60"> · </span>
                 <span className="text-xs">{t(tool.id as never)}</span>
               </a>
             ) : (
-              <span className="text-sm text-white/30">
+              <span className="text-sm text-white/70">
                 <span className="font-medium">{tool.name}</span>
-                <span className="text-white/20"> — </span>
+                <span aria-hidden="true" className="text-white/60"> · </span>
                 <span className="text-xs italic">{t('comingSoon')}</span>
               </span>
             )}

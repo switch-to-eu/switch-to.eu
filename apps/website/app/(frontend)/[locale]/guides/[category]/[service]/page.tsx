@@ -1,53 +1,33 @@
-import { getPayload, isPreview, publishedWhere } from "@/lib/payload";
-import {
-  convertLexicalToHTML,
-  defaultHTMLConverters,
-} from "@payloadcms/richtext-lexical/html";
-import { Metadata } from "next";
+import { routing } from "@switch-to-eu/i18n/routing";
+import { getAllGuides } from "@/lib/content/loader";
+import { RichText } from "@/components/rich-text";
+import type { Metadata, ResolvingMetadata } from "next";
 import { GuideSidebar } from "@/components/guides/GuideSidebar";
 import { MobileGuideSidebar } from "@/components/guides/MobileGuideSidebar";
 import { WarningCollapsible } from "@/components/guides/WarningCollapsible";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { GuideProgressWithI18n as GuideProgress } from "@/components/guides/guide-progress";
 import { GuideStep } from "@/components/guides/GuideStep";
 import { Locale } from "next-intl";
-import type { Locale as AppLocale } from "@switch-to-eu/i18n/routing";
-import { generateLanguageAlternates } from "@switch-to-eu/i18n/utils";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { articleJsonLd, breadcrumbJsonLd, isoDuration } from "@/lib/structured-data";
 import { notFound } from "next/navigation";
 import { Container } from "@switch-to-eu/blocks/components/container";
 import { PageLayout } from "@switch-to-eu/blocks/components/page-layout";
 import { NewsletterCta } from "@/components/NewsletterCta";
-import type { SerializedEditorState } from "@payloadcms/richtext-lexical/lexical";
-import type { Guide } from "@/payload-types";
+import type { Guide } from "@/lib/content/types";
 import {
   getCategorySlug,
+  getGuideBySlug,
   getGuideSourceService,
   getGuideTargetService,
 } from "@/lib/services";
 
-/**
- * Convert a Payload Lexical rich text field value to an HTML string.
- * Returns an empty string if the data is null/undefined.
- */
-function lexicalToHtml(data: SerializedEditorState | null | undefined): string {
-  if (!data) return "";
-  return convertLexicalToHTML({
-    converters: defaultHTMLConverters,
-    data,
-    disableContainer: true,
-  });
-}
-
 // Generate static params for all guide pages
-export async function generateStaticParams() {
-  const payload = await getPayload();
-  const { docs } = await payload.find({
-    collection: "guides",
-    where: { _status: { equals: "published" } },
-    depth: 1,
-    limit: 100,
-  });
-  const locales = ["en", "nl"];
+export function generateStaticParams() {
+  const docs = getAllGuides("en");
+  const locales = routing.locales;
   return locales.flatMap((locale) =>
     docs.map((g: Guide) => ({
       locale,
@@ -58,25 +38,20 @@ export async function generateStaticParams() {
 }
 
 // Generate metadata for SEO
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string; category: string; service: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata(
+  {
+    params,
+  }: {
+    params: Promise<{ locale: string; category: string; service: string }>;
+  },
+  parent: ResolvingMetadata
+): Promise<Metadata> {
   const { category, service, locale } = await params;
+  setRequestLocale(locale as Locale);
 
   const t = await getTranslations("guides.service.meta");
 
-  const payload = await getPayload();
-  const { docs } = await payload.find({
-    collection: "guides",
-    where: await publishedWhere({ slug: { equals: service } }),
-    draft: await isPreview(),
-    locale: locale as 'en' | 'nl',
-    depth: 2,
-    limit: 1,
-  });
-  const guide = docs[0] as Guide | undefined;
+  const guide = await getGuideBySlug(service, locale);
 
   if (!guide) {
     return {
@@ -91,9 +66,17 @@ export async function generateMetadata({
   const title = guide.metaTitle || t("title", { title: guide.title });
   const description = guide.metaDescription || guide.description;
 
-  return {
+  const metadata = await pageMetadata({
+    parent,
+    path: `guides/${category}/${service}`,
+    locale,
     title,
     description,
+    locales: guide.locales,
+  });
+
+  return {
+    ...metadata,
     keywords: [
       sourceServiceName,
       targetServiceName,
@@ -102,11 +85,7 @@ export async function generateMetadata({
       category,
     ],
     authors: guide.author ? [{ name: guide.author }] : undefined,
-    alternates: generateLanguageAlternates(`guides/${category}/${service}`, locale as AppLocale),
-    openGraph: {
-      title,
-      description,
-    },
+    openGraph: { ...metadata.openGraph, type: "article" },
   };
 }
 
@@ -116,21 +95,12 @@ export default async function GuideServicePage({
   params: Promise<{ locale: Locale; category: string; service: string }>;
 }) {
   const { category, service, locale } = await params;
+  setRequestLocale(locale);
 
   const guidesT = await getTranslations("guides");
   const serviceT = await getTranslations("guides.service");
 
-  // Fetch guide data from Payload CMS
-  const payload = await getPayload();
-  const { docs } = await payload.find({
-    collection: "guides",
-    where: await publishedWhere({ slug: { equals: service } }),
-    draft: await isPreview(),
-    locale,
-    depth: 2,
-    limit: 1,
-  });
-  const guide = docs[0];
+  const guide = await getGuideBySlug(service, locale);
 
   if (!guide) {
     return notFound();
@@ -140,30 +110,18 @@ export default async function GuideServicePage({
   const guideId = `${category}-${service}`;
 
   // Extract missing features from the structured array
-  const missingFeatures = (guide.missingFeatures ?? []).map(
-    (mf) => mf.feature
-  );
+  const missingFeatures = guide.missingFeatures ?? [];
 
   // Build steps data for the sidebar and progress tracking.
-  // Filter out any rows Payload hasn't assigned a stable id to yet so
-  // downstream code can rely on a non-null anchor id.
-  const guideSteps = (guide.steps ?? []).filter(
-    (s): s is typeof s & { id: string } => typeof s.id === "string" && s.id.length > 0
-  );
+  const guideSteps = guide.steps;
 
   const sidebarSteps = guideSteps.map((step) => ({
     title: step.title,
     id: step.id,
   }));
 
-  // Pre-render step content from Lexical JSON to HTML on the server.
-  // This is necessary because GuideStep is a client component and cannot
-  // use the server-only <RichText> component from Payload.
-  const stepsWithHtml = guideSteps.map((step) => {
-    const videoUrl =
-      step.video && typeof step.video === "object"
-        ? (step.video.url ?? null)
-        : null;
+  const stepsForRender = guideSteps.map((step) => {
+    const videoUrl = step.video ?? null;
 
     return {
       title: step.title,
@@ -171,37 +129,31 @@ export default async function GuideServicePage({
       complete: step.complete ?? false,
       video: videoUrl,
       videoOrientation: step.videoOrientation ?? null,
-      contentHtml: lexicalToHtml(step.content as SerializedEditorState | null),
+      content: step.content,
     };
   });
 
   // Count steps that have the "complete" flag for progress tracking
   const completableStepCount = guideSteps.filter((s) => s.complete).length;
 
-  // Pre-render rich text sections to HTML
-  const introHtml = lexicalToHtml(guide.intro as SerializedEditorState | null);
-  const beforeHtml = lexicalToHtml(
-    guide.beforeYouStart as SerializedEditorState | null
-  );
-  const troubleshootingHtml = lexicalToHtml(
-    guide.troubleshooting as SerializedEditorState | null
-  );
-  const outroHtml = lexicalToHtml(guide.outro as SerializedEditorState | null);
+  const navT = await getTranslations("navigation");
+  const guidePath = `guides/${category}/${service}`;
 
   // HowTo JSON-LD structured data
   const siteUrl = process.env.NEXT_PUBLIC_URL || "https://www.switch-to.eu";
+  const totalTime = isoDuration(guide.timeRequired);
   const howToJsonLd = {
     "@context": "https://schema.org",
     "@type": "HowTo",
     name: guide.title,
     description: guide.description,
-    totalTime: guide.timeRequired,
+    ...(totalTime ? { totalTime } : {}),
     ...(guide.difficulty === "beginner"
       ? { educationalLevel: "Beginner" }
       : guide.difficulty === "intermediate"
         ? { educationalLevel: "Intermediate" }
         : { educationalLevel: "Advanced" }),
-    step: stepsWithHtml.map((step, index) => ({
+    step: stepsForRender.map((step, index) => ({
       "@type": "HowToStep",
       position: index + 1,
       name: step.title,
@@ -211,9 +163,23 @@ export default async function GuideServicePage({
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }}
+      <JsonLd data={howToJsonLd} />
+      <JsonLd
+        data={articleJsonLd({
+          locale,
+          path: guidePath,
+          headline: guide.title,
+          description: guide.description,
+          datePublished: guide.date,
+          dateModified: guide.updatedAt,
+        })}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd(locale, [
+          { name: navT("home"), path: "" },
+          { name: guide.category.title, path: `services/${category}` },
+          { name: guide.title, path: guidePath },
+        ])}
       />
       {/* Mobile sidebar drawer - Only visible on mobile */}
       <MobileGuideSidebar
@@ -231,7 +197,7 @@ export default async function GuideServicePage({
             <div className="lg:col-span-8">
               {/* Header - Full width */}
               <div className="mb-8">
-                <h1 className="font-heading text-4xl sm:text-5xl uppercase text-brand-green mb-4">
+                <h1 className="font-heading text-3xl sm:text-4xl text-brand-green mb-4">
                   {guide.title}
                 </h1>
                 <div className="flex mt-4 space-x-3">
@@ -267,51 +233,68 @@ export default async function GuideServicePage({
 
               {/* Guide content with styling applied */}
               <article className="mdx-content">
-                {introHtml && (
-                  <section id="section-intro" className="mb-10">
-                    <div
-                      dangerouslySetInnerHTML={{ __html: introHtml }}
+                {guide.intro && (
+                  <section id="section-intro" className="mb-10 max-w-[38rem]">
+                    <RichText
+                      data={guide.intro}
+                      locales={guide.locales}
+                      disableContainer
                     />
                   </section>
                 )}
 
-                {beforeHtml && (
-                  <section id="section-before" className="mb-10">
-                    <div
-                      dangerouslySetInnerHTML={{ __html: beforeHtml }}
+                {guide.beforeYouStart && (
+                  <section id="section-before" className="mb-10 max-w-[38rem]">
+                    <RichText
+                      data={guide.beforeYouStart}
+                      locales={guide.locales}
+                      disableContainer
                     />
                   </section>
                 )}
 
-                {stepsWithHtml.length > 0 && (
+                {stepsForRender.length > 0 && (
                   <section id="section-steps" className="mb-10">
                     <div className="steps-container">
-                      {stepsWithHtml.map((step, index) => (
+                      {stepsForRender.map((step, index) => (
                         <GuideStep
                           key={`step-${index}`}
                           guideId={guideId}
-                          step={step}
+                          step={{
+                            title: step.title,
+                            id: step.id,
+                            complete: step.complete,
+                            video: step.video,
+                            videoOrientation: step.videoOrientation,
+                          }}
                           stepNumber={index + 1}
+                          content={
+                            step.content ? (
+                              <RichText data={step.content} locales={guide.locales} disableContainer />
+                            ) : null
+                          }
                         />
                       ))}
                     </div>
                   </section>
                 )}
 
-                {troubleshootingHtml && (
-                  <section id="section-troubleshooting" className="mb-10">
-                    <div
-                      dangerouslySetInnerHTML={{
-                        __html: troubleshootingHtml,
-                      }}
+                {guide.troubleshooting && (
+                  <section id="section-troubleshooting" className="mb-10 max-w-[38rem]">
+                    <RichText
+                      data={guide.troubleshooting}
+                      locales={guide.locales}
+                      disableContainer
                     />
                   </section>
                 )}
 
-                {outroHtml && (
-                  <section id="section-outro" className="mb-10">
-                    <div
-                      dangerouslySetInnerHTML={{ __html: outroHtml }}
+                {guide.outro && (
+                  <section id="section-outro" className="mb-10 max-w-[38rem]">
+                    <RichText
+                      data={guide.outro}
+                      locales={guide.locales}
+                      disableContainer
                     />
                   </section>
                 )}
@@ -331,8 +314,8 @@ export default async function GuideServicePage({
                 <NewsletterCta contained={false} />
               </div>
 
-              <div className="mt-12 p-6 sm:p-8 bg-brand-sage/30 rounded-3xl">
-                <h2 className="font-heading text-xl uppercase text-brand-green mb-4">
+              <div className="mt-12 p-6 sm:p-8 bg-white border border-black/10 rounded-3xl">
+                <h2 className="font-heading text-xl text-brand-green mb-4 text-balance">
                   {serviceT("editGuide.title")}
                 </h2>
                 <p className="mb-4 text-brand-green/80">

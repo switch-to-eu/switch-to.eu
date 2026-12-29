@@ -59,3 +59,23 @@ AI/
 tmp/
 docs/inspiration
 .playwright-mcp
+
+# git worktrees
+.worktrees/
+
+# superpowers brainstorming/visual-companion
+.superpowers/
+
+gsc-oath-secrets.json
+
+# Skilld references (recreated by `skilld install`)
+.skilld
+.env.IGNORE
+
+# neo4j local docker volumes
+neo4j/data/
+neo4j/logs/
+neo4j/import/
+neo4j/plugins/
+# Local knowledge search store (rebuilt by pnpm knowledge:index)
+knowledge/.cache/

@@ -1,6 +1,6 @@
 ---
 name: bulk-write
-description: Write content for multiple services, guides, or categories in parallel using subagents. Use when asked to "write all services", "bulk write", "write content for these services", "write all categories", or need to populate Content tabs for many items at once.
+description: Write content for multiple services, guides, or categories in parallel using subagents. Use when asked to "write all services", "bulk write", "write content for these services", "write all categories", or need to write content for many items at once.
 argument-hint: "'service all' or 'guide all' or 'category all' or 'service <name1>, <name2>' or 'category <slug1>, <slug2>'"
 ---
 
@@ -24,19 +24,27 @@ Write content for multiple services, guides, or categories in parallel by dispat
 
 ### Step 1: Build the item list
 
-**For `service unwritten`** — find services where research is complete but content is empty:
-```json
-mcp__payload__findServices: {"where": "{\"researchStatus\": {\"equals\": \"complete\"}}", "limit": 100, "depth": 1}
-```
-Then filter client-side for services where `content` is null/empty.
+Grep the facts in the content files' `data.yml` (format: `../_shared/content-files.md`). The slug is the directory name.
 
-**For `service all`** — same query but include all researched services regardless of content status.
-
-**For `guide all`:**
-```json
-mcp__payload__findGuides: {"limit": 100, "depth": 1}
+**For `service all`** — every service with research complete:
+```bash
+grep -l '^researchStatus: complete$' content/services/*/data.yml
 ```
-Filter for guides where both sourceService and targetService have research complete.
+
+**For `service unwritten`** — research complete but no body content yet:
+```bash
+for f in $(grep -l '^researchStatus: complete$' content/services/*/data.yml); do
+  en="${f%data.yml}en.md"
+  words=$(awk 'BEGIN{n=0} /^---$/{n++; next} n>=2' "$en" | wc -w)
+  [ "$words" -lt 20 ] && echo "$en"
+done
+```
+
+**For `service category Email`:** `grep -l '^category: email$' content/services/*/data.yml`, then keep the researched ones.
+
+**For `guide all`:** list `content/guides/*/data.yml`, read each `sourceService` / `targetService`, and keep guides where both `content/services/<slug>/data.yml` files have `researchStatus: complete`.
+
+**For `category all`:** `ls content/categories`.
 
 ### Step 2: Confirm with user
 
@@ -49,27 +57,34 @@ Use the **Agent tool** to launch one subagent per item. All agents run in parall
 **Agent prompt template for services:**
 
 ```
-You are writing content for the service "{SERVICE_NAME}" on switch-to.eu.
+You are writing content for the service "{SERVICE_NAME}" (slug: {SLUG}) on switch-to.eu.
 
 Use the /write skill for service content. Here is the process:
 
-1. Fetch the service from Payload:
-   mcp__payload__findServices: {"where": "{\"name\": {\"contains\": \"{SERVICE_NAME}\"}}", "limit": 1, "depth": 1}
+Read .claude/skills/write-service/SKILL.md, .claude/skills/_shared/voice.md, .claude/skills/_shared/evidence.md and .claude/skills/_shared/content-files.md first.
+
+1. Read content/services/{SLUG}/data.yml (facts, research fields) and en.md (words + body) in full.
 
 2. Check that researchStatus is "complete". If not, return "SKIPPED: research not complete".
 
 3. Write these fields using the research data:
    - description: 1-2 sentences, under 200 chars. What it is, where it's based, what matters.
    - features: 4-6 short tags, 2-4 words each (pills on overview page)
-   - content: 150-250 words Lexical richText JSON. Opening → what's different → optional extras → "Worth knowing" h2
-   - pricingTiers: structured array from research pricing data
+   - body (markdown below the frontmatter): 150-250 words. Opening → what's different → optional extras → `## Worth knowing`
+   - pricingTiers: prices as structured facts in data.yml ({name, amount, currency, period, per, from, model},
+     amount: 0 = free, never text like "Free" or "€3.99/month"); the words (priceNote, billingNote, features)
+     in en.md, one entry per data.yml tier in the same order
    - For non-EU services: issues array with factual privacy concerns
 
    Voice: knowledgeable friend, not marketing. Short sentences. Active voice. No em dashes, semicolons, jargon.
    Consumer-friendly language: "only you can read your emails" not "zero-access encryption".
    Always include "Worth knowing" section with honest trade-offs.
 
-4. Save via mcp__payload__updateServices with _status: "draft".
+4. Save by editing content/services/{SLUG}/en.md: listing words in `# Listing`, issues in `# Non-EU page`,
+   body below the closing `---`. Price facts go in data.yml. Keep group comments, key order and quoting
+   rules. Bump updatedAt in data.yml. Don't add `draft: true` to an existing service. Run the validation
+   snippet from content-files.md on data.yml and en.md.
+   Only edit this service's data.yml and en.md. Don't touch nl.md, other files, or git.
 
 Return: service name, word count, number of pricing tiers written, any issues.
 ```
@@ -81,11 +96,16 @@ You are writing a migration guide for switching from "{SOURCE}" to "{TARGET}" on
 
 Use the /write skill for guide content. Process:
 
-1. Fetch both services and the guide from Payload.
-2. Write: title, description, difficulty, timeRequired, intro (richText), beforeYouStart (richText),
-   steps array (4-8 steps with title + richText content), troubleshooting (richText),
-   outro (richText), missingFeatures array.
-3. Save via mcp__payload__updateGuides or mcp__payload__createGuides with _status: "draft".
+Read .claude/skills/write-guide/SKILL.md, .claude/skills/_shared/voice.md, .claude/skills/_shared/evidence.md and .claude/skills/_shared/content-files.md first.
+
+1. Read both services' files (content/services/{SOURCE_SLUG}/ and content/services/{TARGET_SLUG}/: data.yml and en.md)
+   and the guide's content/guides/{GUIDE_SLUG}/data.yml and en.md if they exist.
+2. Write: difficulty, timeRequired (data.yml), title, description, missingFeatures (en.md frontmatter), and the body sections
+   intro, beforeYouStart, steps (4-8 steps, each with step-start/step-meta title/step-end markers),
+   troubleshooting, outro, using the exact markers from content-files.md.
+3. Save content/guides/{GUIDE_SLUG}/data.yml and en.md. New guide: add `draft: true` as the first key of the data.yml `# Workflow`.
+   Existing guide: no draft key, keep existing step-meta video keys. Bump updatedAt in data.yml. Run the validation snippet on both files.
+   Only edit this guide's data.yml and en.md.
 
 Return: guide title, step count, difficulty, any issues.
 ```
@@ -111,5 +131,5 @@ Failed: [list with reasons]
 
 - **Max parallel agents:** 10 at a time. Batch larger sets.
 - **Research required:** Skip services without completed research. Report them.
-- **Draft status:** All content is saved as draft. Nothing publishes automatically.
+- **Review gate:** Nothing publishes automatically. New items get `draft: true`. Edits to existing items are reviewed in `git diff` / the PR before merge. Don't commit unless the user asks.
 - **No overwrites without confirmation:** If content already exists, ask the user before overwriting.

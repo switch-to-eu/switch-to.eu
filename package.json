@@ -12,13 +12,24 @@
     "build": "turbo run build",
     "start": "turbo run start",
     "lint": "turbo run lint",
-    "clean": "turbo run clean"
+    "clean": "turbo run clean",
+    "prepare": "[ -n \"$CI\" ] || npx skilld prepare || true",
+    "knowledge:index": "pnpm --silent --filter @switch-to-eu/knowledge run index",
+    "knowledge": "pnpm --silent --filter @switch-to-eu/knowledge run cli",
+    "knowledge:explore": "pnpm --silent --filter @switch-to-eu/knowledge run cli explore"
   },
   "devDependencies": {
-    "turbo": "^2.8.3"
+    "turbo": "^2.11.10"
   },
   "packageManager": "pnpm@10.30.3",
   "engines": {
     "node": "24"
+  },
+  "pnpm": {
+    "peerDependencyRules": {
+      "allowedVersions": {
+        "mcp-handler>@modelcontextprotocol/sdk": "^1.27.0"
+      }
+    }
   }
 }

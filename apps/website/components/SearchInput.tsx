@@ -17,7 +17,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@switch-to-eu/ui/components/dialog";
-import { RegionBadge } from "@switch-to-eu/ui/components/region-badge";
+import { RegionBadge } from "@/components/ui/RegionBadge";
 import { useRouter } from "@switch-to-eu/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 
@@ -125,12 +125,6 @@ export function SearchInput({
   const handleSelect = (result: SearchResult) => {
     setOpen(false);
     router.push(result.url);
-  };
-
-  // Navigate to search page for full results
-  const handleViewAllResults = () => {
-    setOpen(false);
-    router.push(`/search?q=${encodeURIComponent(query)}`);
   };
 
   // Filtered results by type
@@ -247,18 +241,6 @@ export function SearchInput({
                           onSelect={handleSelect}
                         />
                       ))}
-                    </div>
-                  )}
-
-                  {/* View all results - only show for non-filtered search */}
-                  {!filterRegion && results.length > 8 && (
-                    <div
-                      className="relative flex cursor-pointer items-center gap-2 rounded-sm px-4 py-2 text-sm hover:bg-accent hover:text-accent-foreground"
-                      onClick={handleViewAllResults}
-                    >
-                      <span className="text-brand-navy font-medium">
-                        {t("viewAllResults")}
-                      </span>
                     </div>
                   )}
                 </div>

@@ -1,17 +1,16 @@
-import { getPayload } from "@/lib/payload";
-import type { Service, Guide, Category } from "@/payload-types";
+import { NEWS_INDEX_ENABLED } from "@/lib/news";
 import {
-  getCategorySlug,
-  getGuideSourceService,
-  getGuideTargetService,
-} from "@/lib/services";
-import { routing, defaultLocale } from "@switch-to-eu/i18n/routing";
-import { unstable_noStore as noStore } from "next/cache";
+  findPage,
+  getAllArticles,
+  getAllCategories,
+  getAllGuides,
+  getAllServices,
+} from "@/lib/content/loader";
+import { getCategorySlug } from "@/lib/services";
+import { routing, defaultLocale, type Locale } from "@switch-to-eu/i18n/routing";
 
 const baseUrl = process.env.NEXT_PUBLIC_URL || "https://www.switch-to.eu";
 const { locales } = routing;
-
-export const dynamic = "force-dynamic";
 
 interface SitemapEntry {
   url: string;
@@ -21,10 +20,11 @@ interface SitemapEntry {
   alternates: Record<string, string>;
 }
 
-function localeAlternates(path: string): Record<string, string> {
+/** `available`: the locales that have this page in their own language. */
+function localeAlternates(path: string, available: readonly Locale[] = locales): Record<string, string> {
   return {
     ...Object.fromEntries(
-      locales.map((l) => [l, `${baseUrl}/${l}${path}`])
+      available.map((l) => [l, `${baseUrl}/${l}${path}`])
     ),
     "x-default": `${baseUrl}/${defaultLocale}${path}`,
   };
@@ -56,7 +56,7 @@ ${urls}
 </urlset>`;
 }
 
-async function buildEntries(): Promise<SitemapEntry[]> {
+function buildEntries(): SitemapEntry[] {
   const now = new Date();
 
   const homeEntries: SitemapEntry[] = locales.map((locale) => ({
@@ -70,164 +70,102 @@ async function buildEntries(): Promise<SitemapEntry[]> {
   const staticRoutes = [
     "/about",
     "/contribute",
+    "/contribute/guide",
     "/tools",
     "/privacy",
     "/terms",
     "/feedback",
+    ...(NEWS_INDEX_ENABLED ? ["/news"] : []),
   ];
 
-  const staticEntries: SitemapEntry[] = staticRoutes.flatMap((route) =>
-    locales.map((locale) => ({
+  const staticEntries: SitemapEntry[] = staticRoutes.flatMap((route) => {
+    // /privacy and /terms show a document from content/pages.
+    const available = findPage(route.slice(1), defaultLocale)?.locales ?? locales;
+    return available.map((locale) => ({
       url: `${baseUrl}/${locale}${route}`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.5,
-      alternates: localeAlternates(route),
-    }))
-  );
+      alternates: localeAlternates(route, available),
+    }));
+  });
 
-  let categoriesEntries: SitemapEntry[] = [];
-  let servicesEntries: SitemapEntry[] = [];
-  let comparisonEntries: SitemapEntry[] = [];
-  let guidesEntries: SitemapEntry[] = [];
+  const lastMod = (date: string) => {
+    const parsed = new Date(date);
+    return Number.isNaN(parsed.getTime()) ? now : parsed;
+  };
 
-  try {
-    const payload = await getPayload();
+  // A page without a published translation shows English text, so only list
+  // the locales that have one.
+  const categoriesEntries: SitemapEntry[] = getAllCategories(defaultLocale).flatMap((category) => {
+    const path = `/services/${category.slug}`;
+    return category.locales.map((locale) => ({
+      url: `${baseUrl}/${locale}${path}`,
+      lastModified: lastMod(category.updatedAt),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: localeAlternates(path, category.locales),
+    }));
+  });
 
-    const [categoriesResult, servicesResult, guidesResult] = await Promise.all([
-      payload.find({
-        collection: "categories",
-        locale: "all",
-        limit: 0,
-        pagination: false,
-      }),
-      payload.find({
-        collection: "services",
-        where: { _status: { equals: "published" } },
-        locale: "all",
-        limit: 0,
-        pagination: false,
-      }),
-      payload.find({
-        collection: "guides",
-        where: { _status: { equals: "published" } },
-        locale: "all",
-        limit: 0,
-        pagination: false,
-        depth: 1,
-      }),
-    ]);
+  const servicesEntries: SitemapEntry[] = getAllServices(defaultLocale).flatMap((service) => {
+    const regionPath = service.region === "non-eu" ? "non-eu" : "eu";
+    const serviceUrl = `/services/${regionPath}/${service.slug}`;
+    return service.locales.map((locale) => ({
+      url: `${baseUrl}/${locale}${serviceUrl}`,
+      lastModified: lastMod(service.updatedAt),
+      changeFrequency: "monthly",
+      priority: 0.7,
+      alternates: localeAlternates(serviceUrl, service.locales),
+    }));
+  });
 
-    categoriesEntries = categoriesResult.docs.flatMap((category: Category) => {
-      const path = `/services/${category.slug}`;
-      return locales.map((locale) => ({
+  const guidesEntries: SitemapEntry[] = getAllGuides(defaultLocale).flatMap((guide) => {
+    const categorySlug = getCategorySlug(guide.category) || "uncategorized";
+    const path = `/guides/${categorySlug}/${guide.slug}`;
+    return guide.locales.map((locale) => ({
+      url: `${baseUrl}/${locale}${path}`,
+      lastModified: lastMod(guide.updatedAt),
+      changeFrequency: "monthly",
+      priority: 0.9,
+      alternates: localeAlternates(path, guide.locales),
+    }));
+  });
+
+  // Articles exist per locale, so only list (and cross-link) the locales
+  // each article is actually published in.
+  const articlesByLocale = new Map(locales.map((l) => [l, getAllArticles(l).filter((a) => !a.sample)]));
+  const articleEntries: SitemapEntry[] = locales.flatMap((locale) =>
+    (articlesByLocale.get(locale) ?? []).map((article) => {
+      const path = `/news/${article.slug}`;
+      const available = locales.filter((l) =>
+        (articlesByLocale.get(l) ?? []).some((a) => a.slug === article.slug)
+      );
+      return {
         url: `${baseUrl}/${locale}${path}`,
-        lastModified: new Date(category.updatedAt),
+        lastModified: lastMod(article.updatedAt || article.date),
         changeFrequency: "weekly",
         priority: 0.8,
-        alternates: localeAlternates(path),
-      }));
-    });
-
-    servicesEntries = servicesResult.docs.flatMap((service: Service) => {
-      const regionPath = service.region === "non-eu" ? "non-eu" : "eu";
-      const serviceUrl = `/services/${regionPath}/${service.slug}`;
-      const lastMod = new Date(service.updatedAt);
-
-      const entries: SitemapEntry[] = locales.map((locale) => ({
-        url: `${baseUrl}/${locale}${serviceUrl}`,
-        lastModified: lastMod,
-        changeFrequency: "monthly",
-        priority: 0.7,
-        alternates: localeAlternates(serviceUrl),
-      }));
-
-      if (
-        regionPath === "eu" &&
-        ((service.pricingTiers && service.pricingTiers.length > 0) ||
-          service.pricingDetails ||
-          service.startingPrice)
-      ) {
-        const pricingUrl = `${serviceUrl}/pricing`;
-        entries.push(
-          ...locales.map((locale) => ({
-            url: `${baseUrl}/${locale}${pricingUrl}`,
-            lastModified: lastMod,
-            changeFrequency: "monthly",
-            priority: 0.5,
-            alternates: localeAlternates(pricingUrl),
-          }))
-        );
-      }
-
-      if (
-        regionPath === "eu" &&
-        (service.gdprCompliance ||
-          (service.certifications && service.certifications.length > 0) ||
-          (service.dataStorageLocations &&
-            service.dataStorageLocations.length > 0))
-      ) {
-        const securityUrl = `${serviceUrl}/security`;
-        entries.push(
-          ...locales.map((locale) => ({
-            url: `${baseUrl}/${locale}${securityUrl}`,
-            lastModified: lastMod,
-            changeFrequency: "monthly",
-            priority: 0.5,
-            alternates: localeAlternates(securityUrl),
-          }))
-        );
-      }
-
-      return entries;
-    });
-
-    comparisonEntries = guidesResult.docs.flatMap((g: Guide) => {
-      const target = getGuideTargetService(g);
-      const source = getGuideSourceService(g);
-      if (!target || !source || target.region === "non-eu") return [];
-
-      const path = `/services/eu/${target.slug}/vs-${source.slug}`;
-      return locales.map((locale) => ({
-        url: `${baseUrl}/${locale}${path}`,
-        lastModified: new Date(g.updatedAt),
-        changeFrequency: "monthly",
-        priority: 0.5,
-        alternates: localeAlternates(path),
-      }));
-    });
-
-    guidesEntries = guidesResult.docs.flatMap((guide: Guide) => {
-      const categorySlug = getCategorySlug(guide.category) || "uncategorized";
-      const path = `/guides/${categorySlug}/${guide.slug}`;
-
-      return locales.map((locale) => ({
-        url: `${baseUrl}/${locale}${path}`,
-        lastModified: new Date(guide.updatedAt),
-        changeFrequency: "monthly",
-        priority: 0.9,
-        alternates: localeAlternates(path),
-      }));
-    });
-  } catch (error) {
-    console.error("[sitemap] Failed to fetch content from Payload:", error);
-  }
+        alternates: {
+          ...Object.fromEntries(available.map((l) => [l, `${baseUrl}/${l}${path}`])),
+          "x-default": `${baseUrl}/${available.includes(defaultLocale) ? defaultLocale : available[0]}${path}`,
+        },
+      };
+    })
+  );
 
   return [
     ...homeEntries,
     ...staticEntries,
     ...categoriesEntries,
     ...servicesEntries,
-    ...comparisonEntries,
     ...guidesEntries,
+    ...articleEntries,
   ];
 }
 
-export async function GET() {
-  noStore();
-
-  const entries = await buildEntries();
-  const xml = toXml(entries);
+export function GET() {
+  const xml = toXml(buildEntries());
 
   return new Response(xml, {
     headers: {

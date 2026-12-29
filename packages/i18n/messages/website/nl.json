@@ -1,17 +1,14 @@
 {
   "common": {
-    "title": "Switch-to.eu — Vind EU-alternatieven voor Big Tech",
-    "subtitle": "EU-alternatieven voor wereldwijde diensten",
-    "description": "Een gids om je te helpen overstappen van niet-EU naar EU-gebaseerde digitale diensten en producten.",
+    "title": "Europese alternatieven voor Big Tech | Switch-to.eu",
+    "description": "Vergelijk Europese alternatieven voor Gmail, WhatsApp, Google Drive en Chrome. Bekijk prijzen en nadelen, en volg een stappenplan om over te stappen.",
     "search": "Zoeken...",
     "searchPlaceholder": "Zoek naar diensten...",
     "searchResults": "Zoekresultaten",
     "noResults": "Geen resultaten gevonden",
     "loading": "Laden...",
     "dropdownSearchResults": "Zoekresultaten",
-    "dropdownPopularServices": "Populaire Niet-EU Diensten",
     "noResultsMessage": "Geen resultaten gevonden voor \"{query}\"",
-    "noFeaturedServices": "Geen populaire diensten beschikbaar",
     "tryDifferentSearch": "Probeer een andere zoekterm of blader door onze categorieën",
     "searchNonEuPlaceholder": "Zoek naar diensten, gidsen, categorieën...",
     "searchGeneralPlaceholder": "Zoek gidsen, diensten, categorieën...",
@@ -31,7 +28,8 @@
       "dropbox": "Dropbox"
     },
     "privacyNotice": "Door dit formulier in te dienen, worden je gegevens gebruikt om een openbare GitHub issue aan te maken voor gemeenschapsbeoordeling. Voor meer informatie over hoe wij je gegevens behandelen, zie ons",
-    "privacyPolicyLink": "Privacybeleid"
+    "privacyPolicyLink": "Privacybeleid",
+    "skipToContent": "Ga naar inhoud"
   },
   "navigation": {
     "home": "Home",
@@ -44,52 +42,60 @@
     "allCategories": "Alle Categorieën",
     "contributeGuide": "Bijdragerichtlijnen",
     "feedback": "Feedback",
-    "mobileMenu": "Menu openen"
+    "mobileMenu": "Menu openen",
+    "news": "Nieuws"
   },
   "home": {
     "heading": "Weg van big tech? Maak de switch.",
     "subheading": "Vind EU-alternatieven voor wereldwijde diensten en bescherm je gegevens onder EU-wetgeving",
-    "featuredSection": "Uitgelichte Categorieën",
-    "categoriesSectionTitle": "Blader per categorie",
-    "viewAll": "Bekijk alle diensten",
-    "exploreCategory": "Ontdek",
-    "readGuide": "Lees gids",
-    "heroTitle": "Stap over van big tech naar EU-alternatieven",
-    "heroSubtitle": "Vind EU-vervangers voor de apps die je dagelijks gebruikt. Vergelijk functies, lees overstapgidsen, en switch op je eigen tempo.",
-    "heroSubtitleShort": "Vergelijk EU-alternatieven en volg stap-voor-stap migratiegidsen.",
-    "heroOr": "of",
-    "heroViewCategories": "Bekijk Categorieën",
-    "heroWhatWeStandFor": "Waar staan wij voor",
-    "heroDescription": "Zoek een dienst die je wilt vervangen.",
-    "exampleLabel": "Bijvoorbeeld:",
-    "featuredTitle": "Wat Switch-to.eu doet",
-    "featuresEuropeanTitle": "Europese Alternatieven",
-    "featuresEuropeanDescription": "We verzamelen EU-alternatieven voor e-mail, cloudopslag, messaging, en meer. Elke vermelding toont waar de dienst gehost wordt, wat het kost, en hoe het met je data omgaat.",
-    "featuresGuidesTitle": "Stapsgewijze Handleidingen",
-    "featuresGuidesDescription": "Stap-voor-stap instructies om je data van de ene dienst naar de andere te verplaatsen. Elke gids splitst het proces op in korte, concrete stappen.",
-    "featuresCommunityTitle": "Community Gedreven",
-    "featuresCommunityDescription": "Gebouwd en onderhouden door vrijwilligers. Iedereen kan diensten toevoegen, gidsen schrijven, of verouderde informatie melden.",
+    "picksSectionTitle": "Onze keuze",
+    "picksSectionSubtitle": "Eén keuze per categorie. Uit de EU waar een goede optie bestaat, EU-vriendelijk waar die er nog niet is.",
+    "picksOurPick": "Onze keuze: {name}",
+    "picksLearnMoreCta": "Lees meer",
+    "picksLearnMoreAria": "Lees meer over {name}",
+    "picksViewOthersCta": "Bekijk andere",
+    "heroTaglineLine1": "Stap over van",
+    "heroTaglineLine2": "big tech naar",
+    "heroTaglineLine3": "EU-alternatieven.",
+    "heroSubtitle": "Vergelijk EU-alternatieven en volg stapsgewijze overstapgidsen.",
+    "heroBrowseCategoriesCta": "Bekijk onze keuze",
+    "heroFeaturedLabel": "Uitgelichte gids",
+    "heroMoreMigrationsLabel": "Meer gidsen",
+    "homeHeroPrimaryCta": "Lees gids",
+    "homeHeroSecondaryCta": "Bekijk categorieën",
+    "heroFallbackTitle": "Gidsen volgen binnenkort.",
+    "heroFallbackSubtitle": "We schrijven nu aan de overstapgidsen. Blader ondertussen door de categorieën.",
+    "difficulty": {
+      "beginner": "Beginner",
+      "intermediate": "Gevorderd",
+      "advanced": "Expert"
+    },
+    "categoryRecommends": "Begin met {name}",
+    "highlightedToolKicker": "Ook van ons",
+    "highlightedToolTaglinePrivnote": "Stuur een notitie die zichzelf wist na één keer lezen. End-to-end versleuteld, geen account nodig.",
+    "highlightedToolCta": "Probeer {tool}",
+    "highlightedToolAria": "Open {tool} — opent in een nieuw tabblad",
+    "highlightedToolComingSoon": "Binnenkort",
     "whySwitchTitle": "Waarom overstappen naar Europese diensten?",
     "whySwitchDescription1": "Gebruik EU-gebaseerde digitale alternatieven die voldoen aan de AVG, zodat uw gegevens transparant en veilig worden verwerkt.",
     "whySwitchDescription2": "Ondersteun het lokale tech-ecosysteem en draag bij aan een eerlijkere digitale economie.",
     "knowMoreButton": "Meer weten?",
-    "migrationGuidesTitle": "Populaire Overstapgidsen",
-    "gmailToProton": {
-      "title": "Gmail → ProtonMail",
-      "description": "Importeer je e-mails, contacten en agenda. Stel forwarding in zodat je niets mist.",
-      "alt": "Gmail naar ProtonMail migratiegids"
+    "guideRouteTo": "naar",
+    "masthead": {
+      "dateline": "EU-technieuws, alternatieven en overstapgidsen",
+      "searchLabel": "Welke dienst wil je verlaten?",
+      "quickLabel": "Of begin met",
+      "picksLink": "Bekijk onze keuzes",
+      "lastUpdate": "Laatste update",
+      "searchPlaceholder": "Zoek diensten of gidsen"
     },
-    "driveToPcloud": {
-      "title": "Google Drive → Pcloud",
-      "description": "Verplaats je bestanden en mappenstructuur van Google Drive naar Pcloud.",
-      "alt": "Google Drive naar Pcloud migratiegids"
+    "guidesBand": {
+      "title": "Maak de overstap",
+      "body": "Stap-voor-stapgidsen om je data, contacten en gewoontes van een Amerikaanse dienst naar een Europese te verhuizen. Elke stap is kort en getest.",
+      "cta": "Alle gidsen per categorie"
     },
-    "whatsappToSignal": {
-      "title": "WhatsApp → Signal",
-      "description": "Stel Signal in en laat je contacten weten dat je overstapt. Behandelt ook groepschats.",
-      "alt": "WhatsApp naar Signal migratiegids"
-    },
-    "viewAllGuidesButton": "Bekijk Alle Overstapgidsen"
+    "latestNews": "Laatste nieuws",
+    "picksMoreInCategory": "Bekijk alles in {category}"
   },
   "footer": {
     "copyright": "{year} <link>Switch-to.eu</link>.",
@@ -100,12 +106,12 @@
     "poweredBy": "Mogelijk gemaakt door"
   },
   "privacy": {
-    "title": "Privacybeleid | Switch-to.EU",
+    "title": "Privacybeleid: je gegevens op Switch-to.EU",
     "description": "Leer hoe Switch-to.EU uw persoonlijke gegevens verzamelt, gebruikt en beschermt in overeenstemming met de AVG en Europese privacywetten."
   },
   "terms": {
     "title": "Gebruiksvoorwaarden | Switch-to.EU",
-    "description": "Lees de gebruiksvoorwaarden voor Switch-to.EU en onze tools, waaronder KeepFocus, Plotty en Nully."
+    "description": "Lees de gebruiksvoorwaarden voor Switch-to.EU en onze tools: KeepFocus, Plotty, Listy, Privnote, Quiz en Kanban. Waarmee je akkoord gaat als je ze gebruikt."
   },
   "contribute": {
     "title": "Bijdragen",
@@ -312,8 +318,8 @@
     }
   },
   "about": {
-    "title": "Over Switch-to.eu",
-    "description": "Wij helpen EU-burgers digitale diensten te vinden die onder EU-wetgeving vallen",
+    "title": "Over Switch-to.eu: wie we zijn en waarom we dit bouwden",
+    "description": "Switch-to.eu is gebouwd door Vincent en Simon Peters, ontwerpers uit Antwerpen. We vergelijken EU-alternatieven voor Amerikaanse diensten en schrijven gidsen.",
     "initiative": {
       "heading": "Wie we zijn",
       "intro": "Switch-to.eu is gebouwd door Vincent en Simon Peters, digitale ontwerpers uit Antwerpen. We begonnen hiermee omdat het vinden van en overstappen naar EU-alternatieven meer uitzoekwerk vergde dan nodig.",
@@ -412,16 +418,15 @@
         "overview": "Overzicht",
         "pricing": "Prijzen",
         "security": "Beveiliging",
-        "compare": "{service} vs {other}"
+        "compare": "{service} vs {other}",
+        "navLabel": "Onderdelen van deze pagina"
       },
       "freePlanPill": "Gratis abonnement",
       "fromPrice": "Vanaf {price}",
-      "recommended": "Aanbevolen",
-      "recommendedBy": "door Switch-to.eu",
       "snippetFree": "Gratis",
       "snippetViewPlans": "Bekijk abonnementen",
       "snippetViewDetails": "Bekijk details",
-      "gdprCompliant": "AVG-conform",
+      "gdprCompliant": "Zegt de AVG te volgen",
       "gdprPartial": "Gedeeltelijk conform",
       "gdprNonCompliant": "Niet conform",
       "pricing": {
@@ -499,6 +504,70 @@
         "supportEUDigital": {
           "title": "Ondersteun de EU digitale economie",
           "description": "Draag bij aan digitale onafhankelijkheid en innovatie binnen Europa."
+        },
+        "redesign": {
+          "h1Template": "EU-alternatieven voor {name}",
+          "tabs": {
+            "overview": "Waarom overstappen",
+            "voices": "Stemmen",
+            "privacy": "Privacy en data",
+            "faq": "FAQ",
+            "sources": "Bronnen"
+          },
+          "heroBack": "Terug naar {category}",
+          "sidebar": {
+            "featured": "Aanbevolen alternatief",
+            "tryService": "Probeer {name}",
+            "switchGuide": "Overstappen vanaf {source}",
+            "learnMore": "Meer over {name}",
+            "otherAlternatives": "Andere EU-alternatieven",
+            "seeAll": "Alles in {category}"
+          },
+          "trustStrip": {
+            "lastReviewed": "Laatst beoordeeld op {date}",
+            "sourcesCount": "{count, plural, one {# bron} other {# bronnen}}",
+            "sourcesAnchor": "Bekijk bronnen"
+          },
+          "gainLose": {
+            "headingTemplate": "Overstappen van {source} naar {target}",
+            "gain": "Wat je krijgt",
+            "lose": "Wat je inlevert"
+          },
+          "otherAlternatives": "Andere EU-alternatieven",
+          "whyPeopleSwitch": "Waarom mensen overstappen van {name}",
+          "whereDataGoes": {
+            "title": "Waar je data heen gaat",
+            "ownedBy": "Eigenaar",
+            "headquarters": "Hoofdkantoor",
+            "dataStored": "Data opgeslagen in",
+            "openSource": "Open source",
+            "closedSource": "Gesloten broncode",
+            "viewCode": "Bekijk broncode"
+          },
+          "recentNews": {
+            "title": "Recent nieuws over {name}"
+          },
+          "whatPeopleSay": {
+            "title": "Wat mensen zeggen over {name}"
+          },
+          "faq": {
+            "title": "Veelgestelde vragen"
+          },
+          "sources": {
+            "title": "Bronnen en methodologie",
+            "lastReviewed": "Laatst beoordeeld: {date}"
+          },
+          "gdprBadge": {
+            "compliant": "Zegt de AVG te volgen",
+            "partial": "Gedeeltelijk AVG-conform",
+            "non-compliant": "Niet AVG-conform",
+            "unknown": "AVG-status onbekend"
+          },
+          "migrationDifficulty": {
+            "easy": "Makkelijke overstap",
+            "medium": "Gemiddelde overstap",
+            "hard": "Moeilijke overstap"
+          }
         }
       },
       "recommendedAlternative": {
@@ -507,13 +576,65 @@
         "migrateFrom": "Migreer van {source} naar {target}",
         "learnMore": "Meer info",
         "badge": "Aanbevolen door Switch-to.eu",
-        "featured": "Uitgelicht"
+        "gdpr": {
+          "compliant": "Zegt de AVG te volgen",
+          "partial": "Gedeeltelijk conform",
+          "non-compliant": "Niet conform",
+          "unknown": "Status onbekend"
+        },
+        "panel": {
+          "gdpr": "AVG",
+          "headquarters": "HK",
+          "source": "Broncode",
+          "openSource": "Open source",
+          "closedSource": "Gesloten broncode",
+          "keyFeatures": "Belangrijkste functies"
+        }
+      },
+      "alternativeTo": "Alternatief voor:"
+    },
+    "region": {
+      "eu": {
+        "label": "EU",
+        "tooltip": "Deze dienst is gevestigd in de Europese Unie en volgt de EU-regels"
+      },
+      "euFriendly": {
+        "label": "EU-vriendelijk",
+        "tooltip": "Deze dienst is gevestigd buiten de EU, maar volgt de Europese privacynormen"
+      },
+      "nonEu": {
+        "label": "Niet-EU",
+        "tooltip": "Deze dienst is gevestigd buiten de Europese Unie"
       }
+    },
+    "buyersGuide": {
+      "picksTitle": "Onze keuzes",
+      "worthKnowing": "Goed om te weten:",
+      "readGuide": "Lees de overstapgids",
+      "fullReview": "Bekijk de volledige review",
+      "compareTitle": "Vergelijk alle opties",
+      "tableLabel": "Vergelijking van {category}",
+      "colService": "Dienst",
+      "colHeadOffice": "Hoofdkantoor",
+      "colOpenSource": "Open source",
+      "yes": "Ja",
+      "no": "Nee",
+      "notListed": "Niet vermeld",
+      "howToChoose": "Zo kies je",
+      "guidesTitle": "Overstapgidsen",
+      "guideTime": "{time} · {difficulty}",
+      "leavingTitle": "Stap je over van een van deze?",
+      "leavingIntro": "Lees wat elke dienst met je gegevens doet en welk EU-alternatief wij aanraden.",
+      "allServices": "Alle diensten voor {category}"
     }
   },
   "tools": {
     "title": "Tools",
     "description": "Privacy-first tools, gebouwd in Europa. Geen tracking, geen accounts — gewoon handige apps die je data respecteren.",
+    "meta": {
+      "title": "Privacytools gebouwd in Europa | switch-to.eu",
+      "description": "Tools gebouwd in Europa: een websitescanner, focustimer, polls, gedeelde lijsten, zelfvernietigende notities en live quizzen. Geen tracking, geen accounts."
+    },
     "comingSoon": "Binnenkort beschikbaar",
     "whyUseTools": "Waarom Onze Tools Gebruiken",
     "features": {
@@ -554,16 +675,13 @@
       "quiz": {
         "title": "Quiz",
         "description": "Organiseer live quizzen voor klassen en teams — geen registratie, end-to-end versleuteld, privacy-first."
-      },
-      "kanban": {
-        "title": "Kanban",
-        "description": "Privé Kanban-borden voor teams — organiseer taken visueel, geen account nodig, end-to-end versleuteld."
       }
     }
   },
   "language": {
     "en": "English",
-    "nl": "Nederlands"
+    "nl": "Nederlands",
+    "pt": "Português"
   },
   "guides": {
     "meta": {
@@ -600,10 +718,10 @@
       },
       "from": "Van:",
       "to": "Naar:",
-      "viewGuide": "Bekijk Migratiegids →",
+      "viewGuide": "Bekijk Migratiegids",
       "lookingForAlternatives": "Op zoek naar {categor}}-alternatieven?",
       "checkAlternatives": "Bekijk onze uitgebreide lijst van EU-gebaseerde {category}-alternatieven met functievergelijkingen.",
-      "viewAlternatives": "Bekijk {category}-alternatieven →"
+      "viewAlternatives": "Bekijk {category}-alternatieven"
     },
     "cta": {
       "title": "Niet Gevonden Wat Je Zoekt?",
@@ -620,14 +738,14 @@
       "editGuide": {
         "title": "Heb je een probleem gevonden of wil je deze gids verbeteren?",
         "description": "Deze gids wordt onderhouden door de gemeenschap. Als je een fout hebt gevonden of suggesties voor verbetering hebt, overweeg dan om bij te dragen.",
-        "link": "Bewerk deze gids op GitHub →"
+        "link": "Bewerk deze gids op GitHub"
       }
     }
   },
   "feedback": {
     "meta": {
-      "title": "Feedback - Switch-to.eu",
-      "description": "Deel je feedback, rapporteer bugs of stel functies voor voor Switch-to.eu"
+      "title": "Feedback geven of een bug melden | Switch-to.eu",
+      "description": "Deel je feedback, meld bugs of stel functies voor voor Switch-to.eu. Laat weten welke dienst we verkeerd hebben of welk alternatief we moeten toevoegen."
     },
     "hero": {
       "title": "Deel Je Feedback",
@@ -692,17 +810,76 @@
     "exploreAlternatives": "Bekijk alternatieven"
   },
   "newsletter": {
-    "title": "Schrijf je in op onze nieuwsbrief",
-    "description": "Blijf op de hoogte hoe je zelf de switch kan maken en andere kan inspireren.",
-    "firstNameLabel": "Voornaam",
+    "title": "Nieuwe gidsen en EU-technieuws in je inbox",
+    "description": "De nieuwste overstapgidsen, nieuwe EU-alternatieven en het nieuws erachter.",
     "emailLabel": "E-mailadres",
     "submitLabel": "Schrijf je in",
-    "successMessage": "Bedankt voor je aanmelding! Je ontvangt onze volgende update in je inbox."
+    "successMessage": "Bedankt voor je aanmelding! Je ontvangt onze volgende update in je inbox.",
+    "errorMessage": "Inschrijven lukte nu niet. Controleer je e-mailadres en probeer het opnieuw, of kom over een paar minuten terug.",
+    "emailPlaceholder": "jij@voorbeeld.nl",
+    "submitting": "Bezig…",
+    "alreadySubscribed": "Dit adres staat al op onze lijst. Je hoeft niets meer te doen."
   },
   "notFound": {
     "title": "Pagina niet gevonden | switch-to.eu",
     "heading": "404",
     "message": "Pagina niet gevonden",
     "cta": "Naar de startpagina"
+  },
+  "news": {
+    "byline": "Door {name}",
+    "meta": {
+      "title": "EU-technieuws over soevereiniteit en privacy | switch-to.eu",
+      "description": "Nieuws op werkdagen over digitale soevereiniteit, privacy en Europese alternatieven voor Amerikaanse tech. Kort, met bronnen en wat het voor jou betekent."
+    },
+    "hero": {
+      "title": "Nieuws",
+      "description": "Wat er deze week veranderde in Europese tech, en wat dat betekent als je overstapt van Amerikaanse diensten. Elke bewering linkt naar de bron."
+    },
+    "empty": "Nog geen artikelen. Het eerste komt eraan.",
+    "readMore": "Lees artikel",
+    "types": {
+      "news": "Nieuws",
+      "analysis": "Analyse"
+    },
+    "publishedOn": "Gepubliceerd op {date}",
+    "updatedOn": "Bijgewerkt op {date}",
+    "sources": "Bronnen",
+    "sourcesIntro": "Alles in dit artikel komt uit deze bronnen.",
+    "mentioned": "Diensten in dit artikel",
+    "relatedGuides": "Gidsen",
+    "otherLanguages": "Ook beschikbaar in",
+    "backToNews": "Al het nieuws",
+    "rss": "RSS-feed",
+    "latest": "Laatste nieuws",
+    "latestIntro": "Korte stukken met bronnen over Europese tech en privacy. Elke werkdag één.",
+    "viewAll": "Al het nieuws",
+    "sampleNotice": "Voorbeeldartikel. We schreven dit om de nieuwssectie te testen. De gebeurtenissen zijn echt en de feiten zijn gecontroleerd met de bronnen hieronder, maar het ging niet door ons volledige onderzoeks- en reviewproces.",
+    "briefing": "Het overzicht",
+    "moreNews": "Meer nieuws",
+    "readingTime": "{minutes} min lezen",
+    "sourcesCount": "{count, plural, one {# bron} other {# bronnen}}",
+    "sampleLabel": "Voorbeeld",
+    "samplesIntro": "Onze nieuwssectie start binnenkort. Tot die tijd tonen deze voorbeeldstukken het format: echte gebeurtenissen, met bronnen, maar nog niet door onze volledige review."
+  },
+  "price": {
+    "free": "Gratis",
+    "from": "Vanaf {price}",
+    "withNote": "{price} ({note})",
+    "per": {
+      "user": "{price}/gebruiker",
+      "seat": "{price}/gebruiker"
+    },
+    "period": {
+      "month": "{price}/maand",
+      "year": "{price}/jaar",
+      "once": "{price} eenmalig"
+    },
+    "model": {
+      "custom": "Prijs op aanvraag",
+      "perSeat": "Prijs per gebruiker",
+      "perDeployment": "Prijs per installatie",
+      "perMessage": "Per bericht"
+    }
   }
 }

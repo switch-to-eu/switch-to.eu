@@ -1,0 +1,21 @@
+{
+  "layout": {
+    "metadata": {
+      "title": "UI Kit: sistema de design do Switch-to.eu",
+      "description": "Visualizador interno do sistema de design do Switch-to.eu"
+    },
+    "nav": {
+      "overview": "Visão geral",
+      "colors": "Cores",
+      "typography": "Tipografia",
+      "shapes": "Formas",
+      "shapesWithIcons": "Formas + ícones",
+      "icons": "Ícones",
+      "components": "Componentes",
+      "forms": "Formulários",
+      "toolColors": "Cores das ferramentas",
+      "blocks": "Blocos",
+      "heroes": "Heroes"
+    }
+  }
+}

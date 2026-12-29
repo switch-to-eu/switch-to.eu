@@ -16,6 +16,9 @@ import { MobileNav } from "@switch-to-eu/blocks/components/mobile-nav";
 import type { MainNavItem } from "@switch-to-eu/blocks/components/nav-types";
 import { HeaderFeedback } from "@switch-to-eu/blocks/components/header-feedback";
 import { getAllToolsSorted } from "@switch-to-eu/blocks/data/tools";
+import { mainSiteUrl } from "@switch-to-eu/blocks/data/main-site";
+import { generateLanguageAlternates } from "@switch-to-eu/i18n/utils";
+import type { Locale } from "@switch-to-eu/i18n/routing";
 
 export async function generateMetadata({
   params,
@@ -26,12 +29,24 @@ export async function generateMetadata({
   if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: 'layout.metadata' });
 
+  const baseUrl = process.env.NEXT_PUBLIC_URL || "https://focus.switch-to.eu";
+
   return {
+    metadataBase: new URL(baseUrl),
     title: t('title'),
     description: t('description'),
+    openGraph: {
+      type: "website",
+      siteName: "switch-to.eu",
+      title: t('title'),
+      description: t('description'),
+      locale,
+    },
+    twitter: { card: "summary" },
     icons: {
       icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
     },
+    alternates: generateLanguageAlternates("", locale as Locale),
   };
 }
 
@@ -71,7 +86,7 @@ export default async function LocaleLayout({
   ];
 
   return (
-    <PlausibleProvider domain="focus.switch-to.eu">
+    <PlausibleProvider src="https://plausible.io/js/pa-J4Zhp6KZ_MTg7FvEMT75p.js">
     <NextIntlClientProvider>
       <div className="min-h-screen bg-muted">
         <Header
@@ -108,12 +123,12 @@ export default async function LocaleLayout({
           links={[
             {
               label: footerT('privacy'),
-              href: 'https://www.switch-to.eu/privacy',
+              href: mainSiteUrl(locale, '/privacy'),
               external: true,
             },
             {
               label: footerT('terms'),
-              href: 'https://www.switch-to.eu/terms',
+              href: mainSiteUrl(locale, '/terms'),
               external: true,
             },
           ]}

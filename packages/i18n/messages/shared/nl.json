@@ -1,7 +1,8 @@
 {
   "language": {
     "en": "English",
-    "nl": "Nederlands"
+    "nl": "Nederlands",
+    "pt": "Português"
   },
   "languageBanner": {
     "message": "Deze pagina is ook beschikbaar in het {language}.",
@@ -19,7 +20,6 @@
     "keepfocus": "Blijf gefocust met Pomodoro",
     "privnote": "Zelfvernietigende privénotities",
     "quiz": "Live quizzen voor klassen en teams",
-    "kanban": "Privé Kanban-borden voor teams",
     "eu-scan": "Analyseer elke website op EU-conformiteit",
     "comingSoon": "Binnenkort beschikbaar"
   },

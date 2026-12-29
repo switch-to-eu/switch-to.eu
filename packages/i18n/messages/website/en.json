@@ -1,20 +1,17 @@
 {
   "common": {
-    "title": "Switch-to.eu — Find EU Alternatives to Big Tech",
-    "description": "A guide to help you switch from non-EU to EU-based digital services and products.",
+    "title": "European Alternatives to US Big Tech | Switch-to.eu",
+    "description": "Compare European alternatives to Gmail, WhatsApp, Google Drive and Chrome. See prices and trade-offs, and follow step-by-step guides to switch.",
     "keywords": {
       "euAlternatives": "EU alternatives"
     },
-    "subtitle": "EU alternatives to global services",
     "search": "Search...",
     "searchPlaceholder": "Search for services...",
     "searchResults": "Search results",
     "noResults": "No results found",
     "loading": "Loading...",
     "dropdownSearchResults": "Search Results",
-    "dropdownPopularServices": "Popular Non-EU Services",
     "noResultsMessage": "No results found for \"{query}\"",
-    "noFeaturedServices": "No featured services available",
     "tryDifferentSearch": "Try a different search term or browse our categories",
     "searchNonEuPlaceholder": "Search for services, guides, categories...",
     "searchGeneralPlaceholder": "Search guides, services, categories...",
@@ -34,7 +31,8 @@
       "dropbox": "Dropbox"
     },
     "privacyNotice": "By submitting this form, your data will be used to create a public GitHub issue for community review. For more information about how we handle your data, please see our",
-    "privacyPolicyLink": "Privacy Policy"
+    "privacyPolicyLink": "Privacy Policy",
+    "skipToContent": "Skip to content"
   },
   "navigation": {
     "home": "Home",
@@ -47,52 +45,60 @@
     "allCategories": "All Categories",
     "contributeGuide": "Contribution Guide",
     "feedback": "Feedback",
-    "mobileMenu": "Toggle menu"
+    "mobileMenu": "Toggle menu",
+    "news": "News"
   },
   "home": {
     "heading": "Moving away from big tech? Make the switch.",
     "subheading": "Find EU alternatives to global services and protect your data under EU law",
-    "featuredSection": "Featured Categories",
-    "categoriesSectionTitle": "Browse by Category",
-    "viewAll": "View all services",
-    "exploreCategory": "Explore",
-    "readGuide": "Read guide",
-    "heroTitle": "Switch from big tech to EU alternatives",
-    "heroSubtitle": "Find EU-based replacements for the apps you use every day. Compare features, read migration guides, and switch at your own pace.",
-    "heroSubtitleShort": "Compare EU alternatives and follow step-by-step migration guides.",
-    "heroOr": "or",
-    "heroViewCategories": "View Categories",
-    "heroWhatWeStandFor": "What we stand for",
-    "heroDescription": "Search for a service you want to replace.",
-    "exampleLabel": "For example:",
-    "featuredTitle": "What Switch-to.eu does",
-    "featuresEuropeanTitle": "European Alternatives",
-    "featuresEuropeanDescription": "We collect EU-based alternatives for email, cloud storage, messaging, and more. Each listing shows where the service is hosted, what it costs, and how it handles your data.",
-    "featuresGuidesTitle": "Step-by-step Guides",
-    "featuresGuidesDescription": "Step-by-step instructions for moving your data from one service to another. Each guide breaks the process into short, concrete steps.",
-    "featuresCommunityTitle": "Community Driven",
-    "featuresCommunityDescription": "Built and maintained by volunteers. Anyone can add services, write guides, or flag outdated information.",
+    "picksSectionTitle": "Our picks",
+    "picksSectionSubtitle": "One pick per category. EU-based where a good option exists, EU-friendly where one doesn't yet.",
+    "picksOurPick": "Our pick: {name}",
+    "picksLearnMoreCta": "Learn more",
+    "picksLearnMoreAria": "Learn more about {name}",
+    "picksViewOthersCta": "View others",
+    "heroTaglineLine1": "Switch from",
+    "heroTaglineLine2": "big tech to",
+    "heroTaglineLine3": "EU alternatives.",
+    "heroSubtitle": "Compare EU alternatives and follow step-by-step migration guides.",
+    "heroBrowseCategoriesCta": "See our picks",
+    "heroFeaturedLabel": "Featured guide",
+    "heroMoreMigrationsLabel": "More guides",
+    "homeHeroPrimaryCta": "Read guide",
+    "homeHeroSecondaryCta": "Browse categories",
+    "heroFallbackTitle": "Guides coming soon.",
+    "heroFallbackSubtitle": "We are writing migration guides now. Browse categories in the meantime.",
+    "difficulty": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "categoryRecommends": "Start with {name}",
+    "highlightedToolKicker": "From our toolbox",
+    "highlightedToolTaglinePrivnote": "Send a note that deletes itself after one read. Encrypted end-to-end, no account needed.",
+    "highlightedToolCta": "Try {tool}",
+    "highlightedToolAria": "Open {tool} — opens in a new tab",
+    "highlightedToolComingSoon": "Coming soon",
     "whySwitchTitle": "Why switch to Europe-based services?",
     "whySwitchDescription1": "Use EU-based digital alternatives that comply with GDPR, ensuring your data is processed with transparency and security.",
     "whySwitchDescription2": "Support the local tech ecosystem and contribute to a fairer digital economy.",
     "knowMoreButton": "Want to know more?",
-    "migrationGuidesTitle": "Popular Migration Guides",
-    "gmailToProton": {
-      "title": "Gmail → ProtonMail",
-      "description": "Import your emails, contacts, and calendar. Set up forwarding so you don't miss anything.",
-      "alt": "Gmail to ProtonMail migration guide"
+    "guideRouteTo": "to",
+    "masthead": {
+      "dateline": "EU tech news, alternatives and migration guides",
+      "searchLabel": "Which service do you want to leave?",
+      "quickLabel": "Or start with",
+      "picksLink": "See our picks",
+      "lastUpdate": "Last update",
+      "searchPlaceholder": "Search services or guides"
     },
-    "driveToPcloud": {
-      "title": "Google Drive → Pcloud",
-      "description": "Move your files and folder structure from Google Drive to Pcloud.",
-      "alt": "Google Drive to Pcloud migration guide"
+    "guidesBand": {
+      "title": "Make the switch",
+      "body": "Step-by-step guides for moving your data, contacts and habits from a US service to a European one. Each step is short and tested.",
+      "cta": "All guides by category"
     },
-    "whatsappToSignal": {
-      "title": "WhatsApp → Signal",
-      "description": "Set up Signal and notify your contacts. Covers group chats too.",
-      "alt": "WhatsApp to Signal migration guide"
-    },
-    "viewAllGuidesButton": "View All Migration Guides"
+    "latestNews": "Latest news",
+    "picksMoreInCategory": "See all in {category}"
   },
   "footer": {
     "copyright": "{year} <link>Switch-to.eu</link>.",
@@ -103,12 +109,12 @@
     "poweredBy": "Powered by"
   },
   "privacy": {
-    "title": "Privacy Policy | Switch-to.EU",
+    "title": "Privacy Policy: Your Data on Switch-to.EU",
     "description": "Learn how Switch-to.EU collects, uses, and protects your personal data in accordance with GDPR and European privacy laws."
   },
   "terms": {
     "title": "Terms of Service | Switch-to.EU",
-    "description": "Read the terms of service for Switch-to.EU and our tools, including KeepFocus, Plotty, and Nully."
+    "description": "Read the terms of service for Switch-to.EU and our tools: KeepFocus, Plotty, Listy, Privnote, Quiz and Kanban. What you agree to when you use them."
   },
   "contribute": {
     "title": "Contribute",
@@ -318,8 +324,8 @@
     }
   },
   "about": {
-    "title": "About Switch-to.eu",
-    "description": "We help EU citizens find digital services governed by EU law",
+    "title": "About Switch-to.eu: Who We Are and Why We Built This",
+    "description": "Switch-to.eu is built by Vincent and Simon Peters, digital designers from Antwerp. We compare EU alternatives to US services and write switching guides.",
     "initiative": {
       "heading": "Who we are",
       "intro": "Switch-to.eu is built by Vincent and Simon Peters, digital designers from Antwerp. We started this because finding and switching to EU alternatives took more research than it should.",
@@ -418,16 +424,15 @@
         "overview": "Overview",
         "pricing": "Pricing",
         "security": "Security",
-        "compare": "{service} vs {other}"
+        "compare": "{service} vs {other}",
+        "navLabel": "Sections of this page"
       },
       "freePlanPill": "Free plan",
       "fromPrice": "From {price}",
-      "recommended": "Recommended",
-      "recommendedBy": "by Switch-to.eu",
       "snippetFree": "Free",
       "snippetViewPlans": "View plans",
       "snippetViewDetails": "View details",
-      "gdprCompliant": "GDPR Compliant",
+      "gdprCompliant": "Says it follows GDPR",
       "gdprPartial": "Partially Compliant",
       "gdprNonCompliant": "Non-Compliant",
       "pricing": {
@@ -505,6 +510,70 @@
         "supportEUDigital": {
           "title": "Support EU Digital Economy",
           "description": "Contribute to digital independence and innovation within Europe."
+        },
+        "redesign": {
+          "h1Template": "EU Alternatives to {name}",
+          "tabs": {
+            "overview": "Why switch",
+            "voices": "Voices",
+            "privacy": "Privacy & data",
+            "faq": "FAQ",
+            "sources": "Sources"
+          },
+          "heroBack": "Back to {category}",
+          "sidebar": {
+            "featured": "Featured alternative",
+            "tryService": "Try {name}",
+            "switchGuide": "Switch from {source}",
+            "learnMore": "Read more about {name}",
+            "otherAlternatives": "Other EU alternatives",
+            "seeAll": "See all in {category}"
+          },
+          "trustStrip": {
+            "lastReviewed": "Last reviewed {date}",
+            "sourcesCount": "{count, plural, one {# source} other {# sources}}",
+            "sourcesAnchor": "View sources"
+          },
+          "gainLose": {
+            "headingTemplate": "Switching from {source} to {target}",
+            "gain": "What you get",
+            "lose": "What you give up"
+          },
+          "otherAlternatives": "Other EU alternatives",
+          "whyPeopleSwitch": "Why people are switching from {name}",
+          "whereDataGoes": {
+            "title": "Where your data goes",
+            "ownedBy": "Owned by",
+            "headquarters": "Headquarters",
+            "dataStored": "Data stored in",
+            "openSource": "Open source",
+            "closedSource": "Closed source",
+            "viewCode": "View source code"
+          },
+          "recentNews": {
+            "title": "Recent news about {name}"
+          },
+          "whatPeopleSay": {
+            "title": "What people say about {name}"
+          },
+          "faq": {
+            "title": "Frequently asked questions"
+          },
+          "sources": {
+            "title": "Sources & methodology",
+            "lastReviewed": "Last reviewed: {date}"
+          },
+          "gdprBadge": {
+            "compliant": "Says it follows GDPR",
+            "partial": "Partial GDPR compliance",
+            "non-compliant": "Not GDPR compliant",
+            "unknown": "GDPR status unknown"
+          },
+          "migrationDifficulty": {
+            "easy": "Easy switch",
+            "medium": "Medium switch",
+            "hard": "Hard switch"
+          }
         }
       },
       "recommendedAlternative": {
@@ -513,8 +582,56 @@
         "migrateFrom": "Migrate {source} To {target}",
         "learnMore": "Learn more",
         "badge": "Recommended by Switch-to.eu",
-        "featured": "Featured"
+        "gdpr": {
+          "compliant": "Says it follows GDPR",
+          "partial": "Partial compliance",
+          "non-compliant": "Not compliant",
+          "unknown": "Status unknown"
+        },
+        "panel": {
+          "gdpr": "GDPR",
+          "headquarters": "HQ",
+          "source": "Source",
+          "openSource": "Open source",
+          "closedSource": "Closed source",
+          "keyFeatures": "Key features"
+        }
+      },
+      "alternativeTo": "Alternative to:"
+    },
+    "region": {
+      "eu": {
+        "label": "EU",
+        "tooltip": "This service is based in the European Union and follows EU regulations"
+      },
+      "euFriendly": {
+        "label": "EU-Friendly",
+        "tooltip": "This service is based outside the EU but adheres to EU privacy standards"
+      },
+      "nonEu": {
+        "label": "Non-EU",
+        "tooltip": "This service is based outside the European Union"
       }
+    },
+    "buyersGuide": {
+      "picksTitle": "Our picks",
+      "worthKnowing": "Worth knowing:",
+      "readGuide": "Read the switching guide",
+      "fullReview": "See the full review",
+      "compareTitle": "Compare all options",
+      "tableLabel": "Comparison of {category} services",
+      "colService": "Service",
+      "colHeadOffice": "Head office",
+      "colOpenSource": "Open source",
+      "yes": "Yes",
+      "no": "No",
+      "notListed": "Not listed",
+      "howToChoose": "How to choose",
+      "guidesTitle": "Switching guides",
+      "guideTime": "{time} · {difficulty}",
+      "leavingTitle": "Leaving one of these?",
+      "leavingIntro": "Read what each service does with your data and which EU alternative we recommend.",
+      "allServices": "All {category} services"
     }
   },
   "guides": {
@@ -552,10 +669,10 @@
       },
       "from": "From:",
       "to": "To:",
-      "viewGuide": "View Migration Guide →",
+      "viewGuide": "View Migration Guide",
       "lookingForAlternatives": "Looking for {category} Alternatives?",
       "checkAlternatives": "Check out our comprehensive list of EU-based {category} alternatives with feature comparisons.",
-      "viewAlternatives": "View {category} Alternatives →"
+      "viewAlternatives": "View {category} Alternatives"
     },
     "cta": {
       "title": "Can't Find What You Need?",
@@ -572,13 +689,17 @@
       "editGuide": {
         "title": "Found an issue or want to improve this guide?",
         "description": "This guide is maintained by the community. If you found an error or have suggestions for improvement, please consider contributing.",
-        "link": "Edit this guide on GitHub →"
+        "link": "Edit this guide on GitHub"
       }
     }
   },
   "tools": {
     "title": "Tools",
     "description": "Privacy-first tools built in Europe. No tracking, no accounts — just useful apps that respect your data.",
+    "meta": {
+      "title": "Privacy Tools Built in Europe | switch-to.eu",
+      "description": "Tools built in Europe: a website scanner, focus timer, polls, shared lists, self-destructing notes and live quizzes. No tracking, no accounts."
+    },
     "comingSoon": "Coming soon",
     "whyUseTools": "Why Use Our Tools",
     "features": {
@@ -619,21 +740,18 @@
       "quiz": {
         "title": "Quiz",
         "description": "Run live quizzes for classrooms and teams — no registration, end-to-end encrypted, privacy-first."
-      },
-      "kanban": {
-        "title": "Kanban",
-        "description": "Private Kanban boards for teams — organize tasks visually, no account needed, end-to-end encrypted."
       }
     }
   },
   "language": {
     "en": "English",
-    "nl": "Dutch"
+    "nl": "Dutch",
+    "pt": "Portuguese"
   },
   "feedback": {
     "meta": {
-      "title": "Feedback - Switch-to.eu",
-      "description": "Share your feedback, report bugs, or suggest features for Switch-to.eu"
+      "title": "Send Feedback or Report a Bug | Switch-to.eu",
+      "description": "Share your feedback, report bugs, or suggest features for Switch-to.eu. Tell us which service we got wrong or which alternative we should add."
     },
     "hero": {
       "title": "Share Your Feedback",
@@ -698,17 +816,76 @@
     "exploreAlternatives": "Explore alternatives"
   },
   "newsletter": {
-    "title": "Subscribe to our newsletter",
-    "description": "Stay up to date with our latest guides and service alternatives",
-    "firstNameLabel": "First name",
+    "title": "New guides and EU tech news in your inbox",
+    "description": "The latest switching guides, new EU alternatives and the news behind them.",
     "emailLabel": "Email address",
     "submitLabel": "Subscribe",
-    "successMessage": "Thank you for subscribing! You will receive our next update in your inbox."
+    "successMessage": "Thank you for subscribing! You will receive our next update in your inbox.",
+    "errorMessage": "We couldn't subscribe you just now. Check your email address and try again, or come back in a few minutes.",
+    "emailPlaceholder": "you@example.com",
+    "submitting": "Subscribing…",
+    "alreadySubscribed": "This address is already on our list. Nothing more to do."
   },
   "notFound": {
     "title": "Page not found | switch-to.eu",
     "heading": "404",
     "message": "Page not found",
     "cta": "Go home"
+  },
+  "news": {
+    "byline": "By {name}",
+    "meta": {
+      "title": "EU Tech News: Digital Sovereignty and Privacy | switch-to.eu",
+      "description": "Weekday news on digital sovereignty, privacy and European alternatives to US tech. Sourced, short, and focused on what it means for you."
+    },
+    "hero": {
+      "title": "News",
+      "description": "What changed in European tech this week, and what it means if you're moving away from US services. Every claim links to its source."
+    },
+    "empty": "No articles yet. The first one is on its way.",
+    "readMore": "Read article",
+    "types": {
+      "news": "News",
+      "analysis": "Analysis"
+    },
+    "publishedOn": "Published {date}",
+    "updatedOn": "Updated {date}",
+    "sources": "Sources",
+    "sourcesIntro": "Everything in this article comes from these sources.",
+    "mentioned": "Services in this article",
+    "relatedGuides": "Guides",
+    "otherLanguages": "Also available in",
+    "backToNews": "All news",
+    "rss": "RSS feed",
+    "latest": "Latest news",
+    "latestIntro": "Short, sourced pieces on EU tech and privacy. One every weekday.",
+    "viewAll": "All news",
+    "sampleNotice": "Sample article. We wrote this to test the news section. The events are real and the facts were checked against the sources listed below, but it didn't go through our full research and review pipeline.",
+    "briefing": "The briefing",
+    "moreNews": "More news",
+    "readingTime": "{minutes} min read",
+    "sourcesCount": "{count, plural, one {# source} other {# sources}}",
+    "sampleLabel": "Sample",
+    "samplesIntro": "Our news section launches soon. Until then, these sample pieces show the format: real events, with sources, but not yet through our full review."
+  },
+  "price": {
+    "free": "Free",
+    "from": "From {price}",
+    "withNote": "{price} ({note})",
+    "per": {
+      "user": "{price}/user",
+      "seat": "{price}/seat"
+    },
+    "period": {
+      "month": "{price}/month",
+      "year": "{price}/year",
+      "once": "{price} one-time"
+    },
+    "model": {
+      "custom": "Custom pricing",
+      "perSeat": "Priced per seat",
+      "perDeployment": "Priced per deployment",
+      "perMessage": "Per message"
+    }
   }
 }

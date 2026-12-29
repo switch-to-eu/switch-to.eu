@@ -16,6 +16,7 @@ import { MobileNav } from "@switch-to-eu/blocks/components/mobile-nav";
 import type { MainNavItem } from "@switch-to-eu/blocks/components/nav-types";
 import { HeaderFeedback } from "@switch-to-eu/blocks/components/header-feedback";
 import { getAllToolsSorted } from "@switch-to-eu/blocks/data/tools";
+import { mainSiteUrl } from "@switch-to-eu/blocks/data/main-site";
 import { TRPCReactProvider } from "@/lib/trpc-client";
 
 export async function generateMetadata({
@@ -27,9 +28,20 @@ export async function generateMetadata({
   if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: "layout.metadata" });
 
+  const baseUrl = process.env.NEXT_PUBLIC_URL || "https://scan.switch-to.eu";
+
   return {
+    metadataBase: new URL(baseUrl),
     title: t("title"),
     description: t("description"),
+    openGraph: {
+      type: "website",
+      siteName: "switch-to.eu",
+      title: t("title"),
+      description: t("description"),
+      locale,
+    },
+    twitter: { card: "summary" },
     icons: {
       icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
     },
@@ -78,7 +90,7 @@ export default async function LocaleLayout({
   ];
 
   return (
-    <PlausibleProvider domain="scan.switch-to.eu">
+    <PlausibleProvider src="https://plausible.io/js/pa-sqalhzlYPOApv7CvaJ1VA.js">
     <NextIntlClientProvider>
       <TRPCReactProvider>
         <div className="min-h-screen bg-muted">
@@ -123,12 +135,12 @@ export default async function LocaleLayout({
             links={[
               {
                 label: footerT("privacy"),
-                href: "https://www.switch-to.eu/privacy",
+                href: mainSiteUrl(locale, "/privacy"),
                 external: true,
               },
               {
                 label: footerT("terms"),
-                href: "https://www.switch-to.eu/terms",
+                href: mainSiteUrl(locale, "/terms"),
                 external: true,
               },
             ]}

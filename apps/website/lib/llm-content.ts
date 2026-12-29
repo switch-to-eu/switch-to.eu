@@ -1,10 +1,10 @@
 /**
- * Shared helpers for generating LLM-friendly markdown from Payload CMS content.
+ * Shared helpers for generating LLM-friendly markdown from the markdown content in /content.
  * Used by /llms.txt and individual .md route handlers.
  */
 
-import type { Service, Guide, Category } from "@/payload-types";
-import { lexicalToMarkdown } from "./lexical-to-markdown";
+import type { Service, Guide, Category } from "@/lib/content/types";
+import { formatPrice, isPaid, type PriceTranslator } from "@/lib/pricing";
 import {
   getCategorySlug,
   getCategoryTitle,
@@ -19,7 +19,12 @@ const BASE_URL = process.env.NEXT_PUBLIC_URL ?? "https://www.switch-to.eu";
 // Service → Markdown
 // ---------------------------------------------------------------------------
 
-export function serviceToMarkdown(service: Service): string {
+/** `tPrice` is `getTranslations({ locale, namespace: "price" })`. */
+export function serviceToMarkdown(
+  service: Service,
+  locale: string,
+  tPrice: PriceTranslator,
+): string {
   const lines: string[] = [];
 
   lines.push(`# ${service.name}`);
@@ -32,9 +37,17 @@ export function serviceToMarkdown(service: Service): string {
   lines.push(`- **Website**: ${service.url}`);
 
   const freeLabel = service.freeOption ? "Yes" : "No";
-  const priceNote = service.startingPrice
-    ? ` · From ${service.startingPrice}`
-    : "";
+  const startingPrice = formatPrice(
+    service.startingPrice,
+    locale,
+    tPrice,
+    service.startingPriceNote,
+  );
+  const priceNote = !startingPrice
+    ? ""
+    : isPaid(service.startingPrice)
+      ? ` · From ${startingPrice}`
+      : ` · ${startingPrice}`;
   lines.push(`- **Free option**: ${freeLabel}${priceNote}`);
 
   const gdpr = getGdprLabel(service.gdprCompliance);
@@ -50,6 +63,9 @@ export function serviceToMarkdown(service: Service): string {
   if (service.headquarters) {
     lines.push(`- **Headquarters**: ${service.headquarters}`);
   }
+  if (service.parentCompany) {
+    lines.push(`- **Parent company**: ${service.parentCompany}`);
+  }
   if (service.foundedYear) {
     lines.push(`- **Founded**: ${service.foundedYear}`);
   }
@@ -61,13 +77,42 @@ export function serviceToMarkdown(service: Service): string {
     lines.push("## Features");
     lines.push("");
     for (const f of service.features) {
-      lines.push(`- ${f.feature}`);
+      lines.push(`- ${f}`);
     }
     lines.push("");
   }
 
+  // Pricing tiers
+  if (service.pricingTiers && service.pricingTiers.length > 0) {
+    lines.push("## Pricing");
+    lines.push("");
+    for (const tier of service.pricingTiers) {
+      const heading = tier.name ? `### ${tier.name}` : "### Tier";
+      lines.push(heading);
+      lines.push("");
+      const price = formatPrice(tier, locale, tPrice, tier.priceNote);
+      if (price) lines.push(`- **Price**: ${price}`);
+      if (tier.billingNote) lines.push(`- **Billing**: ${tier.billingNote}`);
+      if (tier.features && tier.features.length > 0) {
+        lines.push("- **Includes**:");
+        for (const f of tier.features) {
+          lines.push(`  - ${f}`);
+        }
+      }
+      lines.push("");
+    }
+  }
+
+  // GDPR notes
+  if (service.gdprNotes) {
+    lines.push("## GDPR notes");
+    lines.push("");
+    lines.push(service.gdprNotes);
+    lines.push("");
+  }
+
   // Main content
-  const content = lexicalToMarkdown(service.content);
+  const content = (service.content ?? "");
   if (content) {
     lines.push("## About");
     lines.push("");
@@ -80,7 +125,7 @@ export function serviceToMarkdown(service: Service): string {
     lines.push("## Known Issues");
     lines.push("");
     for (const issue of service.issues) {
-      lines.push(`- ${issue.issue}`);
+      lines.push(`- ${issue}`);
     }
     lines.push("");
   }
@@ -90,7 +135,7 @@ export function serviceToMarkdown(service: Service): string {
     lines.push("## Data Storage");
     lines.push("");
     for (const loc of service.dataStorageLocations) {
-      lines.push(`- ${loc.location}`);
+      lines.push(`- ${loc}`);
     }
     lines.push("");
   }
@@ -100,7 +145,7 @@ export function serviceToMarkdown(service: Service): string {
     lines.push("## Certifications");
     lines.push("");
     for (const cert of service.certifications) {
-      lines.push(`- ${cert.certification}`);
+      lines.push(`- ${cert}`);
     }
     lines.push("");
   }
@@ -132,7 +177,7 @@ export function guideToMarkdown(guide: Guide): string {
   lines.push("");
 
   // Intro
-  const intro = lexicalToMarkdown(guide.intro);
+  const intro = (guide.intro ?? "");
   if (intro) {
     lines.push("## Why switch?");
     lines.push("");
@@ -141,7 +186,7 @@ export function guideToMarkdown(guide: Guide): string {
   }
 
   // Before you start
-  const before = lexicalToMarkdown(guide.beforeYouStart);
+  const before = (guide.beforeYouStart ?? "");
   if (before) {
     lines.push("## Before you start");
     lines.push("");
@@ -157,7 +202,7 @@ export function guideToMarkdown(guide: Guide): string {
       const step = guide.steps[i]!;
       lines.push(`### Step ${i + 1}: ${step.title}`);
       lines.push("");
-      const stepContent = lexicalToMarkdown(step.content);
+      const stepContent = (step.content ?? "");
       if (stepContent) {
         lines.push(stepContent);
         lines.push("");
@@ -170,13 +215,13 @@ export function guideToMarkdown(guide: Guide): string {
     lines.push("## Features you might miss");
     lines.push("");
     for (const mf of guide.missingFeatures) {
-      lines.push(`- ${mf.feature}`);
+      lines.push(`- ${mf}`);
     }
     lines.push("");
   }
 
   // Troubleshooting
-  const troubleshooting = lexicalToMarkdown(guide.troubleshooting);
+  const troubleshooting = (guide.troubleshooting ?? "");
   if (troubleshooting) {
     lines.push("## Troubleshooting");
     lines.push("");
@@ -185,7 +230,7 @@ export function guideToMarkdown(guide: Guide): string {
   }
 
   // Outro
-  const outro = lexicalToMarkdown(guide.outro);
+  const outro = (guide.outro ?? "");
   if (outro) {
     lines.push("## Next steps");
     lines.push("");
@@ -223,7 +268,6 @@ export function buildLlmsIndex(
   lines.push(`- [Home](${BASE_URL}/en): Browse EU alternatives and migration guides`);
   lines.push(`- [About](${BASE_URL}/en/about): Mission and story behind switch-to.eu`);
   lines.push(`- [Tools](${BASE_URL}/en/tools): Free privacy-focused tools built in the EU`);
-  lines.push(`- [Search](${BASE_URL}/en/search): Search all services and guides`);
   lines.push(`- [Contribute](${BASE_URL}/en/contribute): Help improve switch-to.eu`);
   lines.push("");
 
@@ -277,7 +321,7 @@ export function buildLlmsIndex(
         const target = getGuideTargetService(g)?.name ?? null;
         const catSlug = getCategorySlug(g.category) || "uncategorized";
         const meta = [`${g.difficulty}`, g.timeRequired].join(", ");
-        const label = source && target ? `${source} → ${target}` : g.title;
+        const label = source && target ? `${source} to ${target}` : g.title;
         lines.push(
           `- [${label}](${BASE_URL}/en/guides/${catSlug}/${g.slug}): ${g.description} (${meta})`
         );
