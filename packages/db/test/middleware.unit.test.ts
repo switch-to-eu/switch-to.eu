@@ -173,6 +173,60 @@ describe("createRateLimitProcedure", () => {
   });
 });
 
+describe("createRateLimitProcedure with a custom key", () => {
+  const rateLimited = t.procedure.concat(
+    createRateLimitProcedure({
+      prefix: "quiz",
+      windowMs: 60_000,
+      maxRequests: 2,
+      key: ({ rawInput }) => {
+        const sessionId = (rawInput as { sessionId?: unknown } | undefined)
+          ?.sessionId;
+        return typeof sessionId === "string" ? sessionId : undefined;
+      },
+    }),
+  );
+  const router = t.router({
+    answer: rateLimited
+      .input((value) => value as { sessionId?: string })
+      .mutation(() => ({ ok: true })),
+  });
+  const caller = (ip: string) =>
+    t.createCallerFactory(router)({
+      headers: new Headers({ "x-forwarded-for": ip }),
+      redis: mockRedis,
+    });
+
+  beforeEach(() => {
+    vi.stubEnv("NODE_ENV", "production");
+    mockRedis._clear();
+  });
+
+  it("counts per key, so people on one IP address do not share a limit", async () => {
+    for (const sessionId of ["a", "a", "b", "b"]) {
+      await caller("1.1.1.1").answer({ sessionId });
+    }
+    await expect(caller("1.1.1.1").answer({ sessionId: "a" })).rejects.toThrow(
+      "Too many requests",
+    );
+  });
+
+  it("falls back to the IP address when there is no key", async () => {
+    await caller("1.1.1.1").answer({});
+    await caller("1.1.1.1").answer({});
+    await expect(caller("1.1.1.1").answer({})).rejects.toThrow(
+      "Too many requests",
+    );
+    await expect(caller("2.2.2.2").answer({})).resolves.toEqual({ ok: true });
+  });
+
+  it("does not mix a key with an IP address of the same text", async () => {
+    await caller("9.9.9.9").answer({ sessionId: "1.1.1.1" });
+    await caller("9.9.9.9").answer({ sessionId: "1.1.1.1" });
+    await expect(caller("1.1.1.1").answer({})).resolves.toEqual({ ok: true });
+  });
+});
+
 describe("rate limit skip outside production", () => {
   beforeEach(() => {
     mockRedis._clear();

@@ -6,6 +6,7 @@
     "./components/*": "./src/components/*.tsx",
     "./data/*": "./src/data/*.ts",
     "./hooks/*": "./src/hooks/*.ts",
+    "./lib/*": "./src/lib/*.ts",
     "./og/*": "./src/og/*.tsx",
     "./shapes": "./src/shapes/index.ts"
   },

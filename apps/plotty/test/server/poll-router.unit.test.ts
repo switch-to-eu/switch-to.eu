@@ -344,4 +344,109 @@ describe("poll router", () => {
       expect(newExpiry).toBeLessThanOrEqual(latest.getTime());
     });
   });
+
+  // --- expiry steps ---
+
+  describe("expiryDays", () => {
+    const DAY_MS = 86_400_000;
+    const daysOnline = (poll: { createdAt: string; expiresAt: string }) =>
+      (new Date(poll.expiresAt).getTime() -
+        new Date(poll.createdAt).getTime()) /
+      DAY_MS;
+
+    it("counts from the creation of the poll", async () => {
+      const { poll } = await getCaller().poll.create({
+        encryptedData: "data",
+        expiryDays: 180,
+      });
+      expect(daysOnline(poll)).toBe(180);
+    });
+
+    it("still accepts expiresAt from a page that was open during a deploy", async () => {
+      const expiresAt = new Date(Date.now() + 30 * DAY_MS);
+      const { poll } = await getCaller().poll.create({
+        encryptedData: "data",
+        expiresAt,
+      });
+      expect(poll.expiresAt).toBe(expiresAt.toISOString());
+    });
+
+    it("refuses any other number, which could reveal the date", async () => {
+      await expect(
+        getCaller().poll.create({
+          encryptedData: "data",
+          expiryDays: 77 as never,
+        }),
+      ).rejects.toThrow();
+    });
+
+    it("extends the poll and its votes on update", async () => {
+      const caller = getCaller();
+      const { poll, adminToken } = await caller.poll.create({
+        encryptedData: "data",
+        expiryDays: 30,
+      });
+      await caller.poll.vote({
+        id: poll.id,
+        participantId: "user1",
+        encryptedVote: "vote",
+      });
+
+      const updated = await caller.poll.update({
+        id: poll.id,
+        adminToken,
+        encryptedData: "new",
+        expiryDays: 90,
+      });
+
+      expect(daysOnline(updated)).toBe(90);
+      expect((await caller.poll.get({ id: poll.id })).poll.expiresAt).toBe(
+        updated.expiresAt,
+      );
+      for (const key of ["", ":votes", ":vote:user1"]) {
+        const ttlDays = mockRedis._getTtl(`poll:${poll.id}${key}`)! / 86_400;
+        expect(ttlDays).toBeCloseTo(97, 1); // 90 days + 7 days before deletion
+      }
+    });
+
+    it("never makes a poll expire earlier", async () => {
+      const caller = getCaller();
+      const { poll, adminToken } = await caller.poll.create({
+        encryptedData: "data",
+        expiryDays: 365,
+      });
+      const updated = await caller.poll.update({
+        id: poll.id,
+        adminToken,
+        encryptedData: "new",
+        expiryDays: 30,
+      });
+      expect(updated.expiresAt).toBe(poll.expiresAt);
+    });
+  });
+
+  // --- verifyAdmin ---
+
+  describe("verifyAdmin", () => {
+    it("accepts the right token and refuses another", async () => {
+      const adminToken = await seedPoll("VERIFY0001");
+      const caller = getCaller();
+      await expect(
+        caller.poll.verifyAdmin({ id: "VERIFY0001", adminToken }),
+      ).resolves.toEqual({ valid: true });
+      await expect(
+        caller.poll.verifyAdmin({ id: "VERIFY0001", adminToken: "wrong" }),
+      ).rejects.toMatchObject({ code: "NOT_FOUND" });
+    });
+  });
+
+  // --- live updates ---
+
+  it("tells open pages about a delete", async () => {
+    const adminToken = await seedPoll("DELPOLL003");
+    const publish = vi.spyOn(mockRedis, "publish");
+    await getCaller().poll.delete({ id: "DELPOLL003", adminToken });
+    expect(publish).toHaveBeenCalledWith("poll:channel:DELPOLL003", "updated");
+    publish.mockRestore();
+  });
 });

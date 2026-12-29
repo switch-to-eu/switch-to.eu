@@ -1,213 +1,211 @@
 "use client";
 
-import { useState } from 'react';
-import { Check, Trash2, Timer, ChevronUp, ChevronDown, TimerOff, GripVertical } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowDown, ArrowUp, Check, GripVertical, Trash2 } from 'lucide-react';
 import { Button } from '@switch-to-eu/ui/components/button';
+import { Input } from '@switch-to-eu/ui/components/input';
 import { cn } from '@switch-to-eu/ui/lib/utils';
 import { useTranslations } from 'next-intl';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
+import { MAX_TASK_LENGTH } from '../lib/types';
 
 interface TaskItemProps {
   id: string;
   description: string;
   completed: boolean;
-  pomodoros?: number;
-  isActive?: boolean;
   onToggleComplete: () => void;
-  onUpdate: (description: string) => void;
+  onUpdate?: (description: string) => void;
   onDelete: () => void;
-  onSetActive?: () => void;
   onMoveUp?: () => void;
   onMoveDown?: () => void;
-  showActiveButton?: boolean;
-  showMoveButtons?: boolean;
 }
+
+const ICON_BUTTON_CLASS =
+  'size-11 text-muted-foreground hover:text-tool-primary md:size-10';
 
 export function TaskItem({
   id,
   description,
   completed,
-  pomodoros = 0,
-  isActive = false,
   onToggleComplete,
   onUpdate,
   onDelete,
-  onSetActive,
   onMoveUp,
   onMoveDown,
-  showActiveButton = true,
-  showMoveButtons = true,
 }: TaskItemProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [editValue, setEditValue] = useState(description);
+  const descriptionRef = useRef<HTMLButtonElement>(null);
+  const shouldReturnFocus = useRef(false);
   const t = useTranslations('pomodoro.tasks');
 
-  // Set up sortable functionality
   const {
     attributes,
     listeners,
     setNodeRef,
+    setActivatorNodeRef,
     transform,
     transition,
     isDragging,
-  } = useSortable({ id });
+  } = useSortable({
+    id,
+    disabled: completed,
+    attributes: { roleDescription: t('drag.role') },
+  });
 
-  const style = {
-    transform: CSS.Transform.toString(transform),
-    transition,
+  useEffect(() => {
+    if (!isEditing && shouldReturnFocus.current) {
+      shouldReturnFocus.current = false;
+      descriptionRef.current?.focus();
+    }
+  }, [isEditing]);
+
+  const startEditing = () => {
+    setEditValue(description);
+    setIsEditing(true);
   };
 
-  const handleEdit = () => {
-    if (isEditing) {
-      if (editValue.trim() && editValue.trim() !== description) {
-        onUpdate(editValue.trim());
-      } else {
-        setEditValue(description);
-      }
-    }
-    setIsEditing(!isEditing);
+  const save = () => {
+    const newDescription = editValue.trim();
+    if (newDescription && newDescription !== description) onUpdate?.(newDescription);
+    setIsEditing(false);
   };
 
-  const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter') {
-      handleEdit();
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    // Enter also confirms a character in an input method editor
+    if (event.nativeEvent.isComposing) return;
+    if (event.key === 'Enter') {
+      // The focus moves to the task button, which would take this key as a click
+      event.preventDefault();
+      shouldReturnFocus.current = true;
+      save();
     }
-    if (e.key === 'Escape') {
-      setEditValue(description);
+    if (event.key === 'Escape') {
+      shouldReturnFocus.current = true;
       setIsEditing(false);
     }
   };
 
+  // The move buttons are part of the edit mode, so focus on them does not end it
+  const handleBlur = (event: React.FocusEvent<HTMLElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) save();
+  };
+
+  // Safari does not focus a clicked button, so the blur would end the edit mode before the click
+  const keepInputFocus = (event: React.MouseEvent) => event.preventDefault();
+
   return (
-    <div
+    <li
       ref={setNodeRef}
-      style={style}
+      style={{ transform: CSS.Translate.toString(transform), transition }}
       className={cn(
-        "group flex items-center gap-3 p-4 rounded-xl border transition-all duration-200",
-        isActive
-          ? "bg-brand-navy/5 border-brand-navy/15"
-          : "bg-white border-border/60 hover:border-brand-navy/20",
-        completed && "opacity-50",
-        isDragging && "scale-105 z-50 rotate-1 opacity-90"
+        "flex items-center rounded-2xl border border-black/10 bg-card p-1",
+        isDragging && "relative z-10 border-tool-primary"
       )}
     >
-      {/* Circle Checkbox */}
       <button
+        type="button"
+        role="checkbox"
+        aria-checked={completed}
+        aria-label={t('completeTask', { task: description })}
         onClick={onToggleComplete}
-        className={cn(
-          "flex-shrink-0 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors",
-          completed
-            ? "bg-brand-yellow border-brand-yellow text-brand-navy"
-            : "border-brand-navy/30 hover:border-brand-navy"
-        )}
+        className="group focus-ring grid size-11 shrink-0 cursor-pointer place-items-center rounded-full"
       >
-        {completed && <Check className="w-3 h-3" strokeWidth={3} />}
+        <span
+          className={cn(
+            "grid size-6 place-items-center rounded-full border-2 border-tool-primary transition-colors",
+            completed
+              ? "bg-tool-primary text-tool-primary-foreground"
+              : "group-hover:bg-tool-primary/10"
+          )}
+        >
+          {completed && <Check className="size-3.5" strokeWidth={3} />}
+        </span>
       </button>
 
-      {/* Task Content */}
-      <div className="flex-1 min-w-0">
-        {isEditing ? (
-          <input
-            type="text"
+      {isEditing ? (
+        <div className="flex min-w-0 flex-1 items-center gap-1" onBlur={handleBlur}>
+          <Input
+            aria-label={t('editTask', { task: description })}
             value={editValue}
             onChange={(e) => setEditValue(e.target.value)}
-            onBlur={handleEdit}
-            onKeyDown={handleKeyPress}
-            className="w-full bg-transparent border-none outline-none text-foreground"
-            maxLength={200}
+            onKeyDown={handleKeyDown}
+            maxLength={MAX_TASK_LENGTH}
             autoFocus
           />
-        ) : (
-          <div
-            onClick={() => !completed && setIsEditing(true)}
-            className={cn(
-              "cursor-pointer text-foreground text-sm",
-              completed && "line-through text-muted-foreground"
-            )}
-          >
-            {description}
-          </div>
-        )}
-
-        {pomodoros > 0 && (
-          <div className="flex items-center gap-1 mt-1">
-            <span className="inline-flex items-center gap-1 bg-brand-sky/10 text-brand-navy rounded-full px-2 py-0.5 text-xs">
-              <Timer className="w-3 h-3" />
-              {pomodoros} {pomodoros === 1 ? t('pomodoro') : t('pomodoros')}
-            </span>
-          </div>
-        )}
-      </div>
-
-      {/* Action Buttons */}
-      <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-        {!completed && showActiveButton && onSetActive && (
+          {/* For people who cannot drag. aria-disabled keeps the focus at the end of the list. */}
           <Button
+            type="button"
             variant="ghost"
-            size="sm"
-            onClick={onSetActive}
-            className={cn(
-              "h-7 w-7 p-0 rounded-full",
-              isActive
-                ? "bg-brand-navy/10 text-brand-navy"
-                : "text-muted-foreground hover:text-brand-navy hover:bg-brand-navy/10"
-            )}
-            title={isActive ? t('deactivate') : t('setActive')}
-          >
-            {isActive ? <TimerOff className="w-3.5 h-3.5" /> : <Timer className="w-3.5 h-3.5" />}
-          </Button>
-        )}
-
-        {/* Drag Handle */}
-        {!completed && !showMoveButtons && (
-          <Button
-            variant="ghost"
-            size="sm"
-            className="h-7 w-7 p-0 rounded-full text-brand-sky/40 hover:text-brand-sky cursor-grab active:cursor-grabbing"
-            title={t('dragToReorder')}
-            {...attributes}
-            {...listeners}
-          >
-            <GripVertical className="w-3.5 h-3.5" />
-          </Button>
-        )}
-
-        {/* Legacy move buttons */}
-        {showMoveButtons && onMoveUp && (
-          <Button
-            variant="ghost"
-            size="sm"
+            size="icon"
+            onMouseDown={keepInputFocus}
             onClick={onMoveUp}
-            className="h-7 w-7 p-0 rounded-full text-muted-foreground hover:text-brand-navy hover:bg-brand-navy/10"
-            title={t('actions.moveUp')}
+            aria-disabled={!onMoveUp}
+            className={cn(ICON_BUTTON_CLASS, !onMoveUp && "opacity-40")}
+            aria-label={t('moveUp')}
+            title={t('moveUp')}
           >
-            <ChevronUp className="w-3.5 h-3.5" />
+            <ArrowUp />
           </Button>
-        )}
-
-        {showMoveButtons && onMoveDown && (
           <Button
+            type="button"
             variant="ghost"
-            size="sm"
+            size="icon"
+            onMouseDown={keepInputFocus}
             onClick={onMoveDown}
-            className="h-7 w-7 p-0 rounded-full text-muted-foreground hover:text-brand-navy hover:bg-brand-navy/10"
-            title={t('actions.moveDown')}
+            aria-disabled={!onMoveDown}
+            className={cn(ICON_BUTTON_CLASS, !onMoveDown && "opacity-40")}
+            aria-label={t('moveDown')}
+            title={t('moveDown')}
           >
-            <ChevronDown className="w-3.5 h-3.5" />
+            <ArrowDown />
           </Button>
-        )}
+        </div>
+      ) : (
+        <>
+          {completed ? (
+            <p className="min-w-0 flex-1 px-2 py-2.5 text-sm text-muted-foreground line-through [overflow-wrap:anywhere]">
+              {description}
+            </p>
+          ) : (
+            <button
+              ref={descriptionRef}
+              type="button"
+              onClick={startEditing}
+              aria-label={t('editTask', { task: description })}
+              className="focus-ring min-h-11 min-w-0 flex-1 cursor-text rounded-xl px-2 py-2.5 text-start text-sm [overflow-wrap:anywhere]"
+            >
+              {description}
+            </button>
+          )}
 
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={onDelete}
-          className="h-7 w-7 p-0 rounded-full text-muted-foreground hover:text-brand-red hover:bg-brand-red/10"
-          title={t('actions.deleteTask')}
-        >
-          <Trash2 className="w-3.5 h-3.5" />
-        </Button>
-      </div>
-    </div>
+          {!completed && (
+            <Button
+              ref={setActivatorNodeRef}
+              type="button"
+              variant="ghost"
+              size="icon"
+              className={cn(ICON_BUTTON_CLASS, "cursor-grab touch-none active:cursor-grabbing")}
+              {...attributes}
+              {...listeners}
+              aria-label={t('drag.label', { task: description })}
+            >
+              <GripVertical />
+            </Button>
+          )}
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            onClick={onDelete}
+            className={cn(ICON_BUTTON_CLASS, "hover:text-destructive")}
+            aria-label={t('deleteTask', { task: description })}
+          >
+            <Trash2 />
+          </Button>
+        </>
+      )}
+    </li>
   );
 }

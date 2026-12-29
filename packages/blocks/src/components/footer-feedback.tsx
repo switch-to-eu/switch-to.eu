@@ -16,7 +16,7 @@ export function FooterFeedback({ toolId }: FooterFeedbackProps) {
       trigger={
         <button
           type="button"
-          className="text-sm text-white/70 transition-colors hover:text-white cursor-pointer"
+          className="inline-flex min-h-6 items-center text-sm text-white/70 transition-colors hover:text-white cursor-pointer"
         >
           {t("triggerButton")}
         </button>

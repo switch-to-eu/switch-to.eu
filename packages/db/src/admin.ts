@@ -33,7 +33,8 @@ export function parseAdminFragment(hash: string): {
   key: string;
 } {
   const fragment = hash.startsWith("#") ? hash.substring(1) : hash;
-  const params = new URLSearchParams(fragment);
+  // URLSearchParams reads "+" as a space, which breaks a base64 key.
+  const params = new URLSearchParams(fragment.replaceAll("+", "%2B"));
   return {
     token: params.get("token") ?? "",
     key: params.get("key") ?? "",

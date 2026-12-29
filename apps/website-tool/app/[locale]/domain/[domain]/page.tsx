@@ -1,74 +1,62 @@
-import { AnalysisClient } from "@/components/domain-analyzer/AnalysisClient";
-import { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
+import { hasLocale } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { Locale } from "next-intl";
-import { parsePublicHostname } from "@/lib/domain";
-import { api } from "@/server/api/trpc-server";
+
 import { PageLayout } from "@switch-to-eu/blocks/components/page-layout";
+import { routing } from "@switch-to-eu/i18n/routing";
+import { createPageMetadata } from "@switch-to-eu/i18n/seo";
 
-function formatDomain(domain: string) {
-  return domain.replace(/^(https?:\/\/)?(www\.)?/, "").replace(/\/$/, "");
+import { AnalysisClient } from "@/components/domain-analyzer/AnalysisClient";
+import { parsePublicHostname } from "@/lib/domain";
+import { getCachedScan } from "@/server/lib/cached-scan";
+
+interface PageProps {
+  params: Promise<{ domain: string; locale: string }>;
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ domain: string; locale: Locale }>;
-}): Promise<Metadata> {
+async function getParams(params: PageProps["params"]) {
   const { domain, locale } = await params;
-
-  const domainFromUrl = decodeURIComponent(domain);
-  const formattedDomain = formatDomain(domainFromUrl);
-  const baseUrl = process.env.NEXT_PUBLIC_URL || "https://scan.switch-to.eu";
-
-  return {
-    title: `${formattedDomain} | switch-to.eu`,
-    description: `Check if ${formattedDomain} uses EU-based services and is EU GDPR compliant.`,
-    metadataBase: new URL(baseUrl),
-    alternates: {
-      canonical: `${baseUrl}/${locale}/domain/${domain}`,
-      languages: {
-        en: `${baseUrl}/en/domain/${domain}`,
-        nl: `${baseUrl}/nl/domain/${domain}`,
-        pt: `${baseUrl}/pt/domain/${domain}`,
-      },
-    },
-    openGraph: {
-      url: `${baseUrl}/${locale}/domain/${domain}`,
-      title: `${formattedDomain} - switch-to.eu`,
-      description: `Check if ${formattedDomain} uses EU-based services and is EU GDPR compliant.`,
-      siteName: "switch-to.eu",
-      locale: locale,
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${formattedDomain} - EU Compliance Analysis`,
-      description: `Check if ${formattedDomain} uses EU-based services and is EU GDPR compliant.`,
-    },
-  };
+  const hostname = parsePublicHostname(decodeURIComponent(domain));
+  if (!hasLocale(routing.locales, locale) || !hostname) notFound();
+  return { hostname, locale };
 }
 
-export default async function DomainAnalyzerPage({
-  params,
-}: {
-  params: Promise<{ domain: string }>;
-}) {
-  const { domain } = await params;
+export async function generateMetadata(
+  { params }: PageProps,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
+  const { hostname, locale } = await getParams(params);
+  const t = await getTranslations({
+    locale,
+    namespace: "domainAnalyzer.metadata",
+  });
+  const { openGraph, ...metadata } = await createPageMetadata(
+    parent,
+    `domain/${hostname}`,
+    locale,
+    {
+      title: t("title", { domain: hostname }),
+      description: t("description", { domain: hostname }),
+    },
+  );
+  // Without images from the home page, Next.js uses opengraph-image.tsx here.
+  const pageOpenGraph: Metadata["openGraph"] = { ...openGraph };
+  delete pageOpenGraph.images;
+  return { ...metadata, openGraph: pageOpenGraph };
+}
 
-  const hostname = parsePublicHostname(decodeURIComponent(domain));
-  if (!hostname) notFound();
-  const formattedDomain = formatDomain(hostname);
-
-  const initialResults = await api.domain.getCached({ domain: hostname });
+export default async function DomainAnalyzerPage({ params }: PageProps) {
+  const { hostname, locale } = await getParams(params);
+  setRequestLocale(locale);
 
   return (
-    <PageLayout>
-        <AnalysisClient
-          domain={hostname}
-          formattedDomain={formattedDomain}
-          initialResults={initialResults}
-        />
+    <PageLayout className="gap-8 md:gap-10" paddingBottomMobile>
+      <AnalysisClient
+        key={hostname}
+        domain={hostname}
+        initialScan={await getCachedScan(hostname)}
+      />
     </PageLayout>
   );
 }

@@ -25,6 +25,7 @@ import {
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -48,7 +49,6 @@ type ValidationMessages = {
   descriptionMinLength: string;
   descriptionNoHtml: string;
   categoryRequired: string;
-  invalidEmail: string;
 };
 
 const formSchema = (validationMessages: ValidationMessages) =>
@@ -68,11 +68,6 @@ const formSchema = (validationMessages: ValidationMessages) =>
     category: z.enum(["bug", "feature", "feedback", "other"], {
       error: validationMessages.categoryRequired,
     }),
-    contactInfo: z
-      .string()
-      .email({ message: validationMessages.invalidEmail })
-      .optional()
-      .or(z.literal("")),
   });
 
 type FormValues = z.infer<ReturnType<typeof formSchema>>;
@@ -84,6 +79,7 @@ interface FeedbackDialogProps {
 
 export function FeedbackDialog({ toolId, trigger }: FeedbackDialogProps) {
   const t = useTranslations("feedback");
+  const chrome = useTranslations("chrome");
   const isMobile = useIsMobile();
   const [open, setOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -97,7 +93,6 @@ export function FeedbackDialog({ toolId, trigger }: FeedbackDialogProps) {
     descriptionMinLength: t("form.validation.descriptionMinLength"),
     descriptionNoHtml: t("form.validation.descriptionNoHtml"),
     categoryRequired: t("form.validation.categoryRequired"),
-    invalidEmail: t("form.validation.invalidEmail"),
   };
 
   const form = useForm<FormValues>({
@@ -106,7 +101,6 @@ export function FeedbackDialog({ toolId, trigger }: FeedbackDialogProps) {
       title: "",
       description: "",
       category: undefined,
-      contactInfo: "",
     },
   });
 
@@ -213,23 +207,7 @@ export function FeedbackDialog({ toolId, trigger }: FeedbackDialogProps) {
                   {...field}
                 />
               </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <FormField
-          control={form.control}
-          name="contactInfo"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>{t("form.contactInfoLabel")}</FormLabel>
-              <FormControl>
-                <Input
-                  placeholder={t("form.contactInfoPlaceholder")}
-                  {...field}
-                />
-              </FormControl>
+              <FormDescription>{t("form.publicNote")}</FormDescription>
               <FormMessage />
             </FormItem>
           )}
@@ -254,7 +232,7 @@ export function FeedbackDialog({ toolId, trigger }: FeedbackDialogProps) {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="min-w-[120px] bg-tool-primary text-tool-primary-foreground hover:bg-tool-primary/90"
+            className="min-w-[120px]"
           >
             {isSubmitting ? t("form.submitting") : t("form.submitButton")}
           </Button>
@@ -285,7 +263,10 @@ export function FeedbackDialog({ toolId, trigger }: FeedbackDialogProps) {
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
-      <DialogContent className="sm:max-w-[500px] max-h-[90vh] overflow-y-auto">
+      <DialogContent
+        closeLabel={chrome("close")}
+        className="sm:max-w-[500px] max-h-[90vh] overflow-y-auto"
+      >
         <DialogHeader>
           <DialogTitle>{t("dialogTitle")}</DialogTitle>
           <DialogDescription>{t("dialogDescription")}</DialogDescription>

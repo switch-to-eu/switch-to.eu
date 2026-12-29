@@ -3,12 +3,13 @@ import { notFound } from "next/navigation";
 import { routing } from "@switch-to-eu/i18n/routing";
 import { createPageMetadata } from "@switch-to-eu/i18n/seo";
 import { hasLocale, useTranslations } from "next-intl";
-import { Brain, Plus, Share2, Play, Trophy, ArrowRight, Lock, Zap, Globe, Bot, ArrowUpRight } from "lucide-react";
+import { ArrowRight, Bot, Eye, Lock, Plus, Timer } from "lucide-react";
 import { Button } from "@switch-to-eu/ui/components/button";
 import { Link } from "@switch-to-eu/i18n/navigation";
 import { Banner } from "@switch-to-eu/blocks/components/banner";
 import { PageLayout } from "@switch-to-eu/blocks/components/page-layout";
 import { Container } from "@switch-to-eu/blocks/components/container";
+import { getOptionLabel } from "@/lib/questions";
 
 export async function generateMetadata(
   { params }: { params: Promise<{ locale: string }> },
@@ -19,156 +20,120 @@ export async function generateMetadata(
   return createPageMetadata(parent, "", locale);
 }
 
+const STILL_SHAPE = "[&_svg]:animate-none";
+const SAMPLE_ANSWER = "b";
+
 export default function HomePage() {
   const t = useTranslations("home");
 
   return (
-    <PageLayout>
-
-      {/* Hero */}
+    <PageLayout paddingBottomMobile>
       <Container noPaddingMobile>
         <Banner
           color="bg-tool-primary"
           shapes={[
-            { shape: "spark", className: "-top-8 -right-8 w-40 h-40 sm:w-52 sm:h-52", opacity: 0.3, duration: "8s" },
-            { shape: "blob", className: "-bottom-6 -left-6 w-32 h-32 sm:w-40 sm:h-40", opacity: 0.2, duration: "10s", delay: "-3s" },
-            { shape: "cross", className: "top-1/4 left-8 w-16 h-16", opacity: 0.2, duration: "7s", delay: "-1.5s" },
+            { shape: "spark", className: `-top-10 -right-10 w-52 h-52 ${STILL_SHAPE}`, opacity: 0.12 },
+            { shape: "blob", className: `-bottom-12 -left-10 w-44 h-44 ${STILL_SHAPE}`, opacity: 0.1 },
           ]}
-          contentClassName="text-center max-w-3xl mx-auto"
+          contentClassName="grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
         >
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-sm font-medium text-white">
-            <Brain className="h-4 w-4" />
-            {t("hero.badge")}
-          </div>
-          <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl uppercase text-white mb-6 leading-tight">
-            {t("hero.title")}{" "}
-            <span className="text-brand-cream">
-              {t("hero.titleHighlight")}
-            </span>
-          </h1>
-          <p className="text-white/80 text-lg mb-10">
-            {t("hero.subtitle")}
-          </p>
-          <Link href="/create">
-            <Button size="lg" className="bg-white text-tool-primary hover:bg-white/90 border-0 rounded-full px-8 font-semibold">
-              <Plus className="mr-2 h-5 w-5" />
-              {t("hero.createQuiz")}
+          <div>
+            <h1 className="mb-5 font-heading text-5xl leading-none uppercase text-white text-balance sm:text-6xl">
+              {t("hero.title")}
+            </h1>
+            <p className="mb-8 max-w-md text-lg text-white">{t("hero.subtitle")}</p>
+            <Button asChild size="lg" className="bg-white text-tool-primary hover:bg-tool-surface hover:text-tool-surface-foreground">
+              <Link href="/create">
+                <Plus aria-hidden="true" />
+                {t("hero.createQuiz")}
+              </Link>
             </Button>
-          </Link>
+          </div>
+
+          {/* What a player sees */}
+          <div aria-hidden="true" className="hidden rounded-3xl bg-card p-6 text-foreground sm:block">
+            <div className="mb-4 flex items-center justify-between gap-4">
+              <p className="text-2xl font-bold text-balance">{t("sample.question")}</p>
+              <span className="flex size-14 shrink-0 items-center justify-center rounded-full border-4 border-tool-primary text-xl font-black">
+                12
+              </span>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              {(["a", "b", "c", "d"] as const).map((option, i) => {
+                const isChosen = option === SAMPLE_ANSWER;
+                return (
+                  <div
+                    key={option}
+                    className={`flex items-center gap-3 rounded-3xl border px-4 py-3 font-semibold ${
+                      isChosen ? "border-tool-primary bg-tool-primary text-white" : "border-input"
+                    }`}
+                  >
+                    <span
+                      className={`flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
+                        isChosen ? "bg-white text-tool-primary" : "border border-input"
+                      }`}
+                    >
+                      {getOptionLabel(i)}
+                    </span>
+                    {t(`sample.${option}`)}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </Banner>
       </Container>
 
-      {/* How it works */}
       <Container>
-        <div className="text-center mb-10 sm:mb-12 px-3 md:px-0">
-          <h2 className="font-heading text-4xl sm:text-5xl uppercase text-tool-primary mb-4">
-            {t("features.title")}
-          </h2>
-        </div>
-        <div className="grid gap-4 md:gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {([
-            { icon: Brain, key: "create" as const },
-            { icon: Share2, key: "share" as const },
-            { icon: Play, key: "play" as const },
-            { icon: Trophy, key: "results" as const },
-          ]).map(({ icon: Icon, key }) => (
-            <div key={key} className="bg-white border-2 border-tool-primary/20 rounded-3xl p-6 sm:p-8 flex flex-col gap-4">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-tool-primary/10">
-                <Icon className="h-6 w-6 text-tool-primary" />
-              </div>
-              <h3 className="font-heading text-2xl uppercase text-tool-primary">
-                {t(`features.${key}.title`)}
+        <h2 className="mb-6 font-heading text-4xl uppercase text-tool-primary">{t("steps.title")}</h2>
+        <ol className="grid gap-4 md:grid-cols-3 md:gap-6">
+          {(["write", "share", "play"] as const).map((step, i) => (
+            <li key={step} className="rounded-3xl border border-black/10 bg-card p-6">
+              <span
+                aria-hidden="true"
+                className="mb-4 flex size-10 items-center justify-center rounded-full bg-tool-surface text-lg font-bold text-tool-surface-foreground"
+              >
+                {i + 1}
+              </span>
+              <h3 className="mb-2 font-heading text-2xl uppercase text-tool-primary">
+                {t(`steps.${step}.title`)}
               </h3>
-              <p className="text-sm leading-relaxed text-foreground/70">
-                {t(`features.${key}.description`)}
-              </p>
-            </div>
+              <p>{t(`steps.${step}.description`)}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </Container>
 
-      {/* Privacy */}
       <Container noPaddingMobile>
-        <Banner
-          color="bg-tool-primary"
-          shapes={[
-            { shape: "circle", className: "-top-8 -right-8 w-36 h-36", opacity: 0.25, duration: "9s" },
-            { shape: "pebble", className: "-bottom-6 -left-6 w-28 h-28", opacity: 0.2, duration: "8s", delay: "-3s" },
-          ]}
-          contentClassName="text-center max-w-2xl mx-auto"
-        >
-          <h2 className="font-heading text-4xl sm:text-5xl uppercase text-white mb-4">
-            {t("privacy.title")}
-          </h2>
-          <p className="text-white/80 text-lg">
-            {t("privacy.description")}
-          </p>
-        </Banner>
-      </Container>
-
-      {/* Trust Badges */}
-      <Container>
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          {([
-            { icon: Lock, key: "encrypted" },
-            { icon: Zap, key: "realtime" },
-            { icon: Globe, key: "european" },
-          ] as const).map(({ icon: Icon, key }) => (
-            <span key={key} className="inline-flex items-center gap-2 rounded-full border border-tool-primary/20 bg-white px-4 py-2 text-sm text-tool-primary font-medium">
-              <Icon className="h-4 w-4 text-tool-accent" />
-              {t(`trust.badges.${key}`)}
-            </span>
-          ))}
-        </div>
-      </Container>
-
-      {/* MCP Integration */}
-      <Container>
-        <Link href="/mcp" className="group block">
-          <div className="flex items-center justify-between gap-4 rounded-3xl border-2 border-tool-primary/20 bg-white p-6 sm:p-8 transition-colors hover:border-tool-primary/40">
-            <div className="flex items-start gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-tool-primary/10">
-                <Bot className="h-6 w-6 text-tool-primary" />
-              </div>
-              <div>
-                <h3 className="font-heading text-2xl uppercase text-tool-primary">
-                  {t("mcp.title")}
-                </h3>
-                <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
-                  {t("mcp.description")}
-                </p>
-              </div>
-            </div>
-            <ArrowUpRight className="h-5 w-5 shrink-0 text-tool-primary/40 transition-colors group-hover:text-tool-primary" />
-          </div>
-        </Link>
-      </Container>
-
-      {/* CTA */}
-      <Container noPaddingMobile>
-        <Banner
-          color="bg-tool-primary"
-          shapes={[
-            { shape: "tulip", className: "-top-6 -right-6 w-36 h-36", opacity: 0.25, duration: "7s" },
-          ]}
-          contentClassName="text-center max-w-2xl mx-auto"
-        >
-          <h2 className="font-heading text-4xl sm:text-5xl uppercase text-white mb-4">
-            {t("cta.title")}
-          </h2>
-          <p className="text-white/80 text-lg mb-8">
-            {t("cta.description")}
-          </p>
-          <Link href="/create">
-            <Button
-              size="lg"
-              className="bg-white text-tool-primary hover:bg-white/90 border-0 rounded-full px-8 font-semibold"
-            >
-              {t("cta.button")}
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
+        <Banner color="bg-tool-surface text-tool-surface-foreground">
+          <h2 className="mb-6 font-heading text-4xl uppercase">{t("privacy.title")}</h2>
+          <ul className="grid gap-6 text-lg md:grid-cols-3">
+            {([
+              { icon: Lock, key: "encrypted" },
+              { icon: Eye, key: "readable" },
+              { icon: Timer, key: "deleted" },
+            ] as const).map(({ icon: Icon, key }) => (
+              <li key={key} className="flex gap-3">
+                <Icon className="mt-1 size-5 shrink-0" aria-hidden="true" />
+                {t(`privacy.${key}`)}
+              </li>
+            ))}
+          </ul>
+          <Link href="/privacy" className="mt-6 inline-block font-semibold underline underline-offset-4">
+            {t("privacy.link")}
           </Link>
         </Banner>
+      </Container>
+
+      <Container>
+        <Link
+          href="/mcp"
+          className="flex items-center gap-4 rounded-3xl border border-black/10 bg-card p-6 text-lg font-medium transition-colors hover:border-tool-primary"
+        >
+          <Bot className="size-6 shrink-0 text-tool-primary" aria-hidden="true" />
+          <span className="flex-1">{t("mcp")}</span>
+          <ArrowRight className="size-5 shrink-0 text-tool-primary" aria-hidden="true" />
+        </Link>
       </Container>
     </PageLayout>
   );

@@ -2,92 +2,76 @@
   "layout": {
     "metadata": {
       "title": "PrivNote: Self-Destructing Encrypted Notes | switch-to.eu",
-      "description": "Send private notes that delete themselves after reading, or after a time you set from 5 minutes to 30 days. End-to-end encrypted, with no account."
+      "description": "Send private notes that delete themselves after reading, or after a time you set from 5 minutes to 7 days. End-to-end encrypted, with no account."
+    },
+    "pages": {
+      "create": {
+        "title": "Write a note | PrivNote | switch-to.eu",
+        "description": "Write a private note and share the link. No account needed."
+      },
+      "note": {
+        "title": "Private note | PrivNote | switch-to.eu",
+        "description": "Open the link to read the note. No account needed."
+      },
+      "privacy": {
+        "title": "Privacy policy | PrivNote | switch-to.eu",
+        "description": "What PrivNote stores about you and your notes, and when it deletes it."
+      },
+      "mcp": {
+        "title": "MCP integration | PrivNote | switch-to.eu",
+        "description": "Let an AI assistant create a PrivNote link for you, and what that means for the encryption."
+      }
     },
     "header": {
-      "createNote": "New Note",
-      "about": "About",
-      "mcp": "MCP"
+      "createNote": "New note"
     },
     "nav": {
-      "about": "About",
-      "mcp": "MCP",
       "tools": "Tools"
     },
     "footer": {
-      "about": "About",
-      "privacy": "Privacy Policy",
-      "mcp": "MCP Integration",
-      "copyright": "{year} <link>switch-to.eu</link> — a project by"
+      "privacy": "Privacy policy",
+      "mcp": "MCP integration"
     }
   },
   "HomePage": {
     "hero": {
-      "title": "Send notes that",
-      "subtitle": "self-destruct",
-      "description": "Create encrypted, self-destructing notes. Once read, they're deleted from the server. No account needed.",
-      "cta": "Create Private Note",
-      "ctaMobile": "New Note",
-      "disclaimer": "No signup required",
-      "floatingBadge": "Read once, then gone"
-    },
-    "benefits": {
-      "title": "How your notes stay private",
-      "description": "",
-      "selfDestruct": {
-        "title": "Self-Destructing",
-        "description": "Notes are permanently deleted after being read or when their timer expires. No traces left behind."
-      },
-      "encrypted": {
-        "title": "End-to-End Encrypted",
-        "description": "Notes are encrypted in your browser before being sent to the server. Only the recipient with the link can decrypt them."
-      },
-      "timer": {
-        "title": "Timed Expiry",
-        "description": "Set a custom expiry from 5 minutes to 7 days. Notes auto-delete even if never opened."
-      }
+      "title": "Send notes that self-destruct",
+      "description": "Write a note and share the link. After the first read, the note is deleted. No account needed.",
+      "cta": "Write a private note"
     },
     "howItWorks": {
       "title": "How it works",
-      "description": "No complicated setup, no account needed",
       "step1": {
         "title": "Write",
-        "description": "Type your private note and set an expiry time"
+        "description": "Type your note and choose when it expires, from 5 minutes to 7 days. Your browser encrypts the text before it sends it."
       },
       "step2": {
         "title": "Share",
-        "description": "Send the unique link to your recipient"
+        "description": "You get a link to send. The key is in the part after the #, and browsers don't send that part to our server. So we can't read the note."
       },
       "step3": {
         "title": "Gone",
-        "description": "Once read, the note is permanently destroyed"
+        "description": "The reader presses Show note, and the server deletes the note. You can also leave it open for several people until the time is up."
       }
     },
-    "trust": {
-      "badges": {
-        "noEmail": "No email required",
-        "autoDelete": "Auto-deleted",
-        "encrypted": "End-to-end encrypted",
-        "european": "Open source"
-      }
+    "limits": {
+      "title": "What PrivNote can't do",
+      "copy": "The reader can still copy the text or take a screenshot.",
+      "link": "Anyone who gets the link can open the note. If other people can see the chat, add a password and send it another way.",
+      "recover": "We can't bring back a deleted note or a lost link."
     },
     "mcp": {
-      "title": "MCP Integration",
-      "description": "Create self-destructing notes from any AI assistant that supports the Model Context Protocol. No browser needed."
-    },
-    "cta": {
-      "title": "Try it now",
-      "description": "Write a note, share the link. The note disappears after reading.",
-      "button": "Create Private Note",
-      "buttonMobile": "Get Started"
+      "title": "Use it from an AI assistant",
+      "description": "Connect PrivNote through MCP and let your assistant create the link. The encryption then happens on our server, not in your browser."
     }
   },
   "CreatePage": {
-    "title": "Create a Private Note",
-    "description": "Write your note below. It will be encrypted and self-destruct after being read or when the timer expires.",
-    "contentLabel": "Your Note",
-    "contentPlaceholder": "Type your private note here...",
-    "expiryLabel": "Self-destruct after",
+    "title": "Write a private note",
+    "description": "Your browser encrypts the note before it sends it. You then get a link to share.",
+    "contentLabel": "Your note",
+    "contentPlaceholder": "Type or paste your note",
+    "characterCount": "{count} of {max} characters",
+    "expiryLabel": "Delete the note after",
     "expiryOptions": {
       "5m": "5 minutes",
       "30m": "30 minutes",
@@ -95,193 +79,147 @@
       "24h": "24 hours",
       "7d": "7 days"
     },
-    "burnAfterReading": "Destroy after reading",
-    "burnAfterReadingDescription": "Note will be permanently deleted immediately after it's opened",
-    "passwordLabel": "Password protection (optional)",
-    "passwordPlaceholder": "Enter a password",
-    "termsLabel": "I agree to the <privacy>Privacy Policy</privacy> and <terms>Terms of Service</terms>",
-    "createButton": "Create Note",
-    "creatingButton": "Creating...",
-    "createError": "Something went wrong. Please try again."
+    "burnAfterReading": "Delete after the first read",
+    "burnOn": "The note is deleted as soon as someone presses Show note.",
+    "burnOff": "Anyone with the link can open the note until the time is up.",
+    "passwordLabel": "Password (optional)",
+    "passwordDescription": "The reader needs it to open the note. Send it yourself, we can't look it up.",
+    "termsLabel": "I agree to the <privacy>privacy policy</privacy> and the <terms>terms of service</terms>",
+    "createButton": "Create note",
+    "creatingButton": "Creating the note",
+    "createError": "That didn't work, so there is no link yet. Check your connection and try again.",
+    "tooMany": "Too many requests. Wait a minute and try again."
   },
   "SharePage": {
-    "title": "Your note is ready!",
-    "description": "Share this link with your recipient. The note will self-destruct after being read.",
-    "linkLabel": "Private note link",
-    "copyButton": "Copy Link",
-    "copiedButton": "Copied!",
-    "createAnother": "Create Another Note",
-    "warning": "This link will only work once. After the note is read, it's gone forever.",
-    "expiresIn": "Expires in {time}",
-    "burnWarning": "This note will be destroyed immediately after being opened."
+    "title": "Your note is ready",
+    "descriptionBurn": "Send this link to one person. The first one who opens the note also deletes it.",
+    "descriptionKeep": "Anyone with this link can read the note, more than once, until its time is up.",
+    "linkLabel": "Link to your note",
+    "copyButton": "Copy link",
+    "copiedButton": "Copied",
+    "copyFailed": "Copying failed. Select the link and copy it yourself.",
+    "shareButton": "Share",
+    "createAnother": "Write another note",
+    "burnWarning": "Don't press Show note yourself to test the link. That deletes the note, and the other person can't read it any more.",
+    "passwordReminder": "The reader also needs the password. Send it another way, for example by phone.",
+    "expires": "The note is deleted on {date}.",
+    "expiresUnread": "If nobody opens it, the note is deleted on {date}.",
+    "onlyHere": "Copy the link before you leave this page. We don't have the key, so we can't show it to you again.",
+    "noKeyTitle": "The key is missing",
+    "noKeyText": "This address has no complete key, so the link would not open your note. Go back to the full address, or write the note again.",
+    "expiredTitle": "This note has expired",
+    "expiredText": "Its time is up, so the link no longer works."
   },
   "ViewNote": {
-    "title": "Private Note",
-    "revealButton": "Reveal Note",
-    "revealWarning": "This note will be permanently destroyed after you read it.",
-    "passwordRequired": "This note is password-protected",
-    "passwordPlaceholder": "Enter the password",
-    "unlockButton": "Unlock",
-    "wrongPassword": "Incorrect password. Please try again.",
-    "destroyed": "This note has been destroyed.",
-    "expired": "This note has expired and been deleted.",
-    "notFound": "Note not found",
-    "notFoundDescription": "This note doesn't exist, has already been read, or has expired.",
-    "returnHome": "Create a New Note",
-    "noteContent": "Note Content",
-    "noteDestroyed": "This note has been permanently destroyed.",
-    "copyContent": "Copy Note",
-    "copiedContent": "Copied!"
-  },
-  "AboutPage": {
-    "hero": {
-      "title": "About PrivNote",
-      "subtitle": "Self-destructing private notes built with privacy at the core. Part of the Switch-to.eu initiative.",
-      "badges": {
-        "european": "Open Source",
-        "encrypted": "End-to-End Encrypted",
-        "noTracking": "No Tracking"
-      }
-    },
-    "howItWorks": {
-      "title": "How It Works",
-      "encrypt": {
-        "title": "Encrypt",
-        "description": "Your note is encrypted in your browser using AES-256-GCM before it ever leaves your device. The encryption key is part of the link — never sent to our server."
-      },
-      "store": {
-        "title": "Store Temporarily",
-        "description": "The encrypted blob is stored in Redis with a time-to-live. Our server cannot read your note — it only holds encrypted data."
-      },
-      "destroy": {
-        "title": "Destroy",
-        "description": "Once the recipient opens the link and reads the note, it is permanently deleted from our servers. If no one reads it, the timer deletes it automatically."
-      }
-    },
-    "security": {
-      "title": "Privacy & Security",
-      "e2e": {
-        "title": "End-to-End Encryption",
-        "description": "Notes are encrypted with AES-256-GCM in the browser. The decryption key is embedded in the URL fragment, which is never sent to the server."
-      },
-      "zeroKnowledge": {
-        "title": "Zero-Knowledge Architecture",
-        "description": "Our servers store only encrypted data. We cannot read, inspect, or log the content of your notes."
-      },
-      "ephemeral": {
-        "title": "Ephemeral by Default",
-        "description": "Notes are deleted after being read (burn-after-reading) or automatically expire based on the timer you set."
-      },
-      "password": {
-        "title": "Optional Password Protection",
-        "description": "Add an extra layer of security with a password. Even if someone intercepts the link, they cannot access the note without the password."
-      }
-    },
-    "cta": "Create a Private Note"
+    "title": "Private note",
+    "checking": "Checking the link",
+    "revealButton": "Show note",
+    "opening": "Opening the note",
+    "burnWarning": "When you press Show note, the note opens here and is deleted from our server. The link then stops working, for you too.",
+    "availableUntil": "You can open this link again until {date}. Then the note is deleted.",
+    "unopenedUntil": "If nobody opens it, the note is deleted on {date}.",
+    "passwordLabel": "Password",
+    "passwordHint": "The sender set this password. A wrong password does not delete the note.",
+    "wrongPassword": "That password is wrong. Try again.",
+    "tooMany": "Too many attempts. Wait a minute and try again. The note has not been opened.",
+    "noAnswer": "We got no answer from the server. Check your connection and try again.",
+    "noAnswerBurn": "We got no answer from the server. The note may still be there, so check your connection and try again. If it is gone, it was deleted before the answer reached you.",
+    "noConnectionTitle": "We can't reach the server",
+    "noConnectionText": "The note has not been opened. Check your connection and try again.",
+    "retry": "Try again",
+    "goneTitle": "This note is gone",
+    "goneText": "Someone already opened it, its time is up, or there is a mistake in the address. We can't see which one. If you haven't read it, tell the sender.",
+    "incompleteTitle": "This link is incomplete",
+    "incompleteText": "The part after the # is missing or cut off. Ask the sender for the full link. The note has not been opened.",
+    "wrongKeyTitle": "This link is damaged",
+    "wrongKeyText": "The key in the link does not fit this note. The note has not been deleted. Ask the sender to copy the full link again.",
+    "wrongKeyDeletedText": "The key in the link does not fit this note, so we can't show the text. The note was deleted when it was opened. Ask the sender for a new one.",
+    "revealedTitle": "Your note",
+    "deletedNotice": "The note is now deleted from our server and the link no longer works. Copy what you need before you close or reload this page.",
+    "leaveConfirm": "You can't open this note again after you leave this page. Leave anyway?",
+    "copyContent": "Copy note",
+    "copiedContent": "Copied",
+    "copyFailed": "Copying failed. Select the text and copy it yourself.",
+    "writeNote": "Write a note"
   },
   "PrivacyPage": {
     "hero": {
-      "title": "Privacy Policy",
-      "subtitle": "PrivNote is built to be private by design. Here's how we handle your data.",
-      "lastUpdated": "Last updated: February 2026"
+      "title": "Privacy policy",
+      "lastUpdated": "Last updated: December 2026"
     },
     "summary": {
-      "title": "Privacy at a Glance",
-      "points": [
-        "All notes are end-to-end encrypted — we cannot read them",
-        "No accounts, no email, no personal data collected",
-        "Notes are automatically deleted after reading or expiry",
-        "No analytics, no tracking cookies, no third-party scripts",
-        "Open source — inspect the code yourself"
-      ]
+      "title": "In short",
+      "encrypted": "Your browser encrypts the notes that you write on this site. We can't read them.",
+      "account": "There are no accounts, and you don't give us a name or email address to write or read a note.",
+      "deleted": "A note is deleted after the first read or when its time is up. You choose which.",
+      "tracking": "No analytics, no tracking cookies and no third-party scripts.",
+      "source": "The code is public. <code>Read it on GitHub</code>."
     },
     "dataCollection": {
-      "title": "Data Collection",
-      "content": "PrivNote collects minimal data to function. We store encrypted note content, an optional password hash, expiry metadata, and burn-after-reading preferences. We do not collect email addresses, names, IP addresses, or any other personal information. No cookies are used for tracking."
+      "title": "What we store",
+      "content": "For each note we store the encrypted text, the time it was made, the time it expires and whether it is deleted after the first read. We also store a check value that shows if a link has the right key, and a hash of the password if you set one. To limit abuse, we keep your IP address for one minute after a request. We don't link it to a note."
     },
     "encryption": {
       "title": "Encryption",
-      "content": "All notes are encrypted in your browser using AES-256-GCM before being sent to our server. The encryption key is embedded in the URL fragment (the part after #), which is never transmitted to our server by your browser. This means we physically cannot decrypt or read your notes."
+      "content": "Your browser encrypts the note with AES-256-GCM before it sends it. The key is in the part of the link after the #, and browsers don't send that part to a server. Notes made through MCP are the exception: an AI assistant sends the text and the password to our server, and the server encrypts the note before it stores it."
     },
     "dataRetention": {
-      "title": "Data Retention",
-      "content": "Notes are deleted immediately after being read if burn-after-reading is enabled. Otherwise, notes are automatically deleted when their expiry timer runs out (between 5 minutes and 7 days). No backups or copies of deleted notes are retained."
+      "title": "When we delete it",
+      "content": "If you choose to delete a note after the first read, the server deletes it when someone presses Show note. Otherwise it is deleted when its time is up, between 5 minutes and 7 days after you made it."
     },
     "thirdParty": {
-      "title": "Third-Party Services",
-      "content": "PrivNote does not use any third-party analytics, advertising, or tracking services. The application is self-contained and does not share data with external parties."
+      "title": "Other companies",
+      "content": "PrivNote uses no analytics, advertising or tracking services. If you send feedback with the form on this site, it becomes a public issue on GitHub. To limit abuse, we also keep a hash of your IP address in memory for a short time."
     },
     "userRights": {
-      "title": "Your Rights",
-      "content": "Since we don't collect personal data, there is typically no personal data to access, modify, or delete. If you have questions about your data, you can contact us through the Switch-to.eu project."
+      "title": "Your rights",
+      "content": "You can ask what we have about you, and ask us to correct or delete it. A note has no name on it and we can't read it, so we can't find your notes for you. The <policy>privacy policy of switch-to.eu</policy> says who is responsible and how to complain."
     },
     "contact": {
       "title": "Contact",
-      "content": "PrivNote is part of the Switch-to.eu initiative, an open-source project helping users switch to privacy-respecting European digital services. For privacy-related questions, visit switch-to.eu."
+      "content": "PrivNote is part of switch-to.eu. Send questions about privacy to <email>hi@switch-to.eu</email>."
     }
   },
   "McpPage": {
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Copying failed. Select the text and copy it yourself.",
     "hero": {
-      "title": "MCP Integration",
-      "subtitle": "Create private notes directly from any MCP-compatible AI assistant or tool.",
-      "badges": {
-        "aiPowered": "AI-Powered",
-        "encrypted": "End-to-End Encrypted",
-        "open": "Open Protocol"
-      }
+      "title": "MCP integration",
+      "subtitle": "Let your AI assistant create a PrivNote link for you."
     },
     "whatIsMcp": {
-      "title": "What is MCP?",
-      "description": "The Model Context Protocol (MCP) is an open standard that lets AI assistants interact with external tools and services. PrivNote exposes an MCP endpoint that allows AI agents to create encrypted, self-destructing notes on your behalf and return the share URL — all without leaving your AI workflow."
-    },
-    "tools": {
-      "title": "Available Tools",
-      "createPrivnote": {
-        "description": "Create an encrypted, self-destructing private note. Returns a share URL containing the decryption key.",
-        "params": {
-          "content": "(required) — The plaintext note content to encrypt",
-          "expiry": "(optional, default: 24h) — 5m, 30m, 1h, 24h, or 7d",
-          "burnAfterReading": "(optional, default: true) — Delete after first read",
-          "password": "(optional) — Password-protect the note"
-        }
-      }
-    },
-    "setup": {
-      "title": "Setup Instructions",
-      "streamableHttp": {
-        "title": "Streamable HTTP (recommended)",
-        "description": "If your MCP client supports streamable HTTP, add the server URL directly to your MCP configuration file."
-      },
-      "stdio": {
-        "title": "Stdio Bridge",
-        "description": "For MCP clients that only support stdio transport, use the mcp-remote bridge to connect over HTTP.",
-        "note": "Requires mcp-remote (installed automatically via npx) to bridge stdio to HTTP."
-      }
+      "description": "MCP, the Model Context Protocol, is an open standard that lets AI assistants use other tools. With PrivNote connected, you can ask your assistant to put a text in a note, and you get the link back."
     },
     "security": {
-      "title": "Security Note",
-      "description": "When creating notes via MCP, the encryption key is included in the returned share URL. The note content is encrypted with AES-256-GCM before storage — the server never sees the plaintext. However, the encryption key passes through the MCP protocol, so only use this with trusted tools and share the resulting URL through secure channels."
+      "title": "This is not end-to-end encrypted",
+      "description": "Over MCP, your text and password go to our server in readable form. The server encrypts the note and stores only the encrypted version. Your AI assistant also sees the text and the link with the key. If nobody else may see the text, write the note in your browser.",
+      "cta": "Write a note in the browser"
     },
-    "cta": "Create a Private Note"
-  },
-  "tools": {
-    "plotty": {
-      "tagline": "Schedule meetings privately",
-      "description": "A privacy-first scheduling tool with end-to-end encryption. No accounts, no tracking, just simple scheduling.",
-      "cta": "Try Plotty"
+    "setup": {
+      "title": "Set it up",
+      "serverUrl": "Server URL",
+      "streamableHttp": {
+        "title": "Streamable HTTP (recommended)",
+        "description": "Add this to the MCP configuration file of your client."
+      },
+      "stdio": {
+        "title": "Stdio bridge",
+        "description": "For a client that supports only stdio. It uses mcp-remote, which npx installs for you."
+      }
     },
-    "privnote": {
-      "tagline": "Self-destructing notes",
-      "description": "Send private notes that self-destruct after reading. No accounts, no tracking, just ephemeral messaging.",
-      "cta": "Try PrivNote"
-    },
-    "keepfocus": {
-      "tagline": "Focus with Pomodoro",
-      "description": "A privacy-first Pomodoro timer and task manager that runs entirely in your browser.",
-      "cta": "Try KeepFocus"
-    },
-    "more": {
-      "cta": "Coming soon"
+    "tools": {
+      "title": "What the assistant can use",
+      "createPrivnote": {
+        "description": "Creates a note and returns the link to share.",
+        "params": {
+          "content": "Required. The text of the note, up to 50,000 characters.",
+          "expiry": "When the note is deleted: <code>5m</code>, <code>30m</code>, <code>1h</code>, <code>24h</code> or <code>7d</code>. Default: <code>24h</code>.",
+          "burnAfterReading": "Delete after the first read: <code>true</code> or <code>false</code>. Default: <code>true</code>.",
+          "password": "A password that the reader must enter.",
+          "language": "Language of the page for the reader: <code>en</code>, <code>nl</code> or <code>pt</code>. Default: <code>en</code>."
+        }
+      }
     }
   }
 }

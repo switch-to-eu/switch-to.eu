@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { title, description, category, contactInfo } =
+    const { title, description, category } =
       validationResult.data;
     const submissionId = uuidv4();
 
@@ -54,7 +54,6 @@ export async function POST(request: NextRequest) {
       title,
       description,
       category,
-      contactInfo: contactInfo || null,
       clientId,
       tool: TOOL_ID,
       submittedAt: new Date().toISOString(),
@@ -74,7 +73,7 @@ export async function POST(request: NextRequest) {
 
     setImmediate(() => {
       void createGitHubIssue(
-        { title, description, category, contactInfo, submissionId, clientId },
+        { title, description, category, submissionId, clientId },
         TOOL_ID
       );
     });

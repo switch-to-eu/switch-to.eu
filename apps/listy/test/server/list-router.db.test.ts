@@ -101,8 +101,8 @@ describe("list router (integration — real Redis)", () => {
       });
 
       const ttl = await redis.ttl(`list:${created.list.id}`);
-      // calculateTTLSeconds adds a 7-day grace period, so Redis TTL = expiry + 7 days
-      const expectedTtl = (7 + 7) * 24 * 60 * 60;
+      // The list goes on the date that the page shows
+      const expectedTtl = 7 * 24 * 60 * 60;
       expect(ttl).toBeGreaterThan(expectedTtl - 10);
       expect(ttl).toBeLessThanOrEqual(expectedTtl);
     });
@@ -116,11 +116,10 @@ describe("list router (integration — real Redis)", () => {
       });
 
       const ttl = await redis.ttl(`list:${created.list.id}`);
-      // calculateTTLSeconds adds a 7-day grace period, so Redis TTL ≈ 37 days
       // Use wide margin (2h) to account for DST transitions where setDate() adds calendar days
-      const expectedTtl = (30 + 7) * 24 * 60 * 60;
+      const expectedTtl = 30 * 24 * 60 * 60;
       expect(ttl).toBeGreaterThan(expectedTtl - 7200);
-      expect(ttl).toBeLessThanOrEqual(expectedTtl);
+      expect(ttl).toBeLessThanOrEqual(expectedTtl + 7200);
     });
   });
 
@@ -304,12 +303,11 @@ describe("list router (integration — real Redis)", () => {
 
       const itemTtl = await redis.ttl(`list:${created.list.id}:item:${item.id}`);
       const setTtl = await redis.ttl(`list:${created.list.id}:items`);
-      // calculateTTLSeconds adds a 7-day grace period
-      const expectedTtl = (7 + 7) * 24 * 60 * 60;
+      const expectedTtl = 7 * 24 * 60 * 60;
 
-      // Both item key and items set should have TTL close to 14 days (7 expiry + 7 grace)
       expect(itemTtl).toBeGreaterThan(expectedTtl - 60);
       expect(setTtl).toBeGreaterThan(expectedTtl - 60);
+      expect(itemTtl).toBeLessThanOrEqual(expectedTtl);
     });
   });
 

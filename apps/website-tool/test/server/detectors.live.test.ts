@@ -5,95 +5,46 @@
  */
 import { describe, it, expect } from "vitest";
 import {
-  checkDomainExists,
-  detectEmailProvider,
-  detectDomainRegistrar,
-  detectHostingProvider,
-  detectThirdPartyServices,
   detectCdn,
+  detectDomainRegistrar,
+  detectEmailProvider,
+  detectThirdPartyServices,
 } from "@/server/lib/detectors";
+import { findZone, hostExists } from "@/server/lib/dns";
 
 describe("detectors (live)", () => {
-  // --- checkDomainExists ---
+  it("finds a domain and a subdomain", async () => {
+    expect(await hostExists("google.com")).toBe(true);
+    expect(await hostExists("docs.python.org")).toBe(true);
+  }, 15_000);
 
-  describe("checkDomainExists", () => {
-    it("returns true for google.com", async () => {
-      expect(await checkDomainExists("google.com")).toBe(true);
-    }, 15_000);
+  it("does not find a domain that does not exist", async () => {
+    expect(await hostExists("surely-nonexistent-domain-xyz.invalid")).toBe(false);
+  }, 15_000);
 
-    it("returns false for surely-nonexistent-domain-xyz.invalid", async () => {
-      expect(
-        await checkDomainExists("surely-nonexistent-domain-xyz.invalid"),
-      ).toBe(false);
-    }, 15_000);
-  });
+  it("finds the registered domain of a subdomain", async () => {
+    expect(await findZone("docs.python.org")).toBe("python.org");
+    expect(await findZone("bbc.co.uk")).toBe("bbc.co.uk");
+  }, 15_000);
 
-  // --- Real domain: google.com (US company) ---
+  it("detects the email provider of google.com", async () => {
+    expect(await detectEmailProvider("google.com")).toEqual({
+      details: "Google Workspace",
+      isEU: false,
+      euFriendly: false,
+    });
+  }, 15_000);
 
-  describe("google.com", () => {
-    it("detects email provider", async () => {
-      const result = await detectEmailProvider("google.com");
-      expect(result.provider).toBeTruthy();
-      // Google's own MX should be detected
-      expect(typeof result.isEU).toBe("boolean");
-    }, 15_000);
+  it("detects services of switch-to.eu", async () => {
+    const { details, reason } = await detectThirdPartyServices("switch-to.eu");
+    expect(Array.isArray(details) || reason === "none").toBe(true);
+  }, 15_000);
 
-    it("detects hosting provider", async () => {
-      const result = await detectHostingProvider("google.com");
-      expect(typeof result.provider).toBe("string");
-      expect(typeof result.isEU).toBe("boolean");
-    }, 15_000);
+  it("detects the registrar of hetzner.com", async () => {
+    expect((await detectDomainRegistrar("hetzner.com")).details).toBeTruthy();
+  }, 15_000);
 
-    it("detects third-party services", async () => {
-      const result = await detectThirdPartyServices("google.com");
-      expect(Array.isArray(result.services)).toBe(true);
-      // isEU can be null when no services are detected
-      expect([true, false, null]).toContain(result.isEU);
-    }, 15_000);
-  });
-
-  // --- Real domain: hetzner.com (EU company) ---
-
-  describe("hetzner.com", () => {
-    it("detects email provider", async () => {
-      const result = await detectEmailProvider("hetzner.com");
-      expect(typeof result.provider).toBe("string");
-    }, 15_000);
-
-    it("detects domain registrar", async () => {
-      const result = await detectDomainRegistrar("hetzner.com");
-      expect(result.provider).toBeTruthy();
-    }, 15_000);
-
-    it("detects CDN", async () => {
-      const result = await detectCdn("hetzner.com");
-      // isEU can be null when no CDN is detected
-      expect([true, false, null]).toContain(result.isEU);
-    }, 15_000);
-  });
-
-  // --- Real domain: switch-to.eu (our own site) ---
-
-  describe("switch-to.eu", () => {
-    it("detects email provider", async () => {
-      const result = await detectEmailProvider("switch-to.eu");
-      expect(typeof result.provider).toBe("string");
-    }, 15_000);
-
-    it("detects hosting provider", async () => {
-      const result = await detectHostingProvider("switch-to.eu");
-      expect(typeof result.provider).toBe("string");
-    }, 15_000);
-
-    it("detects third-party services", async () => {
-      const result = await detectThirdPartyServices("switch-to.eu");
-      expect(Array.isArray(result.services)).toBe(true);
-    }, 15_000);
-
-    it("detects CDN", async () => {
-      const result = await detectCdn("switch-to.eu");
-      // isEU can be null when no CDN is detected
-      expect([true, false, null]).toContain(result.isEU);
-    }, 15_000);
-  });
+  it("does not present the host as a CDN", async () => {
+    expect((await detectCdn("hetzner.com")).reason).toBe("none");
+  }, 15_000);
 });

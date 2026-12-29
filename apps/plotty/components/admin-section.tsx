@@ -1,217 +1,180 @@
 "use client";
 
-import { useState, useCallback } from "react";
-import {
-  Copy,
-  Check,
-  Edit,
-  Trash2,
-  ExternalLink,
-  Settings,
-  Shield,
-} from "lucide-react";
+import { useRef, useState } from "react";
+import { ExternalLink, Pencil, Trash2 } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 
-import { Button } from "@switch-to-eu/ui/components/button";
-import { Label } from "@switch-to-eu/ui/components/label";
-import { toast } from "sonner";
-import { PollForm, type ProcessedPollFormData } from "./poll-form";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@switch-to-eu/ui/components/alert-dialog";
+import { Button, buttonVariants } from "@switch-to-eu/ui/components/button";
+import {
+  SectionCard,
+  SectionContent,
+  SectionHeader,
+} from "@switch-to-eu/blocks/components/section-card";
+import { buildKeyLink } from "@switch-to-eu/blocks/lib/fragment";
+import { CopyLink } from "@components/copy-link";
+import { PollForm } from "@components/poll-form";
 import type { DecryptedPoll } from "@/lib/interfaces";
-import { generateAdminUrl } from "@switch-to-eu/db/admin";
-import { SectionCard, SectionHeader, SectionContent } from "@switch-to-eu/blocks/components/section-card";
-import { useLocale } from "next-intl";
+import type { PollFormData } from "@/lib/schemas";
+import { formatDate, parseDateKey } from "@/lib/dates";
 
 interface AdminSectionProps {
   poll: DecryptedPoll;
-  pollId: string;
   adminToken: string;
   encryptionKey: string;
-  onUpdatePoll: (formData: ProcessedPollFormData) => Promise<void>;
+  /** Must reject when the change is not saved, so the form stays open */
+  onUpdatePoll: (original: DecryptedPoll, data: PollFormData) => Promise<void>;
   onDeletePoll: () => Promise<void>;
-  isUpdating?: boolean;
-  isDeleting?: boolean;
+  isUpdating: boolean;
 }
 
 export function AdminSection({
   poll,
-  pollId,
   adminToken,
   encryptionKey,
   onUpdatePoll,
   onDeletePoll,
-  isUpdating = false,
-  isDeleting = false,
+  isUpdating,
 }: AdminSectionProps) {
+  const t = useTranslations("AdminSection");
   const locale = useLocale();
-  const [isEditing, setIsEditing] = useState(false);
-  const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
+  // The poll as it was when editing started, to notice changes by another admin
+  const [original, setOriginal] = useState<DecryptedPoll | null>(null);
+  const editButton = useRef<HTMLButtonElement>(null);
 
-  const copyToClipboard = useCallback((text: string, type: string) => {
-    void navigator.clipboard.writeText(text).then(() => {
-      setCopiedUrl(type);
-      toast.success(`${type} copied to clipboard!`);
-      setTimeout(() => setCopiedUrl(null), 2000);
-    });
-  }, []);
+  const pollUrl = `${window.location.origin}/${locale}/poll/${poll.id}`;
+  const participantLink = buildKeyLink(pollUrl, { key: encryptionKey });
+  const adminLink = buildKeyLink(`${pollUrl}/admin`, {
+    key: encryptionKey,
+    token: adminToken,
+  });
 
-  const copyPollLink = useCallback(() => {
-    const pollUrl = `${window.location.origin}/poll/${pollId}#${encryptionKey}`;
-    copyToClipboard(pollUrl, "Poll link");
-  }, [pollId, encryptionKey, copyToClipboard]);
+  const closeForm = () => {
+    setOriginal(null);
+    editButton.current?.focus();
+  };
 
-  const copyAdminLink = useCallback(() => {
-    const adminUrl = generateAdminUrl(`${window.location.origin}/poll`, pollId, adminToken, encryptionKey);
-    copyToClipboard(adminUrl, "Admin link");
-  }, [pollId, adminToken, encryptionKey, copyToClipboard]);
-
-  const startEditing = useCallback(() => {
-    setIsEditing(true);
-  }, []);
-
-  const cancelEdit = useCallback(() => {
-    setIsEditing(false);
-  }, []);
-
-  const handleEditSubmit = useCallback(async (formData: ProcessedPollFormData) => {
-    await onUpdatePoll(formData);
-    setIsEditing(false);
-    toast.success("Poll updated successfully!");
-  }, [onUpdatePoll]);
-
-  const handleDelete = useCallback(async () => {
-    if (!confirm("Are you sure you want to delete this poll? This action cannot be undone.")) {
-      return;
+  const handleEditSubmit = async (data: PollFormData) => {
+    if (!original) return;
+    try {
+      await onUpdatePoll(original, data);
+      closeForm();
+    } catch {
+      // useUpdatePoll shows the error, and the form keeps the changes
     }
-    await onDeletePoll();
-  }, [onDeletePoll]);
-
-  const openParticipantView = useCallback(() => {
-    window.open(`/${locale}/poll/${pollId}#${encryptionKey}`, "_blank");
-  }, [pollId, encryptionKey, locale]);
+  };
 
   return (
     <>
       <SectionCard>
-        <SectionHeader
-          icon={<Settings className="h-5 w-5" />}
-          title="Poll Management"
-          description="Manage your poll settings and share with participants"
-        />
+        <SectionHeader title={t("title")} />
         <SectionContent className="space-y-6">
-          {/* Share Links */}
-          <div className="grid gap-4 md:grid-cols-2">
-            <div className="space-y-3">
-              <Label className="text-base font-medium">
-                Share with Participants
-              </Label>
-              <Button
-                onClick={copyPollLink}
-                variant="secondary"
-                className="h-12 w-full justify-start"
-              >
-                {copiedUrl === "Poll link" ? (
-                  <Check className="mr-2 h-4 w-4" />
-                ) : (
-                  <Copy className="mr-2 h-4 w-4" />
-                )}
-                Copy Poll Link
-              </Button>
-              <p className="text-sm text-muted-foreground">
-                Share this link so people can vote on your poll
-              </p>
-            </div>
+          <CopyLink
+            label={t("pollLink.label")}
+            description={t("pollLink.description")}
+            url={participantLink}
+            buttonText={t("pollLink.copy")}
+          />
 
-            <div className="space-y-3">
-              <Label className="text-base font-medium">
-                Admin Access
-              </Label>
-
-              <Button
-                onClick={copyAdminLink}
-                variant="outline"
-                className="h-12 w-full justify-start"
-              >
-                {copiedUrl === "Admin link" ? (
-                  <Check className="mr-2 h-4 w-4" />
-                ) : (
-                  <Shield className="mr-2 h-4 w-4" />
-                )}
-                Copy Admin Link
-              </Button>
-              <p className="text-sm text-muted-foreground">
-                Keep this link safe - it gives full control over the poll
-              </p>
-            </div>
+          <div className="rounded-2xl bg-tool-surface/20 p-4 sm:p-5">
+            <CopyLink
+              label={t("adminLink.label")}
+              description={t("adminLink.description")}
+              url={adminLink}
+              buttonText={t("adminLink.copy")}
+              variant="secondary"
+            />
           </div>
 
-          {/* Poll Actions */}
-          <div className="flex flex-col gap-3 pt-4 sm:flex-row">
-            <Button
-              onClick={startEditing}
-              className="h-12 flex-1"
-              disabled={isEditing || isUpdating}
-            >
-              <Edit className="mr-2 h-4 w-4" />
-              Edit Poll
-            </Button>
+          <p className="text-sm">
+            {t("expires", {
+              date: formatDate(new Date(poll.expiresAt), locale, {
+                dateStyle: "long",
+              }),
+            })}
+          </p>
 
+          <div className="flex flex-wrap gap-3 border-t border-black/10 pt-5">
             <Button
-              onClick={openParticipantView}
+              ref={editButton}
               variant="secondary"
-              className="h-12 flex-1"
+              onClick={() => setOriginal((current) => current ?? poll)}
             >
-              <ExternalLink className="mr-2 h-4 w-4" />
-              View as Participant
+              <Pencil />
+              {t("edit")}
+            </Button>
+            <Button variant="secondary" asChild>
+              <a href={participantLink} target="_blank" rel="noreferrer">
+                <ExternalLink />
+                {t("viewAsGuest")}
+              </a>
             </Button>
 
-            <Button
-              onClick={handleDelete}
-              variant="destructive"
-              className="h-12 w-full sm:flex-1"
-              disabled={isDeleting}
-            >
-              <Trash2 className="mr-2 h-4 w-4" />
-              {isDeleting ? "Deleting..." : "Delete"}
-            </Button>
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button
+                  variant="ghost"
+                  className="text-destructive sm:ml-auto"
+                >
+                  <Trash2 />
+                  {t("delete")}
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent className="rounded-3xl bg-card">
+                <AlertDialogHeader className="text-left">
+                  <AlertDialogTitle className="font-heading text-2xl break-words text-tool-primary uppercase">
+                    {t("deleteDialog.title", { title: poll.title })}
+                  </AlertDialogTitle>
+                  <AlertDialogDescription>
+                    {t("deleteDialog.description", {
+                      count: poll.participants.length,
+                    })}
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>
+                    {t("deleteDialog.cancel")}
+                  </AlertDialogCancel>
+                  <AlertDialogAction
+                    className={buttonVariants({ variant: "destructive" })}
+                    onClick={() => void onDeletePoll()}
+                  >
+                    {t("delete")}
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
           </div>
         </SectionContent>
       </SectionCard>
 
-      {/* Edit Form */}
-      {isEditing && (
-        <SectionCard>
-          <SectionHeader
-            icon={<Edit className="h-5 w-5" />}
-            title="Edit Poll"
-            description="Update your poll details and available dates"
-          />
-          <SectionContent>
-            <PollForm
-              onSubmit={handleEditSubmit}
-              onCancel={cancelEdit}
-              isLoading={isUpdating}
-              submitText="Save Changes"
-              initialData={{
-                title: poll.title,
-                description: poll.description ?? "",
-                location: poll.location ?? "",
-                selectedDates: poll.dates.map(date => new Date(date)),
-                expirationDays: 30, // Default for editing
-                // Time selection fields
-                enableTimeSelection: poll.allowHourSelection ?? false,
-                fixedDuration: poll.fixedDuration,
-                selectedStartTimes: poll.selectedStartTimes?.map(timeString => {
-                  const [hourStr, minuteStr] = timeString.split(':');
-                  const hour = parseInt(hourStr || '0', 10);
-                  const minutes = parseInt(minuteStr || '0', 10);
-                  return {
-                    hour: isNaN(hour) ? 0 : Math.max(0, Math.min(23, hour)),
-                    minutes: isNaN(minutes) ? 0 : Math.max(0, Math.min(59, minutes)),
-                  };
-                }) ?? [],
-              }}
-            />
-          </SectionContent>
-        </SectionCard>
+      {original && (
+        <PollForm
+          title={t("editTitle")}
+          onSubmit={handleEditSubmit}
+          onCancel={closeForm}
+          isLoading={isUpdating}
+          createdAt={new Date(original.createdAt)}
+          initialData={{
+            title: original.title,
+            description: original.description ?? "",
+            location: original.location ?? "",
+            selectedDates: original.dates.map(parseDateKey),
+            enableTimeSelection: original.allowHourSelection ?? false,
+            fixedDuration: original.fixedDuration ?? 1,
+            selectedStartTimes: original.selectedStartTimes ?? [],
+          }}
+        />
       )}
     </>
   );

@@ -3,7 +3,7 @@ import { TRPCError } from "@trpc/server";
 import { randomInt } from "crypto";
 import type { RedisClientType } from "@switch-to-eu/db/redis";
 
-import { createTRPCRouter, publicProcedure } from "@/server/api/trpc";
+import { createTRPCRouter, createProcedure, readProcedure, changeProcedure } from "@/server/api/trpc";
 import { getRedisSubscriber } from "@switch-to-eu/db/redis";
 import { generateAdminToken, hashAdminToken, verifyAdminToken } from "@switch-to-eu/db/admin";
 import { calculateTTLSeconds, calculateExpirationDate } from "@switch-to-eu/db/expiration";
@@ -19,6 +19,8 @@ export type ListPreset = (typeof LIST_PRESETS)[number];
 const MAX_ENCRYPTED_DATA_SIZE = 65_536; // 64 KB
 const MAX_ENCRYPTED_ITEM_SIZE = 16_384; // 16 KB
 const MAX_ITEMS_PER_LIST = 500;
+/** Keeps one request under the body limit of the host. */
+const MAX_RESTORE_ITEMS = 100;
 
 // --- Utility functions ---
 
@@ -30,6 +32,11 @@ function generateListId(): string {
 function generateItemId(): string {
   const chars = "ABCDEFGHJKMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
   return Array.from({ length: 8 }, () => chars[randomInt(chars.length)]!).join("");
+}
+
+/** A list stays in Redis until the date on the page, without extra days. */
+function listTTL(expiresAt: string): number {
+  return calculateTTLSeconds(expiresAt, 0);
 }
 
 /** Fetch and validate a list exists and is not expired */
@@ -47,25 +54,31 @@ async function getValidList(redis: RedisClientType, id: string): Promise<RedisLi
   return list;
 }
 
+function toItemResponse(id: string, item: RedisItemHash): ItemResponse {
+  return {
+    id,
+    encryptedItem: item.encryptedItem,
+    completed: item.completed === "true",
+    version: parseInt(item.version, 10) || 1,
+    createdAt: item.createdAt,
+    updatedAt: item.updatedAt,
+  };
+}
+
 /** Fetch all items for a list, sorted by createdAt */
 async function getListItems(redis: RedisClientType, listId: string): Promise<ItemResponse[]> {
   const itemIds = await redis.sMembers(`list:${listId}:items`);
   if (!itemIds.length) return [];
 
+  const hashes = await Promise.all(
+    itemIds.map((itemId) => redis.hGetAll(`list:${listId}:item:${itemId}`)),
+  );
+
   const items: ItemResponse[] = [];
-  for (const itemId of itemIds) {
-    const item = (await redis.hGetAll(`list:${listId}:item:${itemId}`)) as unknown as RedisItemHash;
-    if (item && item.encryptedItem) {
-      items.push({
-        id: itemId,
-        encryptedItem: item.encryptedItem,
-        completed: item.completed === "true",
-        version: parseInt(item.version, 10) || 1,
-        createdAt: item.createdAt,
-        updatedAt: item.updatedAt,
-      });
-    }
-  }
+  itemIds.forEach((itemId, index) => {
+    const item = hashes[index] as unknown as RedisItemHash;
+    if (item?.encryptedItem) items.push(toItemResponse(itemId, item));
+  });
 
   // Sort by creation time (oldest first)
   items.sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
@@ -119,6 +132,8 @@ const getListInput = z.object({
 const addItemInput = z.object({
   listId: listIdSchema,
   encryptedItem: z.string().min(1).max(MAX_ENCRYPTED_ITEM_SIZE),
+  /** Chosen by the client, so an item keeps one id from the first render. */
+  itemId: itemIdSchema.optional(),
 });
 
 const updateItemInput = z.object({
@@ -139,6 +154,32 @@ const removeItemInput = z.object({
   itemId: itemIdSchema,
 });
 
+const clearCompletedInput = z.object({
+  listId: listIdSchema,
+  itemIds: z.array(itemIdSchema).min(1).max(MAX_ITEMS_PER_LIST),
+});
+
+const restoreItemsInput = z.object({
+  listId: listIdSchema,
+  items: z
+    .array(
+      z.object({
+        id: itemIdSchema,
+        encryptedItem: z.string().min(1).max(MAX_ENCRYPTED_ITEM_SIZE),
+        completed: z.boolean(),
+        version: z.number().int().positive(),
+        createdAt: z.iso.datetime(),
+      }),
+    )
+    .min(1)
+    .max(MAX_RESTORE_ITEMS),
+});
+
+const verifyAdminInput = z.object({
+  id: listIdSchema,
+  adminToken: z.string().min(1).max(500),
+});
+
 const updateListInput = z.object({
   id: listIdSchema,
   adminToken: z.string().min(1),
@@ -153,7 +194,7 @@ const deleteListInput = z.object({
 // --- Router ---
 
 export const listRouter = createTRPCRouter({
-  create: publicProcedure
+  create: createProcedure
     .input(createListInput)
     .mutation(async ({ ctx, input }) => {
       const listId = generateListId();
@@ -163,7 +204,7 @@ export const listRouter = createTRPCRouter({
         new Date(),
         input.expirationDays ?? 30,
       ).toISOString();
-      const ttl = calculateTTLSeconds(expiresAt);
+      const ttl = listTTL(expiresAt);
 
       await ctx.redis.hSet(`list:${listId}`, {
         encryptedData: input.encryptedData,
@@ -188,7 +229,7 @@ export const listRouter = createTRPCRouter({
       };
     }),
 
-  get: publicProcedure
+  get: readProcedure
     .input(getListInput)
     .query(async ({ ctx, input }) => {
       const list = await getValidList(ctx.redis, input.id);
@@ -207,7 +248,7 @@ export const listRouter = createTRPCRouter({
       };
     }),
 
-  addItem: publicProcedure
+  addItem: changeProcedure
     .input(addItemInput)
     .mutation(async ({ ctx, input }) => {
       const list = await getValidList(ctx.redis, input.listId);
@@ -221,12 +262,17 @@ export const listRouter = createTRPCRouter({
         });
       }
 
-      const itemId = generateItemId();
+      const itemId = input.itemId ?? generateItemId();
       const now = new Date().toISOString();
-      const ttl = calculateTTLSeconds(list.expiresAt);
+      const ttl = listTTL(list.expiresAt);
 
       const itemKey = `list:${input.listId}:item:${itemId}`;
       const itemsSetKey = `list:${input.listId}:items`;
+
+      const existing = await ctx.redis.hGetAll(itemKey);
+      if (existing.encryptedItem) {
+        throw new TRPCError({ code: "CONFLICT", message: "Item already exists" });
+      }
 
       const multi = ctx.redis.multi();
       multi.hSet(itemKey, {
@@ -253,10 +299,10 @@ export const listRouter = createTRPCRouter({
       } satisfies ItemResponse;
     }),
 
-  updateItem: publicProcedure
+  updateItem: changeProcedure
     .input(updateItemInput)
     .mutation(async ({ ctx, input }) => {
-      await getValidList(ctx.redis, input.listId);
+      const list = await getValidList(ctx.redis, input.listId);
 
       const itemKey = `list:${input.listId}:item:${input.itemId}`;
       const item = (await ctx.redis.hGetAll(itemKey)) as unknown as RedisItemHash;
@@ -281,6 +327,8 @@ export const listRouter = createTRPCRouter({
         version: String(newVersion),
         updatedAt: now,
       });
+      // If somebody removed the item just now, hSet made a key without a TTL
+      await ctx.redis.expire(itemKey, listTTL(list.expiresAt));
 
       await publishListUpdate(ctx.redis, input.listId);
 
@@ -294,10 +342,10 @@ export const listRouter = createTRPCRouter({
       } satisfies ItemResponse;
     }),
 
-  toggleItem: publicProcedure
+  toggleItem: changeProcedure
     .input(toggleItemInput)
     .mutation(async ({ ctx, input }) => {
-      await getValidList(ctx.redis, input.listId);
+      const list = await getValidList(ctx.redis, input.listId);
 
       const itemKey = `list:${input.listId}:item:${input.itemId}`;
       const item = (await ctx.redis.hGetAll(itemKey)) as unknown as RedisItemHash;
@@ -311,6 +359,8 @@ export const listRouter = createTRPCRouter({
         completed: input.completed ? "true" : "false",
         updatedAt: now,
       });
+      // If somebody removed the item just now, hSet made a key without a TTL
+      await ctx.redis.expire(itemKey, listTTL(list.expiresAt));
 
       await publishListUpdate(ctx.redis, input.listId);
 
@@ -324,7 +374,7 @@ export const listRouter = createTRPCRouter({
       } satisfies ItemResponse;
     }),
 
-  removeItem: publicProcedure
+  removeItem: changeProcedure
     .input(removeItemInput)
     .mutation(async ({ ctx, input }) => {
       await getValidList(ctx.redis, input.listId);
@@ -344,7 +394,80 @@ export const listRouter = createTRPCRouter({
       return { message: "Item removed" };
     }),
 
-  updateList: publicProcedure
+  /** Remove the given items, except those that somebody has unchecked since. */
+  clearCompleted: changeProcedure
+    .input(clearCompletedInput)
+    .mutation(async ({ ctx, input }) => {
+      await getValidList(ctx.redis, input.listId);
+
+      const requested = new Set(input.itemIds);
+      const items = await getListItems(ctx.redis, input.listId);
+      const removedIds = items
+        .filter((item) => item.completed && requested.has(item.id))
+        .map((item) => item.id);
+
+      if (removedIds.length > 0) {
+        await ctx.redis.del(removedIds.map((id) => `list:${input.listId}:item:${id}`));
+        await ctx.redis.sRem(`list:${input.listId}:items`, removedIds);
+        await publishListUpdate(ctx.redis, input.listId);
+      }
+
+      return { removedIds };
+    }),
+
+  /** Undo of removeItem and clearCompleted. The client still holds the encrypted items. */
+  restoreItems: changeProcedure
+    .input(restoreItemsInput)
+    .mutation(async ({ ctx, input }) => {
+      const list = await getValidList(ctx.redis, input.listId);
+      const itemsSetKey = `list:${input.listId}:items`;
+
+      const present = new Set(await ctx.redis.sMembers(itemsSetKey));
+      const missing = input.items.filter((item) => !present.has(item.id));
+      if (present.size + missing.length > MAX_ITEMS_PER_LIST) {
+        throw new TRPCError({
+          code: "BAD_REQUEST",
+          message: "This list has reached the maximum number of items.",
+        });
+      }
+
+      const now = new Date().toISOString();
+      const ttl = listTTL(list.expiresAt);
+      const restored: ItemResponse[] = [];
+
+      if (missing.length > 0) {
+        const multi = ctx.redis.multi();
+        for (const item of missing) {
+          const itemKey = `list:${input.listId}:item:${item.id}`;
+          const hash = {
+            encryptedItem: item.encryptedItem,
+            completed: item.completed ? "true" : "false",
+            version: String(item.version),
+            createdAt: item.createdAt,
+            updatedAt: now,
+          } satisfies RedisItemHash;
+          multi.hSet(itemKey, hash);
+          multi.expire(itemKey, ttl);
+          multi.sAdd(itemsSetKey, item.id);
+          restored.push(toItemResponse(item.id, hash));
+        }
+        multi.expire(itemsSetKey, ttl);
+        await multi.exec();
+        await publishListUpdate(ctx.redis, input.listId);
+      }
+
+      return { items: restored };
+    }),
+
+  /** A mutation, so that the token goes in the request body and not in the URL. */
+  verifyAdmin: changeProcedure
+    .input(verifyAdminInput)
+    .mutation(async ({ ctx, input }) => {
+      const list = await getValidList(ctx.redis, input.id);
+      return { valid: verifyAdminToken(input.adminToken, list.adminToken) };
+    }),
+
+  updateList: changeProcedure
     .input(updateListInput)
     .mutation(async ({ ctx, input }) => {
       const list = await getValidList(ctx.redis, input.id);
@@ -376,7 +499,7 @@ export const listRouter = createTRPCRouter({
       } satisfies ListResponse;
     }),
 
-  delete: publicProcedure
+  delete: changeProcedure
     .input(deleteListInput)
     .mutation(async ({ ctx, input }) => {
       const list = await getValidList(ctx.redis, input.id);
@@ -398,18 +521,18 @@ export const listRouter = createTRPCRouter({
 
       await ctx.redis.del(keysToDelete);
 
+      // Open pages fetch the list again and get NOT_FOUND
+      await publishListUpdate(ctx.redis, input.id);
+
       return { message: "List deleted successfully" };
     }),
 
-  subscribe: publicProcedure
+  subscribe: readProcedure
     .input(getListInput)
     .subscription(async function* (opts) {
       const { ctx, input } = opts;
 
-      // Yield initial state
-      yield await fetchFullListState(ctx.redis, input.id);
-
-      // Listen for updates via Redis Pub/Sub
+      // Listen first, so that no update gets lost after the initial state
       const subscriber = await getRedisSubscriber();
       const channel = `list:channel:${input.id}`;
 
@@ -435,6 +558,8 @@ export const listRouter = createTRPCRouter({
       signal?.addEventListener("abort", abortHandler);
 
       try {
+        yield await fetchFullListState(ctx.redis, input.id);
+
         while (!signal?.aborted) {
           await new Promise<string>((resolve) => {
             const queued = messageQueue.shift();
@@ -454,12 +579,8 @@ export const listRouter = createTRPCRouter({
 
           if (signal?.aborted) break;
 
-          try {
-            yield await fetchFullListState(ctx.redis, input.id);
-          } catch {
-            // List may have been deleted/expired
-            break;
-          }
+          // A deleted or expired list throws here, and the client shows that
+          yield await fetchFullListState(ctx.redis, input.id);
         }
       } finally {
         signal?.removeEventListener("abort", abortHandler);

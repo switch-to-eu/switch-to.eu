@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@switch-to-eu/ui/styles/globals.css";
+@import "@switch-to-eu/ui/styles/tool.css";
 
 @source '../../../node_modules/@switch-to-eu/ui/src';
 @source '../../../node_modules/@switch-to-eu/blocks/src';
@@ -15,17 +16,3 @@
   --tool-surface: var(--brand-sky);
   --tool-surface-foreground: #1a1a1a;
 }
-
-/* KeepFocus-specific color overrides */
-.gradient-primary {
-  background: linear-gradient(to right, var(--tool-primary), var(--tool-accent));
-}
-
-.text-primary-color {
-  color: var(--tool-primary);
-}
-
-/* Phase background variants — calm, light tints */
-.phase-work { background-color: color-mix(in srgb, var(--brand-sky) 15%, white); }
-.phase-short-break { background-color: color-mix(in srgb, var(--brand-sage) 12%, white); }
-.phase-long-break { background-color: color-mix(in srgb, var(--brand-sky) 20%, white); }

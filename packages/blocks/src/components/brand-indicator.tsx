@@ -1,6 +1,7 @@
 "use client";
 
 import { ExternalLink } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { cn } from "@switch-to-eu/ui/lib/utils";
 
 interface BrandIndicatorProps {
@@ -18,17 +19,18 @@ export function BrandIndicator({
   showIcon = false,
   asSpan = false,
 }: BrandIndicatorProps) {
+  const t = useTranslations("chrome");
   const href = `https://www.switch-to.eu/${locale}`;
 
   const baseClasses = cn(
-    "inline-flex items-center gap-1 text-xs text-inherit opacity-60 transition-opacity hover:opacity-100",
-    variant === "compact" && "gap-0.5 text-[10px]",
+    "inline-flex items-center gap-1 text-xs text-inherit",
+    variant === "compact" && "gap-0.5",
     className
   );
 
   const content = (
     <>
-      <span className="font-light">by</span>
+      <span className="font-light">{t("by")}</span>
       <span className="font-medium">Switch-to.eu</span>
       {showIcon && <ExternalLink className="h-2.5 w-2.5" />}
     </>
@@ -47,7 +49,7 @@ export function BrandIndicator({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={baseClasses}
+      className={cn(baseClasses, "min-h-6")}
     >
       {content}
     </a>

@@ -1,12 +1,21 @@
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
-import { randomInt } from "crypto";
+import { createHmac, randomInt } from "crypto";
 import type { RedisClientType } from "@switch-to-eu/db/redis";
 
-import { createTRPCRouter, publicProcedure } from "@/server/api/trpc";
+import {
+  createTRPCRouter,
+  hostProcedure,
+  joinProcedure,
+  playerProcedure,
+  publicProcedure,
+  readProcedure,
+} from "@/server/api/trpc";
 import { getRedisSubscriber } from "@switch-to-eu/db/redis";
 import { generateAdminToken, hashAdminToken, verifyAdminToken } from "@switch-to-eu/db/admin";
 import { calculateTTLSeconds } from "@switch-to-eu/db/expiration";
+import { isLateAnswer } from "@/lib/scoring";
+import { MAX_PARTICIPANTS, MAX_QUESTIONS } from "@/lib/limits";
 import type {
   RedisQuizHash,
   RedisQuestionHash,
@@ -15,21 +24,18 @@ import type {
   QuizState,
   QuizResponse,
   ParticipantInfo,
+  PlayedQuestion,
   QuestionResponse,
-  AnswerInfo,
   QuizStateUpdate,
+  QuizGone,
 } from "@/server/db/types";
 
 // --- Utility functions ---
 
-function generateQuizId(): string {
-  const chars = "ABCDEFGHJKMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
-  return Array.from({ length: 10 }, () => chars[randomInt(chars.length)]!).join("");
-}
+const ID_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
 
-function generateSessionId(): string {
-  const chars = "ABCDEFGHJKMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
-  return Array.from({ length: 8 }, () => chars[randomInt(chars.length)]!).join("");
+function generateId(length: number): string {
+  return Array.from({ length }, () => ID_CHARS[randomInt(ID_CHARS.length)]!).join("");
 }
 
 async function getValidQuiz(
@@ -43,10 +49,36 @@ async function getValidQuiz(
   }
 
   if (quiz.expiresAt && new Date(quiz.expiresAt) < new Date()) {
-    throw new TRPCError({ code: "BAD_REQUEST", message: "Quiz has expired" });
+    throw new TRPCError({ code: "NOT_FOUND", message: "Quiz has expired" });
   }
 
   return quiz;
+}
+
+async function getQuizAsHost(
+  redis: RedisClientType,
+  input: { quizId: string; adminToken: string }
+): Promise<RedisQuizHash> {
+  const quiz = await getValidQuiz(redis, input.quizId);
+  if (!verifyAdminToken(input.adminToken, quiz.adminToken)) {
+    throw new TRPCError({ code: "FORBIDDEN", message: "Invalid admin token" });
+  }
+  return quiz;
+}
+
+/** Seconds until the quiz expires, or null when it never does. */
+function getTTL(quiz: Pick<RedisQuizHash, "expiresAt">): number | null {
+  if (!quiz.expiresAt) return null;
+  // No grace period: the privacy page says that the data goes when the quiz expires.
+  return Math.max(1, calculateTTLSeconds(quiz.expiresAt, 0));
+}
+
+function getVersion(quiz: RedisQuizHash): number {
+  return parseInt(quiz.version, 10) || 1;
+}
+
+function getQuestionCount(quiz: RedisQuizHash): number {
+  return parseInt(quiz.questionCount, 10) || 0;
 }
 
 function quizHashToResponse(id: string, quiz: RedisQuizHash): QuizResponse {
@@ -56,61 +88,113 @@ function quizHashToResponse(id: string, quiz: RedisQuizHash): QuizResponse {
     currentQuestion: parseInt(quiz.currentQuestion, 10) || 0,
     questionStartedAt: quiz.questionStartedAt,
     timerSeconds: parseInt(quiz.timerSeconds, 10),
-    questionCount: parseInt(quiz.questionCount, 10) || 0,
+    questionCount: getQuestionCount(quiz),
     scoringEnabled: quiz.scoringEnabled !== "0",
     leaderboardEnabled: quiz.leaderboardEnabled !== "0",
-    version: parseInt(quiz.version, 10) || 1,
+    version: getVersion(quiz),
     encryptedData: quiz.encryptedData,
     createdAt: quiz.createdAt,
     expiresAt: quiz.expiresAt,
   };
 }
 
-async function getParticipants(
-  redis: RedisClientType,
-  quizId: string
-): Promise<ParticipantInfo[]> {
-  const sessionIds = await redis.sMembers(`quiz:${quizId}:participants`);
-  if (!sessionIds.length) return [];
-
-  const participants: ParticipantInfo[] = [];
-  for (const sid of sessionIds) {
-    const p = (await redis.hGetAll(`quiz:${quizId}:p:${sid}`)) as unknown as RedisParticipantHash;
-    if (p && p.nickname) {
-      participants.push({
-        sessionId: sid,
-        nickname: p.nickname,
-        joinedAt: p.joinedAt,
-      });
-    }
-  }
-  return participants;
+/**
+ * The id of a player that everyone may see. It comes from the session id and a
+ * value that only the server has, so nobody can get the session id from it. It
+ * is not stored, so it also works in quizzes that were already running.
+ */
+function getParticipantId(quiz: RedisQuizHash, sessionId: string): string {
+  return createHmac("sha256", quiz.adminToken).update(sessionId).digest("hex").slice(0, 16);
 }
 
-async function getAnswersForQuestion(
+async function getParticipants(
   redis: RedisClientType,
   quizId: string,
-  questionIndex: number
-): Promise<AnswerInfo[]> {
-  const orderKey = `quiz:${quizId}:order:${questionIndex}`;
-  const order = await redis.lRange(orderKey, 0, -1);
+  quiz: RedisQuizHash
+): Promise<ParticipantInfo[]> {
+  const sessionIds = await redis.sMembers(`quiz:${quizId}:participants`);
+  const hashes = await Promise.all(
+    sessionIds.map((sid) => redis.hGetAll(`quiz:${quizId}:p:${sid}`))
+  );
 
-  const answers: AnswerInfo[] = [];
-  for (let i = 0; i < order.length; i++) {
-    const sid = order[i]!;
-    const answer = (await redis.hGetAll(
-      `quiz:${quizId}:a:${questionIndex}:${sid}`
-    )) as unknown as RedisAnswerHash;
-    if (answer && answer.encryptedAnswer) {
-      answers.push({
-        sessionId: sid,
-        encryptedAnswer: answer.encryptedAnswer,
-        position: i + 1,
-        answeredAt: answer.answeredAt,
-      });
-    }
-  }
-  return answers;
+  return sessionIds
+    .flatMap((sid, i) => {
+      const p = hashes[i] as unknown as RedisParticipantHash;
+      if (!p?.nickname) return [];
+      return [{ id: getParticipantId(quiz, sid), nickname: p.nickname, joinedAt: p.joinedAt }];
+    })
+    .sort((a, b) => a.joinedAt.localeCompare(b.joinedAt) || a.id.localeCompare(b.id));
+}
+
+function questionKey(quizId: string, index: number): string {
+  return `quiz:${quizId}:q:${index}`;
+}
+
+/** All fields of a question hash, so that a write never leaves a field of another question. */
+function toQuestionHash(question: {
+  encryptedQuestion: string;
+  encryptedAnswerKey?: string;
+  timerOverride?: number | string;
+}): Record<keyof RedisQuestionHash, string> {
+  return {
+    encryptedQuestion: question.encryptedQuestion,
+    encryptedAnswerKey: question.encryptedAnswerKey ?? "",
+    timerOverride: question.timerOverride ? String(question.timerOverride) : "",
+  };
+}
+
+async function getQuestion(
+  redis: RedisClientType,
+  quizId: string,
+  index: number
+): Promise<QuestionResponse | null> {
+  const q = (await redis.hGetAll(questionKey(quizId, index))) as unknown as RedisQuestionHash;
+  if (!q?.encryptedQuestion) return null;
+  return {
+    index,
+    encryptedQuestion: q.encryptedQuestion,
+    encryptedAnswerKey: q.encryptedAnswerKey ?? "",
+    timerOverride: q.timerOverride ? parseInt(q.timerOverride, 10) : null,
+  };
+}
+
+async function getAllQuestions(
+  redis: RedisClientType,
+  quizId: string,
+  quiz: RedisQuizHash
+): Promise<QuestionResponse[]> {
+  const questions = await Promise.all(
+    Array.from({ length: getQuestionCount(quiz) }, (_, i) => getQuestion(redis, quizId, i))
+  );
+  return questions.filter((q) => q !== null);
+}
+
+async function getPlayedQuestion(
+  redis: RedisClientType,
+  quizId: string,
+  quiz: RedisQuizHash,
+  index: number
+): Promise<PlayedQuestion | null> {
+  const [question, order] = await Promise.all([
+    getQuestion(redis, quizId, index),
+    redis.lRange(`quiz:${quizId}:order:${index}`, 0, -1),
+  ]);
+  if (!question) return null;
+
+  const hashes = await Promise.all(
+    order.map((sid) => redis.hGetAll(`quiz:${quizId}:a:${index}:${sid}`))
+  );
+  return {
+    index,
+    encryptedQuestion: question.encryptedQuestion,
+    encryptedAnswerKey: question.encryptedAnswerKey,
+    answers: order.flatMap((sid, i) => {
+      const { encryptedAnswer } = hashes[i] as unknown as RedisAnswerHash;
+      return encryptedAnswer
+        ? [{ participantId: getParticipantId(quiz, sid), encryptedAnswer }]
+        : [];
+    }),
+  };
 }
 
 async function publishQuizUpdate(
@@ -120,15 +204,56 @@ async function publishQuizUpdate(
   await redis.publish(`quiz:channel:${quizId}`, "updated");
 }
 
+/** Write quiz fields with a new version, together with the commands already in `multi`. */
+async function updateQuiz(
+  redis: RedisClientType,
+  quizId: string,
+  quiz: RedisQuizHash,
+  fields: Partial<RedisQuizHash>,
+  multi = redis.multi()
+): Promise<number> {
+  const version = getVersion(quiz) + 1;
+  const ttl = getTTL(quiz);
+  multi.hSet(`quiz:${quizId}`, { ...fields, version: String(version) });
+  if (ttl) multi.expire(`quiz:${quizId}`, ttl);
+  await multi.exec();
+  await publishQuizUpdate(redis, quizId);
+  return version;
+}
+
+/** Replace all questions, from the first to the last. */
+function writeQuestions(
+  multi: ReturnType<RedisClientType["multi"]>,
+  quizId: string,
+  questions: Parameters<typeof toQuestionHash>[0][],
+  ttl: number | null
+) {
+  questions.forEach((question, index) => {
+    multi.hSet(questionKey(quizId, index), toQuestionHash(question));
+    if (ttl) multi.expire(questionKey(quizId, index), ttl);
+  });
+}
+
+function assertDraft(quiz: RedisQuizHash, action: string) {
+  if (quiz.state !== "draft") {
+    throw new TRPCError({ code: "BAD_REQUEST", message: `Can only ${action} questions in draft state` });
+  }
+}
+
+const VALID_TRANSITIONS: Record<QuizState, QuizState[]> = {
+  draft: ["lobby"],
+  lobby: ["active", "draft"],
+  active: ["results"],
+  results: ["active", "finished"],
+  finished: ["draft"],
+};
+
 function isValidTransition(from: QuizState, to: QuizState): boolean {
-  const validTransitions: Record<QuizState, QuizState[]> = {
-    draft: ["lobby"],
-    lobby: ["active", "draft"],
-    active: ["results"],
-    results: ["active", "finished"],
-    finished: ["draft"],
-  };
-  return validTransitions[from]?.includes(to) ?? false;
+  return VALID_TRANSITIONS[from]?.includes(to) ?? false;
+}
+
+function normalizeNickname(nickname: string): string {
+  return nickname.normalize("NFKC").toLowerCase();
 }
 
 // --- Constants ---
@@ -136,13 +261,21 @@ function isValidTransition(from: QuizState, to: QuizState): boolean {
 const MAX_ENCRYPTED_DATA_SIZE = 65_536;
 const MAX_ENCRYPTED_QUESTION_SIZE = 16_384;
 const MAX_ENCRYPTED_ANSWER_SIZE = 4_096;
-const MAX_QUESTIONS = 50;
-const MAX_PARTICIPANTS = 50;
+const DEFAULT_EXPIRATION_HOURS = 168;
 
 // --- Input schemas ---
 
 const quizIdSchema = z.string().length(10).regex(/^[A-Za-z0-9]+$/);
 const sessionIdSchema = z.string().length(8).regex(/^[A-Za-z0-9]+$/);
+const hostSchema = z.object({
+  quizId: quizIdSchema,
+  adminToken: z.string().min(1),
+});
+const questionSchema = z.object({
+  encryptedQuestion: z.string().min(1).max(MAX_ENCRYPTED_QUESTION_SIZE),
+  encryptedAnswerKey: z.string().max(MAX_ENCRYPTED_ANSWER_SIZE).optional(),
+  timerOverride: z.number().int().min(5).max(120).optional(),
+});
 
 // --- Router ---
 
@@ -154,37 +287,37 @@ export const quizRouter = createTRPCRouter({
       expirationHours: z.number().int().min(0).max(168).optional(),
       scoringEnabled: z.boolean().optional(),
       leaderboardEnabled: z.boolean().optional(),
+      questions: z.array(questionSchema).max(MAX_QUESTIONS).optional(),
     }))
     .mutation(async ({ ctx, input }) => {
-      const quizId = generateQuizId();
+      const quizId = generateId(10);
       const adminToken = generateAdminToken();
-      const hashedToken = hashAdminToken(adminToken);
       const now = new Date();
-      const hours = input.expirationHours ?? 0;
-      const hasExpiration = hours > 0;
-      const expiresAt = hasExpiration
-        ? new Date(now.getTime() + hours * 60 * 60 * 1000)
-        : null;
-      const ttl = expiresAt ? calculateTTLSeconds(expiresAt.toISOString()) : null;
+      const hours = input.expirationHours ?? DEFAULT_EXPIRATION_HOURS;
+      const questions = input.questions ?? [];
 
       const quizHash: RedisQuizHash = {
         encryptedData: input.encryptedData,
-        adminToken: hashedToken,
+        adminToken: hashAdminToken(adminToken),
         state: "draft",
         currentQuestion: "0",
         questionStartedAt: "",
         timerSeconds: String(input.timerSeconds),
-        questionCount: "0",
+        questionCount: String(questions.length),
         scoringEnabled: (input.scoringEnabled ?? true) ? "1" : "0",
         leaderboardEnabled: (input.leaderboardEnabled ?? true) ? "1" : "0",
         version: "1",
         createdAt: now.toISOString(),
-        expiresAt: expiresAt?.toISOString() ?? "",
+        expiresAt: hours > 0
+          ? new Date(now.getTime() + hours * 60 * 60 * 1000).toISOString()
+          : "",
       };
+      const ttl = getTTL(quizHash);
 
       const multi = ctx.redis.multi();
       multi.hSet(`quiz:${quizId}`, quizHash as unknown as Record<string, string>);
       if (ttl) multi.expire(`quiz:${quizId}`, ttl);
+      writeQuestions(multi, quizId, questions, ttl);
       await multi.exec();
 
       return {
@@ -193,171 +326,98 @@ export const quizRouter = createTRPCRouter({
       };
     }),
 
-  addQuestion: publicProcedure
-    .input(z.object({
-      quizId: quizIdSchema,
-      adminToken: z.string().min(1),
-      encryptedQuestion: z.string().min(1).max(MAX_ENCRYPTED_QUESTION_SIZE),
-      timerOverride: z.number().int().min(5).max(120).optional(),
+  addQuestion: hostProcedure
+    .input(hostSchema.extend(questionSchema.shape).extend({
       insertAfterIndex: z.number().int().min(0).optional(),
     }))
     .mutation(async ({ ctx, input }) => {
-      const quiz = await getValidQuiz(ctx.redis, input.quizId);
+      const quiz = await getQuizAsHost(ctx.redis, input);
+      assertDraft(quiz, "add");
 
-      if (!verifyAdminToken(input.adminToken, quiz.adminToken)) {
-        throw new TRPCError({ code: "FORBIDDEN", message: "Invalid admin token" });
-      }
-
-      if (quiz.state !== "draft") {
-        throw new TRPCError({ code: "BAD_REQUEST", message: "Can only add questions in draft state" });
-      }
-
-      const currentCount = parseInt(quiz.questionCount, 10) || 0;
+      const currentCount = getQuestionCount(quiz);
       if (currentCount >= MAX_QUESTIONS) {
         throw new TRPCError({ code: "BAD_REQUEST", message: `Maximum ${MAX_QUESTIONS} questions allowed` });
       }
 
-      const ttl = quiz.expiresAt ? calculateTTLSeconds(quiz.expiresAt) : null;
+      const ttl = getTTL(quiz);
+      const multi = ctx.redis.multi();
+      const setQuestion = (index: number, question: Parameters<typeof toQuestionHash>[0]) => {
+        multi.hSet(questionKey(input.quizId, index), toQuestionHash(question));
+        if (ttl) multi.expire(questionKey(input.quizId, index), ttl);
+      };
 
       // Determine insert position
       const insertAt = input.insertAfterIndex != null && input.insertAfterIndex < currentCount
         ? input.insertAfterIndex + 1
         : currentCount;
 
-      // Shift questions up to make room (work backwards to avoid overwriting)
-      for (let i = currentCount - 1; i >= insertAt; i--) {
-        const q = await ctx.redis.hGetAll(`quiz:${input.quizId}:q:${i}`);
-        if (q && Object.keys(q).length > 0) {
-          await ctx.redis.hSet(`quiz:${input.quizId}:q:${i + 1}`, q);
-          if (ttl) await ctx.redis.expire(`quiz:${input.quizId}:q:${i + 1}`, ttl);
-        }
+      // Shift questions up to make room
+      for (let i = insertAt; i < currentCount; i++) {
+        const q = (await ctx.redis.hGetAll(questionKey(input.quizId, i))) as unknown as RedisQuestionHash;
+        setQuestion(i + 1, q);
       }
+      setQuestion(insertAt, input);
 
-      const questionHash: RedisQuestionHash = {
-        encryptedQuestion: input.encryptedQuestion,
-        timerOverride: input.timerOverride ? String(input.timerOverride) : "",
-      };
-
-      const multi = ctx.redis.multi();
-      multi.hSet(`quiz:${input.quizId}:q:${insertAt}`, questionHash as unknown as Record<string, string>);
-      if (ttl) multi.expire(`quiz:${input.quizId}:q:${insertAt}`, ttl);
-      multi.hSet(`quiz:${input.quizId}`, {
-        questionCount: String(currentCount + 1),
-        version: String((parseInt(quiz.version, 10) || 1) + 1),
-      });
-      await multi.exec();
-
-      await publishQuizUpdate(ctx.redis, input.quizId);
+      await updateQuiz(ctx.redis, input.quizId, quiz, { questionCount: String(currentCount + 1) }, multi);
 
       return { index: insertAt };
     }),
 
-  updateQuestion: publicProcedure
-    .input(z.object({
-      quizId: quizIdSchema,
-      adminToken: z.string().min(1),
+  updateQuestion: hostProcedure
+    .input(hostSchema.extend(questionSchema.shape).extend({
       index: z.number().int().min(0),
-      encryptedQuestion: z.string().min(1).max(MAX_ENCRYPTED_QUESTION_SIZE),
-      timerOverride: z.number().int().min(5).max(120).optional(),
     }))
     .mutation(async ({ ctx, input }) => {
-      const quiz = await getValidQuiz(ctx.redis, input.quizId);
+      const quiz = await getQuizAsHost(ctx.redis, input);
+      assertDraft(quiz, "update");
 
-      if (!verifyAdminToken(input.adminToken, quiz.adminToken)) {
-        throw new TRPCError({ code: "FORBIDDEN", message: "Invalid admin token" });
-      }
-
-      if (quiz.state !== "draft") {
-        throw new TRPCError({ code: "BAD_REQUEST", message: "Can only update questions in draft state" });
-      }
-
-      const questionCount = parseInt(quiz.questionCount, 10) || 0;
-      if (input.index >= questionCount) {
+      if (input.index >= getQuestionCount(quiz)) {
         throw new TRPCError({ code: "NOT_FOUND", message: "Question not found" });
       }
 
-      await ctx.redis.hSet(`quiz:${input.quizId}:q:${input.index}`, {
-        encryptedQuestion: input.encryptedQuestion,
-        timerOverride: input.timerOverride ? String(input.timerOverride) : "",
-      });
-
-      await ctx.redis.hSet(`quiz:${input.quizId}`, {
-        version: String((parseInt(quiz.version, 10) || 1) + 1),
-      });
-
-      await publishQuizUpdate(ctx.redis, input.quizId);
+      const multi = ctx.redis.multi();
+      multi.hSet(questionKey(input.quizId, input.index), toQuestionHash(input));
+      await updateQuiz(ctx.redis, input.quizId, quiz, {}, multi);
 
       return { index: input.index };
     }),
 
-  removeQuestion: publicProcedure
-    .input(z.object({
-      quizId: quizIdSchema,
-      adminToken: z.string().min(1),
-      index: z.number().int().min(0),
-    }))
+  removeQuestion: hostProcedure
+    .input(hostSchema.extend({ index: z.number().int().min(0) }))
     .mutation(async ({ ctx, input }) => {
-      const quiz = await getValidQuiz(ctx.redis, input.quizId);
+      const quiz = await getQuizAsHost(ctx.redis, input);
+      assertDraft(quiz, "remove");
 
-      if (!verifyAdminToken(input.adminToken, quiz.adminToken)) {
-        throw new TRPCError({ code: "FORBIDDEN", message: "Invalid admin token" });
-      }
-
-      if (quiz.state !== "draft") {
-        throw new TRPCError({ code: "BAD_REQUEST", message: "Can only remove questions in draft state" });
-      }
-
-      const questionCount = parseInt(quiz.questionCount, 10) || 0;
+      const questionCount = getQuestionCount(quiz);
       if (input.index >= questionCount) {
         throw new TRPCError({ code: "NOT_FOUND", message: "Question not found" });
       }
 
       // Shift questions down to fill the gap
-      const ttl = quiz.expiresAt ? calculateTTLSeconds(quiz.expiresAt) : null;
+      const multi = ctx.redis.multi();
       for (let i = input.index; i < questionCount - 1; i++) {
-        const nextQ = await ctx.redis.hGetAll(`quiz:${input.quizId}:q:${i + 1}`);
-        if (nextQ) {
-          await ctx.redis.hSet(`quiz:${input.quizId}:q:${i}`, nextQ);
-          if (ttl) await ctx.redis.expire(`quiz:${input.quizId}:q:${i}`, ttl);
-        }
+        const next = (await ctx.redis.hGetAll(questionKey(input.quizId, i + 1))) as unknown as RedisQuestionHash;
+        multi.hSet(questionKey(input.quizId, i), toQuestionHash(next));
       }
+      multi.del(questionKey(input.quizId, questionCount - 1));
 
-      // Delete the last question key
-      await ctx.redis.del(`quiz:${input.quizId}:q:${questionCount - 1}`);
-
-      await ctx.redis.hSet(`quiz:${input.quizId}`, {
-        questionCount: String(questionCount - 1),
-        version: String((parseInt(quiz.version, 10) || 1) + 1),
-      });
-
-      await publishQuizUpdate(ctx.redis, input.quizId);
+      await updateQuiz(ctx.redis, input.quizId, quiz, { questionCount: String(questionCount - 1) }, multi);
 
       return { removed: input.index, newCount: questionCount - 1 };
     }),
 
-  upsertQuestions: publicProcedure
-    .input(z.object({
-      quizId: quizIdSchema,
-      adminToken: z.string().min(1),
-      questions: z.array(z.object({
+  upsertQuestions: hostProcedure
+    .input(hostSchema.extend({
+      questions: z.array(questionSchema.extend({
         index: z.number().int().min(0).optional(),
-        encryptedQuestion: z.string().min(1).max(MAX_ENCRYPTED_QUESTION_SIZE),
-        timerOverride: z.number().int().min(5).max(120).optional(),
-      })).min(1).max(50),
+      })).min(1).max(MAX_QUESTIONS),
     }))
     .mutation(async ({ ctx, input }) => {
-      const quiz = await getValidQuiz(ctx.redis, input.quizId);
+      const quiz = await getQuizAsHost(ctx.redis, input);
+      assertDraft(quiz, "upsert");
 
-      if (!verifyAdminToken(input.adminToken, quiz.adminToken)) {
-        throw new TRPCError({ code: "FORBIDDEN", message: "Invalid admin token" });
-      }
-
-      if (quiz.state !== "draft") {
-        throw new TRPCError({ code: "BAD_REQUEST", message: "Can only upsert questions in draft state" });
-      }
-
-      let currentCount = parseInt(quiz.questionCount, 10) || 0;
-      const ttl = quiz.expiresAt ? calculateTTLSeconds(quiz.expiresAt) : null;
+      let currentCount = getQuestionCount(quiz);
+      const ttl = getTTL(quiz);
 
       // Split into updates (existing index) and adds (new questions)
       const updates: typeof input.questions = [];
@@ -380,60 +440,89 @@ export const quizRouter = createTRPCRouter({
 
       const multi = ctx.redis.multi();
 
-      // Apply updates to existing questions
       for (const q of updates) {
-        multi.hSet(`quiz:${input.quizId}:q:${q.index!}`, {
-          encryptedQuestion: q.encryptedQuestion,
-          timerOverride: q.timerOverride ? String(q.timerOverride) : "",
-        });
+        multi.hSet(questionKey(input.quizId, q.index!), toQuestionHash(q));
       }
-
-      // Append new questions
       for (const q of adds) {
-        const index = currentCount++;
-        multi.hSet(`quiz:${input.quizId}:q:${index}`, {
-          encryptedQuestion: q.encryptedQuestion,
-          timerOverride: q.timerOverride ? String(q.timerOverride) : "",
-        });
-        if (ttl) multi.expire(`quiz:${input.quizId}:q:${index}`, ttl);
+        const key = questionKey(input.quizId, currentCount++);
+        multi.hSet(key, toQuestionHash(q));
+        if (ttl) multi.expire(key, ttl);
       }
 
-      // Single version bump
-      multi.hSet(`quiz:${input.quizId}`, {
-        questionCount: String(currentCount),
-        version: String((parseInt(quiz.version, 10) || 1) + 1),
-      });
-
-      await multi.exec();
-      await publishQuizUpdate(ctx.redis, input.quizId);
+      await updateQuiz(ctx.redis, input.quizId, quiz, { questionCount: String(currentCount) }, multi);
 
       return { updatedCount: updates.length, addedCount: adds.length, totalCount: currentCount };
     }),
 
-  join: publicProcedure
+  /**
+   * Replace the whole list, for the editor on the host page. `baseVersion` is the
+   * version that the host started from: a change from somewhere else is not overwritten.
+   */
+  saveQuestions: hostProcedure
+    .input(hostSchema.extend({
+      baseVersion: z.number().int(),
+      questions: z.array(questionSchema).min(1).max(MAX_QUESTIONS),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      const quiz = await getQuizAsHost(ctx.redis, input);
+      assertDraft(quiz, "save");
+
+      if (input.baseVersion !== getVersion(quiz)) {
+        throw new TRPCError({ code: "CONFLICT", message: "The questions were changed somewhere else" });
+      }
+
+      const multi = ctx.redis.multi();
+      writeQuestions(multi, input.quizId, input.questions, getTTL(quiz));
+      for (let i = input.questions.length; i < getQuestionCount(quiz); i++) {
+        multi.del(questionKey(input.quizId, i));
+      }
+
+      const version = await updateQuiz(
+        ctx.redis, input.quizId, quiz, { questionCount: String(input.questions.length) }, multi
+      );
+
+      return { version };
+    }),
+
+  /** All questions with the correct answers. A mutation, so that the token is not in the URL. */
+  getQuestions: hostProcedure
+    .input(hostSchema)
+    .mutation(async ({ ctx, input }) => {
+      const quiz = await getQuizAsHost(ctx.redis, input);
+      return {
+        version: getVersion(quiz),
+        questions: await getAllQuestions(ctx.redis, input.quizId, quiz),
+      };
+    }),
+
+  join: joinProcedure
     .input(z.object({
       quizId: quizIdSchema,
-      nickname: z.string().min(1).max(30).trim(),
+      nickname: z.string().trim().min(1).max(30),
     }))
     .mutation(async ({ ctx, input }) => {
       const quiz = await getValidQuiz(ctx.redis, input.quizId);
 
       if (quiz.state !== "lobby") {
-        throw new TRPCError({ code: "BAD_REQUEST", message: "Can only join while quiz is in lobby" });
+        throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Can only join while quiz is in lobby" });
       }
 
-      const participantCount = await ctx.redis.sCard(`quiz:${input.quizId}:participants`);
-      if (participantCount >= MAX_PARTICIPANTS) {
-        throw new TRPCError({ code: "BAD_REQUEST", message: `Maximum ${MAX_PARTICIPANTS} participants allowed` });
+      const participants = await getParticipants(ctx.redis, input.quizId, quiz);
+      if (participants.length >= MAX_PARTICIPANTS) {
+        throw new TRPCError({ code: "FORBIDDEN", message: `Maximum ${MAX_PARTICIPANTS} participants allowed` });
       }
 
-      const sessionId = generateSessionId();
-      const now = new Date().toISOString();
-      const ttl = quiz.expiresAt ? calculateTTLSeconds(quiz.expiresAt) : null;
+      const nickname = normalizeNickname(input.nickname);
+      if (participants.some((p) => normalizeNickname(p.nickname) === nickname)) {
+        throw new TRPCError({ code: "CONFLICT", message: "Nickname is already in use" });
+      }
+
+      const sessionId = generateId(8);
+      const ttl = getTTL(quiz);
 
       const participantHash: RedisParticipantHash = {
         nickname: input.nickname,
-        joinedAt: now,
+        joinedAt: new Date().toISOString(),
       };
 
       const multi = ctx.redis.multi();
@@ -447,28 +536,47 @@ export const quizRouter = createTRPCRouter({
 
       return {
         sessionId,
+        participantId: getParticipantId(quiz, sessionId),
         quiz: quizHashToResponse(input.quizId, quiz),
       };
     }),
 
-  startQuiz: publicProcedure
-    .input(z.object({
-      quizId: quizIdSchema,
-      adminToken: z.string().min(1),
-    }))
+  /**
+   * Continue as the same player after a reload. Returns the player's own answer
+   * to the current question. A mutation, so that the session id is not in the URL.
+   */
+  resume: playerProcedure
+    .input(z.object({ quizId: quizIdSchema, sessionId: sessionIdSchema }))
     .mutation(async ({ ctx, input }) => {
       const quiz = await getValidQuiz(ctx.redis, input.quizId);
 
-      if (!verifyAdminToken(input.adminToken, quiz.adminToken)) {
-        throw new TRPCError({ code: "FORBIDDEN", message: "Invalid admin token" });
+      if (!(await ctx.redis.sIsMember(`quiz:${input.quizId}:participants`, input.sessionId))) {
+        throw new TRPCError({ code: "FORBIDDEN", message: "Not a participant of this quiz" });
       }
+
+      const questionIndex = parseInt(quiz.currentQuestion, 10) || 0;
+      const answer = (await ctx.redis.hGetAll(
+        `quiz:${input.quizId}:a:${questionIndex}:${input.sessionId}`
+      )) as unknown as RedisAnswerHash;
+
+      return {
+        participantId: getParticipantId(quiz, input.sessionId),
+        answer: answer.encryptedAnswer
+          ? { questionIndex, encryptedAnswer: answer.encryptedAnswer }
+          : null,
+      };
+    }),
+
+  startQuiz: hostProcedure
+    .input(hostSchema)
+    .mutation(async ({ ctx, input }) => {
+      const quiz = await getQuizAsHost(ctx.redis, input);
 
       if (!isValidTransition(quiz.state, "active")) {
         throw new TRPCError({ code: "BAD_REQUEST", message: `Cannot start quiz from state: ${quiz.state}` });
       }
 
-      const questionCount = parseInt(quiz.questionCount, 10) || 0;
-      if (questionCount === 0) {
+      if (getQuestionCount(quiz) === 0) {
         throw new TRPCError({ code: "BAD_REQUEST", message: "Need at least 1 question to start" });
       }
 
@@ -477,132 +585,86 @@ export const quizRouter = createTRPCRouter({
         throw new TRPCError({ code: "BAD_REQUEST", message: "Need at least 1 participant to start" });
       }
 
-      const now = new Date().toISOString();
-      await ctx.redis.hSet(`quiz:${input.quizId}`, {
+      await updateQuiz(ctx.redis, input.quizId, quiz, {
         state: "active",
         currentQuestion: "0",
-        questionStartedAt: now,
-        version: String((parseInt(quiz.version, 10) || 1) + 1),
+        questionStartedAt: new Date().toISOString(),
       });
-
-      await publishQuizUpdate(ctx.redis, input.quizId);
 
       return { state: "active" as QuizState, currentQuestion: 0 };
     }),
 
-  showResults: publicProcedure
-    .input(z.object({
-      quizId: quizIdSchema,
-      adminToken: z.string().min(1),
-    }))
+  showResults: hostProcedure
+    .input(hostSchema)
     .mutation(async ({ ctx, input }) => {
-      const quiz = await getValidQuiz(ctx.redis, input.quizId);
-
-      if (!verifyAdminToken(input.adminToken, quiz.adminToken)) {
-        throw new TRPCError({ code: "FORBIDDEN", message: "Invalid admin token" });
-      }
+      const quiz = await getQuizAsHost(ctx.redis, input);
 
       if (!isValidTransition(quiz.state, "results")) {
         throw new TRPCError({ code: "BAD_REQUEST", message: `Cannot show results from state: ${quiz.state}` });
       }
 
-      await ctx.redis.hSet(`quiz:${input.quizId}`, {
+      await updateQuiz(ctx.redis, input.quizId, quiz, {
         state: "results",
         questionStartedAt: "",
-        version: String((parseInt(quiz.version, 10) || 1) + 1),
       });
-
-      await publishQuizUpdate(ctx.redis, input.quizId);
 
       return { state: "results" as QuizState, currentQuestion: parseInt(quiz.currentQuestion, 10) || 0 };
     }),
 
-  nextQuestion: publicProcedure
-    .input(z.object({
-      quizId: quizIdSchema,
-      adminToken: z.string().min(1),
-    }))
+  nextQuestion: hostProcedure
+    .input(hostSchema)
     .mutation(async ({ ctx, input }) => {
-      const quiz = await getValidQuiz(ctx.redis, input.quizId);
-
-      if (!verifyAdminToken(input.adminToken, quiz.adminToken)) {
-        throw new TRPCError({ code: "FORBIDDEN", message: "Invalid admin token" });
-      }
+      const quiz = await getQuizAsHost(ctx.redis, input);
 
       if (!isValidTransition(quiz.state, "active")) {
         throw new TRPCError({ code: "BAD_REQUEST", message: `Cannot go to next question from state: ${quiz.state}` });
       }
 
-      const currentQ = parseInt(quiz.currentQuestion, 10) || 0;
-      const questionCount = parseInt(quiz.questionCount, 10) || 0;
-      const nextQ = currentQ + 1;
-
-      if (nextQ >= questionCount) {
+      const nextQ = (parseInt(quiz.currentQuestion, 10) || 0) + 1;
+      if (nextQ >= getQuestionCount(quiz)) {
         throw new TRPCError({ code: "BAD_REQUEST", message: "No more questions. Use finishQuiz instead." });
       }
 
-      const now = new Date().toISOString();
-      await ctx.redis.hSet(`quiz:${input.quizId}`, {
+      await updateQuiz(ctx.redis, input.quizId, quiz, {
         state: "active",
         currentQuestion: String(nextQ),
-        questionStartedAt: now,
-        version: String((parseInt(quiz.version, 10) || 1) + 1),
+        questionStartedAt: new Date().toISOString(),
       });
-
-      await publishQuizUpdate(ctx.redis, input.quizId);
 
       return { state: "active" as QuizState, currentQuestion: nextQ };
     }),
 
-  finishQuiz: publicProcedure
-    .input(z.object({
-      quizId: quizIdSchema,
-      adminToken: z.string().min(1),
-    }))
+  finishQuiz: hostProcedure
+    .input(hostSchema)
     .mutation(async ({ ctx, input }) => {
-      const quiz = await getValidQuiz(ctx.redis, input.quizId);
-
-      if (!verifyAdminToken(input.adminToken, quiz.adminToken)) {
-        throw new TRPCError({ code: "FORBIDDEN", message: "Invalid admin token" });
-      }
+      const quiz = await getQuizAsHost(ctx.redis, input);
 
       if (!isValidTransition(quiz.state, "finished")) {
         throw new TRPCError({ code: "BAD_REQUEST", message: `Cannot finish quiz from state: ${quiz.state}` });
       }
 
-      await ctx.redis.hSet(`quiz:${input.quizId}`, {
+      await updateQuiz(ctx.redis, input.quizId, quiz, {
         state: "finished",
         questionStartedAt: "",
-        version: String((parseInt(quiz.version, 10) || 1) + 1),
       });
-
-      await publishQuizUpdate(ctx.redis, input.quizId);
 
       return { state: "finished" as QuizState, currentQuestion: parseInt(quiz.currentQuestion, 10) || 0 };
     }),
 
-  resetQuiz: publicProcedure
-    .input(z.object({
-      quizId: quizIdSchema,
-      adminToken: z.string().min(1),
-    }))
+  resetQuiz: hostProcedure
+    .input(hostSchema)
     .mutation(async ({ ctx, input }) => {
-      const quiz = await getValidQuiz(ctx.redis, input.quizId);
-
-      if (!verifyAdminToken(input.adminToken, quiz.adminToken)) {
-        throw new TRPCError({ code: "FORBIDDEN", message: "Invalid admin token" });
-      }
+      const quiz = await getQuizAsHost(ctx.redis, input);
 
       if (!isValidTransition(quiz.state, "draft")) {
         throw new TRPCError({ code: "BAD_REQUEST", message: `Cannot reset quiz from state: ${quiz.state}` });
       }
 
-      const questionCount = parseInt(quiz.questionCount, 10) || 0;
       const sessionIds = await ctx.redis.sMembers(`quiz:${input.quizId}:participants`);
 
       // Delete all answer, order, and participant keys
-      const keysToDelete: string[] = [];
-      for (let i = 0; i < questionCount; i++) {
+      const keysToDelete = [`quiz:${input.quizId}:participants`];
+      for (let i = 0; i < getQuestionCount(quiz); i++) {
         keysToDelete.push(`quiz:${input.quizId}:order:${i}`);
         for (const sid of sessionIds) {
           keysToDelete.push(`quiz:${input.quizId}:a:${i}:${sid}`);
@@ -611,67 +673,39 @@ export const quizRouter = createTRPCRouter({
       for (const sid of sessionIds) {
         keysToDelete.push(`quiz:${input.quizId}:p:${sid}`);
       }
-      keysToDelete.push(`quiz:${input.quizId}:participants`);
+      await ctx.redis.del(keysToDelete);
 
-      if (keysToDelete.length > 0) {
-        await ctx.redis.del(keysToDelete);
-      }
-
-      // Reset quiz state to draft
-      await ctx.redis.hSet(`quiz:${input.quizId}`, {
+      await updateQuiz(ctx.redis, input.quizId, quiz, {
         state: "draft",
         currentQuestion: "0",
         questionStartedAt: "",
-        version: String((parseInt(quiz.version, 10) || 1) + 1),
       });
-
-      await publishQuizUpdate(ctx.redis, input.quizId);
 
       return { state: "draft" as QuizState };
     }),
 
-  openLobby: publicProcedure
-    .input(z.object({
-      quizId: quizIdSchema,
-      adminToken: z.string().min(1),
-    }))
+  openLobby: hostProcedure
+    .input(hostSchema)
     .mutation(async ({ ctx, input }) => {
-      const quiz = await getValidQuiz(ctx.redis, input.quizId);
-
-      if (!verifyAdminToken(input.adminToken, quiz.adminToken)) {
-        throw new TRPCError({ code: "FORBIDDEN", message: "Invalid admin token" });
-      }
+      const quiz = await getQuizAsHost(ctx.redis, input);
 
       if (!isValidTransition(quiz.state, "lobby")) {
         throw new TRPCError({ code: "BAD_REQUEST", message: `Cannot open lobby from state: ${quiz.state}` });
       }
 
-      const questionCount = parseInt(quiz.questionCount, 10) || 0;
-      if (questionCount === 0) {
+      if (getQuestionCount(quiz) === 0) {
         throw new TRPCError({ code: "BAD_REQUEST", message: "Need at least 1 question to open lobby" });
       }
 
-      await ctx.redis.hSet(`quiz:${input.quizId}`, {
-        state: "lobby",
-        version: String((parseInt(quiz.version, 10) || 1) + 1),
-      });
-
-      await publishQuizUpdate(ctx.redis, input.quizId);
+      await updateQuiz(ctx.redis, input.quizId, quiz, { state: "lobby" });
 
       return { state: "lobby" as QuizState };
     }),
 
-  closeLobby: publicProcedure
-    .input(z.object({
-      quizId: quizIdSchema,
-      adminToken: z.string().min(1),
-    }))
+  closeLobby: hostProcedure
+    .input(hostSchema)
     .mutation(async ({ ctx, input }) => {
-      const quiz = await getValidQuiz(ctx.redis, input.quizId);
-
-      if (!verifyAdminToken(input.adminToken, quiz.adminToken)) {
-        throw new TRPCError({ code: "FORBIDDEN", message: "Invalid admin token" });
-      }
+      const quiz = await getQuizAsHost(ctx.redis, input);
 
       if (!isValidTransition(quiz.state, "draft")) {
         throw new TRPCError({ code: "BAD_REQUEST", message: `Cannot close lobby from state: ${quiz.state}` });
@@ -679,25 +713,17 @@ export const quizRouter = createTRPCRouter({
 
       // Clear all participants
       const sessionIds = await ctx.redis.sMembers(`quiz:${input.quizId}:participants`);
-      const keysToDelete: string[] = [`quiz:${input.quizId}:participants`];
-      for (const sid of sessionIds) {
-        keysToDelete.push(`quiz:${input.quizId}:p:${sid}`);
-      }
-      if (keysToDelete.length > 0) {
-        await ctx.redis.del(keysToDelete);
-      }
+      await ctx.redis.del([
+        `quiz:${input.quizId}:participants`,
+        ...sessionIds.map((sid) => `quiz:${input.quizId}:p:${sid}`),
+      ]);
 
-      await ctx.redis.hSet(`quiz:${input.quizId}`, {
-        state: "draft",
-        version: String((parseInt(quiz.version, 10) || 1) + 1),
-      });
-
-      await publishQuizUpdate(ctx.redis, input.quizId);
+      await updateQuiz(ctx.redis, input.quizId, quiz, { state: "draft" });
 
       return { state: "draft" as QuizState };
     }),
 
-  submitAnswer: publicProcedure
+  submitAnswer: playerProcedure
     .input(z.object({
       quizId: quizIdSchema,
       sessionId: sessionIdSchema,
@@ -708,12 +734,12 @@ export const quizRouter = createTRPCRouter({
       const quiz = await getValidQuiz(ctx.redis, input.quizId);
 
       if (quiz.state !== "active") {
-        throw new TRPCError({ code: "BAD_REQUEST", message: "Quiz is not in active state" });
+        throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Quiz is not in active state" });
       }
 
       const currentQ = parseInt(quiz.currentQuestion, 10) || 0;
       if (input.questionIndex !== currentQ) {
-        throw new TRPCError({ code: "BAD_REQUEST", message: "Not the current question" });
+        throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Not the current question" });
       }
 
       // Verify participant exists
@@ -723,14 +749,17 @@ export const quizRouter = createTRPCRouter({
       }
 
       const now = new Date().toISOString();
-      const ttl = quiz.expiresAt ? calculateTTLSeconds(quiz.expiresAt) : null;
+      const question = await getQuestion(ctx.redis, input.quizId, currentQ);
+      const timerSeconds = question?.timerOverride ?? parseInt(quiz.timerSeconds, 10);
+      if (isLateAnswer(now, quiz.questionStartedAt, timerSeconds)) {
+        throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Time is up for this question" });
+      }
 
       // Atomically check for duplicate and store answer using Lua script
       // This prevents a TOCTOU race where two concurrent requests both pass a non-atomic duplicate check
       const answerKey = `quiz:${input.quizId}:a:${input.questionIndex}:${input.sessionId}`;
       const orderKey = `quiz:${input.quizId}:order:${input.questionIndex}`;
-      const ttlStr = ttl ? String(ttl) : "0";
-      const result = await ctx.redis.eval(
+      const position = await ctx.redis.eval(
         `if redis.call('HEXISTS', KEYS[1], 'encryptedAnswer') == 1 then
           return -1
         end
@@ -743,33 +772,25 @@ export const quizRouter = createTRPCRouter({
           redis.call('EXPIRE', KEYS[2], ARGV[3])
         end
         return redis.call('LLEN', KEYS[2])`,
-        { keys: [answerKey, orderKey], arguments: [input.encryptedAnswer, now, ttlStr, input.sessionId] }
+        {
+          keys: [answerKey, orderKey],
+          arguments: [input.encryptedAnswer, now, String(getTTL(quiz) ?? 0), input.sessionId],
+        }
       ) as number;
 
-      if (result === -1) {
-        throw new TRPCError({ code: "BAD_REQUEST", message: "Already answered this question" });
+      if (position === -1) {
+        throw new TRPCError({ code: "CONFLICT", message: "Already answered this question" });
       }
-
-      const position = result;
 
       await publishQuizUpdate(ctx.redis, input.quizId);
 
       return { position };
     }),
 
-  delete: publicProcedure
-    .input(z.object({
-      quizId: quizIdSchema,
-      adminToken: z.string().min(1),
-    }))
+  delete: hostProcedure
+    .input(hostSchema)
     .mutation(async ({ ctx, input }) => {
-      const quiz = await getValidQuiz(ctx.redis, input.quizId);
-
-      if (!verifyAdminToken(input.adminToken, quiz.adminToken)) {
-        throw new TRPCError({ code: "FORBIDDEN", message: "Invalid admin token" });
-      }
-
-      const questionCount = parseInt(quiz.questionCount, 10) || 0;
+      const quiz = await getQuizAsHost(ctx.redis, input);
       const sessionIds = await ctx.redis.sMembers(`quiz:${input.quizId}:participants`);
 
       const keysToDelete = [
@@ -778,8 +799,8 @@ export const quizRouter = createTRPCRouter({
       ];
 
       // Question keys
-      for (let i = 0; i < questionCount; i++) {
-        keysToDelete.push(`quiz:${input.quizId}:q:${i}`);
+      for (let i = 0; i < getQuestionCount(quiz); i++) {
+        keysToDelete.push(questionKey(input.quizId, i));
         keysToDelete.push(`quiz:${input.quizId}:order:${i}`);
         // Answer keys for each participant
         for (const sid of sessionIds) {
@@ -792,65 +813,26 @@ export const quizRouter = createTRPCRouter({
         keysToDelete.push(`quiz:${input.quizId}:p:${sid}`);
       }
 
-      if (keysToDelete.length > 0) {
-        await ctx.redis.del(keysToDelete);
-      }
+      await ctx.redis.del(keysToDelete);
+      await publishQuizUpdate(ctx.redis, input.quizId);
 
       return { message: "Quiz deleted successfully" };
     }),
 
   // --- Queries ---
 
-  get: publicProcedure
+  get: readProcedure
     .input(z.object({ quizId: quizIdSchema }))
     .query(async ({ ctx, input }) => {
       const quiz = await getValidQuiz(ctx.redis, input.quizId);
       return quizHashToResponse(input.quizId, quiz);
     }),
 
-  getQuestion: publicProcedure
-    .input(z.object({
-      quizId: quizIdSchema,
-      index: z.number().int().min(0),
-    }))
-    .query(async ({ ctx, input }) => {
-      const quiz = await getValidQuiz(ctx.redis, input.quizId);
-      const questionCount = parseInt(quiz.questionCount, 10) || 0;
-
-      if (input.index >= questionCount) {
-        throw new TRPCError({ code: "NOT_FOUND", message: "Question not found" });
-      }
-
-      const q = (await ctx.redis.hGetAll(
-        `quiz:${input.quizId}:q:${input.index}`
-      )) as unknown as RedisQuestionHash;
-
-      if (!q || !q.encryptedQuestion) {
-        throw new TRPCError({ code: "NOT_FOUND", message: "Question not found" });
-      }
-
-      return {
-        index: input.index,
-        encryptedQuestion: q.encryptedQuestion,
-        timerOverride: q.timerOverride ? parseInt(q.timerOverride, 10) : null,
-      } satisfies QuestionResponse;
-    }),
-
-  getAnswers: publicProcedure
-    .input(z.object({
-      quizId: quizIdSchema,
-      index: z.number().int().min(0),
-    }))
-    .query(async ({ ctx, input }) => {
-      await getValidQuiz(ctx.redis, input.quizId);
-      return getAnswersForQuestion(ctx.redis, input.quizId, input.index);
-    }),
-
-  getParticipants: publicProcedure
+  getParticipants: readProcedure
     .input(z.object({ quizId: quizIdSchema }))
     .query(async ({ ctx, input }) => {
-      await getValidQuiz(ctx.redis, input.quizId);
-      return getParticipants(ctx.redis, input.quizId);
+      const quiz = await getValidQuiz(ctx.redis, input.quizId);
+      return getParticipants(ctx.redis, input.quizId, quiz);
     }),
 
   health: publicProcedure.query(async ({ ctx }) => {
@@ -865,127 +847,98 @@ export const quizRouter = createTRPCRouter({
 
   // --- Subscription ---
 
-  subscribe: publicProcedure
+  subscribe: readProcedure
     .input(z.object({ quizId: quizIdSchema }))
-    .subscription(async function* (opts) {
-      const { ctx, input } = opts;
+    .subscription(async function* ({ ctx, input, signal }): AsyncGenerator<QuizStateUpdate | QuizGone> {
+      // Answers can't change after the results, so this connection reads each earlier question once.
+      const earlierQuestions = new Map<number, PlayedQuestion>();
 
-      const fetchFullState = async (): Promise<QuizStateUpdate> => {
-        const quiz = await getValidQuiz(ctx.redis, input.quizId);
-        const quizResponse = quizHashToResponse(input.quizId, quiz);
-        const participants = await getParticipants(ctx.redis, input.quizId);
+      const getPlayed = async (quiz: RedisQuizHash, currentQ: number) => {
+        const played = await Promise.all(
+          Array.from({ length: currentQ + 1 }, async (_, index) => {
+            const known = earlierQuestions.get(index);
+            if (known) return known;
+            const question = await getPlayedQuestion(ctx.redis, input.quizId, quiz, index);
+            if (question && index < currentQ) earlierQuestions.set(index, question);
+            return question;
+          })
+        );
+        return played.filter((q) => q !== null);
+      };
 
-        const update: QuizStateUpdate = {
-          quiz: quizResponse,
-          participants,
-        };
-
-        const currentQ = parseInt(quiz.currentQuestion, 10) || 0;
-        const questionCount = parseInt(quiz.questionCount, 10) || 0;
-
-        // Include all questions in draft/lobby state (for admin UI live updates)
-        if ((quiz.state === "draft" || quiz.state === "lobby") && questionCount > 0) {
-          update.allQuestions = [];
-          for (let i = 0; i < questionCount; i++) {
-            const q = (await ctx.redis.hGetAll(
-              `quiz:${input.quizId}:q:${i}`
-            )) as unknown as RedisQuestionHash;
-            if (q && q.encryptedQuestion) {
-              update.allQuestions.push({
-                index: i,
-                encryptedQuestion: q.encryptedQuestion,
-                timerOverride: q.timerOverride ? parseInt(q.timerOverride, 10) : null,
-              });
-            }
-          }
+      const fetchUpdate = async (): Promise<QuizStateUpdate | QuizGone> => {
+        let quiz: RedisQuizHash;
+        try {
+          quiz = await getValidQuiz(ctx.redis, input.quizId);
+        } catch (error) {
+          if (error instanceof TRPCError && error.code === "NOT_FOUND") return { gone: true };
+          throw error;
         }
 
-        // Include current question data when active or results
-        if (quiz.state === "active" || quiz.state === "results") {
-          const q = (await ctx.redis.hGetAll(
-            `quiz:${input.quizId}:q:${currentQ}`
-          )) as unknown as RedisQuestionHash;
+        const update: QuizStateUpdate = {
+          quiz: quizHashToResponse(input.quizId, quiz),
+          participants: await getParticipants(ctx.redis, input.quizId, quiz),
+          serverNow: Date.now(),
+        };
+        const currentQ = update.quiz.currentQuestion;
 
-          if (q && q.encryptedQuestion) {
-            const totalAnswers = await ctx.redis.lLen(`quiz:${input.quizId}:order:${currentQ}`);
-            const timerOverride = q.timerOverride ? parseInt(q.timerOverride, 10) : null;
+        if (quiz.state === "draft" || quiz.state === "lobby") {
+          earlierQuestions.clear();
+        }
 
+        if (quiz.state === "active") {
+          const question = await getQuestion(ctx.redis, input.quizId, currentQ);
+          if (question) {
             update.currentQuestion = {
               index: currentQ,
-              encryptedQuestion: q.encryptedQuestion,
-              totalAnswers,
-              timerSeconds: timerOverride ?? parseInt(quiz.timerSeconds, 10),
+              encryptedQuestion: question.encryptedQuestion,
+              totalAnswers: await ctx.redis.lLen(`quiz:${input.quizId}:order:${currentQ}`),
+              timerSeconds: question.timerOverride ?? update.quiz.timerSeconds,
               startedAt: quiz.questionStartedAt,
             };
           }
         }
 
-        // Include answers when showing results or finished
         if (quiz.state === "results" || quiz.state === "finished") {
-          update.answers = await getAnswersForQuestion(ctx.redis, input.quizId, currentQ);
+          update.played = await getPlayed(quiz, currentQ);
         }
 
         return update;
       };
 
-      // Yield initial state
-      yield await fetchFullState();
-
-      // Listen for updates via Redis Pub/Sub
       const subscriber = await getRedisSubscriber();
       const channel = `quiz:channel:${input.quizId}`;
-
-      let resolveNext: ((value: string) => void) | null = null;
-      const messageQueue: string[] = [];
-
-      const listener = (message: string) => {
-        if (resolveNext) {
-          const resolve = resolveNext;
-          resolveNext = null;
-          resolve(message);
-        } else {
-          messageQueue.push(message);
-        }
+      let hasNews: boolean;
+      let wake: (() => void) | null = null;
+      const notify = () => {
+        hasNews = true;
+        wake?.();
       };
 
-      await subscriber.subscribe(channel, listener);
-
-      const signal = opts.signal;
-
-      const abortHandler = () => {
-        void subscriber.unsubscribe(channel, listener);
-      };
-      signal?.addEventListener("abort", abortHandler);
+      // Subscribe before the first read, so that a change in between is not lost
+      await subscriber.subscribe(channel, notify);
+      signal?.addEventListener("abort", notify);
 
       try {
         while (!signal?.aborted) {
-          await new Promise<string>((resolve) => {
-            const queued = messageQueue.shift();
-            if (queued) {
-              resolve(queued);
-            } else {
-              resolveNext = resolve;
-            }
-          });
+          hasNews = false;
+          const update = await fetchUpdate();
+          yield update;
+          if ("gone" in update) return;
 
-          if (signal?.aborted) break;
-
-          // Debounce: wait briefly and drain any additional queued messages
-          // so rapid-fire updates (e.g. 20 answers at once) trigger only one fetch
-          await new Promise((r) => setTimeout(r, 150));
-          messageQueue.length = 0;
-
-          if (signal?.aborted) break;
-
-          try {
-            yield await fetchFullState();
-          } catch {
-            break;
+          if (!hasNews) {
+            await new Promise<void>((resolve) => {
+              wake = resolve;
+            });
+            wake = null;
           }
+
+          // Wait briefly, so that many updates at once (e.g. 20 answers) trigger only one read
+          await new Promise((resolve) => setTimeout(resolve, 150));
         }
       } finally {
-        signal?.removeEventListener("abort", abortHandler);
-        await subscriber.unsubscribe(channel, listener);
+        signal?.removeEventListener("abort", notify);
+        await subscriber.unsubscribe(channel, notify);
       }
     }),
 });

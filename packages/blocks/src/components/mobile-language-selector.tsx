@@ -1,14 +1,13 @@
 "use client";
 
-import { Link, usePathname } from "@switch-to-eu/i18n/navigation";
-import { type Locale, localeNames, routing } from "@switch-to-eu/i18n/routing";
+import { type Locale, localeLabels, localeNames, routing } from "@switch-to-eu/i18n/routing";
+import { LocaleLink } from "./locale-link";
 
 interface MobileLanguageSelectorProps {
   locale: Locale;
 }
 
 export function MobileLanguageSelector({ locale }: MobileLanguageSelectorProps) {
-  const pathname = usePathname();
   const otherLocales = routing.locales.filter((l) => l !== locale);
 
   return (
@@ -17,14 +16,14 @@ export function MobileLanguageSelector({ locale }: MobileLanguageSelectorProps) 
         {localeNames[locale]}
       </span>
       {otherLocales.map((otherLocale) => (
-        <Link
+        <LocaleLink
           key={otherLocale}
-          href={pathname}
           locale={otherLocale}
+          aria-label={localeLabels[otherLocale]}
           className="rounded-md bg-current/10 px-3 py-1.5 text-sm font-semibold hover:bg-current/20 transition-colors"
         >
           {localeNames[otherLocale]}
-        </Link>
+        </LocaleLink>
       ))}
     </div>
   );

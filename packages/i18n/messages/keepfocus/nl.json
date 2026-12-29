@@ -5,243 +5,116 @@
       "description": "Werk in Pomodoro-sessies van 25 minuten met 5 minuten pauze en een takenlijst. KeepFocus draait in je browser, zonder account en zonder tracking."
     },
     "nav": {
-      "about": "Over",
       "tools": "Tools"
     },
     "footer": {
-      "about": "Over",
       "privacy": "Privacybeleid",
-      "terms": "Gebruiksvoorwaarden",
-      "copyright": "{year} switch-to.eu — een project van"
+      "terms": "Gebruiksvoorwaarden"
     }
   },
   "homepage": {
-    "heroTitle": "Pomodoro, zonder gedoe",
-    "heroDescription": "Werk in blokken van 25 minuten. Neem korte pauzes. Houd bij wat je gedaan krijgt. Geen account nodig, niets te installeren.",
+    "title": "Pomodoro, zonder gedoe",
+    "description": "Werk 25 minuten en neem dan een korte pauze. Zonder account, en je taken blijven in je browser.",
     "howItWorks": {
-      "title": "Hoe Pomodoro Werkt",
-      "focus": {
-        "title": "Focus",
-        "description": "Werk 25 minuten met volledige concentratie. Eén taak, geen afleidingen — alleen diep werk."
-      },
-      "break": {
-        "title": "Pauze",
-        "description": "Neem 5 minuten pauze om op te laden. Na 4 sessies geniet je van een langere pauze van 15 minuten."
-      },
-      "repeat": {
-        "title": "Herhaal",
-        "description": "Houd de cyclus gaande. Elke sessie bouwt momentum op en traint je focusspier."
-      }
+      "title": "Hoe Pomodoro werkt",
+      "focus": "Kies één taak, start de timer en werk er 25 minuten aan.",
+      "break": "Neem 5 minuten pauze als de timer afloopt.",
+      "repeat": "Neem na vier sessies op een dag een langere pauze van 15 minuten.",
+      "settings": "Passen andere tijden beter bij je? Verander ze in de timerinstellingen."
     }
   },
   "pomodoro": {
     "timer": {
+      "timeLeft": "Resterende tijd",
       "start": "Start",
       "pause": "Pauzeer",
       "reset": "Reset",
-      "pomodorosToday": "pomodoro's vandaag",
+      "skip": "Sla over",
+      "completedToday": "{count, plural, one {# pomodoro vandaag} other {# pomodoro''s vandaag}}",
       "phases": {
-        "work": "Focustijd",
-        "shortBreak": "Korte Pauze",
-        "longBreak": "Lange Pauze"
+        "work": "Focus",
+        "shortBreak": "Korte pauze",
+        "longBreak": "Lange pauze"
+      },
+      "resetDone": "Timer gereset",
+      "skipDone": "{phase} overgeslagen",
+      "undo": "Ongedaan maken",
+      "shortcuts": {
+        "label": "Sneltoetsen",
+        "space": "Spatie",
+        "startPause": "start of pauzeer",
+        "reset": "reset",
+        "skip": "sla over"
       }
     },
     "tasks": {
       "title": "Taken",
-      "placeholder": "Voeg een nieuwe taak toe...",
-      "empty": "Nog geen taken. Voeg er een toe om te beginnen!",
+      "placeholder": "Voeg een taak toe",
+      "addTask": "Taak toevoegen",
+      "editTask": "Taak bewerken: {task}",
+      "completeTask": "Voltooien: {task}",
+      "deleteTask": "Taak verwijderen: {task}",
+      "moveUp": "Omhoog verplaatsen",
+      "moveDown": "Omlaag verplaatsen",
       "loading": "Taken laden...",
-      "completed": "Voltooid",
-      "clearCompleted": "Alle Voltooide Wissen",
-      "charactersRemaining": "karakters resterend",
-      "setActive": "Instellen als actieve taak",
-      "deactivate": "Taak deactiveren",
-      "dragToReorder": "Sleep om taken te herordenen",
-      "emptyState": {
-        "readyToFocus": "Klaar om te focussen?",
-        "addFirstTask": "Voeg je eerste taak hierboven toe om te beginnen",
-        "allTasksCompleted": "Gefeliciteerd! Alle taken voltooid",
-        "tasksFinished": "Goed gedaan met het afmaken van je taken!"
-      },
-      "actions": {
-        "moveUp": "Omhoog verplaatsen",
-        "moveDown": "Omlaag verplaatsen",
-        "deleteTask": "Taak verwijderen"
-      },
-      "pomodoro": "pomodoro",
-      "pomodoros": "pomodoro's"
+      "empty": "Nog geen taken",
+      "emptyHint": "Voeg het eerste toe waar je aan wilt werken.",
+      "allDone": "Alle taken klaar",
+      "allDoneHint": "Voeg de volgende toe als je zover bent.",
+      "completed": "Voltooid ({count})",
+      "clearCompleted": "Voltooide taken wissen",
+      "charactersRemaining": "{count, plural, one {Nog # teken} other {Nog # tekens}}",
+      "deleted": "Taak verwijderd",
+      "cleared": "{count, plural, one {# voltooide taak gewist} other {# voltooide taken gewist}}",
+      "undo": "Ongedaan maken",
+      "drag": {
+        "label": "Sleep om te verplaatsen: {task}",
+        "role": "verplaatsbare taak",
+        "instructions": "Druk op spatie of enter om de taak op te pakken. Verplaats de taak met de pijltjestoetsen. Druk weer op spatie of enter om de taak neer te zetten, of op escape om te annuleren.",
+        "lifted": "Taak {position} van {total} opgepakt.",
+        "moved": "De taak staat nu op plek {position} van {total}.",
+        "dropped": "Taak neergezet op plek {position} van {total}.",
+        "cancelled": "Verplaatsen geannuleerd."
+      }
     },
     "settings": {
-      "title": "Pomodoro Instellingen",
-      "description": "Pas je pomodoro timer voorkeuren aan.",
-      "openSettings": "Instellingen Openen",
-      "timerDurations": "Timer Duur",
-      "workSession": "Werksessie",
-      "workSessionHint": "Duur van focussessies (1-60 minuten)",
-      "shortBreak": "Korte Pauze",
-      "shortBreakHint": "Duur van korte pauzes (1-30 minuten)",
-      "longBreak": "Lange Pauze",
-      "longBreakHint": "Duur van lange pauzes (1-60 minuten)",
-      "longBreakInterval": "Lange Pauze Interval",
-      "longBreakIntervalHint": "Na hoeveel werksessies (2-10 sessies)",
-      "autoStart": "Auto-start Opties",
-      "autoStartBreaks": "Auto-start pauzes",
-      "autoStartBreaksHint": "Start automatisch pauzetimers na werksessies",
-      "autoStartWork": "Auto-start werksessies",
-      "autoStartWorkHint": "Start automatisch werksessies na pauzes",
-      "notifications": "Meldingsinstellingen",
-      "soundNotifications": "Geluidsmeldingen",
-      "soundNotificationsHint": "Speel geluid af wanneer timerfases voltooien",
-      "desktopNotifications": "Bureaubladmeldingen",
-      "desktopNotificationsHint": "Toon browsermeldingen voor timer gebeurtenissen",
-      "actions": {
-        "save": "Wijzigingen Opslaan",
-        "cancel": "Annuleren",
-        "reset": "Reset naar Standaard"
-      },
-      "units": {
-        "minutes": "minuten",
-        "sessions": "sessies"
-      }
+      "title": "Timerinstellingen",
+      "description": "Alleen opgeslagen in deze browser.",
+      "open": "Timerinstellingen",
+      "durations": "Duur",
+      "workDuration": "Focus (minuten)",
+      "shortBreakDuration": "Korte pauze (minuten)",
+      "longBreakDuration": "Lange pauze (minuten)",
+      "longBreakInterval": "Focussessies tot een lange pauze",
+      "range": "{min} tot {max}",
+      "appliesNext": "De timer is al gestart, dus een nieuwe duur geldt vanaf de volgende sessie.",
+      "autoStart": "Automatisch starten",
+      "autoStartBreaks": "Pauzes automatisch starten",
+      "autoStartWork": "Focussessies automatisch starten",
+      "alerts": "Als een sessie afloopt",
+      "sound": "Speel een geluid af",
+      "testSound": "Test geluid",
+      "soundBlocked": "Je browser blokkeert het geluid. Sta geluid voor deze site toe in je browserinstellingen.",
+      "desktopNotifications": "Toon een browsermelding",
+      "notificationsDenied": "Je browser blokkeert meldingen van deze site. Sta ze toe in je browserinstellingen en zet dit daarna weer aan.",
+      "notificationsUnsupported": "Deze browser kan geen meldingen van deze pagina tonen.",
+      "keyboard": "Toetsenbord",
+      "keyboardShortcuts": "Gebruik sneltoetsen",
+      "save": "Opslaan",
+      "cancel": "Annuleren",
+      "reset": "Standaardwaarden herstellen"
     },
     "notifications": {
-      "workCompleteTitle": "Pomodoro Voltooid!",
-      "shortBreakStart": "Tijd voor een korte pauze.",
-      "longBreakStart": "Tijd voor een lange pauze.",
-      "breakCompleteTitle": "Pauze Voorbij!",
-      "breakComplete": "Tijd om weer aan het werk te gaan.",
-      "permissionDenied": "Bureaubladmeldingen zijn uitgeschakeld. Schakel ze in via je browserinstellingen voor betere productiviteitstracking."
-    }
-  },
-  "tools": {
-    "plotty": {
-      "tagline": "Plan je week visueel",
-      "description": "Een eenvoudige, privacy-first weekplanner die je helpt je tijd te organiseren en op koers te blijven.",
-      "cta": "Probeer Plotty"
-    },
-    "keepfocus": {
-      "tagline": "Focus met Pomodoro",
-      "description": "Een privacy-first Pomodoro timer en taakbeheer die volledig in je browser draait.",
-      "cta": "Probeer KeepFocus"
-    },
-    "more": {
-      "cta": "Binnenkort beschikbaar"
-    }
-  },
-  "AboutPage": {
-    "hero": {
-      "title": "Over KeepFocus",
-      "subtitle": "De privacy-first Pomodoro timer die je helpt beter te focussen, slimmer te werken, en meer te bereiken zonder je gegevens te compromitteren.",
-      "badges": {
-        "european": "Europees gebouwd",
-        "localData": "Alleen lokale gegevens",
-        "noTracking": "Geen tracking"
-      }
-    },
-    "keepfocus": {
-      "title": "Wat is KeepFocus?",
-      "subtitle": "KeepFocus is een moderne Pomodoro timer en taakbeheer app die volledig in je browser draait. Gebouwd met privacy in gedachten, helpt het je focussen met de bewezen Pomodoro techniek.",
-      "features": {
-        "pomodoro": {
-          "title": "Pomodoro Techniek",
-          "description": "25-minuten focussessies gevolgd door 5-minuten pauzes. Bewezen methode om concentratie en productiviteit te verbeteren."
-        },
-        "tasks": {
-          "title": "Taakbeheer",
-          "description": "Organiseer je werk met een eenvoudige takenlijst. Houd pomodoro's bij per taak en blijf georganiseerd."
-        },
-        "focus": {
-          "title": "Afleidingsvrij",
-          "description": "Schone, minimalistische interface ontworpen om afleidingen te verminderen en je te helpen focussen op wat er echt toe doet."
-        }
-      }
-    },
-    "technical": {
-      "title": "Gebouwd voor Privacy & Prestaties",
-      "subtitle": "KeepFocus is ontworpen met jouw privacy en productiviteit in gedachten. Alle gegevens blijven op je apparaat, zonder accounts of tracking vereist.",
-      "architecture": {
-        "title": "Hoe KeepFocus Werkt",
-        "localStorage": {
-          "title": "Lokale Opslag",
-          "description": "Al je taken en instellingen worden lokaal in je browser opgeslagen. Geen cloud synchronisatie, geen gegevensverzameling."
-        },
-        "webWorkers": {
-          "title": "Achtergrond Timers",
-          "description": "Gebruikt Web Workers om ervoor te zorgen dat timers blijven lopen zelfs wanneer het tabblad op de achtergrond is."
-        },
-        "privacy": {
-          "title": "Privacy Eerst",
-          "description": "Geen analytics, geen tracking, geen accounts. Je productiviteitsgegevens behoren alleen jou toe."
-        }
+      "completed": {
+        "work": "Pomodoro voltooid",
+        "shortBreak": "Pauze voorbij",
+        "longBreak": "Pauze voorbij"
       },
-      "details": {
-        "privacy": {
-          "title": "Privacy & Beveiliging",
-          "localData": "Alle gegevens lokaal opgeslagen in je browser",
-          "noAnalytics": "Geen analytics of tracking scripts",
-          "noAccounts": "Geen gebruikersaccounts of registratie vereist",
-          "offline": "Werkt volledig offline na eerste laadbeurt"
-        },
-        "performance": {
-          "title": "Prestaties & Betrouwbaarheid",
-          "webWorkers": "Achtergrond Web Workers voor nauwkeurige timing",
-          "notifications": "Native browsermeldingen",
-          "responsive": "Responsief ontwerp voor alle apparaten",
-          "instant": "Instant laden en vloeiende interacties"
-        },
-        "pomodoro": {
-          "title": "Pomodoro Functies",
-          "customizable": "Volledig aanpasbare timer duur",
-          "autoStart": "Auto-start opties voor naadloze workflow",
-          "notifications": "Geluid en bureaubladmeldingen",
-          "statistics": "Houd dagelijkse pomodoro voltooiingsstatistieken bij"
-        },
-        "modern": {
-          "title": "Moderne Technologie",
-          "nextjs": "Gebouwd met Next.js 14 en App Router",
-          "typescript": "Volledige TypeScript voor betrouwbaarheid",
-          "tailwind": "Tailwind CSS voor mooie styling",
-          "pwa": "Progressive Web App mogelijkheden"
-        }
+      "next": {
+        "work": "Tijd om weer aan het werk te gaan.",
+        "shortBreak": "Tijd voor een korte pauze.",
+        "longBreak": "Tijd voor een lange pauze."
       }
-    },
-    "openSource": {
-      "title": "Open Source & Transparant",
-      "description": "KeepFocus is volledig open source. Je kunt de code inspecteren, verbeteringen bijdragen, of je eigen instantie draaien.",
-      "cta": "Bekijk Broncode",
-      "benefits": {
-        "transparency": {
-          "title": "Volledige Transparantie",
-          "description": "Elke regel code is open voor inspectie. Geen verborgen tracking of gegevensverzameling."
-        },
-        "community": {
-          "title": "Community Gedreven",
-          "description": "Gebouwd door en voor de community. Bijdragen en feedback zijn altijd welkom."
-        },
-        "security": {
-          "title": "Beveiliging Eerst",
-          "description": "Open source betekent dat beveiligingsexperts de code kunnen controleren op kwetsbaarheden."
-        }
-      }
-    },
-    "platform": {
-      "title": "Onderdeel van Switch-to.eu",
-      "description": "KeepFocus is onderdeel van het Switch-to.eu platform - het promoten van Europese digitale soevereiniteit en privacy-first alternatieven voor Big Tech.",
-      "benefits": {
-        "sovereignty": {
-          "title": "Digitale Soevereiniteit",
-          "description": "Europees gebouwde tools die EU privacy wetten en digitale rechten respecteren"
-        },
-        "privacy": {
-          "title": "Privacy by Design",
-          "description": "Geen gegevenswinning, geen surveillance kapitalisme, alleen tools die voor jou werken"
-        },
-        "innovation": {
-          "title": "Innovatie",
-          "description": "Bewijzen dat Europese software mooi, functioneel en privacy-first kan zijn"
-        }
-      },
-      "cta": "Verken Switch-to.eu"
     }
   }
 }

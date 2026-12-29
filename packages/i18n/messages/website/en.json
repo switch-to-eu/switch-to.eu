@@ -135,8 +135,6 @@
     "serviceRequestNamePlaceholder": "e.g., ProtonMail, Nextcloud, Signal",
     "serviceRequestDescriptionLabel": "Why should we add this service?",
     "serviceRequestDescriptionPlaceholder": "Tell us about this service, what it does, why it's a good EU alternative, and what non-EU service it could replace...",
-    "serviceRequestContactLabel": "Your Email (optional)",
-    "serviceRequestContactPlaceholder": "your.email@example.com",
     "serviceRequestSubmitButton": "Request Service",
     "serviceRequestSubmitting": "Submitting...",
     "serviceRequestSuccessMessage": "Thank you for your suggestion! We'll review it and consider adding this service.",
@@ -146,8 +144,7 @@
       "titleMinLength": "Service name must be at least 5 characters.",
       "titleNoHtml": "HTML tags are not allowed in the service name.",
       "descriptionMinLength": "Description must be at least 10 characters.",
-      "descriptionNoHtml": "HTML tags are not allowed in the description.",
-      "invalidEmail": "Invalid email address."
+      "descriptionNoHtml": "HTML tags are not allowed in the description."
     },
     "buttonText": "Contribute to Switch-to.EU",
     "meta": {
@@ -773,8 +770,6 @@
       "newServiceCategory": "Suggest New Service",
       "feedbackCategory": "General Feedback",
       "otherCategory": "Other",
-      "contactInfoLabel": "Email (optional)",
-      "contactInfoPlaceholder": "Your email for follow-up",
       "submitButton": "Submit Feedback",
       "submitting": "Submitting...",
       "successMessage": "Thank you for your feedback! Your issue has been created.",
@@ -785,8 +780,7 @@
         "titleNoHtml": "HTML tags are not allowed in the title.",
         "descriptionMinLength": "Description must be at least 10 characters.",
         "descriptionNoHtml": "HTML tags are not allowed in the description.",
-        "categoryRequired": "Please select a category.",
-        "invalidEmail": "Invalid email address."
+        "categoryRequired": "Please select a category."
       }
     }
   },

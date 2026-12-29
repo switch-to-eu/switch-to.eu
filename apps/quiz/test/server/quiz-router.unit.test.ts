@@ -1,8 +1,30 @@
-import { describe, it, expect, beforeEach, vi } from "vitest";
+import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import { MockRedis } from "@switch-to-eu/db/mock-redis";
 import { hashAdminToken } from "@switch-to-eu/db/admin";
 
-const mockRedis = new MockRedis();
+import type { QuizStateUpdate } from "@/server/db/types";
+
+/** The mock with the pub/sub of a real subscriber */
+class PubSubRedis extends MockRedis {
+  private listeners = new Set<() => void>();
+
+  subscribe(_channel: string, listener: () => void) {
+    this.listeners.add(listener);
+    return Promise.resolve();
+  }
+
+  unsubscribe(_channel: string, listener: () => void) {
+    this.listeners.delete(listener);
+    return Promise.resolve();
+  }
+
+  override publish() {
+    this.listeners.forEach((listener) => listener());
+    return Promise.resolve(this.listeners.size);
+  }
+}
+
+const mockRedis = new PubSubRedis();
 
 vi.mock("@switch-to-eu/db/redis", () => ({
   getRedis: () => Promise.resolve(mockRedis),
@@ -15,6 +37,15 @@ function getCaller(ip?: string) {
   const headers = new Headers();
   if (ip) headers.set("x-forwarded-for", ip);
   return createCaller({ redis: mockRedis as never, headers });
+}
+
+/** What a client sees right after it connects */
+async function getFirstUpdate(quizId: string): Promise<QuizStateUpdate> {
+  for await (const update of await getCaller().quiz.subscribe({ quizId })) {
+    if ("gone" in update) break;
+    return update;
+  }
+  throw new Error("The quiz is gone");
 }
 
 /** Seed a quiz directly in mock Redis */
@@ -128,6 +159,47 @@ describe("quiz router", () => {
       expect(result.quiz.timerSeconds).toBe(0);
       const stored = mockRedis._getHash(`quiz:${result.quiz.id}`);
       expect(stored!.timerSeconds).toBe("0");
+    });
+  });
+
+  describe("create with questions", () => {
+    it("stores all questions in one request", async () => {
+      const { quiz } = await getCaller().quiz.create({
+        encryptedData: "test-data",
+        timerSeconds: 0,
+        questions: Array.from({ length: 50 }, (_, i) => ({
+          encryptedQuestion: `q${i}`,
+          encryptedAnswerKey: `a${i}`,
+        })),
+      });
+
+      expect(quiz.questionCount).toBe(50);
+      expect(mockRedis._getHash(`quiz:${quiz.id}:q:49`)).toEqual({
+        encryptedQuestion: "q49",
+        encryptedAnswerKey: "a49",
+        timerOverride: "",
+      });
+    });
+
+    it("expires after 7 days by default, without extra days in Redis", async () => {
+      const { quiz } = await getCaller().quiz.create({
+        encryptedData: "x",
+        timerSeconds: 0,
+        questions: [{ encryptedQuestion: "q" }],
+      });
+      const week = 7 * 86_400;
+      for (const key of [`quiz:${quiz.id}`, `quiz:${quiz.id}:q:0`]) {
+        expect(mockRedis._getTtl(key)).toBeGreaterThan(week - 10);
+        expect(mockRedis._getTtl(key)).toBeLessThanOrEqual(week);
+      }
+    });
+
+    it("keeps a quiz without an expiry", async () => {
+      const { quiz } = await getCaller().quiz.create({
+        encryptedData: "x", timerSeconds: 0, expirationHours: 0,
+      });
+      expect(quiz.expiresAt).toBe("");
+      expect(mockRedis._getTtl(`quiz:${quiz.id}`)).toBeUndefined();
     });
   });
 
@@ -260,6 +332,30 @@ describe("quiz router", () => {
       await expect(
         caller.quiz.join({ quizId: id, nickname: "Bob" })
       ).rejects.toThrow("lobby");
+    });
+  });
+
+  describe("join errors", () => {
+    it("rejects a nickname that is in use, ignoring case", async () => {
+      await seedQuiz("testquiz40", { state: "lobby" });
+      const caller = getCaller();
+      await caller.quiz.join({ quizId: "testquiz40", nickname: "Ana" });
+      await expect(
+        caller.quiz.join({ quizId: "testquiz40", nickname: " ANA " }),
+      ).rejects.toMatchObject({ code: "CONFLICT" });
+    });
+
+    it("has different codes for a full quiz and a closed lobby", async () => {
+      await seedQuiz("testquiz41", { state: "lobby" });
+      for (let i = 0; i < 50; i++) await seedParticipant("testquiz41", `sess${1000 + i}`, `P${i}`);
+      await expect(
+        getCaller().quiz.join({ quizId: "testquiz41", nickname: "Late" }),
+      ).rejects.toMatchObject({ code: "FORBIDDEN" });
+
+      await seedQuiz("testquiz42", { state: "active" });
+      await expect(
+        getCaller().quiz.join({ quizId: "testquiz42", nickname: "Late" }),
+      ).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
     });
   });
 
@@ -423,6 +519,29 @@ describe("quiz router", () => {
           quizId: id, sessionId: "fake0001", questionIndex: 0, encryptedAnswer: "a1",
         })
       ).rejects.toThrow("Not a participant");
+    });
+  });
+
+  describe("late answers", () => {
+    async function seedStarted(id: string, secondsAgo: number, timerOverride = "") {
+      await seedQuiz(id, { state: "active", questionCount: 1 });
+      await mockRedis.hSet(`quiz:${id}`, {
+        questionStartedAt: new Date(Date.now() - secondsAgo * 1000).toISOString(),
+      });
+      await mockRedis.hSet(`quiz:${id}:q:0`, { encryptedQuestion: "q", timerOverride });
+      await seedParticipant(id, "sess0001", "Ana");
+      return getCaller().quiz.submitAnswer({
+        quizId: id, sessionId: "sess0001", questionIndex: 0, encryptedAnswer: "enc",
+      });
+    }
+
+    it("rejects an answer after the timer", async () => {
+      await expect(seedStarted("testquiz43", 30)).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
+    });
+
+    it("uses the timer of the question when it has one", async () => {
+      await expect(seedStarted("testquiz44", 30, "60")).resolves.toEqual({ position: 1 });
+      await expect(seedStarted("testquiz45", 15, "10")).rejects.toThrow("Time is up");
     });
   });
 
@@ -597,9 +716,10 @@ describe("quiz router", () => {
         })
       ).rejects.toThrow("not in active");
 
-      // 9. Get answers for question 0
-      const answers = await caller.quiz.getAnswers({ quizId, index: 0 });
-      expect(answers).toHaveLength(2);
+      // 9. The results have both answers for question 0
+      const update = await getFirstUpdate(quizId);
+      expect(update.played).toHaveLength(1);
+      expect(update.played![0]!.answers).toHaveLength(2);
 
       // 10. Next question
       const next = await caller.quiz.nextQuestion({ quizId, adminToken });
@@ -698,34 +818,222 @@ describe("quiz router", () => {
     });
   });
 
-  // --- getAnswers ---
+  // --- subscribe ---
 
-  describe("getAnswers", () => {
-    it("returns answers with positions", async () => {
-      const id = "testquiz20";
-      await seedQuiz(id, { state: "results", questionCount: 1 });
+  describe("subscribe", () => {
+    async function seedGame(id: string, state: string) {
+      await seedQuiz(id, { state, questionCount: 2, currentQuestion: 0 });
+      await mockRedis.hSet(`quiz:${id}:q:0`, {
+        encryptedQuestion: "enc-question",
+        encryptedAnswerKey: "enc-answer-key",
+        timerOverride: "",
+      });
+      await seedQuestion(id, 1);
+      for (const [sessionId, nickname] of [["sess0050", "Ana"], ["sess0051", "Bo"]] as const) {
+        await seedParticipant(id, sessionId, nickname);
+        await mockRedis.rPush(`quiz:${id}:order:0`, sessionId);
+        await mockRedis.hSet(`quiz:${id}:a:0:${sessionId}`, {
+          encryptedAnswer: `enc-${nickname}`,
+          answeredAt: new Date().toISOString(),
+        });
+      }
+    }
+
+    it("does not send the correct answer while a question is active", async () => {
+      await seedGame("testquiz50", "active");
+      const update = await getFirstUpdate("testquiz50");
+
+      expect(update.currentQuestion).toMatchObject({
+        index: 0,
+        encryptedQuestion: "enc-question",
+        totalAnswers: 2,
+        timerSeconds: 20,
+      });
+      expect(update.serverNow).toBeGreaterThan(0);
+      expect(JSON.stringify(update)).not.toContain("enc-answer-key");
+    });
+
+    it("sends no questions in the lobby", async () => {
+      await seedGame("testquiz51", "lobby");
+      const update = await getFirstUpdate("testquiz51");
+
+      expect(update.currentQuestion).toBeUndefined();
+      expect(update.played).toBeUndefined();
+    });
+
+    it("sends the played questions with their answers in order", async () => {
+      await seedGame("testquiz52", "results");
+      const { played, participants } = await getFirstUpdate("testquiz52");
+
+      expect(played).toHaveLength(1);
+      expect(played![0]!.encryptedAnswerKey).toBe("enc-answer-key");
+      expect(played![0]!.answers.map((a) => a.encryptedAnswer)).toEqual(["enc-Ana", "enc-Bo"]);
+      const ana = participants.find((p) => p.nickname === "Ana")!;
+      expect(played![0]!.answers[0]!.participantId).toBe(ana.id);
+    });
+
+    it("never sends a session id", async () => {
+      await seedGame("testquiz53", "results");
+      expect(JSON.stringify(await getFirstUpdate("testquiz53"))).not.toContain("sess005");
+    });
+
+    it("reports a quiz that does not exist, and ends", async () => {
+      const updates = [];
+      for await (const update of await getCaller().quiz.subscribe({ quizId: "nosuchquiz" })) {
+        updates.push(update);
+      }
+      expect(updates).toEqual([{ gone: true }]);
+    });
+
+    it("reports a deleted quiz to connected players", async () => {
+      const id = "testquiz54";
+      const { adminToken } = await seedQuiz(id, { state: "lobby" });
+      const updates = (await getCaller().quiz.subscribe({ quizId: id }))[Symbol.asyncIterator]();
+
+      expect((await updates.next()).value).toMatchObject({ quiz: { state: "lobby" } });
+      const next = updates.next();
+      await getCaller().quiz.delete({ quizId: id, adminToken });
+      expect((await next).value).toEqual({ gone: true });
+    });
+  });
+
+  // --- resume ---
+
+  describe("resume", () => {
+    it("returns the same public id and the player's own answer", async () => {
+      const id = "testquiz55";
+      await seedQuiz(id, { state: "lobby", questionCount: 1 });
       await seedQuestion(id, 0);
-
-      // Seed answers manually
-      await mockRedis.rPush(`quiz:${id}:order:0`, "sess0050");
-      await mockRedis.rPush(`quiz:${id}:order:0`, "sess0051");
-      await mockRedis.hSet(`quiz:${id}:a:0:sess0050`, {
-        encryptedAnswer: "enc-a1",
-        answeredAt: new Date().toISOString(),
-      });
-      await mockRedis.hSet(`quiz:${id}:a:0:sess0051`, {
-        encryptedAnswer: "enc-a2",
-        answeredAt: new Date().toISOString(),
-      });
-
       const caller = getCaller();
-      const answers = await caller.quiz.getAnswers({ quizId: id, index: 0 });
+      const { sessionId, participantId } = await caller.quiz.join({ quizId: id, nickname: "Ana" });
 
-      expect(answers).toHaveLength(2);
-      expect(answers[0]!.sessionId).toBe("sess0050");
-      expect(answers[0]!.position).toBe(1);
-      expect(answers[1]!.sessionId).toBe("sess0051");
-      expect(answers[1]!.position).toBe(2);
+      expect(await caller.quiz.resume({ quizId: id, sessionId })).toEqual({ participantId, answer: null });
+
+      await mockRedis.hSet(`quiz:${id}`, { state: "active", questionStartedAt: new Date().toISOString() });
+      await caller.quiz.submitAnswer({ quizId: id, sessionId, questionIndex: 0, encryptedAnswer: "enc" });
+
+      expect(await caller.quiz.resume({ quizId: id, sessionId })).toEqual({
+        participantId,
+        answer: { questionIndex: 0, encryptedAnswer: "enc" },
+      });
+    });
+
+    it("rejects a session that is not in the quiz", async () => {
+      await seedQuiz("testquiz56", { state: "active" });
+      await expect(
+        getCaller().quiz.resume({ quizId: "testquiz56", sessionId: "sess0099" }),
+      ).rejects.toMatchObject({ code: "FORBIDDEN" });
+    });
+
+    it("does not accept a public id as a session id", async () => {
+      const id = "testquiz57";
+      await seedQuiz(id, { state: "lobby" });
+      const caller = getCaller();
+      const { participantId } = await caller.quiz.join({ quizId: id, nickname: "Ana" });
+      await expect(
+        caller.quiz.resume({ quizId: id, sessionId: participantId.slice(0, 8) }),
+      ).rejects.toMatchObject({ code: "FORBIDDEN" });
+    });
+  });
+
+  // --- getQuestions and saveQuestions ---
+
+  describe("saveQuestions", () => {
+    const question = (n: number) => ({
+      encryptedQuestion: `new-question-${n}`,
+      encryptedAnswerKey: `new-key-${n}`,
+    });
+
+    it("replaces the whole list and removes the rest", async () => {
+      const id = "testquiz60";
+      const { adminToken } = await seedQuiz(id, { questionCount: 3 });
+      for (const i of [0, 1, 2]) await seedQuestion(id, i);
+      const caller = getCaller();
+
+      const { version } = await caller.quiz.saveQuestions({
+        quizId: id, adminToken, baseVersion: 1, questions: [question(0), question(1)],
+      });
+
+      expect(await caller.quiz.getQuestions({ quizId: id, adminToken })).toEqual({
+        version,
+        questions: [0, 1].map((index) => ({ index, ...question(index), timerOverride: null })),
+      });
+      expect(mockRedis._getHash(`quiz:${id}:q:2`)).toBeUndefined();
+    });
+
+    it("does not overwrite a change from somewhere else", async () => {
+      const id = "testquiz61";
+      const { adminToken } = await seedQuiz(id, { questionCount: 1 });
+      await seedQuestion(id, 0);
+      const caller = getCaller();
+      await caller.quiz.updateQuestion({ quizId: id, adminToken, index: 0, encryptedQuestion: "from-mcp" });
+
+      await expect(
+        caller.quiz.saveQuestions({ quizId: id, adminToken, baseVersion: 1, questions: [question(0)] }),
+      ).rejects.toMatchObject({ code: "CONFLICT" });
+      expect(mockRedis._getHash(`quiz:${id}:q:0`)!.encryptedQuestion).toBe("from-mcp");
+    });
+
+    it("needs the admin token to read or save", async () => {
+      const id = "testquiz62";
+      await seedQuiz(id, { questionCount: 1 });
+      const input = { quizId: id, adminToken: "wrong" };
+      await expect(getCaller().quiz.getQuestions(input)).rejects.toMatchObject({ code: "FORBIDDEN" });
+      await expect(
+        getCaller().quiz.saveQuestions({ ...input, baseVersion: 1, questions: [question(0)] }),
+      ).rejects.toMatchObject({ code: "FORBIDDEN" });
+    });
+
+    it("reads questions from before the separate answer key", async () => {
+      const id = "testquiz63";
+      const { adminToken } = await seedQuiz(id, { questionCount: 1 });
+      await seedQuestion(id, 0);
+      const { questions } = await getCaller().quiz.getQuestions({ quizId: id, adminToken });
+      expect(questions[0]).toMatchObject({ encryptedQuestion: "encrypted-question-0", encryptedAnswerKey: "" });
+    });
+  });
+
+  // --- rate limits ---
+
+  describe("rate limits", () => {
+    beforeEach(() => vi.stubEnv("NODE_ENV", "production"));
+    afterEach(() => vi.unstubAllEnvs());
+
+    it("lets 40 players on one network join and answer", async () => {
+      const id = "testquiz70";
+      await seedQuiz(id, { state: "lobby", questionCount: 1 });
+      await seedQuestion(id, 0);
+      const caller = getCaller("198.51.100.7");
+
+      const players = [];
+      for (let i = 0; i < 40; i++) {
+        players.push(await caller.quiz.join({ quizId: id, nickname: `Player ${i}` }));
+      }
+      await mockRedis.hSet(`quiz:${id}`, { state: "active", questionStartedAt: new Date().toISOString() });
+      for (const { sessionId } of players) {
+        await caller.quiz.submitAnswer({ quizId: id, sessionId, questionIndex: 0, encryptedAnswer: "enc" });
+      }
+      expect(await mockRedis.lLen(`quiz:${id}:order:0`)).toBe(40);
+    });
+
+    it("stops the 21st create in a minute from one address", async () => {
+      const caller = getCaller("198.51.100.8");
+      const create = () => caller.quiz.create({ encryptedData: "x", timerSeconds: 0 });
+      for (let i = 0; i < 20; i++) await create();
+      await expect(create()).rejects.toMatchObject({ code: "TOO_MANY_REQUESTS" });
+    });
+
+    it("limits one player without stopping the others", async () => {
+      const id = "testquiz71";
+      await seedQuiz(id, { state: "active" });
+      await seedParticipant(id, "sess0001", "Ana");
+      await seedParticipant(id, "sess0002", "Bo");
+      const caller = getCaller("198.51.100.9");
+      for (let i = 0; i < 60; i++) await caller.quiz.resume({ quizId: id, sessionId: "sess0001" });
+      await expect(
+        caller.quiz.resume({ quizId: id, sessionId: "sess0001" }),
+      ).rejects.toMatchObject({ code: "TOO_MANY_REQUESTS" });
+      await expect(caller.quiz.resume({ quizId: id, sessionId: "sess0002" })).resolves.toBeDefined();
     });
   });
 

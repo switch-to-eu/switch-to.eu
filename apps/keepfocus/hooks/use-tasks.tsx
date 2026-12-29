@@ -1,67 +1,66 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, useRef, ReactNode } from 'react';
 import { Task } from '../lib/types';
+
+/** A removed task and its place in the list, for undo. */
+export interface RemovedTask {
+  task: Task;
+  index: number;
+}
 
 interface TasksContextType {
   tasks: Task[];
-  activeTaskId: string | null;
   isLoading: boolean;
   addTask: (description: string) => void;
   updateTask: (id: string, description: string) => void;
   toggleTask: (id: string) => void;
-  deleteTask: (id: string) => void;
-  setActiveTask: (id: string | null) => void;
-  incrementTaskPomodoros: (id: string) => void;
+  deleteTask: (id: string) => RemovedTask[];
+  clearCompleted: () => RemovedTask[];
+  restoreTasks: (removed: RemovedTask[]) => void;
   reorderTasks: (startIndex: number, endIndex: number) => void;
-  clearCompleted: () => void;
 }
 
 const TasksContext = createContext<TasksContextType | undefined>(undefined);
 
 const TASKS_STORAGE_KEY = 'keepfocus-tasks';
-const ACTIVE_TASK_STORAGE_KEY = 'keepfocus-active-task';
+
+function loadTasks(): Task[] {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(TASKS_STORAGE_KEY) ?? '[]') as Array<Omit<Task, 'createdAt'> & { createdAt: string }>;
+    return parsed.map((task) => ({ ...task, createdAt: new Date(task.createdAt) }));
+  } catch (error) {
+    console.error('Failed to load tasks:', error);
+    return [];
+  }
+}
 
 export const TasksProvider = ({ children }: { children: ReactNode }) => {
   const [tasks, setTasks] = useState<Task[]>([]);
-  const [activeTaskId, setActiveTaskId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  // The list as it came from storage. Saving it again could undo a newer change in another tab.
+  const loadedTasks = useRef<Task[] | null>(null);
 
-  // Load tasks and active task from localStorage on mount
+  // Load tasks on mount, and again when another tab changes them. Otherwise the
+  // next change in this tab would overwrite the tasks of the other one.
   useEffect(() => {
-    const loadData = () => {
-      try {
-        // Load tasks
-        const savedTasks = localStorage.getItem(TASKS_STORAGE_KEY);
-        if (savedTasks) {
-          const parsed = JSON.parse(savedTasks) as Array<Omit<Task, 'createdAt'> & { createdAt: string }>;
-          const tasksWithDates: Task[] = parsed.map((task) => ({
-            ...task,
-            createdAt: new Date(task.createdAt),
-          }));
-          setTasks(tasksWithDates);
-        }
-
-        // Load active task
-        const savedActiveTask = localStorage.getItem(ACTIVE_TASK_STORAGE_KEY);
-        if (savedActiveTask) {
-          setActiveTaskId(savedActiveTask);
-        }
-      } catch (error) {
-        console.error('Failed to load tasks:', error);
-        setTasks([]);
-        setActiveTaskId(null);
-      } finally {
-        setIsLoading(false);
-      }
+    const load = () => {
+      loadedTasks.current = loadTasks();
+      setTasks(loadedTasks.current);
     };
+    load();
+    setIsLoading(false);
 
-    loadData();
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === TASKS_STORAGE_KEY) load();
+    };
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
   }, []);
 
   // Save tasks to localStorage when they change
   useEffect(() => {
-    if (!isLoading) {
+    if (!isLoading && tasks !== loadedTasks.current) {
       try {
         localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify(tasks));
       } catch (error) {
@@ -70,22 +69,7 @@ export const TasksProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [tasks, isLoading]);
 
-  // Save active task to localStorage when it changes
-  useEffect(() => {
-    if (!isLoading) {
-      try {
-        if (activeTaskId) {
-          localStorage.setItem(ACTIVE_TASK_STORAGE_KEY, activeTaskId);
-        } else {
-          localStorage.removeItem(ACTIVE_TASK_STORAGE_KEY);
-        }
-      } catch (error) {
-        console.error('Failed to save active task:', error);
-      }
-    }
-  }, [activeTaskId, isLoading]);
-
-  const generateId = () => `task_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+  const generateId = () => `task_${Date.now()}_${Math.random().toString(36).slice(2, 11)}`;
 
   const addTask = (description: string) => {
     const newTask: Task = {
@@ -93,7 +77,6 @@ export const TasksProvider = ({ children }: { children: ReactNode }) => {
       description: description.trim(),
       completed: false,
       createdAt: new Date(),
-      pomodoros: 0,
     };
     setTasks(prev => [...prev, newTask]);
   };
@@ -108,38 +91,30 @@ export const TasksProvider = ({ children }: { children: ReactNode }) => {
     setTasks(prev => prev.map(task =>
       task.id === id ? { ...task, completed: !task.completed } : task
     ));
-
-    // If the task was active and is being completed, clear active task
-    if (activeTaskId === id) {
-      setActiveTaskId(null);
-    }
   };
 
-  const deleteTask = (id: string) => {
-    setTasks(prev => prev.filter(task => task.id !== id));
-
-    // If the deleted task was active, clear active task
-    if (activeTaskId === id) {
-      setActiveTaskId(null);
-    }
+  const removeTasks = (shouldRemove: (task: Task) => boolean): RemovedTask[] => {
+    const removed = tasks
+      .map((task, index) => ({ task, index }))
+      .filter(({ task }) => shouldRemove(task));
+    const ids = new Set(removed.map(({ task }) => task.id));
+    setTasks(prev => prev.filter(task => !ids.has(task.id)));
+    return removed;
   };
 
-  const setActiveTask = (id: string | null) => {
-    // Only allow setting active task if it exists and is not completed
-    if (id) {
-      const task = tasks.find(t => t.id === id);
-      if (task && !task.completed) {
-        setActiveTaskId(id);
+  const deleteTask = (id: string) => removeTasks(task => task.id === id);
+
+  const clearCompleted = () => removeTasks(task => task.completed);
+
+  const restoreTasks = (removed: RemovedTask[]) => {
+    setTasks(prev => {
+      const restored = [...prev];
+      // In list order, so that each index is correct again when its task goes in
+      for (const { task, index } of removed) {
+        restored.splice(index, 0, task);
       }
-    } else {
-      setActiveTaskId(null);
-    }
-  };
-
-  const incrementTaskPomodoros = (id: string) => {
-    setTasks(prev => prev.map(task =>
-      task.id === id ? { ...task, pomodoros: task.pomodoros + 1 } : task
-    ));
+      return restored;
+    });
   };
 
   const reorderTasks = (startIndex: number, endIndex: number) => {
@@ -150,36 +125,24 @@ export const TasksProvider = ({ children }: { children: ReactNode }) => {
       return;
     }
 
-    const newActiveTasks = [...activeTasks];
-    const movedItems = newActiveTasks.splice(startIndex, 1);
+    const [movedTask] = activeTasks.splice(startIndex, 1);
+    if (!movedTask) return;
+    activeTasks.splice(endIndex, 0, movedTask);
 
-    if (movedItems.length === 0) {
-      return; // Safety check
-    }
-
-    const movedTask = movedItems[0]!; // Safe since we checked length above
-    newActiveTasks.splice(endIndex, 0, movedTask);
-
-    setTasks([...newActiveTasks, ...completedTasks]);
-  };
-
-  const clearCompleted = () => {
-    setTasks(prev => prev.filter(task => !task.completed));
+    setTasks([...activeTasks, ...completedTasks]);
   };
 
   return (
     <TasksContext.Provider value={{
       tasks,
-      activeTaskId,
       isLoading,
       addTask,
       updateTask,
       toggleTask,
       deleteTask,
-      setActiveTask,
-      incrementTaskPomodoros,
-      reorderTasks,
       clearCompleted,
+      restoreTasks,
+      reorderTasks,
     }}>
       {children}
     </TasksContext.Provider>

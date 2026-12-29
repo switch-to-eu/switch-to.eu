@@ -2,22 +2,25 @@ import "./styles/globals.css";
 
 import { type Metadata } from "next";
 import { fontVariables } from "@switch-to-eu/ui/fonts";
-import { ListChecks, Plus } from "lucide-react";
+import { ListChecks } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { TRPCReactProvider } from "@/lib/trpc-client";
 import { Header } from "@switch-to-eu/blocks/components/header";
 import { Footer } from "@switch-to-eu/blocks/components/footer";
-import { Button } from "@switch-to-eu/ui/components/button";
+import { CreateLink } from "@switch-to-eu/blocks/components/create-link";
 import { BrandIndicator } from "@switch-to-eu/blocks/components/brand-indicator";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { routing, type Locale } from "@switch-to-eu/i18n/routing";
 import { notFound } from "next/navigation";
 import { Link } from "@switch-to-eu/i18n/navigation";
 import { NavLanguageSelector } from "@switch-to-eu/blocks/components/nav-language-selector";
+import { SkipLink } from "@switch-to-eu/blocks/components/skip-link";
 import { NavMenu } from "@switch-to-eu/blocks/components/nav-menu";
 import { MobileNav } from "@switch-to-eu/blocks/components/mobile-nav";
 import { type MainNavItem } from "@switch-to-eu/blocks/components/nav-types";
+import { Toaster } from "@switch-to-eu/ui/components/toaster";
+import { Toaster as SonnerToaster } from "sonner";
 import { HeaderFeedback } from "@switch-to-eu/blocks/components/header-feedback";
 import { mainSiteUrl } from "@switch-to-eu/blocks/data/main-site";
 import { generateLanguageAlternates } from "@switch-to-eu/i18n/utils";
@@ -69,7 +72,7 @@ export default async function LocaleLayout({
   const navT = await getTranslations({ locale, namespace: 'layout.nav' });
   const footerT = await getTranslations({ locale, namespace: 'layout.footer' });
   const toolsT = await getTranslations({ locale, namespace: 'footerTools' });
-
+  const chromeT = await getTranslations({ locale, namespace: "chrome" });
 
   const navItems: MainNavItem[] = [
     { title: navT('about'), href: mainSiteUrl(locale, '/about') },
@@ -80,7 +83,8 @@ export default async function LocaleLayout({
       <body>
         <NextIntlClientProvider>
           <TRPCReactProvider>
-            <div className="min-h-screen bg-muted">
+            <div className="flex min-h-screen flex-col bg-background">
+              <SkipLink />
               <Header
                 logo={
                   <Link href="/">
@@ -98,27 +102,24 @@ export default async function LocaleLayout({
                 navigation={
                   <>
                     <NavMenu navItems={navItems} />
-                    <Link href="/create">
-                      <Button size="sm" variant="secondary">
-                        <Plus className="mr-2 h-4 w-4" />
-                        {t('createList')}
-                      </Button>
-                    </Link>
+                    <CreateLink>{t('createList')}</CreateLink>
                     <NavLanguageSelector locale={locale as Locale} />
                   </>
                 }
                 mobileNavigation={
                   <MobileNav navItems={navItems} locale={locale as Locale}>
-                    <Link href="/create">
-                      <Button size="sm" variant="secondary" className="w-full">
-                        <Plus className="mr-2 h-4 w-4" />
-                        {t('createList')}
-                      </Button>
-                    </Link>
+                    <CreateLink className="w-full">{t('createList')}</CreateLink>
                   </MobileNav>
                 }
               />
-              {children}
+              <main id="main" tabIndex={-1} className="flex-1 outline-none">
+                {children}
+              </main>
+              <Toaster
+                sonner={SonnerToaster}
+                label={chromeT("notifications")}
+                closeLabel={chromeT("close")}
+              />
               <HeaderFeedback toolId="listy" />
               <Footer
                 currentToolId="listy"

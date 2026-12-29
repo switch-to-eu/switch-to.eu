@@ -55,12 +55,6 @@ export const issueSchema = z.object({
     .max(1000, "Description must be less than 1000 characters long")
     .regex(/^[^<>]*$/, "HTML tags are not allowed"),
   category: z.enum(["bug", "feature", "feedback", "other", "new-service"]),
-  contactInfo: z
-    .string()
-    .max(100, "Contact info must be less than 100 characters long")
-    .email("Invalid email address")
-    .optional()
-    .or(z.literal("")),
 });
 
 export type IssueFormData = z.infer<typeof issueSchema>;
@@ -103,10 +97,6 @@ export async function createGitHubIssue(
 
   if (toolId) {
     issueBody = `**Tool:** ${toolId}\n${issueBody}`;
-  }
-
-  if (formData.contactInfo) {
-    issueBody += `\n\n---\n**Contact:** ${formData.contactInfo}`;
   }
 
   issueBody += `\n\n---\n**Submission ID:** ${formData.submissionId}`;
@@ -168,14 +158,14 @@ export function createIssueRouteHandler(toolId: string) {
         );
       }
 
-      const { title, description, category, contactInfo } =
+      const { title, description, category } =
         validationResult.data;
       const submissionId = uuidv4();
 
       // Process in background
       setImmediate(() => {
         void createGitHubIssue(
-          { title, description, category, contactInfo, submissionId, clientId },
+          { title, description, category, submissionId, clientId },
           toolId
         );
       });

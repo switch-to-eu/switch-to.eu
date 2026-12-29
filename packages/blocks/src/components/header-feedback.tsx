@@ -8,6 +8,10 @@ interface HeaderFeedbackProps {
   toolId: string;
 }
 
+/**
+ * Floating button, only where the screen is wide enough to leave a free margin
+ * beside the content. The footer always has the same Feedback link.
+ */
 export function HeaderFeedback({ toolId }: HeaderFeedbackProps) {
   const t = useTranslations("feedback");
 
@@ -17,10 +21,10 @@ export function HeaderFeedback({ toolId }: HeaderFeedbackProps) {
       trigger={
         <button
           type="button"
-          className="fixed bottom-4 right-4 z-50 flex items-center justify-center gap-2 rounded-full bg-tool-primary p-3 sm:px-4 sm:py-2.5 text-sm font-semibold text-white shadow-lg transition-all hover:shadow-xl hover:scale-105 cursor-pointer"
+          className="focus-ring fixed bottom-4 right-4 z-50 hidden cursor-pointer items-center justify-center gap-2 rounded-full bg-tool-primary px-4 py-2.5 text-sm font-semibold text-tool-primary-foreground shadow-md transition-opacity hover:opacity-90 2xl:flex print:hidden"
         >
-          <MessageSquarePlus className="h-5 w-5 sm:h-4 sm:w-4" />
-          <span className="hidden sm:inline">{t("triggerButton")}</span>
+          <MessageSquarePlus className="h-4 w-4" aria-hidden="true" />
+          {t("triggerButton")}
         </button>
       }
     />

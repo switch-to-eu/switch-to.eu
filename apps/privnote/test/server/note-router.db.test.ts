@@ -190,6 +190,29 @@ describe("note router (integration — real Redis)", () => {
     });
   });
 
+  describe("key check", () => {
+    it("keeps the note for a wrong key and gives it to one reader", async () => {
+      const caller = getCaller();
+      const keyCheck = "a".repeat(64);
+      const { noteId } = await caller.note.create({
+        encryptedContent: "secret",
+        expiry: "1h",
+        keyCheck,
+      });
+
+      await expect(
+        caller.note.read({ id: noteId, keyCheck: "b".repeat(64) }),
+      ).rejects.toMatchObject({ code: "FORBIDDEN" });
+
+      const reads = await Promise.allSettled(
+        Array.from({ length: 20 }, () =>
+          caller.note.read({ id: noteId, keyCheck }),
+        ),
+      );
+      expect(reads.filter((read) => read.status === "fulfilled")).toHaveLength(1);
+    });
+  });
+
   describe("health", () => {
     it("pings real Redis successfully", async () => {
       const caller = getCaller();

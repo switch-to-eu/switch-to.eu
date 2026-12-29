@@ -4,321 +4,359 @@
             "title": "Quiz: maak live quizzen met scores | switch-to.eu",
             "description": "Organiseer live quizsessies voor klassen en teams, met live scores. End-to-end versleuteld, en spelers doen mee zonder account of registratie."
         },
+        "pages": {
+            "create": {
+                "title": "Maak een quiz | Quiz | switch-to.eu",
+                "description": "Schrijf je vragen en deel de link met de spelers. Je hebt geen account nodig."
+            },
+            "quiz": {
+                "title": "Live quiz | Quiz | switch-to.eu",
+                "description": "Open de link om mee te doen aan de quiz. Je hebt geen account nodig."
+            },
+            "privacy": {
+                "title": "Privacybeleid | Quiz | switch-to.eu",
+                "description": "Wat Quiz versleutelt, wat leesbaar wordt opgeslagen en wanneer een quiz wordt verwijderd."
+            },
+            "mcp": {
+                "title": "Een quiz maken met een AI-assistent (MCP) | Quiz | switch-to.eu",
+                "description": "Verbind een AI-assistent via MCP met Quiz om de vragen van een quiz te schrijven en te wijzigen."
+            }
+        },
         "header": {
-            "createQuiz": "Quiz Maken",
-            "about": "Over",
-            "mcp": "MCP"
+            "createQuiz": "Quiz maken"
         },
         "nav": {
-            "about": "Over",
-            "mcp": "MCP",
             "tools": "Tools"
         },
         "footer": {
-            "about": "Over",
             "privacy": "Privacybeleid",
-            "mcp": "MCP Integratie",
-            "copyright": "{year} <link>switch-to.eu</link> — een project van"
+            "mcp": "MCP-integratie"
         }
     },
     "ErrorStates": {
         "missingKey": {
-            "title": "Ontbrekende Encryptiesleutel",
-            "message": "Deze quiz vereist een encryptiesleutel om te bekijken. De sleutel zou in de URL na het # symbool moeten staan.",
-            "urlFormat": "Verwacht URL-formaat:",
-            "urlExample": "/quiz/[id]#key=[encryptiesleutel]"
+            "title": "Deze link is niet compleet",
+            "message": "Het deel na de # ontbreekt. Vraag de host om de volledige link, of scan de QR-code opnieuw."
         },
-        "quizNotFound": {
-            "title": "Quiz Niet Gevonden",
-            "titleAdmin": "Quiz Niet Gevonden of Geen Toegang",
-            "message": "Deze quiz bestaat niet of is verwijderd.",
-            "messageAdmin": "Deze quiz bestaat niet, is verlopen, of je hebt geen beheerderstoegang.",
-            "returnHome": "Terug naar Home"
+        "notFound": {
+            "title": "Quiz niet gevonden",
+            "message": "Deze quiz is verwijderd of verlopen, of er zit een fout in de link."
         },
         "decryption": {
-            "title": "Ontsleuteling Mislukt",
-            "message": "Kan de quizgegevens niet ontsleutelen. Dit kan komen door een ongeldige encryptiesleutel of beschadigde gegevens.",
-            "technicalDetails": "Technische details:",
-            "returnHome": "Terug naar Home"
-        }
+            "title": "Deze link heeft de verkeerde sleutel",
+            "message": "De quiz bestaat, maar met deze link kun je hem niet openen. Vraag de host om de volledige link en kopieer hem helemaal."
+        },
+        "hostLink": {
+            "title": "Deze hostlink is niet compleet",
+            "message": "Open de volledige link die je kreeg toen je de quiz maakte."
+        },
+        "accessDenied": {
+            "title": "Geen toegang",
+            "message": "Dit is niet de juiste hostlink voor deze quiz. Open de link die je kreeg toen je de quiz maakte."
+        },
+        "returnHome": "Naar de homepage",
+        "loading": "Laden",
+        "reconnecting": "Geen verbinding. We proberen het opnieuw."
+    },
+    "copy": {
+        "copied": "Gekopieerd",
+        "blocked": "Je browser blokkeerde het kopiëren. Kopieer de link uit dit veld."
     },
     "home": {
         "hero": {
-            "title": "Live Quizzen,",
-            "titleHighlight": "Geen Registratie Nodig",
-            "badge": "Live & Interactief",
-            "subtitle": "Maak interactieve quizzen in seconden. Deelnemers doen mee via een link of QR-code. Strijd op een real-time scorebord. Volledig versleuteld.",
-            "createQuiz": "Maak een Quiz"
+            "title": "Live quizzen zonder accounts",
+            "subtitle": "Schrijf je vragen en deel een link. Tot 50 spelers antwoorden op hun eigen telefoon.",
+            "createQuiz": "Maak een quiz"
         },
-        "features": {
-            "title": "Hoe het werkt",
-            "create": {
-                "title": "Maak Je Quiz",
-                "description": "Voeg meerkeuzevragen toe met een timer. Stel de juiste antwoorden in en pas de ervaring aan."
+        "sample": {
+            "question": "Wat is de langste rivier van de EU?",
+            "a": "Rijn",
+            "b": "Donau",
+            "c": "Loire",
+            "d": "Elbe"
+        },
+        "steps": {
+            "title": "Zo werkt het",
+            "write": {
+                "title": "Schrijf de vragen",
+                "description": "Twee tot zes antwoorden per vraag, waarvan één goed. Voeg een timer toe als je druk wilt."
             },
             "share": {
-                "title": "Deel de Link",
-                "description": "Deel een link of scan een QR-code. Deelnemers doen direct mee — geen accounts, geen downloads."
+                "title": "Deel de link",
+                "description": "Spelers openen de link of scannen de QR-code, en kiezen een bijnaam."
             },
             "play": {
-                "title": "Speel Live",
-                "description": "Beheer de quizflow. Deelnemers beantwoorden in real-time en strijden op een snelheidsgebaseerd scorebord."
-            },
-            "results": {
-                "title": "Bekijk Resultaten",
-                "description": "Bekijk antwoordverdelingen, scores en het eindpodium. Alles wordt client-side berekend voor privacy."
+                "title": "Speel samen",
+                "description": "Jij bepaalt het tempo. Een sneller goed antwoord levert meer punten op, of je zet de scores uit."
             }
         },
         "privacy": {
-            "title": "Privacy Eerst",
-            "description": "Alle quizinhoud is end-to-end versleuteld. De server ziet nooit je vragen of antwoorden. Quizzen verlopen automatisch na de door jou gekozen tijd."
+            "title": "Wat onze server kan lezen",
+            "encrypted": "Versleuteld in je browser: de titel, de vragen en elk antwoord.",
+            "readable": "Leesbaar voor ons: bijnamen, tijdstippen en de instellingen van de quiz.",
+            "deleted": "Na 7 dagen verwijderd, tenzij je een andere termijn kiest.",
+            "link": "Lees het privacybeleid"
         },
-        "trust": {
-            "badges": {
-                "encrypted": "End-to-end versleuteld",
-                "realtime": "Real-time gameplay",
-                "european": "Europees gehost"
-            }
-        },
-        "mcp": {
-            "title": "MCP Integratie",
-            "description": "Maak en beheer quizzen programmatisch met AI-assistenten via het Model Context Protocol."
-        },
-        "cta": {
-            "title": "Klaar om te Quizzen?",
-            "description": "Maak een live quiz in seconden. Geen registratie nodig.",
-            "button": "Maak Je Quiz"
-        }
+        "mcp": "Laat een AI-assistent de vragen schrijven, via MCP"
     },
     "create": {
-        "title": "Maak een Quiz",
-        "subtitle": "Voeg vragen toe en configureer je quizinstellingen",
-        "quizTitle": "Quiztitel",
-        "quizTitlePlaceholder": "bijv. Aardrijkskunde Uitdaging",
-        "quizDescription": "Beschrijving (optioneel)",
-        "quizDescriptionPlaceholder": "bijv. Test je kennis van wereldhoofdsteden",
+        "heading": "Maak een quiz",
+        "title": {
+            "label": "Titel",
+            "placeholder": "bijv. Rivieren en hoofdsteden"
+        },
+        "description": {
+            "label": "Notities voor jezelf (optioneel)",
+            "placeholder": "bijv. Klas 3B, laatste les"
+        },
         "questions": "Vragen",
-        "addQuestion": "Vraag Toevoegen",
-        "duplicateQuestion": "Vraag dupliceren",
-        "questionPlaceholder": "Voer je vraag in",
-        "optionPlaceholder": "Optie {number}",
-        "correctAnswer": "Juiste antwoord",
-        "removeQuestion": "Vraag verwijderen",
+        "addQuestion": "Vraag toevoegen",
+        "questionLimit": "Een quiz heeft maximaal {max} vragen",
+        "questionNumber": "Vraag {number}",
+        "questionPlaceholder": "Je vraag",
+        "dragQuestion": "Vraag {number} slepen",
+        "moveUp": "Vraag {number} omhoog",
+        "moveDown": "Vraag {number} omlaag",
+        "duplicateQuestion": "Vraag {number} dupliceren",
+        "removeQuestion": "Vraag {number} verwijderen",
+        "optionsOf": "Antwoorden op vraag {number}",
+        "correctAnswerHint": "Druk op de letter van het goede antwoord.",
+        "markCorrect": "Optie {letter} als goed markeren",
+        "optionLabel": "Vraag {number}, optie {letter}",
+        "optionPlaceholder": "Optie {letter}",
         "addOption": "Optie toevoegen",
-        "removeOption": "Optie verwijderen",
+        "removeOption": "Optie {letter} verwijderen",
+        "fillQuestionText": "Schrijf de vraag.",
+        "fillAllOptions": "Vul alle opties in, of verwijder de lege.",
+        "chooseCorrectAnswer": "Kies het goede antwoord.",
+        "drag": {
+            "instructions": "Druk op spatie om een vraag op te pakken, verplaats hem met de pijltjestoetsen en druk weer op spatie om hem neer te zetten. Druk op escape om te annuleren.",
+            "start": "Vraag {number} opgepakt.",
+            "over": "Nu op plek {number}.",
+            "end": "Neergezet op plek {number}.",
+            "cancel": "Verplaatsen geannuleerd."
+        },
         "settings": "Instellingen",
-        "timerPerQuestion": "Timer per vraag",
+        "timerPerQuestion": "Tijd per vraag",
         "noTimer": "Geen timer",
-        "seconds": "{count} seconden",
-        "expiration": "Quiz verloopt na",
+        "seconds": "{count, plural, one {# seconde} other {# seconden}}",
+        "expiration": "Verwijder de quiz na",
         "noExpiration": "Nooit",
-        "hours": "{count} uur",
-        "days": "{count} dagen",
-        "scoring": "Scores",
-        "scoringDescription": "Toon punten en juist/onjuist feedback per vraag",
-        "leaderboard": "Ranglijst",
-        "leaderboardDescription": "Toon ranglijst en podium aan deelnemers",
-        "createQuiz": "Quiz Maken",
-        "creating": "Aanmaken...",
-        "needAtLeastOneQuestion": "Voeg minstens één vraag toe",
-        "fillAllOptions": "Vul alle opties in voor elke vraag",
-        "fillQuestionText": "Vul de vraagtekst in voor elke vraag"
+        "noExpirationHint": "De quiz blijft op onze server staan tot je hem verwijdert met je hostlink.",
+        "hours": "{count, plural, one {# uur} other {# uur}}",
+        "days": "{count, plural, one {# dag} other {# dagen}}",
+        "scoringEnabled": {
+            "label": "Scores",
+            "hint": "Spelers zien hun punten en of hun antwoord goed was."
+        },
+        "leaderboardEnabled": {
+            "label": "Scorebord",
+            "hint": "Spelers zien na elke vraag het scorebord, en aan het eind een podium."
+        },
+        "leaderboardNeedsScoring": "Het scorebord werkt alleen met scores.",
+        "createQuiz": "Quiz maken",
+        "creating": "Bezig met maken...",
+        "error": {
+            "rateLimit": "Je hebt te veel verzoeken gestuurd. Wacht een minuut en probeer het opnieuw. Je vragen staan er nog.",
+            "failed": "De quiz is niet gemaakt. Controleer je verbinding en probeer het opnieuw. Je vragen staan er nog."
+        }
     },
     "quiz": {
-        "missingEncryptionKey": "Ongeldige link. Vraag de quizhost om de volledige link met de encryptiesleutel.",
-        "draft": {
-            "notOpenYet": "Quiz Nog Niet Open",
-            "waitingForLobby": "De host heeft de lobby nog niet geopend. Even geduld."
-        },
         "join": {
-            "title": "Doe Mee aan een Quiz",
-            "subtitle": "Voer je bijnaam in om mee te doen",
-            "nickname": "Je Bijnaam",
-            "nicknamePlaceholder": "bijv. Alex",
-            "joinButton": "Deelnemen",
-            "joining": "Deelnemen...",
-            "quizAlreadyStarted": "Deze quiz is al begonnen.",
-            "error": "Deelnemen mislukt. Probeer het opnieuw."
+            "nickname": "Je bijnaam",
+            "nicknameHint": "Iedereen in de quiz ziet hem, en onze server kan hem lezen. <link>Privacybeleid</link>",
+            "joinButton": "Meedoen",
+            "joining": "Je doet zo mee...",
+            "error": {
+                "nicknameTaken": "Iemand in deze quiz heeft die bijnaam al. Kies een andere.",
+                "full": "Deze quiz is vol. Er zijn 50 spelers.",
+                "closed": "De host heeft de lobby net gesloten. Deze pagina verandert zodra je mee kunt doen.",
+                "rateLimit": "Er doen te veel mensen tegelijk mee. Wacht een minuut en probeer het opnieuw.",
+                "failed": "Dat lukte niet. Controleer je verbinding en probeer het opnieuw."
+            }
+        },
+        "notJoined": {
+            "draft": {
+                "title": "Nog niet open",
+                "message": "Houd deze pagina open. Je kunt meedoen zodra de host de lobby opent."
+            },
+            "active": {
+                "title": "Al begonnen",
+                "message": "Na de start kun je niet meer meedoen. Speelt de host de quiz opnieuw, dan kun je op deze pagina meedoen."
+            },
+            "finished": {
+                "title": "Deze quiz is afgelopen",
+                "message": "Speelt de host de quiz opnieuw, dan kun je op deze pagina meedoen."
+            }
         },
         "lobby": {
-            "title": "Wachten tot de quiz begint...",
-            "participants": "Deelnemers",
-            "noParticipants": "Nog geen deelnemers",
-            "waitingForHost": "Wachten tot de host de quiz start",
-            "shareLink": "Deel deze link om mee te doen:",
-            "copyLink": "Link Kopiëren",
-            "linkCopied": "Link gekopieerd!",
-            "startQuiz": "Quiz Starten",
-            "needParticipants": "Minstens 1 deelnemer nodig om te starten",
-            "needQuestions": "Minstens 1 vraag nodig om te starten"
+            "participants": "{count, plural, one {# speler} other {# spelers}}",
+            "noParticipants": "Er doet nog niemand mee.",
+            "waitingForHost": "Je doet mee. De host start de quiz.",
+            "scanToJoin": "Scan om mee te doen",
+            "qrCode": "QR-code met de link naar de quiz",
+            "copyLink": "Spelerslink kopiëren",
+            "startQuiz": "Quiz starten",
+            "needParticipants": "Je kunt starten zodra er één speler meedoet."
         },
         "active": {
             "question": "Vraag {current} van {total}",
-            "timeLeft": "Tijd over",
-            "answered": "Antwoord ingediend!",
-            "waitingForResults": "Wachten op resultaten..."
+            "secondsLeft": "{count, plural, one {Nog # seconde} other {Nog # seconden}}",
+            "sending": "Je antwoord wordt verstuurd...",
+            "answered": "Antwoord verstuurd.",
+            "waitingForResults": "Wachten op de resultaten.",
+            "timeUp": "De tijd is om.",
+            "notSent": "Je antwoord is niet verstuurd. Kies het opnieuw."
         },
         "results": {
             "title": "Resultaten",
-            "correct": "Correct!",
+            "correct": "Goed",
             "incorrect": "Fout",
-            "yourAnswer": "Jouw antwoord",
-            "correctAnswer": "Juiste antwoord",
-            "points": "{points} punten",
-            "position": "#{position}",
-            "nextQuestion": "Volgende Vraag",
-            "showResults": "Resultaten Tonen",
-            "finishQuiz": "Quiz Beëindigen",
-            "waitingForNext": "Wachten tot de host verdergaat..."
+            "noAnswer": "Je hebt niet op tijd geantwoord",
+            "yourAnswer": "jouw antwoord",
+            "correctAnswer": "goed antwoord",
+            "answerCount": "{count, plural, one {# antwoord} other {# antwoorden}}",
+            "points": "{points, plural, one {# punt} other {# punten}}",
+            "showResults": "Resultaten tonen",
+            "nextQuestion": "Volgende vraag",
+            "finishQuiz": "Quiz beëindigen",
+            "waitingForNext": "Wachten tot de host verdergaat."
         },
         "leaderboard": {
             "title": "Scorebord",
-            "rank": "Rang",
-            "player": "Speler",
-            "score": "Score",
-            "points": "ptn"
+            "rank": "Plaats",
+            "you": "jij",
+            "points": "{points, plural, one {# punt} other {# punten}}"
         },
         "finished": {
-            "title": "Quiz Voltooid!",
-            "podium": "Eindresultaten",
+            "title": "Dat was de quiz",
             "first": "1e",
             "second": "2e",
             "third": "3e",
-            "yourScore": "Jouw Score",
-            "totalPoints": "{points} punten",
-            "playAgain": "Nog een Quiz Maken",
-            "backHome": "Terug naar Home"
+            "yourScore": "Jouw score",
+            "yourPlace": "Plaats {rank} van {total}",
+            "totalPoints": "{points, plural, one {# punt} other {# punten}}",
+            "playAgainHint": "Speelt de host opnieuw, dan kun je op deze pagina meedoen.",
+            "createQuiz": "Maak een quiz"
         }
     },
     "admin": {
-        "title": "Quiz Beheer",
-        "controlPanel": "Bedieningspaneel",
-        "editQuestions": "Vragen",
+        "hostLinkHint": "Bewaar je hostlink. Alleen daarmee kom je terug op deze pagina.",
+        "copyHostLink": "Hostlink kopiëren",
+        "questions": "{count, plural, one {# vraag} other {# vragen}}",
         "editButton": "Bewerken",
         "doneButton": "Klaar",
-        "addQuestionLobby": "Vraag Toevoegen",
         "saving": "Opslaan...",
-        "openLobby": "Lobby Openen",
-        "backToDraft": "Terug naar Bewerken",
-        "resetQuiz": "Opnieuw Spelen",
-        "resetTitle": "Quiz Resetten?",
-        "resetConfirm": "Dit zet de quiz terug naar de bewerkingsmodus. Alle antwoorden en deelnemers worden gewist.",
-        "deleteQuiz": "Quiz Verwijderen",
-        "deleteTitle": "Quiz Verwijderen?",
-        "deleteConfirm": "Weet je zeker dat je deze quiz wilt verwijderen? Dit kan niet ongedaan worden gemaakt.",
-        "quizDeleted": "Quiz succesvol verwijderd",
+        "saved": "Opgeslagen",
+        "saveFailed": "Je laatste wijzigingen zijn niet opgeslagen. Controleer je verbinding en probeer het opnieuw.",
+        "saveConflict": "De vragen zijn in een ander venster gewijzigd. Je laatste wijzigingen zijn niet opgeslagen.",
+        "loadOther": "Gooi de mijne weg en laad de andere versie",
+        "loadFailed": "De vragen zijn niet geladen. Controleer je verbinding en probeer het opnieuw.",
+        "tryAgain": "Probeer opnieuw",
+        "noQuestions": "Nog geen vragen.",
+        "emptyQuestion": "Lege vraag",
+        "emptyOption": "Lege optie",
+        "correctAnswer": "Goed antwoord",
+        "incompleteQuestion": "Niet compleet: elke vraag heeft een tekst, ingevulde opties en een goed antwoord nodig.",
+        "needQuestions": "Voeg een vraag toe om de lobby te openen.",
+        "needCompleteQuestions": "{count, plural, one {Maak # vraag compleet om de lobby te openen.} other {Maak # vragen compleet om de lobby te openen.}}",
+        "openLobby": "Lobby openen",
+        "backToDraft": "Terug naar bewerken",
+        "backToDraftTitle": "Spelers verwijderen?",
+        "backToDraftConfirm": "{count, plural, one {Er doet # speler mee. Die moet zich straks opnieuw aanmelden.} other {Er doen # spelers mee. Die moeten zich straks opnieuw aanmelden.}}",
+        "answeredCount": "{count} van {total} antwoorden binnen.",
+        "everyoneAnswered": "Dat is iedereen.",
+        "showAnswer": "Antwoord tonen",
+        "hideAnswer": "Antwoord verbergen",
+        "finishTitle": "Nu al stoppen?",
+        "finishConfirm": "{count, plural, one {Er is nog # vraag over. Hierna kun je niet meer verder met de quiz.} other {Er zijn nog # vragen over. Hierna kun je niet meer verder met de quiz.}}",
+        "onlyHostSeesScores": "Alleen jij ziet deze scores, want het scorebord staat uit.",
+        "resultsPerQuestion": "Resultaten per vraag",
+        "resetQuiz": "Opnieuw spelen",
+        "resetTitle": "Opnieuw spelen?",
+        "resetConfirm": "Dit wist alle scores, antwoorden en spelers. Je vragen blijven staan.",
+        "resetAction": "Resultaten wissen",
+        "deleteQuiz": "Quiz verwijderen",
+        "deleteTitle": "Deze quiz verwijderen?",
+        "deleteConfirm": "Dit verwijdert de vragen, spelers en resultaten. Je kunt het niet ongedaan maken.",
         "cancel": "Annuleren",
-        "confirm": "Bevestigen"
-    },
-    "about": {
-        "title": "Over Quiz",
-        "description": "Quiz is een gratis, privacy-first live quiztool. Maak interactieve quizzen, deel een link en strijd in real-time — alles zonder accounts of tracking.",
-        "howItWorks": "Hoe het werkt",
-        "step1Title": "Maak",
-        "step1": "Maak een quiz met meerkeuzevragen",
-        "step2Title": "Deel",
-        "step2": "Deel de link of QR-code met deelnemers",
-        "step3Title": "Speel",
-        "step3": "Beheer de quizflow als presentator",
-        "step4Title": "Resultaten",
-        "step4": "Deelnemers beantwoorden in real-time en zien het scorebord",
-        "privacy": "Privacy & Beveiliging",
-        "privacyEncryptionTitle": "End-to-End Versleuteld",
-        "privacyEncryption": "Alle quizinhoud wordt in je browser versleuteld. De server ziet nooit je vragen of antwoorden.",
-        "privacyNoTrackingTitle": "Geen Tracking",
-        "privacyNoTracking": "Geen cookies, geen analytics, geen accounts nodig. Quizzen verlopen automatisch na de door jou gekozen tijd.",
-        "openSource": "Open Source",
-        "openSourceText": "Quiz maakt deel uit van het switch-to.eu-platform, dat gebruikers helpt om EU-gebaseerde digitale tools te vinden en te gebruiken.",
-        "ctaButton": "Maak een Quiz"
+        "error": {
+            "rateLimit": "Te veel verzoeken. Wacht een minuut en probeer het opnieuw.",
+            "failed": "Dat lukte niet. Controleer je verbinding en probeer het opnieuw."
+        }
     },
     "privacy": {
         "title": "Privacybeleid",
-        "intro": "Quiz is ontworpen met privacy als kern. Hier is hoe we omgaan met je gegevens.",
         "encryption": {
-            "title": "End-to-End Encryptie",
-            "description": "Alle quizinhoud (vragen, antwoorden, opties) wordt versleuteld in je browser voordat het naar onze servers wordt gestuurd. We zien of bewaren je quizinhoud nooit in leesbare vorm."
+            "title": "Wat versleuteld is",
+            "description": "Je browser versleutelt de titel, je notities, de vragen, de goede antwoorden en de keuze van elke speler voordat hij ze verstuurt. De sleutel staat in de link na de #, en browsers sturen dat deel niet naar een server."
         },
-        "data": {
-            "title": "Wat We Opslaan",
-            "description": "We slaan versleutelde quizgegevens, bijnamen van deelnemers en antwoordtijdstempels op. Alle gegevens worden automatisch verwijderd wanneer de quiz verloopt."
+        "readable": {
+            "title": "Wat wij kunnen lezen",
+            "description": "Bijnamen, het tijdstip waarop iemand meedeed of antwoordde, de volgorde van de antwoorden, en de instellingen en voortgang van de quiz. Je IP-adres bewaren we ongeveer een minuut, om een stortvloed aan verzoeken tegen te houden."
         },
-        "noTracking": {
-            "title": "Geen Tracking",
-            "description": "We gebruiken geen cookies, analytics of enige vorm van tracking. Er zijn geen accounts nodig."
+        "deletion": {
+            "title": "Wanneer een quiz wordt verwijderd",
+            "description": "Na de termijn die de host koos, van 1 uur tot 7 dagen. Koos de host Nooit, dan blijft de quiz staan tot de host hem verwijdert. Een host kan een quiz altijd verwijderen."
         },
-        "expiration": {
-            "title": "Automatische Verloop",
-            "description": "Alle quizzen worden automatisch verwijderd na de door jou gekozen verlooptijd (1 uur tot 7 dagen)."
+        "browser": {
+            "title": "Wat in je browser blijft",
+            "description": "Een cookie met je taal. Speel je mee, dan een id waarmee je na herladen verder kunt. Schrijf je een quiz, dan de onaffe tekst, tot je de quiz maakt of het tabblad sluit. Er is geen analytics of tracking."
+        },
+        "mcp": {
+            "title": "Als je een AI-assistent gebruikt",
+            "description": "Met MCP gaan de vragen en de sleutel leesbaar door onze server voordat de quiz versleuteld wordt opgeslagen. Het bedrijf achter de assistent kan ze ook lezen. Maak de quiz in je browser als je end-to-endversleuteling wilt."
         }
     },
     "McpPage": {
-        "hero": {
-            "title": "MCP Integratie",
-            "subtitle": "Maak en beheer quizzen rechtstreeks vanuit elke MCP-compatibele AI-assistent of tool.",
-            "badges": {
-                "aiPowered": "AI-Aangedreven",
-                "encrypted": "End-to-End Versleuteld",
-                "open": "Open Protocol"
-            }
+        "title": "Maak een quiz met een AI-assistent",
+        "intro": "Quiz heeft een endpoint voor het Model Context Protocol (MCP), een open standaard waarmee AI-assistenten andere software kunnen gebruiken. Je assistent kan een quiz schrijven, de vragen wijzigen en de quiz verwijderen. Het spel leid je zelf in de browser.",
+        "privacy": {
+            "title": "Niet end-to-end versleuteld",
+            "description": "Met MCP gaan je quiz en de sleutel leesbaar door onze server voordat de quiz versleuteld wordt opgeslagen. Wil je end-to-endversleuteling, maak de quiz dan in de browser."
         },
-        "whatIsMcp": {
-            "title": "Wat is MCP?",
-            "description": "Het Model Context Protocol (MCP) is een open standaard waarmee AI-assistenten kunnen communiceren met externe tools en diensten. Quiz biedt een MCP-endpoint waarmee AI-agents quizzen kunnen aanmaken, vragen kunnen toevoegen en bewerken, en de volledige quizlevenscyclus kunnen beheren — allemaal zonder uw AI-workflow te verlaten."
-        },
-        "tools": {
-            "title": "Beschikbare Tools",
-            "createQuiz": {
-                "description": "Maak een nieuwe quiz met vragen. Retourneert een admin-URL (met de encryptiesleutel en admin-token) plus een deelnemers-URL."
-            },
-            "getQuiz": {
-                "description": "Haal de volledige details van een quiz op, inclusief alle ontsleutelde vragen, deelnemers en status. Vereist de admin-URL."
-            },
-            "addQuestion": {
-                "description": "Voeg een nieuwe vraag toe aan een bestaande quiz (moet in conceptstatus zijn). Vereist de admin-URL."
-            },
-            "updateQuestion": {
-                "description": "Werk een bestaande vraag bij in een quiz (moet in conceptstatus zijn). Vereist de admin-URL."
-            },
-            "removeQuestion": {
-                "description": "Verwijder een vraag uit een quiz (moet in conceptstatus zijn). Resterende vragen worden opnieuw geïndexeerd. Vereist de admin-URL."
-            },
-            "deleteQuiz": {
-                "description": "Verwijder een quiz en alle bijbehorende gegevens permanent. Dit kan niet ongedaan worden gemaakt. Vereist de admin-URL."
-            },
-            "params": {
-                "title": "(vereist) — De quiztitel",
-                "description": "(optioneel) — Quizbeschrijving",
-                "questions": "(vereist) — Array van vragen met text, options, correctIndex en optioneel timerOverride",
-                "timerSeconds": "(optioneel, standaard: 0) — Standaard timer per vraag in seconden (0 = geen timer)",
-                "expirationHours": "(optioneel, standaard: 0) — Uren tot de quiz verloopt (0 = geen verloop, 1–168)",
-                "adminUrl": "(vereist) — De admin-URL die bij het aanmaken van de quiz werd geretourneerd",
-                "text": "(vereist) — De vraagtekst",
-                "options": "(vereist) — 2–4 antwoordopties",
-                "correctIndex": "(vereist) — 0-gebaseerde index van het juiste antwoord",
-                "timerOverride": "(optioneel) — Per-vraag timer override in seconden (5–120)",
-                "index": "(vereist) — 0-gebaseerde index van de vraag"
-            }
-        },
-        "adminKey": {
-            "title": "Over de Admin-URL",
-            "description": "Wanneer u een quiz aanmaakt via MCP, ontvangt de AI-assistent de admin-URL die zowel de encryptiesleutel als het admin-token bevat. Deze URL wordt niet op de server opgeslagen — hij bestaat alleen in het gespreksgeheugen van de AI. Afhankelijk van welke tool u gebruikt, kan de admin-URL in uw gespreksgeschiedenis bewaard blijven. Maak alleen quizzen aan via vertrouwde tools en behandel de admin-URL als een wachtwoord."
+        "hostLink": {
+            "title": "Je hostlink staat in de chat",
+            "description": "De assistent krijgt de hostlink, met de sleutel en het token. Die kan in je chatgeschiedenis blijven staan, dus behandel hem als een wachtwoord. Geef spelers de andere link."
         },
         "setup": {
-            "title": "Installatie-instructies",
-            "streamableHttp": {
-                "title": "Streamable HTTP (aanbevolen)",
-                "description": "Als uw MCP-client streamable HTTP ondersteunt, voeg dan de server-URL rechtstreeks toe aan uw MCP-configuratiebestand."
+            "title": "Instellen",
+            "http": {
+                "title": "Clients met streamable HTTP",
+                "description": "Voeg het adres toe aan de MCP-configuratie van je client."
             },
             "stdio": {
-                "title": "Stdio Bridge",
-                "description": "Voor MCP-clients die alleen stdio-transport ondersteunen, gebruik de mcp-remote bridge om via HTTP te verbinden.",
-                "note": "Vereist mcp-remote (automatisch geïnstalleerd via npx) om stdio naar HTTP te bridgen."
+                "title": "Clients met alleen stdio",
+                "description": "Gebruik mcp-remote als brug. npx installeert die de eerste keer."
             }
         },
-        "security": {
-            "title": "Beveiligingsopmerking",
-            "description": "Alle quizinhoud wordt versleuteld met AES-256-GCM vóór opslag — de server ziet nooit de platte tekst. Bij het aanmaken of beheren van quizzen via MCP gaan de encryptiesleutel en het admin-token via het MCP-protocol. Gebruik dit alleen met vertrouwde tools en deel deelname-links (geen admin-links) met deelnemers."
+        "tools": {
+            "title": "Wat de assistent kan",
+            "create_quiz": "Een quiz met vragen maken. Geeft de hostlink en de spelerslink terug.",
+            "get_quiz": "De vragen, spelers en status van een quiz lezen.",
+            "add_question": "Eén vraag toevoegen terwijl de lobby dicht is.",
+            "update_question": "Eén vraag wijzigen terwijl de lobby dicht is.",
+            "upsert_questions": "Meerdere vragen in één stap toevoegen en wijzigen.",
+            "remove_question": "Eén vraag verwijderen terwijl de lobby dicht is.",
+            "delete_quiz": "Een quiz met alle gegevens verwijderen. Dit kan niet ongedaan worden gemaakt."
         },
-        "cta": "Maak een Quiz"
+        "required": "verplicht",
+        "optional": "optioneel",
+        "params": {
+            "title": "De titel.",
+            "description": "Notities voor de host.",
+            "questions": "Een lijst van 1 tot 50 vragen. Elke vraag heeft text, options, correctIndex en eventueel timerOverride.",
+            "upsertQuestions": "Een lijst van vragen, zoals bij create_quiz. Een vraag met een index vervangt die vraag.",
+            "timerSeconds": "Seconden per vraag. 0 betekent geen timer, en dat is de standaard.",
+            "expirationHours": "Uren tot de quiz wordt verwijderd, maximaal 168. De standaard is 168. 0 betekent nooit.",
+            "scoringEnabled": "Punten tonen aan de spelers. Staat standaard aan.",
+            "leaderboardEnabled": "Het scorebord en podium tonen. Staat standaard aan.",
+            "adminUrl": "De hostlink van de quiz.",
+            "text": "De vraag.",
+            "options": "2 tot 6 antwoorden.",
+            "correctIndex": "De plek van het goede antwoord, geteld vanaf 0.",
+            "timerOverride": "Seconden voor alleen deze vraag, van 5 tot 120.",
+            "index": "De plek van de vraag, geteld vanaf 0."
+        }
     }
 }

@@ -1,9 +1,8 @@
 import { describe, it, expect } from "vitest";
 import {
   formatTime,
-  getPhaseEmoji,
-  calculateProgress,
   getTimerDurations,
+  toLocalDate,
 } from "../../lib/timer-utils";
 
 describe("formatTime", () => {
@@ -34,43 +33,6 @@ describe("formatTime", () => {
   it("pads single digit minutes and seconds", () => {
     expect(formatTime(5)).toBe("00:05");
     expect(formatTime(65)).toBe("01:05");
-  });
-});
-
-describe("getPhaseEmoji", () => {
-  it('returns tomato emoji for "work"', () => {
-    expect(getPhaseEmoji("work")).toBe("🍅");
-  });
-
-  it('returns coffee emoji for "shortBreak"', () => {
-    expect(getPhaseEmoji("shortBreak")).toBe("☕");
-  });
-
-  it('returns plant emoji for "longBreak"', () => {
-    expect(getPhaseEmoji("longBreak")).toBe("🌿");
-  });
-});
-
-describe("calculateProgress", () => {
-  it("returns 0 at the start (full time remaining)", () => {
-    expect(calculateProgress(1500, 1500)).toBe(0);
-  });
-
-  it("returns 50 at the halfway point", () => {
-    expect(calculateProgress(1500, 750)).toBe(50);
-  });
-
-  it("returns 100 at completion (no time remaining)", () => {
-    expect(calculateProgress(1500, 0)).toBe(100);
-  });
-
-  it("handles 0 phase duration without dividing by zero", () => {
-    expect(calculateProgress(0, 0)).toBe(0);
-  });
-
-  it("calculates fractional progress correctly", () => {
-    expect(calculateProgress(100, 75)).toBe(25);
-    expect(calculateProgress(100, 33)).toBeCloseTo(67);
   });
 });
 
@@ -112,5 +74,14 @@ describe("getTimerDurations", () => {
       shortBreak: 60,
       longBreak: 60,
     });
+  });
+});
+
+describe("toLocalDate", () => {
+  it("uses the time zone of the visitor and not UTC", () => {
+    const justBeforeMidnight = new Date(2026, 0, 5, 23, 59, 59).getTime();
+
+    expect(toLocalDate(justBeforeMidnight)).toBe("2026-01-05");
+    expect(toLocalDate(justBeforeMidnight + 1000)).toBe("2026-01-06");
   });
 });

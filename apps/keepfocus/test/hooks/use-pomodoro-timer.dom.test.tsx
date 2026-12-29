@@ -1,386 +1,373 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { renderHook, act } from "@testing-library/react";
-import { DEFAULT_SETTINGS } from "../../lib/types";
+import { act, renderHook } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { usePomodoroTimer } from "../../hooks/use-pomodoro-timer";
+import { playChime, showNotification, unlockSound } from "../../lib/alerts";
+import { DEFAULT_SETTINGS, type PomodoroSettings } from "../../lib/types";
 
-// The hook reads its notification text from next-intl. These tests render the
-// hook without a NextIntlClientProvider, so the mock returns the message key.
 vi.mock("next-intl", () => ({
   useTranslations: () => (key: string) => key,
 }));
+vi.mock("../../lib/alerts", () => ({
+  playChime: vi.fn().mockResolvedValue(true),
+  showNotification: vi.fn(),
+  unlockSound: vi.fn(),
+}));
 
-// Mock Worker constructor
-let mockWorkerPostMessage: ReturnType<typeof vi.fn>;
-let mockWorkerTerminate: ReturnType<typeof vi.fn>;
-let workerOnMessage: ((_event: MessageEvent) => void) | null = null;
+const NOW = new Date(2026, 0, 5, 12, 0, 0);
+const SESSION_KEY = "keepfocus-session";
+const DAY_COUNT_KEY = "keepfocus-day-count";
+
+/** Ticks like the real worker, on the fake timers. */
+class FakeWorker {
+  onmessage: (() => void) | null = null;
+  intervalId?: ReturnType<typeof setInterval>;
+
+  postMessage(message: string) {
+    clearInterval(this.intervalId);
+    if (message === "start") {
+      this.intervalId = setInterval(() => this.onmessage?.(), 250);
+    }
+  }
+
+  terminate() {
+    clearInterval(this.intervalId);
+  }
+}
 
 beforeEach(() => {
-  vi.useFakeTimers();
-
-  mockWorkerPostMessage = vi.fn();
-  mockWorkerTerminate = vi.fn();
-  workerOnMessage = null;
-
-  // Must use function (not arrow) so it can be called with `new`
-  const MockWorker = vi.fn(function (this: Record<string, unknown>) {
-    this.postMessage = mockWorkerPostMessage;
-    this.terminate = mockWorkerTerminate;
-    Object.defineProperty(this, "onmessage", {
-      get() {
-        return workerOnMessage;
-      },
-      set(handler: (_event: MessageEvent) => void) {
-        workerOnMessage = handler;
-      },
-      configurable: true,
-    });
-  });
-
-  vi.stubGlobal("Worker", MockWorker);
-
-  // Ensure Notification mock has "granted" permission for these tests
-  Object.defineProperty(Notification, "permission", {
-    value: "granted",
-    writable: true,
-    configurable: true,
-  });
+  vi.useFakeTimers({ now: NOW });
+  vi.stubGlobal("Worker", FakeWorker);
 });
 
 afterEach(() => {
   vi.useRealTimers();
-  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
-// Helper to simulate a worker tick
-function simulateWorkerTick(timeLeft: number, isComplete: boolean) {
-  act(() => {
-    workerOnMessage?.({
-      data: { type: "tick", timeLeft, isComplete },
-    } as MessageEvent);
-  });
+function renderTimer(changes: Partial<PomodoroSettings> = {}) {
+  return renderHook(
+    (settings: PomodoroSettings) => usePomodoroTimer({ settings }),
+    { initialProps: { ...DEFAULT_SETTINGS, ...changes } },
+  );
 }
 
-// Dynamic import to pick up mocks
-async function importHook() {
-  const mod = await import("../../hooks/use-pomodoro-timer");
-  return mod.usePomodoroTimer;
+function wait(seconds: number) {
+  act(() => {
+    vi.advanceTimersByTime(seconds * 1000);
+  });
 }
 
 describe("usePomodoroTimer", () => {
-  describe("initialization", () => {
-    it("initializes with work phase and correct timeLeft", async () => {
-      const usePomodoroTimer = await importHook();
-      const { result } = renderHook(() =>
-        usePomodoroTimer({ settings: DEFAULT_SETTINGS }),
-      );
+  it("starts with a full work session", () => {
+    const { result } = renderTimer();
+
+    expect(result.current).toMatchObject({
+      phase: "work",
+      timeLeft: 1500,
+      isRunning: false,
+      isStarted: false,
+      completedToday: 0,
+      notice: null,
+    });
+  });
+
+  it("counts down at once after start, and unlocks the sound", () => {
+    const { result } = renderTimer();
+    act(() => result.current.start());
+
+    expect(result.current.isRunning).toBe(true);
+    expect(unlockSound).toHaveBeenCalled();
+    wait(10);
+    expect(result.current.timeLeft).toBe(1490);
+  });
+
+  it("keeps the time during a pause and continues from it", () => {
+    const { result } = renderTimer();
+    act(() => result.current.start());
+    wait(100);
+    act(() => result.current.pause());
+    wait(500);
+    expect(result.current.timeLeft).toBe(1400);
+
+    act(() => result.current.start());
+    wait(10);
+    expect(result.current.timeLeft).toBe(1390);
+  });
+
+  it("reset gives the full time back", () => {
+    const { result } = renderTimer();
+    act(() => result.current.start());
+    wait(100);
+    act(() => result.current.reset());
+
+    expect(result.current.isRunning).toBe(false);
+    expect(result.current.timeLeft).toBe(1500);
+  });
+
+  it("shows the time and the phase in the page title while it runs", () => {
+    const { result } = renderTimer();
+    act(() => result.current.start());
+    wait(1);
+    expect(document.title).toBe(
+      "24:59 pomodoro.timer.phases.work | KeepFocus",
+    );
+
+    act(() => result.current.pause());
+    expect(document.title).toBe("layout.metadata.title");
+  });
+
+  describe("end of a phase", () => {
+    it("goes to a short break, counts the session and alerts", () => {
+      const { result } = renderTimer({ desktopNotifications: true });
+      act(() => result.current.start());
+      wait(1500);
+
+      expect(result.current).toMatchObject({
+        phase: "shortBreak",
+        timeLeft: 300,
+        isRunning: false,
+        completedToday: 1,
+        notice: { completed: "work", next: "shortBreak" },
+      });
+      expect(playChime).toHaveBeenCalledTimes(1);
+      expect(showNotification).toHaveBeenCalledTimes(1);
+    });
+
+    it("goes back to work after a break, without counting it", () => {
+      const { result } = renderTimer();
+      act(() => result.current.skip());
+      act(() => result.current.start());
+      wait(300);
 
       expect(result.current.phase).toBe("work");
-      expect(result.current.timeLeft).toBe(DEFAULT_SETTINGS.workDuration * 60);
-      expect(result.current.isRunning).toBe(false);
-      expect(result.current.completedPomodoros).toBe(0);
+      expect(result.current.completedToday).toBe(0);
     });
 
-    it("creates a Worker on mount", async () => {
-      const usePomodoroTimer = await importHook();
-      renderHook(() => usePomodoroTimer({ settings: DEFAULT_SETTINGS }));
-
-      expect(Worker).toHaveBeenCalled();
-    });
-  });
-
-  describe("formatTime", () => {
-    it("formats seconds correctly", async () => {
-      const usePomodoroTimer = await importHook();
-      const { result } = renderHook(() =>
-        usePomodoroTimer({ settings: DEFAULT_SETTINGS }),
-      );
-
-      expect(result.current.formatTime(0)).toBe("00:00");
-      expect(result.current.formatTime(90)).toBe("01:30");
-      expect(result.current.formatTime(1500)).toBe("25:00");
-    });
-  });
-
-  describe("getPhaseEmoji", () => {
-    it("returns correct emoji for each phase", async () => {
-      const usePomodoroTimer = await importHook();
-      const { result } = renderHook(() =>
-        usePomodoroTimer({ settings: DEFAULT_SETTINGS }),
-      );
-
-      expect(result.current.getPhaseEmoji("work")).toBe("🍅");
-      expect(result.current.getPhaseEmoji("shortBreak")).toBe("☕");
-      expect(result.current.getPhaseEmoji("longBreak")).toBe("🌿");
-    });
-  });
-
-  describe("controls", () => {
-    it("start() posts reset then start messages to worker", async () => {
-      const usePomodoroTimer = await importHook();
-      const { result } = renderHook(() =>
-        usePomodoroTimer({
-          settings: { ...DEFAULT_SETTINGS, desktopNotifications: false },
-        }),
-      );
-
-      await act(async () => {
-        await result.current.start();
-      });
-
-      // Should post a reset message with current timeLeft
-      expect(mockWorkerPostMessage).toHaveBeenCalledWith(
-        expect.objectContaining({ type: "reset", duration: 1500 }),
-      );
-
-      expect(result.current.isRunning).toBe(true);
-
-      // After small delay, should post start message
-      act(() => {
-        vi.advanceTimersByTime(10);
-      });
-
-      expect(mockWorkerPostMessage).toHaveBeenCalledWith(
-        expect.objectContaining({ type: "start" }),
-      );
-    });
-
-    it("pause() posts pause message and sets isRunning to false", async () => {
-      const usePomodoroTimer = await importHook();
-      const { result } = renderHook(() =>
-        usePomodoroTimer({
-          settings: { ...DEFAULT_SETTINGS, desktopNotifications: false },
-        }),
-      );
-
-      await act(async () => {
-        await result.current.start();
-      });
-      mockWorkerPostMessage.mockClear();
-
-      act(() => {
-        result.current.pause();
-      });
-
-      expect(mockWorkerPostMessage).toHaveBeenCalledWith({ type: "pause" });
-      expect(result.current.isRunning).toBe(false);
-    });
-
-    it("reset() posts reset message and resets timeLeft", async () => {
-      const usePomodoroTimer = await importHook();
-      const { result } = renderHook(() =>
-        usePomodoroTimer({ settings: DEFAULT_SETTINGS }),
-      );
-
-      // Simulate some time passing
-      simulateWorkerTick(1200, false);
-
-      mockWorkerPostMessage.mockClear();
-
-      act(() => {
-        result.current.reset();
-      });
-
-      expect(mockWorkerPostMessage).toHaveBeenCalledWith({
-        type: "reset",
-        duration: 1500,
-      });
-      expect(result.current.isRunning).toBe(false);
-      expect(result.current.timeLeft).toBe(1500);
-    });
-
-    it("skip() posts skip message to worker", async () => {
-      const usePomodoroTimer = await importHook();
-      const { result } = renderHook(() =>
-        usePomodoroTimer({ settings: DEFAULT_SETTINGS }),
-      );
-
-      mockWorkerPostMessage.mockClear();
-
-      act(() => {
-        result.current.skip();
-      });
-
-      expect(mockWorkerPostMessage).toHaveBeenCalledWith({ type: "skip" });
-      expect(result.current.isRunning).toBe(false);
-    });
-  });
-
-  describe("phase transitions", () => {
-    it("transitions from work to shortBreak after work completes", async () => {
-      const onPhaseChange = vi.fn();
-      const usePomodoroTimer = await importHook();
-      const { result } = renderHook(() =>
-        usePomodoroTimer({
-          settings: {
-            ...DEFAULT_SETTINGS,
-            soundEnabled: false,
-            desktopNotifications: false,
-          },
-          onPhaseChange,
-        }),
-      );
-
-      // Simulate work completion
-      simulateWorkerTick(0, true);
-
-      // Need to wait for the shouldCompletePhase effect
-      await act(async () => {
-        await vi.runAllTimersAsync();
-      });
-
-      expect(result.current.phase).toBe("shortBreak");
-      expect(result.current.completedPomodoros).toBe(1);
-      expect(onPhaseChange).toHaveBeenCalledWith("shortBreak");
-    });
-
-    it("transitions from work to longBreak after longBreakInterval sessions", async () => {
-      const settings = {
-        ...DEFAULT_SETTINGS,
+    it("gives a long break after the set number of sessions", () => {
+      const { result } = renderTimer({
         longBreakInterval: 2,
-        soundEnabled: false,
-        desktopNotifications: false,
-      };
-
-      const usePomodoroTimer = await importHook();
-      const { result } = renderHook(() =>
-        usePomodoroTimer({ settings }),
-      );
-
-      // Complete first work session -> shortBreak
-      simulateWorkerTick(0, true);
-      await act(async () => {
-        await vi.runAllTimersAsync();
+        autoStartBreaks: true,
+        autoStartWork: true,
       });
+      act(() => result.current.start());
+      wait(1500);
       expect(result.current.phase).toBe("shortBreak");
-
-      // Complete short break -> work
-      simulateWorkerTick(0, true);
-      await act(async () => {
-        await vi.runAllTimersAsync();
-      });
-      expect(result.current.phase).toBe("work");
-
-      // Complete second work session -> longBreak (2 completed % 2 === 0)
-      simulateWorkerTick(0, true);
-      await act(async () => {
-        await vi.runAllTimersAsync();
-      });
+      wait(300 + 1500 + 1);
       expect(result.current.phase).toBe("longBreak");
-      expect(result.current.completedPomodoros).toBe(2);
     });
 
-    it("transitions from shortBreak back to work", async () => {
-      const usePomodoroTimer = await importHook();
-      const { result } = renderHook(() =>
-        usePomodoroTimer({
-          settings: {
-            ...DEFAULT_SETTINGS,
-            soundEnabled: false,
-            desktopNotifications: false,
-          },
-        }),
-      );
-
-      // work -> shortBreak
-      simulateWorkerTick(0, true);
-      await act(async () => {
-        await vi.runAllTimersAsync();
+    it("counts down after an automatic start", () => {
+      const { result } = renderTimer({ autoStartBreaks: true });
+      act(() => result.current.start());
+      wait(1500);
+      expect(result.current).toMatchObject({
+        phase: "shortBreak",
+        isRunning: true,
+        timeLeft: 300,
       });
-      expect(result.current.phase).toBe("shortBreak");
 
-      // shortBreak -> work
-      simulateWorkerTick(0, true);
-      await act(async () => {
-        await vi.runAllTimersAsync();
+      wait(6);
+      expect(result.current.timeLeft).toBe(294);
+    });
+
+    it("stays silent when sound and notifications are off", () => {
+      const { result } = renderTimer({ soundEnabled: false });
+      act(() => result.current.start());
+      wait(1500);
+
+      expect(playChime).not.toHaveBeenCalled();
+      expect(showNotification).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("skip", () => {
+    it("ends a work session without counting it, and a break", () => {
+      const { result } = renderTimer();
+      act(() => result.current.start());
+      wait(100);
+      act(() => result.current.skip());
+      expect(result.current).toMatchObject({
+        phase: "shortBreak",
+        isRunning: false,
+        completedToday: 0,
+        notice: { completed: null, next: "shortBreak" },
       });
+
+      act(() => result.current.skip());
       expect(result.current.phase).toBe("work");
+      expect(playChime).not.toHaveBeenCalled();
     });
 
-    it("calls onPomodoroComplete callback when work phase ends", async () => {
-      const onPomodoroComplete = vi.fn();
-      const usePomodoroTimer = await importHook();
-      renderHook(() =>
-        usePomodoroTimer({
-          settings: {
-            ...DEFAULT_SETTINGS,
-            soundEnabled: false,
-            desktopNotifications: false,
-          },
-          onPomodoroComplete,
-        }),
-      );
+    it("can be undone, and the session has continued", () => {
+      const { result } = renderTimer();
+      act(() => result.current.start());
+      wait(100);
+      const { session } = result.current;
+      act(() => result.current.skip());
+      wait(5);
+      act(() => result.current.undo(session));
+      wait(1);
 
-      simulateWorkerTick(0, true);
-      await act(async () => {
-        await vi.runAllTimersAsync();
+      expect(result.current).toMatchObject({
+        phase: "work",
+        isRunning: true,
+        timeLeft: 1394,
       });
-
-      expect(onPomodoroComplete).toHaveBeenCalledTimes(1);
-    });
-
-    it("does not call onPomodoroComplete when break phase ends", async () => {
-      const onPomodoroComplete = vi.fn();
-      const usePomodoroTimer = await importHook();
-      renderHook(() =>
-        usePomodoroTimer({
-          settings: {
-            ...DEFAULT_SETTINGS,
-            soundEnabled: false,
-            desktopNotifications: false,
-          },
-          onPomodoroComplete,
-        }),
-      );
-
-      // Complete work -> break
-      simulateWorkerTick(0, true);
-      await act(async () => {
-        await vi.runAllTimersAsync();
-      });
-      onPomodoroComplete.mockClear();
-
-      // Complete break -> work
-      simulateWorkerTick(0, true);
-      await act(async () => {
-        await vi.runAllTimersAsync();
-      });
-
-      expect(onPomodoroComplete).not.toHaveBeenCalled();
     });
   });
 
-  describe("progress", () => {
-    it("returns 0 at start", async () => {
-      const usePomodoroTimer = await importHook();
-      const { result } = renderHook(() =>
-        usePomodoroTimer({ settings: DEFAULT_SETTINGS }),
-      );
-
-      expect(result.current.progress).toBe(0);
+  describe("new durations", () => {
+    it("apply at once to a session that has not started", () => {
+      const { result, rerender } = renderTimer();
+      rerender({ ...DEFAULT_SETTINGS, workDuration: 50 });
+      expect(result.current.timeLeft).toBe(3000);
     });
 
-    it("returns 50 at halfway point", async () => {
-      const usePomodoroTimer = await importHook();
-      const { result } = renderHook(() =>
-        usePomodoroTimer({ settings: DEFAULT_SETTINGS }),
-      );
+    it("do not change a paused session", () => {
+      const { result, rerender } = renderTimer();
+      act(() => result.current.start());
+      wait(100);
+      act(() => result.current.pause());
+      rerender({ ...DEFAULT_SETTINGS, workDuration: 50 });
 
-      // 25 min = 1500s, halfway = 750
-      simulateWorkerTick(750, false);
-
-      expect(result.current.progress).toBe(50);
+      expect(result.current.timeLeft).toBe(1400);
+      act(() => result.current.reset());
+      expect(result.current.timeLeft).toBe(3000);
     });
   });
 
-  describe("timeLeft updates from worker", () => {
-    it("updates timeLeft when worker sends tick", async () => {
-      const usePomodoroTimer = await importHook();
-      const { result } = renderHook(() =>
-        usePomodoroTimer({ settings: DEFAULT_SETTINGS }),
-      );
+  describe("reload", () => {
+    it("continues a running session, with the time that passed", () => {
+      const first = renderTimer();
+      act(() => first.result.current.start());
+      wait(100);
+      first.unmount();
+      wait(60);
 
-      simulateWorkerTick(1200, false);
-
-      expect(result.current.timeLeft).toBe(1200);
+      const { result } = renderTimer();
+      expect(result.current).toMatchObject({ isRunning: true, timeLeft: 1340 });
+      wait(1);
+      expect(result.current.timeLeft).toBe(1339);
     });
+
+    it("keeps a paused session", () => {
+      const first = renderTimer();
+      act(() => first.result.current.start());
+      wait(100);
+      act(() => first.result.current.pause());
+      first.unmount();
+      wait(60);
+
+      const { result } = renderTimer();
+      expect(result.current).toMatchObject({
+        isRunning: false,
+        timeLeft: 1400,
+      });
+    });
+
+    it("completes a session that ended in the meantime, without sound or auto start", () => {
+      const first = renderTimer();
+      act(() => first.result.current.start());
+      first.unmount();
+      wait(2000);
+
+      const { result } = renderTimer({ autoStartBreaks: true });
+      expect(result.current).toMatchObject({
+        phase: "shortBreak",
+        isRunning: false,
+        completedToday: 1,
+      });
+      expect(playChime).not.toHaveBeenCalled();
+    });
+
+    it("drops a session that ended yesterday", () => {
+      const first = renderTimer();
+      act(() => first.result.current.start());
+      first.unmount();
+      wait(24 * 3600);
+
+      const { result } = renderTimer();
+      expect(result.current).toMatchObject({
+        phase: "work",
+        timeLeft: 1500,
+        completedToday: 0,
+        notice: null,
+      });
+    });
+
+    it.each(["{{broken", "null", '{"phase":"lunch"}', '{"phase":"work","remaining":-5}'])(
+      "ignores invalid saved data: %s",
+      (saved) => {
+        localStorage.setItem(SESSION_KEY, saved);
+        const { result } = renderTimer();
+        expect(result.current).toMatchObject({ phase: "work", timeLeft: 1500 });
+      },
+    );
+  });
+
+  describe("count of today", () => {
+    it("survives a reload and starts at zero after midnight", () => {
+      const first = renderTimer();
+      act(() => first.result.current.start());
+      wait(1500);
+      first.unmount();
+
+      const { result } = renderTimer();
+      expect(result.current.completedToday).toBe(1);
+      wait(12 * 3600);
+      expect(result.current.completedToday).toBe(0);
+    });
+
+    it("counts a session once when it is open in two tabs", () => {
+      const tabA = renderTimer();
+      act(() => tabA.result.current.start());
+      const tabB = renderTimer();
+      expect(tabB.result.current.isRunning).toBe(true);
+      wait(1500);
+
+      expect(tabA.result.current.completedToday).toBe(1);
+      expect(tabB.result.current.completedToday).toBe(1);
+      expect(localStorage.getItem(DAY_COUNT_KEY)).toContain('"count":1');
+    });
+  });
+
+  it("follows a pause in another tab", () => {
+    const { result } = renderTimer();
+    act(() => result.current.start());
+    wait(100);
+
+    localStorage.setItem(
+      SESSION_KEY,
+      JSON.stringify({ phase: "work", endsAt: null, remaining: 1400 }),
+    );
+    act(() => {
+      window.dispatchEvent(new StorageEvent("storage", { key: SESSION_KEY }));
+    });
+
+    expect(result.current).toMatchObject({ isRunning: false, timeLeft: 1400 });
+  });
+
+  it("shows the end of a session that another tab completed first", () => {
+    const { result } = renderTimer();
+    const receive = (session: object) => {
+      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      act(() => {
+        window.dispatchEvent(new StorageEvent("storage", { key: SESSION_KEY }));
+      });
+    };
+    const nextSession = { phase: "shortBreak", endsAt: null, remaining: null };
+    const notice = { completed: "work", next: "shortBreak" };
+
+    receive({ phase: "work", endsAt: Date.now() + 100, remaining: null });
+    vi.setSystemTime(Date.now() + 100); // No tick yet in this tab
+    receive(nextSession);
+    expect(result.current.notice).toEqual(notice);
+
+    // The same message after this tab completed the session itself
+    receive(nextSession);
+    expect(result.current.notice).toEqual(notice);
+
+    receive({ phase: "shortBreak", endsAt: Date.now() + 300_000, remaining: null });
+    expect(result.current.notice).toBeNull();
   });
 });

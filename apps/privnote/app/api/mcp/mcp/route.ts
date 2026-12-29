@@ -2,12 +2,13 @@ import { createMcpHandler } from "mcp-handler";
 import { z } from "zod";
 import { headers } from "next/headers";
 import { generateEncryptionKey, encryptData } from "@switch-to-eu/db/crypto";
-import { hashPassword } from "@/lib/crypto";
+import { buildKeyLink } from "@switch-to-eu/blocks/lib/fragment";
+import { routing } from "@switch-to-eu/i18n/routing";
+import { deriveKeyCheck, hashPassword } from "@/lib/crypto";
+import { EXPIRY_OPTIONS, MAX_NOTE_LENGTH } from "@/lib/schemas";
 import { createCaller } from "@/server/api/root";
 import { createTRPCContext } from "@/server/api/trpc";
 import { getMcpBaseUrl } from "@switch-to-eu/trpc/mcp-base-url";
-
-const EXPIRY_OPTIONS = ["5m", "30m", "1h", "24h", "7d"] as const;
 
 // The handler does not look at the path. This folder gives the public URL /api/mcp/mcp.
 const handler = createMcpHandler(
@@ -16,16 +17,18 @@ const handler = createMcpHandler(
       "create_privnote",
       {
         description:
-          "Create an encrypted, self-destructing private note. Returns a share URL " +
-          "containing the decryption key. The note is encrypted with AES-256-GCM " +
-          "before storage — the server never sees the plaintext. " +
+          "Create a self-destructing private note. Returns a share URL " +
+          "containing the decryption key. The PrivNote server receives the text " +
+          "and the password, encrypts the note with AES-256-GCM and stores only " +
+          "the encrypted version. This is not end-to-end encryption: for that, " +
+          "the user must write the note in the browser. " +
           "IMPORTANT: The returned URL contains the encryption key and should be " +
           "shared securely with the intended recipient only.",
         inputSchema: z.object({
           content: z
             .string()
             .min(1)
-            .max(50000)
+            .max(MAX_NOTE_LENGTH)
             .describe("The plaintext note content to encrypt and store."),
           expiry: z
             .enum(EXPIRY_OPTIONS)
@@ -45,34 +48,45 @@ const handler = createMcpHandler(
             .describe(
               "Optional password. The recipient must enter this password to view the note.",
             ),
+          language: z
+            .enum(routing.locales)
+            .default(routing.defaultLocale)
+            .describe(
+              "Language of the page that the recipient opens: en (default), nl or pt.",
+            ),
         }),
       },
-      async ({ content, expiry, burnAfterReading, password }) => {
+      async ({ content, expiry, burnAfterReading, password, language }) => {
         try {
-          // Generate encryption key and encrypt content server-side
+          // The text arrives here in plain form, so the server encrypts it
           const encryptionKey = await generateEncryptionKey();
           const encryptedContent = await encryptData(content, encryptionKey);
 
           // Hash password if provided
           const passwordHash = password
-            ? await hashPassword(password)
+            ? await hashPassword(password, encryptionKey)
             : undefined;
 
           // Call the tRPC router directly — no HTTP round-trip
           const reqHeaders = await headers();
           const ctx = await createTRPCContext({ headers: reqHeaders });
-          
+
           const caller = createCaller(ctx);
           const result = await caller.note.create({
             encryptedContent,
             expiry,
             burnAfterReading,
             passwordHash,
+            passwordVersion: password ? 2 : undefined,
+            keyCheck: await deriveKeyCheck(encryptionKey),
           });
 
           // Build the share URL with encryption key in fragment
           const baseUrl = await getMcpBaseUrl(5016);
-          const shareUrl = `${baseUrl}/en/note/${result.noteId}#key=${encodeURIComponent(encryptionKey)}`;
+          const shareUrl = buildKeyLink(
+            `${baseUrl}/${language}/note/${result.noteId}`,
+            { key: encryptionKey },
+          );
 
           const lines = [
             `Private note created successfully.`,
