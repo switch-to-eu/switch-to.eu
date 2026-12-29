@@ -1,6 +1,7 @@
 import { createRobots } from "@switch-to-eu/i18n/seo";
+import { env } from "../src/env";
 
-const baseUrl = process.env.NEXT_PUBLIC_URL || "https://scan.switch-to.eu";
+const baseUrl = env.NEXT_PUBLIC_URL;
 
 export default function robots() {
   return createRobots(baseUrl, ["/*/domain/"]);

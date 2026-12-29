@@ -1,4 +1,6 @@
 import { headers } from "next/headers";
+import { readEnv } from "@switch-to-eu/env";
+import { trpcEnv } from "./env";
 
 function isAllowedHost(hostname: string): boolean {
   return (
@@ -25,7 +27,7 @@ export async function getMcpBaseUrl(fallbackPort: number): Promise<string> {
     const proto = h.get("x-forwarded-proto") ?? "https";
     return `${proto}://${host}`;
   }
-  if (process.env.NEXT_PUBLIC_APP_URL) return process.env.NEXT_PUBLIC_APP_URL;
-  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
-  return `http://localhost:${process.env.PORT ?? fallbackPort}`;
+  const { VERCEL_URL, PORT } = readEnv(trpcEnv);
+  if (VERCEL_URL) return `https://${VERCEL_URL}`;
+  return `http://localhost:${PORT ?? fallbackPort}`;
 }

@@ -21,6 +21,7 @@
     "typecheck": "node scripts/cache/turbo-cache.mjs run typecheck",
     "test": "node scripts/cache/turbo-cache.mjs run test",
     "test:redis": "vitest run --config scripts/vitest.redis.config.ts --reporter=default --reporter=json --outputFile=.reports/redis.json",
+    "headers:docs": "tsx scripts/security/write-header-docs.ts",
     "format": "node scripts/kit/format-changed.mjs",
     "knip": "knip",
     "dupes": "jscpd apps packages"
@@ -29,6 +30,7 @@
     "jscpd": "catalog:",
     "knip": "catalog:",
     "oxfmt": "catalog:",
+    "tsx": "catalog:",
     "turbo": "catalog:",
     "vitest": "catalog:"
   },

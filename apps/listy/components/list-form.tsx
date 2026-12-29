@@ -27,7 +27,7 @@ import {
 import { api } from "@/lib/trpc-client";
 import { useHydrated } from "@switch-to-eu/blocks/hooks/use-hydrated";
 import { generateEncryptionKey, encryptData } from "@switch-to-eu/db/crypto";
-import { generateAdminUrl } from "@switch-to-eu/db/admin";
+import { generateAdminUrl } from "@switch-to-eu/db/admin-url";
 import { ListTypePicker } from "@components/list-type-picker";
 import {
   LIST_PRESETS,

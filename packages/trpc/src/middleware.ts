@@ -1,3 +1,5 @@
+import { readEnv } from "@switch-to-eu/env";
+import { trpcEnv } from "./env";
 import { initTRPC, TRPCError } from "@trpc/server";
 import superjson from "superjson";
 
@@ -25,7 +27,7 @@ const t = initTRPC
  * Compose onto your procedure with `.concat(timingProcedure)`.
  */
 export const timingProcedure = t.procedure.use(async ({ next }) => {
-  if (process.env.NODE_ENV === "development") {
+  if (readEnv(trpcEnv).NODE_ENV === "development") {
     const waitMs = Math.floor(Math.random() * 400) + 100;
     await new Promise((resolve) => setTimeout(resolve, waitMs));
   }
@@ -58,7 +60,8 @@ export function createRateLimitProcedure(opts: {
   key?: (opts: RateLimitKeyOptions) => string | undefined;
 }) {
   return t.procedure.use(async ({ ctx, next, getRawInput }) => {
-    if (process.env.NODE_ENV === "development" || process.env.NODE_ENV === "test") return next();
+    const { NODE_ENV } = readEnv(trpcEnv);
+    if (NODE_ENV === "development" || NODE_ENV === "test") return next();
 
     const ip =
       ctx.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??

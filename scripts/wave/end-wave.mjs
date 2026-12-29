@@ -560,7 +560,6 @@ export function testEnv(env) {
   return {
     ...runtime,
     NODE_ENV: "test",
-    DATABASE_URL: "",
     REDIS_URL: "",
     TZ: "Europe/Brussels",
     SWITCH_TO_EU_TEST_DB_NO_SNAPSHOT:

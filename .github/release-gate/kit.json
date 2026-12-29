@@ -14,15 +14,16 @@
     "core-drift",
     "core-test-env",
     "core-wave",
+    "env-schema",
     "eslint-config",
     "release-gate",
+    "security-headers",
     "tool-versions",
     "typescript-config"
   ],
   "scope": "@switch-to-eu",
   "workspace": "switch-to-eu",
   "environment": {
-    "DATABASE_URL": "",
     "REDIS_URL": "",
     "TZ": "Europe/Brussels"
   },
@@ -96,5 +97,25 @@
       "report": ".reports/redis.json",
       "testFile": "apps/listy/test/server/list-router.db.test.ts"
     }
-  ]
+  ],
+  "env": {
+    "apps": [
+      "apps/keepfocus",
+      "apps/listy",
+      "apps/plotty",
+      "apps/privnote",
+      "apps/quiz",
+      "apps/website",
+      "apps/website-tool"
+    ],
+    "examples": [
+      {
+        "file": ".env.example",
+        "schemas": [
+          "apps/*/src/env*.ts",
+          "packages/{db,i18n,knowledge,trpc}/src/env.ts"
+        ]
+      }
+    ]
+  }
 }

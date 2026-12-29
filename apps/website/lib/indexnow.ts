@@ -1,7 +1,10 @@
+import { env } from "@/src/env";
+import { env as serverEnv } from "@/src/env.server";
+
 const ENDPOINT = "https://api.indexnow.org/indexnow";
 
 function siteOrigin(): string {
-  return process.env.NEXT_PUBLIC_URL || "https://www.switch-to.eu";
+  return env.NEXT_PUBLIC_URL;
 }
 
 function siteHost(): string {
@@ -16,9 +19,9 @@ function siteHost(): string {
 export async function submitToIndexNow(
   urls: string | string[]
 ): Promise<void> {
-  if (process.env.VERCEL_ENV !== "production") return;
+  if (env.VERCEL_ENV !== "production") return;
 
-  const key = process.env.INDEXNOW_KEY;
+  const key = serverEnv.INDEXNOW_KEY;
   if (!key) return;
 
   const urlList = (Array.isArray(urls) ? urls : [urls]).filter(Boolean);

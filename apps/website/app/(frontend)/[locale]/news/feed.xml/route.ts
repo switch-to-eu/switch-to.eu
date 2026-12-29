@@ -1,7 +1,8 @@
 import { routing, type Locale } from "@switch-to-eu/i18n/routing";
 import { getAllArticles } from "@/lib/content/loader";
+import { env } from "@/src/env";
 
-const siteUrl = process.env.NEXT_PUBLIC_URL || "https://www.switch-to.eu";
+const siteUrl = env.NEXT_PUBLIC_URL;
 
 const TITLES: Record<string, { title: string; description: string }> = {
   en: {

@@ -5,6 +5,7 @@ import type { AddressInfo } from "node:net";
 import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
+import { securityHeaders } from "@switch-to-eu/security-headers";
 import { type EmbedConfig, embedConfig } from "../embed";
 import { context, getNode, openStore, related, resolve, search } from "../query";
 import { STORE_DIR, STORE_FILE } from "../store";
@@ -302,14 +303,14 @@ const STATIC: Record<string, { file: () => string; type: string }> = {
 const BASE_HEADERS = {
   "cache-control": "no-store",
   "x-content-type-options": "nosniff",
-  "referrer-policy": "no-referrer",
 };
 
-const HTML_HEADERS = {
-  "content-security-policy":
-    "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
-  "x-frame-options": "DENY",
-};
+/** The explorer runs on this computer only, over HTTP, so there is no HSTS. */
+const HTML_HEADERS = Object.fromEntries(
+  securityHeaders({ referrerPolicy: "no-referrer" }).flatMap(({ headers }) =>
+    headers.map(({ key, value }) => [key.toLowerCase(), value]),
+  ),
+);
 
 // ---------------------------------------------------------------------------
 // Server

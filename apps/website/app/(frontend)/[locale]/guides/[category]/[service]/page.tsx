@@ -23,6 +23,7 @@ import {
   getGuideSourceService,
   getGuideTargetService,
 } from "@/lib/services";
+import { env } from "@/src/env";
 
 // Generate static params for all guide pages
 export function generateStaticParams() {
@@ -140,7 +141,7 @@ export default async function GuideServicePage({
   const guidePath = `guides/${category}/${service}`;
 
   // HowTo JSON-LD structured data
-  const siteUrl = process.env.NEXT_PUBLIC_URL || "https://www.switch-to.eu";
+  const siteUrl = env.NEXT_PUBLIC_URL;
   const totalTime = isoDuration(guide.timeRequired);
   const howToJsonLd = {
     "@context": "https://schema.org",

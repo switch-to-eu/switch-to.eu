@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { readEnv } from "@switch-to-eu/env";
+import { knowledgeEnv } from "./env";
 import { embedConfig, embedStore, loadDotEnv } from "./embed";
 import { buildGraph, renderIndex } from "./graph";
 import { context, getNode, openStore, related, renderNode, resolve, search } from "./query";
@@ -56,7 +58,7 @@ function vectors() {
 
 async function index() {
   const check = flags.has("check");
-  const graph = buildGraph(root, process.env.KNOWLEDGE_TODAY);
+  const graph = buildGraph(root, readEnv(knowledgeEnv).KNOWLEDGE_TODAY);
   const errors = graph.issues.filter((i) => i.level === "error");
   const warnings = graph.issues.filter((i) => i.level === "warning");
   const count = (type: string) => Object.values(graph.nodes).filter((n) => n.type === type).length;

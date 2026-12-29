@@ -1,3 +1,5 @@
+import { readEnv } from "@switch-to-eu/env";
+import { i18nEnv } from "./env";
 import { routing, defaultLocale, type Locale } from "./routing";
 
 /**
@@ -12,7 +14,7 @@ export function generateLanguageAlternates(
   locale: Locale,
   available: readonly Locale[] = routing.locales,
 ) {
-  const siteUrl = process.env.NEXT_PUBLIC_URL || "";
+  const siteUrl = readEnv(i18nEnv).NEXT_PUBLIC_URL ?? "";
   const suffix = path ? `/${path}` : "";
 
   return {

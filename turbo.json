@@ -21,16 +21,14 @@
         "MAIL_COACH_LIST_ID",
         "NEXT_PUBLIC_URL",
         "NODE_ENV",
-        "NOTIFICATION_EMAIL",
         "REDIS_URL",
+        "VERCEL",
         "VERCEL_ENV",
         "VERCEL_URL",
         "PORT",
         "INDEXNOW_KEY",
-        "JINA_READER_API_KEY",
         "INDEXNOW_SUBMIT_SECRET",
-        "SHOW_DRAFTS",
-        "KNOWLEDGE_TODAY"
+        "SHOW_DRAFTS"
       ],
       "inputs": [
         "$TURBO_DEFAULT$",
@@ -38,6 +36,11 @@
         "!test/**",
         "!vitest*.config.ts",
         "!playwright*.config.ts"
+      ],
+      "passThroughEnv": [
+        "KNOWLEDGE_*",
+        "MISTRAL_API_KEY",
+        "OPENAI_API_KEY"
       ]
     },
     "dev": {
@@ -104,7 +107,8 @@
       "inputs": [
         "$TURBO_DEFAULT$",
         "!.env*",
-        "$TURBO_ROOT$/pnpm-lock.yaml"
+        "$TURBO_ROOT$/pnpm-lock.yaml",
+        "$TURBO_ROOT$/docs/security-headers/**"
       ],
       "env": [
         "NODE_ENV",

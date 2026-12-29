@@ -1,6 +1,8 @@
-import { createI18nMiddleware } from "@switch-to-eu/i18n/proxy";
+import { createSecureI18nProxy } from "@switch-to-eu/i18n/secure-proxy";
 
-export default createI18nMiddleware();
+import { headerOptions } from "./config/security-headers";
+
+export default createSecureI18nProxy(headerOptions);
 
 export const config = {
   // Match all pathnames except for

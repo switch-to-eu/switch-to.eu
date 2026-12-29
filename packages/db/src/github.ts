@@ -3,6 +3,8 @@ import { App } from "octokit";
 import { z } from "zod";
 import { createHash } from "crypto";
 import { v4 as uuidv4 } from "uuid";
+import { readEnv } from "@switch-to-eu/env";
+import { githubEnv } from "./env";
 
 // Simple in-memory rate limiting implementation
 const RATE_LIMITS = new Map<string, { count: number; resetTime: number }>();
@@ -59,21 +61,34 @@ export const issueSchema = z.object({
 
 export type IssueFormData = z.infer<typeof issueSchema>;
 
+/** The settings of the GitHub App, or null when a key is missing. */
+export function readGitHubConfig() {
+  const env = readEnv(githubEnv);
+  const {
+    GITHUB_APP_ID: appId,
+    GITHUB_APP_PRIVATE_KEY: privateKey,
+    GITHUB_APP_INSTALLATION_ID: installationId,
+    GITHUB_REPO_OWNER: repoOwner,
+    GITHUB_REPO_NAME: repoName,
+  } = env;
+  if (!appId || !privateKey || !installationId || !repoOwner || !repoName) {
+    const missing = Object.keys(githubEnv).filter(
+      (key) => !env[key as keyof typeof env],
+    );
+    console.error(`The feedback form is off. Not set: ${missing.join(", ")}`);
+    return null;
+  }
+  return { appId, privateKey, installationId, repoOwner, repoName };
+}
+
 /** Create a GitHub issue with tool-specific labeling */
 export async function createGitHubIssue(
   formData: IssueFormData & { submissionId: string; clientId: string },
   toolId?: string
 ) {
-  const appId = process.env.GITHUB_APP_ID;
-  const privateKey = process.env.GITHUB_APP_PRIVATE_KEY;
-  const installationId = process.env.GITHUB_APP_INSTALLATION_ID;
-  const repoOwner = process.env.GITHUB_REPO_OWNER;
-  const repoName = process.env.GITHUB_REPO_NAME;
-
-  if (!appId || !privateKey || !installationId || !repoOwner || !repoName) {
-    console.error("Missing required environment variables for GitHub App");
-    return;
-  }
+  const config = readGitHubConfig();
+  if (!config) return;
+  const { appId, privateKey, installationId, repoOwner, repoName } = config;
 
   let formattedPrivateKey;
   try {
@@ -155,6 +170,14 @@ export function createIssueRouteHandler(toolId: string) {
         return NextResponse.json(
           { error: "Invalid input", details: validationResult.error.format() },
           { status: 400 }
+        );
+      }
+
+      // Do not tell the user that the feedback arrived when it cannot arrive.
+      if (!readGitHubConfig()) {
+        return NextResponse.json(
+          { error: "Feedback is not available at the moment." },
+          { status: 503 }
         );
       }
 

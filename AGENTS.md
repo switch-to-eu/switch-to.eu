@@ -82,6 +82,7 @@ pnpm typecheck        # Type check of all apps/packages
 pnpm test             # Unit and DOM tests
 pnpm test:redis       # Redis container tests (requires Docker)
 pnpm format           # Format only the files that this branch changed
+pnpm headers:docs     # Write docs/security-headers after a change of the header sources
 
 # Per-app (run from app directory or use --filter)
 pnpm --filter website dev
@@ -158,6 +159,8 @@ packages/
   knowledge/      # Knowledge graph index script (pnpm knowledge:index)
   db/             # Shared database utilities (Redis client, crypto, admin tokens, expiration, mock-redis for tests, test-redis for the Redis container tests)
   trpc/           # Shared tRPC v11 infrastructure (used by plotty, listy, privnote — NOT by website or keepfocus)
+  env/            # Checked environment variables (the kit owns it)
+  security-headers/ # Security headers and nonce policy (the kit owns it, except `next-app.ts` and `e2e.ts`)
   eslint-config/  # Shared lint presets (the kit owns most files)
   test-kit/       # Shared Vitest config and test isolation (the kit owns it)
   typescript-config/ # Shared tsconfig bases
@@ -183,6 +186,10 @@ All internal packages use the `@switch-to-eu/` scope. Shared dependency versions
 **Next.js plugin chain** in `apps/website/next.config.ts`: `withNextIntl(nextConfig)`. `outputFileTracingIncludes` ships `content/**/*.md` and `content/**/data.yml` with the server bundle. Output mode is `standalone`. Workspace packages are in `transpilePackages`.
 
 **Website pages are static.** Pages build once per deploy, and a page can't read the request. `apps/website/app/(frontend)/[locale]/layout.tsx` is the root layout, because `<html lang>` needs the locale from the URL. Each new page and each `generateMetadata` must call `setRequestLocale(locale)` before it uses next-intl, or next-intl reads `headers()` and the page turns dynamic. Check the build's route table: pages must show `●`, not `ƒ`. `dynamicParams = false` in that layout sends unknown paths to the bilingual `app/global-not-found.tsx`. Do not remove this setting: unknown paths then return a 500. `?tab=` is read in the browser, in a small `Suspense` boundary in `ServiceSubNav`, so the listing text stays in the static HTML. `SHOW_DRAFTS` applies at build time.
+
+**Environment variables** are read only in env files: `apps/<app>/src/env.ts` (browser keys and `NODE_ENV`), `apps/<app>/src/env.server.ts` (server keys) and `packages/<package>/src/env.ts` (a fragment for `readEnv`). Lint refuses `process.env` in other files. A new key also goes in `.env.example` and in `turbo.json`. A build of listy, plotty, privnote, quiz or website-tool stops when `REDIS_URL` is not set. An API route imports `env.server`, so that the build does this check.
+
+**Security headers** come from `@switch-to-eu/security-headers`, not from `vercel.json`. Each app has its sources in `config/security-headers.ts`. The tools and ui-kit set a policy with a nonce in `proxy.ts` (`createSecureI18nProxy`), so their pages must stay dynamic. `next.config.ts` sets the headers only for the paths that the proxy skips. Do not let the two match the same path: on Vercel, the policy of the config removes the nonce. The website has static pages, so it has no nonce and permits inline scripts. After a change of the sources, run `pnpm headers:docs`. The tests in `security-headers.e2e.test.ts` fail when the policy blocks something on a page. `instrumentation-client.ts` turns off the compiler of Zod, because the policy does not permit `eval`.
 
 **`global.ts` at repo root** is a next-intl type declaration that augments the `Messages` type — it is not a general utilities file.
 
@@ -314,7 +321,7 @@ All three apps follow the same architecture: tRPC v11 + Redis, E2E encryption (k
 
 **Privnote** (self-destructing notes): Routes `/create`, `/note/[id]`, `/note/[id]/share`. Server code in `server/api/routers/note.ts`. Dev port 5016. Features: burn-after-reading (auto-delete on read), configurable TTL (5m–30d), optional password protection (server-side gate), E2E encryption. No admin tokens or real-time subscriptions.
 
-**Shared `@switch-to-eu/db` package** exports: `redis` (client singleton), `crypto` (AES-GCM encrypt/decrypt), `admin` (token generate/hash/verify), `expiration` (TTL calculation), `mock-redis` (in-memory mock for tests), `test-redis` and `test-redis-setup` (Redis container for `db` tests).
+**Shared `@switch-to-eu/db` package** exports: `redis` (client singleton), `crypto` (AES-GCM encrypt/decrypt), `admin` (token generate/hash/verify, server only), `admin-url` (admin link, for browser code), `env` (the Redis and GitHub keys), `expiration` (TTL calculation), `mock-redis` (in-memory mock for tests), `test-redis` and `test-redis-setup` (Redis container for `db` tests).
 
 Rate limiting via Redis sliding window middleware in `@switch-to-eu/trpc/middleware` with per-app `prefix` parameter.
 

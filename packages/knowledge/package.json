@@ -12,8 +12,11 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@switch-to-eu/env": "workspace:*",
+    "@switch-to-eu/security-headers": "workspace:*",
     "cytoscape": "3.34.4",
-    "gray-matter": "catalog:"
+    "gray-matter": "catalog:",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@switch-to-eu/eslint-config": "workspace:*",

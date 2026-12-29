@@ -49,6 +49,20 @@
       "version": "6.1.0",
       "files": ["scripts/wave/end-wave.mjs", "scripts/wave/neon-branch.mjs"]
     },
+    "env-schema": {
+      "version": "2.0.0",
+      "files": [
+        "packages/env/src/define-env.ts",
+        "packages/env/src/index.ts",
+        "packages/env/src/read-env.ts",
+        "packages/env/tsconfig.json",
+        "packages/eslint-config/env-schema.js",
+        "packages/eslint-config/rules/env-no-process-env.js",
+        "packages/eslint-config/rules/env-server-file-imports-server-only.js",
+        "scripts/env/register-server-only.mjs",
+        "scripts/env/server-only-loader.mjs"
+      ]
+    },
     "eslint-config": {
       "version": "10.1.0",
       "files": [
@@ -116,6 +130,18 @@
         "scripts/release/vercel-check.mjs"
       ]
     },
+    "security-headers": {
+      "version": "4.0.0",
+      "files": [
+        "packages/eslint-config/check-security-headers.mjs",
+        "packages/security-headers/src/docs.ts",
+        "packages/security-headers/src/headers.ts",
+        "packages/security-headers/src/index.ts",
+        "packages/security-headers/src/nonce.ts",
+        "packages/security-headers/src/report.ts",
+        "packages/security-headers/tsconfig.json"
+      ]
+    },
     "tool-versions": {
       "version": "6.0.0",
       "files": [
@@ -139,8 +165,8 @@
     }
   },
   "kitVersion": "9.0.1",
-  "lastSyncedAt": "2026-12-29T17:29:14.312Z",
-  "configHash": "1aee0d2079381e67c58a03473724d38c8a6e102b6e966d62170892a0153201dc",
+  "lastSyncedAt": "2026-12-29T21:37:21.043Z",
+  "configHash": "2caaed9cf1151625e9842fef30b7b123fa891535ce55a084f20eca24e13df053",
   "files": {
     ".claude/hooks/kit-guard.mjs": "ea5bf88ecb12408d904dcf5110926d75d76e0ebd411ddf5d54332006a8b8a828",
     ".claude/hooks/session-start.mjs": "3e4dc06ae5d1d2c33e6ee431f738c8e34c9d886f35e1c869bc311d7a8ca1cb45",
@@ -152,6 +178,10 @@
       "mode": "block",
       "hash": "d331915cdcbe8706740d3c13f5c9fd407564ea87b7697c02b9e1146302b64207"
     },
+    "packages/env/src/define-env.ts": "88b10cefb5a68df7f9a9c6e4df13466123872114e9aa7628de9b0b3aaea5da79",
+    "packages/env/src/index.ts": "cb46816f10fdfb5631865ca993efbe5f30f93cbae96772a2164f5bfca901115f",
+    "packages/env/src/read-env.ts": "d263af72f4b1bcd5869e90ae5711f4b9c8f3bbd417d41a3a33df18ff030cc80b",
+    "packages/env/tsconfig.json": "8c0f225d411fc997ec34150a11dcd466b4d5686f7f557d9a66a8c2f2c84075ac",
     "packages/eslint-config/base.js": "d2176a560e0907c39c87f5acbfe2e84a3439cc7b493c5885a122664a99a0435a",
     "packages/eslint-config/check-data-exports.mjs": "52cfe6581f224f2f702fc2f3260fa1538ce7aa3e644150bf46a0598c5a4b058a",
     "packages/eslint-config/check-dependencies.mjs": "9b586aa8280e8e868343df71a6dc858831ea7d7c0e6f1c2cff74ce8c68e67cf9",
@@ -159,7 +189,9 @@
     "packages/eslint-config/check-env.mjs": "47f7ed11f405303026eb080b2b381014c751fb0643c5fa93feb98a5a11a576da",
     "packages/eslint-config/check-exports.mjs": "cf6e753d37b5dce7d2bdb519710b7f741b7427911c6de79bf54124aab12fe08b",
     "packages/eslint-config/check-file-names.mjs": "ecdfc8185e51c1bed1df4645cce713fe39f9f54804fa8aef83abf17e4e510f62",
+    "packages/eslint-config/check-security-headers.mjs": "f427e958847b1062cd193528e730b26bf0929280d64faa6d686c6968b39d1323",
     "packages/eslint-config/env-policy.js": "f76282ce3d0ea206af69a354526141db3ba4dddadb722111f83cff23d73de86c",
+    "packages/eslint-config/env-schema.js": "40f5b62f1f4fa5f9b218f9a21dd0e34f6165addda5d012f44e912880caa151c7",
     "packages/eslint-config/kit-paths.js": "d03365763a5c5ee76906d57222023645311a7057e4ac332f5bc96ca16c6adb48",
     "packages/eslint-config/library.js": "92a27a0e5957a1abea474161bb2ccb1cd981a95374524f64cc74cd767f3a20d6",
     "packages/eslint-config/next.js": "4848fd59241c37f0e05b17c56eb3f75dba6aa6058e2468ca6be8fc30b9e56fae",
@@ -167,6 +199,8 @@
     "packages/eslint-config/oxlint-run.mjs": "0cc6f70315e852f315d8ef3c9fe779ed25f57bd893da42af23bebb643f3fbff1",
     "packages/eslint-config/quality.js": "4621827f56e7c5ee57d5ce1c787b6f6083231579626068f1a7bc66c436aa0313",
     "packages/eslint-config/react-internal.js": "2e2f61102a749299fb87361eb9ead7fc2e3143a9a74fa858499cb17e4a1409ba",
+    "packages/eslint-config/rules/env-no-process-env.js": "04331cdd2fbe172fb080c857159b7e7cc97adb4b1ff160df66dcff26cc5d9be6",
+    "packages/eslint-config/rules/env-server-file-imports-server-only.js": "e951c94ac9c150fc7c86aa101cc10778adc90b4fd46b01cbb7d3c9bc6a296882",
     "packages/eslint-config/rules/form-uses-react-hook-form.js": "2cd698e510f4eb322ca4a0c98783453f467b80e4b69b547535145aaf02c9f5bf",
     "packages/eslint-config/rules/observability-boundary-reports.js": "a1c62a3db1a30de24064fde994d3f38ffb677d453d9205d66da18bc017b63e76",
     "packages/eslint-config/rules/observability-no-manual-query-cache.js": "f25b51587ec0d03e827866e7ca21eb78e9ac5852e1c26a2a2ff916dbbe4e5aed",
@@ -200,13 +234,19 @@
     "packages/eslint-config/security.js": "e7868b994ed6032d57674f28bbbe01c7d8e79443165c6f6f57aba8c4207370e6",
     "packages/eslint-config/structure.js": "0749d7dd8fe68db49deda5eed3a940a18b337b32c8af307c9ed025e73a7fb21b",
     "packages/eslint-config/testing.js": "313db9bc4d3207cf0bd8962723f26562b37664f799dfa4ec5e81c06ea1b947f0",
+    "packages/security-headers/src/docs.ts": "a37490bac92e30423f7c4975dd53aec82579c1a9baf161a2392b8328d6ee1a37",
+    "packages/security-headers/src/headers.ts": "b4260a4f52fe7859f765fbed00a168ba9919d4dfdf5300ba07e4302ba1c4d3dc",
+    "packages/security-headers/src/index.ts": "a0fa2d15672c1e3b2a6cd28425ccb0b65df1c2e23d4fb31209d8707f7feeb82f",
+    "packages/security-headers/src/nonce.ts": "96c34ff2196f735d7e8578b4d33368ecd11f21f2aebd93e0965d136ed7e1ee1a",
+    "packages/security-headers/src/report.ts": "e803f184ff503c935d07ecaa415f6d6cfc8e3589fdff7d8d70bd139a40680ad4",
+    "packages/security-headers/tsconfig.json": "8c0f225d411fc997ec34150a11dcd466b4d5686f7f557d9a66a8c2f2c84075ac",
     "packages/test-kit/eslint.config.mjs": "96e2e88578bcb99cd08f98ad6a724e8cc49f6781505d7c71a2290712e46cef74",
     "packages/test-kit/package.json": "fda5dd724a0538c1429fc532ce311f43dc391413b1b513b4c7f510a2fff3cd6b",
     "packages/test-kit/src/config.ts": "21a6889fbf43386afe3796ea70887d5d38bc5bf12f4ef1105c11fd46b251fe96",
     "packages/test-kit/src/empty-module.ts": "762f0312081cc6939b9786b123524277175ef14682a385cfb7f1ac9e7409a359",
     "packages/test-kit/src/provider-egress-guard.ts": "05bd940b7fac34be0044ef2472439d61a15a1169ed9e249c4899ca78e7bdb95d",
     "packages/test-kit/src/provider-isolation.setup.ts": "bc2e7c4dcd440625ab622626a91c71f4b8dab0ee7f433ecb9c31eb475d1d139d",
-    "packages/test-kit/src/test-environment.setup.ts": "4e12b6fea1236e3958ca949983553a270cab48f362f0f0050dce206a6a0bb4e9",
+    "packages/test-kit/src/test-environment.setup.ts": "e43d026bd0d7286c87e62da39be43d7a47b6ff7d6da3e62bd42f5af7fc76355c",
     "packages/test-kit/tsconfig.json": "b70ec9b06eb108f1f832c2d3aea62933d2f5cb455b0bb49742f00c9b3431a34b",
     "packages/test-kit/vitest.config.ts": "0a1214b939cca2969171866bf4205d899fc066a738e9befb3f042f9ee9cceea5",
     "packages/typescript-config/base.json": "ed07b92de6c0bd4dae7eea00cdd729b297b0b7beffdb1f912dc0e0a6506f710b",
@@ -220,6 +260,8 @@
     "renovate.json": "4a25597f74fa753324964a9740d80332647d1ef7b67b776ece0f5309e70eaba5",
     "scripts/cache/turbo-cache.mjs": "9fdc064af49a7d0d13846b6aecb52bc3e3dd5f898926464bbcfe0647ddabab63",
     "scripts/cache/turbo-config-check.mjs": "f334873b6850aa674dadb02f72336de7813a2d525fc9557006e9178e0d067dc7",
+    "scripts/env/register-server-only.mjs": "a023c817aef184e9eddaded950d8229979dd7a6f673ce08c508c8b141d26aea0",
+    "scripts/env/server-only-loader.mjs": "fa75e34c3581a374cf7d3d0dac9b705d9737cb786ab014b311e7c7eff4d2ce5b",
     "scripts/kit/agent-block.mjs": "226608e9f539ec2160af6c5d60faa08034f3246a7dc16a113701f75eaa0eaf0d",
     "scripts/kit/agents.mjs": "d140cb35e951b477a6eb075c8d115f602142b39d7ed0bfc830d770d664e93ef8",
     "scripts/kit/catalog.mjs": "a667a320c114ffedc97bffe566d9eeb025830415ca9a84007666bd387b02deeb",
@@ -227,7 +269,7 @@
     "scripts/kit/deps.json": "cf2bbd4996a28589e95edf7bdeb0645c96dcd62a8a718daea9de88b98c06d7a3",
     "scripts/kit/deps.mjs": "e4843cb699321bfd6af2d651c2aec788415b4384e62d28099de0ebd232fbc70b",
     "scripts/kit/format-changed.mjs": "62fc170c582225c85321e7c12d32f8901b2add5c08e161b247f6efea39ab6d1c",
-    "scripts/kit/guards.mjs": "3f9ebc0b72390a43ceb45113d453b00f9b267f70c7bb5db30373657c47280409",
+    "scripts/kit/guards.mjs": "1a043c38d1822ba71776f3f54c18c29889b489bce70af01173a2ac8003fcbab8",
     "scripts/kit/modules.json": "6ca35d3265e347945005211b25a84418af1890a61ac5b78a3f0ff03a2ccaac6f",
     "scripts/kit/modules.mjs": "724898da280a236522dc81f692454326c17b2890921d60d1d69631bc7e310951",
     "scripts/kit/stack.mjs": "29b03ceaa2ad052b6ab5c65772556c5a52644a2dbcb52d3c45b567e85491aed3",
@@ -238,7 +280,7 @@
     "scripts/release/test-policy.mjs": "ccf311bc411d430ba574fe2f3fafda40f986748a00c1ed5d2a5d7a6eb2f1e855",
     "scripts/release/vercel-check.mjs": "edf2c041d3b3345370dcac937980bc70fcba6f0b802c87f46f05b810cd1bed2f",
     "scripts/typescript/check-indexed-access.mjs": "a87393a8f8834f872dabc50b0e0cb0a5331ba74108e846dcf5050c15115ea49d",
-    "scripts/wave/end-wave.mjs": "b9c22138c98fbee03b69555f2b43cf86b7c9fcbfd810d264c8d04605495d17cb",
+    "scripts/wave/end-wave.mjs": "4c648554f4779cbee81468942031c1373acee20b0220c2457119e81bbb01d9a4",
     "scripts/wave/neon-branch.mjs": "61d2d0710e45a084019b45589bc39815d94539e0af2e6ef0cedc0c3ed06c6ad9"
   }
 }

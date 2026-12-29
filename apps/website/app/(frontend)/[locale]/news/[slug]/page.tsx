@@ -29,8 +29,9 @@ import { ArticleMeta } from "@/components/news/FrontPage";
 import { getCategorySlug } from "@/lib/services";
 import { getAuthor } from "@/lib/authors";
 import { Byline } from "@/components/news/Byline";
+import { env } from "@/src/env";
 
-const siteUrl = process.env.NEXT_PUBLIC_URL || "https://www.switch-to.eu";
+const siteUrl = env.NEXT_PUBLIC_URL;
 
 /** Site locales this article is published in. */
 function servedLocales(article: Article) {

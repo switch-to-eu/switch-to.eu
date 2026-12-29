@@ -1,5 +1,7 @@
+import { env as serverEnv } from "@/src/env.server";
+
 export function GET(request: Request) {
-  const expected = process.env.INDEXNOW_KEY;
+  const expected = serverEnv.INDEXNOW_KEY;
   if (!expected) {
     return new Response("Not Found", { status: 404 });
   }

@@ -3,9 +3,8 @@ import {
   generateAdminToken,
   hashAdminToken,
   verifyAdminToken,
-  generateAdminUrl,
-  parseAdminFragment,
 } from "../src/admin";
+import { generateAdminUrl, parseAdminFragment } from "../src/admin-url";
 
 describe("admin", () => {
   describe("generateAdminToken", () => {

@@ -3,6 +3,9 @@ import { type NextRequest } from "next/server";
 
 import { appRouter } from "@/server/api/root";
 import { createTRPCContext } from "@/server/api/trpc";
+import { env } from "../../../../src/env";
+// The build fails here when a required server key is missing.
+import "../../../../src/env.server";
 
 const createContext = async (req: NextRequest) => {
   return createTRPCContext({
@@ -17,7 +20,7 @@ const handler = (req: NextRequest) =>
     router: appRouter,
     createContext: () => createContext(req),
     onError:
-      process.env.NODE_ENV === "development"
+      env.NODE_ENV === "development"
         ? ({ path, error }) => {
             console.error(
               `❌ tRPC failed on ${path ?? "<no-path>"}: ${error.message}`

@@ -12,8 +12,9 @@ import {
   getGuideSourceService,
   getGuideTargetService,
 } from "./services";
+import { env } from "@/src/env";
 
-const BASE_URL = process.env.NEXT_PUBLIC_URL ?? "https://www.switch-to.eu";
+const BASE_URL = env.NEXT_PUBLIC_URL;
 
 // ---------------------------------------------------------------------------
 // Service → Markdown

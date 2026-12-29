@@ -6,8 +6,9 @@ import {
 } from "@/lib/content/loader";
 import { routing } from "@switch-to-eu/i18n/routing";
 import { getCategorySlug } from "@/lib/services";
+import { env } from "@/src/env";
 
-const baseUrl = process.env.NEXT_PUBLIC_URL || "https://www.switch-to.eu";
+const baseUrl = env.NEXT_PUBLIC_URL;
 const { locales } = routing;
 
 const STATIC_ROUTES = [
