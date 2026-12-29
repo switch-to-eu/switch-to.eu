@@ -51,29 +51,25 @@ export default async function AboutPage({
   const t = await getTranslations("about");
 
   return (
-    <PageLayout gapMobile>
+    <PageLayout>
         <Container noPaddingMobile>
           <Banner
             color="bg-white border-y md:border border-black/10"
           >
-            <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
-              <div className="flex-1">
-                <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl text-brand-green mb-6">
-                  {t("initiative.heading")}
-                </h1>
-                <p className="text-[#1a1a1a] text-base sm:text-lg">
-                  {t("initiative.intro")}
-                </p>
-              </div>
-            </div>
+            <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl text-brand-green mb-4">
+              {t("initiative.heading")}
+            </h1>
+            <p className="max-w-2xl text-[#1a1a1a] text-base sm:text-lg">
+              {t("initiative.intro")}
+            </p>
           </Banner>
         </Container>
 
       {/* Mission & Details */}
         <Container>
-          <div className="grid gap-5 sm:gap-6 md:grid-cols-2">
+          <div className="grid gap-x-12 gap-y-8 md:gap-y-12 md:grid-cols-2">
             <div>
-              <h2 className="font-heading text-3xl text-brand-green mb-4 mt-4 md:mt-0">
+              <h2 className="font-heading text-3xl text-brand-green mb-4">
                 {t("initiative.mission.title")}
               </h2>
               <p className="text-base sm:text-lg mb-4">
@@ -146,7 +142,6 @@ export default async function AboutPage({
                 colors={getCardColor(card.colorIndex)}
                 title={t(card.titleKey)}
                 description={t(card.descKey)}
-                contentClassName="text-center"
               />
             ))}
           </div>

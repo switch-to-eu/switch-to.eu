@@ -66,7 +66,7 @@ export async function FeaturedGuideHero({ featured, others }: Props) {
   return (
     <section>
       <Container noPaddingMobile>
-        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 px-3 md:px-0 pt-10 md:pt-0 mb-6 sm:mb-8">
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 px-3 md:px-0 mb-4 sm:mb-6">
           <h2 className="font-heading text-brand-green text-3xl sm:text-4xl">
             {t("guidesBand.title")}
           </h2>
@@ -120,7 +120,7 @@ function GuidesColumn({
   difficultyLabels,
 }: GuidesColumnProps) {
   return (
-    <div className="relative z-10 px-6 sm:px-10 md:px-12 py-8 sm:py-10">
+    <div className="relative z-10 px-(--panel-x) py-(--panel-y)">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-y-6 md:gap-x-12">
         <div className="md:col-span-6">
           {featured ? (
@@ -139,7 +139,7 @@ function GuidesColumn({
             <h3 className="font-heading text-brand-green text-xl sm:text-2xl mb-2 sm:mb-3">
               {moreMigrationsLabel}
             </h3>
-            <ul className="flex flex-col gap-0.5">
+            <ul className="flex flex-col gap-0.5 -mb-3">
               {others.map((guide) => (
                 <li key={guide.slug}>
                   <GuideRow guide={guide} difficultyLabels={difficultyLabels} />

@@ -32,7 +32,8 @@ export interface QuietCardColor {
 export function getCardColor(index: number): QuietCardColor {
   const c = ROTATION[index % ROTATION.length]!;
   return {
-    bg: "bg-white border border-black/10",
+    // On phones the cards run edge to edge, so only the top and bottom lines show.
+    bg: "bg-white border border-black/10 max-sm:border-x-0",
     text: "text-[#1a1a1a]",
     button: "bg-brand-green text-white",
     shapeColor: c.shape,

@@ -10,7 +10,7 @@ export default function HomePage() {
   const t = useTranslations("home");
 
   return (
-    <PageLayout gapMobile>
+    <PageLayout>
 
       {/* Hero */}
       <Container noPaddingMobile>

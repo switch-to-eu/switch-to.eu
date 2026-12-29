@@ -50,18 +50,23 @@ export default async function ContributePage({
       <section>
         <Container noPaddingMobile>
           <Banner
-            color="bg-white border-y md:border border-black/10"
+            color="bg-brand-green"
+            shapes={[
+              {
+                shape: "sunburst",
+                className: "-top-16 -right-16 w-56 h-56 sm:w-72 sm:h-72",
+                color: "text-brand-sage",
+                opacity: 0.12,
+                duration: "14s",
+              },
+            ]}
           >
-            <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
-              <div className="flex-1">
-                <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl text-brand-green mb-6">
-                  {t("hero.title")}
-                </h1>
-                <p className="text-[#1a1a1a] text-base sm:text-lg">
-                  {t("hero.description")}
-                </p>
-              </div>
-            </div>
+            <h1 className="font-heading text-4xl sm:text-5xl leading-[1.02] text-brand-yellow mb-4">
+              {t("hero.title")}
+            </h1>
+            <p className="max-w-2xl text-white text-base sm:text-lg leading-relaxed">
+              {t("hero.description")}
+            </p>
           </Banner>
         </Container>
       </section>
@@ -71,7 +76,7 @@ export default async function ContributePage({
         <Container noPaddingMobile>
           <SectionHeading>{t("helpSection.title")}</SectionHeading>
 
-          <div className="grid gap-0 md:gap-5 auto-rows-fr grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="card-grid [--card-min:20rem]">
             {CONTRIBUTION_CARDS.map((card) => (
               <BrandCard
                 key={card.titleKey}
@@ -82,7 +87,6 @@ export default async function ContributePage({
                 ctaText={t(card.ctaKey)}
                 href={card.href}
                 external={"external" in card ? card.external : undefined}
-                contentClassName="text-center"
               />
             ))}
           </div>
@@ -94,12 +98,12 @@ export default async function ContributePage({
         <Container noPaddingMobile>
           <Banner
             color="bg-white border-y md:border border-black/10"
-            contentClassName="text-center max-w-2xl mx-auto"
+            contentClassName="grid gap-x-12 gap-y-4 lg:grid-cols-2"
           >
-            <h2 className="font-heading text-3xl sm:text-4xl text-brand-green mb-4 sm:mb-6">
+            <h2 className="font-heading text-3xl sm:text-4xl text-balance text-brand-green">
               {t("whyMatters.title")}
             </h2>
-            <p className="text-[#1a1a1a] text-base sm:text-lg">
+            <p className="max-w-2xl text-[#1a1a1a] text-base sm:text-lg">
               {t("whyMatters.description")}
             </p>
           </Banner>

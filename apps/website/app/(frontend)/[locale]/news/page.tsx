@@ -2,6 +2,7 @@ import type { Metadata, ResolvingMetadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "next-intl";
 import { Container } from "@switch-to-eu/blocks/components/container";
+import { SectionHeading } from "@switch-to-eu/blocks/components/section-heading";
 import { PageLayout } from "@switch-to-eu/blocks/components/page-layout";
 import { pageMetadata } from "@/lib/seo";
 import { ArticleCard } from "@/components/news/ArticleCard";
@@ -87,13 +88,8 @@ export default async function NewsIndexPage({
       {older.length > 0 && (
         <section aria-labelledby="more-news-title">
           <Container noPaddingMobile>
-            <h2
-              id="more-news-title"
-              className="px-3 md:px-0 pt-10 md:pt-0 font-heading text-brand-green text-3xl sm:text-4xl mb-6 sm:mb-8"
-            >
-              {t("moreNews")}
-            </h2>
-            <div role="list" className="grid gap-0 md:gap-5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+            <SectionHeading id="more-news-title">{t("moreNews")}</SectionHeading>
+            <div role="list" className="card-grid [--card-min:20rem]">
               {older.map((article, index) => (
                 <ArticleCard
                   key={article.slug}

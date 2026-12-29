@@ -7,12 +7,28 @@
 :root {
   /* Warm off-white page. Cards sit on it in white with a hairline border. */
   --background: #f1eee8;
+  /* Panel padding: 24px by 36px on phones, 56px by 48px from 768px. */
+  --panel-x: clamp(1.5rem, -0.564rem + 8.47vw, 3.5rem);
+  --panel-y: clamp(2.25rem, 1.476rem + 3.18vw, 3rem);
   --tool-primary: #2d2d2d;
   --tool-primary-foreground: #ffffff;
   --tool-accent: var(--brand-sky);
   --tool-accent-foreground: #1a1a1a;
   --tool-surface: var(--brand-sky);
   --tool-surface-foreground: #1a1a1a;
+}
+
+/*
+ * Card grid. The column count follows from the space: a card is never narrower
+ * than --card-min. On phones the cards stack with no gap, like rows in a list.
+ */
+@utility card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min, 17rem)), 1fr));
+
+  @media (width >= 48rem) {
+    gap: 1.25rem;
+  }
 }
 
 /* Text selection in brand colours rather than the browser default. */
@@ -40,6 +56,14 @@
   margin-top: 2.2em;
   margin-bottom: 0.6em;
   text-wrap: balance;
+}
+.article-body h3 {
+  margin-top: 2em;
+  margin-bottom: 0.5em;
+}
+.article-body ul,
+.article-body ol {
+  margin-bottom: 1.25em;
 }
 .article-body a {
   color: var(--brand-green);

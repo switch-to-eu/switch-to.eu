@@ -34,7 +34,7 @@ export async function HomeMasthead({
   return (
     <section>
       <Container noPaddingMobile>
-        <div className="relative overflow-hidden bg-brand-green md:rounded-3xl px-6 sm:px-10 md:px-14 py-9 sm:py-12">
+        <div className="relative overflow-hidden bg-brand-green md:rounded-3xl px-(--panel-x) py-(--panel-y)">
           <DecorativeShape
             shape="sunburst"
             className="-top-16 -left-16 w-56 h-56 sm:w-72 sm:h-72"
@@ -57,10 +57,10 @@ export async function HomeMasthead({
                 {t("heroTaglineLine3")}
               </h1>
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-white/85">
-                <span className="inline-flex items-center gap-2 font-semibold text-white">
+                <span className="inline-flex items-start gap-2 font-semibold text-white">
                   <span
                     aria-hidden="true"
-                    className="h-2.5 w-2.5 rounded-full bg-brand-yellow"
+                    className="mt-[5px] h-2.5 w-2.5 shrink-0 rounded-full bg-brand-yellow"
                   />
                   {t("masthead.dateline")}
                 </span>

@@ -72,7 +72,7 @@ export const NewsletterCta = ({
   const done = status === "success" || status === "already";
 
   const panel = (
-    <div className="bg-brand-sage md:rounded-3xl px-6 sm:px-10 md:px-14 py-9 sm:py-10">
+    <div className="bg-brand-sage md:rounded-3xl px-(--panel-x) py-(--panel-y)">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 lg:items-center">
         <div className="lg:col-span-6">
           <h2 className="font-heading text-3xl sm:text-4xl leading-[1.05] text-brand-green text-balance mb-3">
@@ -99,7 +99,7 @@ export const NewsletterCta = ({
                   control={form.control}
                   name="email"
                   render={({ field }) => (
-                    <FormItem className="gap-2">
+                    <FormItem className="grid-cols-1 gap-2">
                       <FormLabel className="sr-only">{t("emailLabel")}</FormLabel>
                       <div className="flex items-center gap-2 rounded-full border border-brand-green/20 bg-white py-1.5 pl-5 pr-1.5 transition-colors focus-within:border-brand-green focus-within:ring-4 focus-within:ring-brand-green/20 sm:pl-6">
                         <FormControl>
