@@ -31,6 +31,15 @@ interface SearchInputProps {
   showOnlyServices?: boolean;
 }
 
+function isTextField(target: EventTarget | null): boolean {
+  return (
+    target instanceof Element &&
+    target.closest(
+      'input, textarea, select, [contenteditable]:not([contenteditable="false"])'
+    ) !== null
+  );
+}
+
 export function SearchInput({
   className,
   buttonVariant = "ghost",
@@ -109,7 +118,11 @@ export function SearchInput({
 
   // Handle keyboard shortcut to open search dialog
   const handleKeyDown = (e: KeyboardEvent) => {
-    if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || e.key === "/") {
+    const isSearchCombo = e.key === "k" && (e.metaKey || e.ctrlKey);
+    // In a text field, "/" is text that the user types (for example a URL)
+    const isSlashShortcut = e.key === "/" && !isTextField(e.target);
+
+    if (isSearchCombo || isSlashShortcut) {
       e.preventDefault();
       setOpen((open) => !open);
     }
