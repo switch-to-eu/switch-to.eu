@@ -13,10 +13,10 @@ import {
  */
 export const TEST_ENV_ALLOW_LIST = Object.freeze({
   NODE_ENV: "test",
-  DATABASE_URL: "",
   REDIS_URL: "",
   TZ: "Europe/Brussels",
   SWITCH_TO_EU_TEST_DB_NO_SNAPSHOT: "0",
+  DATABASE_URL: "",
 });
 
 export function resetTestEnvironment(env: NodeJS.ProcessEnv = process.env) {
