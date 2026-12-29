@@ -14,13 +14,13 @@ export function SuggestServiceCard({ colorIndex = 0 }: { colorIndex?: number }) 
     >
       <div aria-hidden="true" className={`h-1.5 ${card.strip}`} />
       {/* Content area */}
-      <div className="flex flex-col flex-1 p-5 sm:p-6">
+      <div className="flex flex-col flex-1 p-6">
         <h3 className={`${card.text} text-lg sm:text-xl font-bold mb-3`}>
           {t("suggestCardTitle")}
         </h3>
 
         <p
-          className={`${card.text} text-sm leading-relaxed line-clamp-3 mb-5`}
+          className={`${card.text} text-sm leading-relaxed mb-5`}
         >
           {t("suggestCardDescription")}
         </p>

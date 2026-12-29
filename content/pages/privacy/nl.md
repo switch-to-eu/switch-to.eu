@@ -3,7 +3,7 @@
 
 # Privacybeleid
 
-**Ingangsdatum:** 30 mei 2025 **Laatst bijgewerkt:** 2 maart 2026
+**Ingangsdatum:** 30 mei 2025 **Laatst bijgewerkt:** 29 december 2026
 
 ## Wie wij zijn
 

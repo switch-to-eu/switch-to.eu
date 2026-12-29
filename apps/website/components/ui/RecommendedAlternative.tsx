@@ -107,7 +107,7 @@ export async function RecommendedAlternative({
                 href={outboundUrl}
                 target="_blank"
                 rel={service.affiliateUrl ? "sponsored noopener noreferrer" : "noopener noreferrer"}
-                className="inline-block py-2.5 px-6 bg-brand-green text-white rounded-full font-semibold text-sm hover:opacity-90 transition-opacity no-underline"
+                className="inline-block py-2.5 px-6 border-2 border-brand-green bg-brand-green text-white rounded-full font-semibold text-sm hover:opacity-90 transition-opacity no-underline"
               >
                 {t("detail.tryService", { service: service.name })}
               </a>

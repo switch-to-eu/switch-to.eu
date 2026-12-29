@@ -4,7 +4,7 @@ title: Privacidade
 
 # Política de Privacidade
 
-**Data de entrada em vigor:** 30 de Maio de 2025 **Última actualização:** 2 de Março de 2026
+**Data de entrada em vigor:** 30 de Maio de 2025 **Última actualização:** 29 de Dezembro de 2026
 
 ## Quem somos
 

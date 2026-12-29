@@ -77,22 +77,23 @@ export function GuideStep({
   const renderContent = () => (
     <>
       {/* Step title with number */}
-      <h2 className="text-2xl font-bold mb-4 flex items-center text-brand-green">
+      <h2 className="text-2xl font-bold mb-4 flex items-start text-brand-green">
         <span className="bg-brand-yellow text-brand-green w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm font-bold flex-shrink-0">
           {stepNumber}
         </span>
         {step.title}
       </h2>
       {/* Step content */}
-      <div className="step-content prose max-w-none mb-6">{content}</div>
+      <div className="step-content prose max-w-none">{content}</div>
 
       {/* Completion button */}
       {step.complete && (
-        <div className="mt-2 mb-4">
+        <div className="mt-6">
           <StepCompletionButton
             guideId={guideId}
             stepId={step.id}
             stepTitle={step.title}
+            className="pt-0 my-0"
           />
         </div>
       )}
@@ -117,7 +118,7 @@ export function GuideStep({
 
   return (
     <div
-      className="guide-step mb-6 rounded-2xl bg-brand-cream p-6 sm:p-8 shadow-sm"
+      className="guide-step mb-6 last:mb-0 rounded-2xl bg-brand-cream p-6 sm:p-8 shadow-sm"
       id={step.id}
     >
       {/* Responsive layout - adjust based on video orientation */}

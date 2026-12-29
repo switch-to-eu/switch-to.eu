@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { initTRPC } from "@trpc/server";
 import superjson from "superjson";
 import { MockRedis } from "../src/mock-redis";
@@ -12,16 +12,12 @@ import { MockRedis } from "../src/mock-redis";
 
 const mockRedis = new MockRedis();
 
-// The middleware skips rate limiting when NODE_ENV === "development",
-// so we force it to "test" for these tests.
-const originalNodeEnv = process.env.NODE_ENV;
-
-beforeAll(() => {
-  process.env.NODE_ENV = "test";
-});
-
-afterAll(() => {
-  process.env.NODE_ENV = originalNodeEnv;
+// The middleware skips the rate limit when NODE_ENV is "development" or "test".
+// The router tests need the skip for "test": they make many calls without an IP,
+// so all calls share one counter, and the quiz tests go over the limit.
+// Vitest sets NODE_ENV to "test", so each test here sets its own value.
+afterEach(() => {
+  vi.unstubAllEnvs();
 });
 
 // Import the real middleware
@@ -54,6 +50,7 @@ describe("createRateLimitProcedure", () => {
   const router = buildRouter(opts);
 
   beforeEach(() => {
+    vi.stubEnv("NODE_ENV", "production");
     mockRedis._clear();
   });
 
@@ -176,25 +173,22 @@ describe("createRateLimitProcedure", () => {
   });
 });
 
-describe("rate limiting skips in development", () => {
+describe("rate limit skip outside production", () => {
   beforeEach(() => {
     mockRedis._clear();
   });
 
-  it("does not rate limit when NODE_ENV is development", async () => {
-    const saved = process.env.NODE_ENV;
-    process.env.NODE_ENV = "development";
+  it.each(["development", "test"])(
+    "does not rate limit when NODE_ENV is %s",
+    async (nodeEnv) => {
+      vi.stubEnv("NODE_ENV", nodeEnv);
+      const router = buildRouter({ prefix: "skip", windowMs: 60_000, maxRequests: 1 });
 
-    try {
-      const router = buildRouter({ prefix: "dev", windowMs: 60_000, maxRequests: 1 });
-
-      // Should allow unlimited requests
+      // The limit is 1, so the second call fails if the skip does not work
       for (let i = 0; i < 10; i++) {
         const result = await createCaller(router, "1.2.3.4").ping();
         expect(result).toEqual({ ok: true });
       }
-    } finally {
-      process.env.NODE_ENV = saved;
-    }
-  });
+    },
+  );
 });

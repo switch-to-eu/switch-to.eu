@@ -116,15 +116,7 @@ export default async function LandingPage({
       <section>
         <Container>
           <div
-            className="mdx-content prose prose-lg max-w-3xl mx-auto
- prose-headings:font-heading prose-headings:text-brand-navy
- prose-h2:text-2xl prose-h2:sm:text-3xl prose-h2:mt-12 prose-h2:mb-6
- prose-p:text-gray-700 prose-p:leading-relaxed
- prose-li:text-gray-700
- prose-strong:text-brand-navy
- prose-a:text-brand-green prose-a:no-underline hover:prose-a:underline
- prose-table:w-full prose-th:text-left prose-th:text-brand-navy prose-th:text-sm
- prose-td:text-sm prose-td:py-2"
+            className="mdx-content max-w-[42.5rem] mx-auto"
           >
             {page.content && <RichText data={page.content} locales={page.locales} />}
           </div>
@@ -135,8 +127,8 @@ export default async function LandingPage({
       {relatedServiceIssues.length > 0 && (
         <section>
           <Container noPaddingMobile>
-            <div className="bg-brand-red/5 md:rounded-3xl p-6 sm:p-8 md:p-10">
-              <SectionHeading>{t("whySwitch")}</SectionHeading>
+            <div className="bg-brand-red/5 md:rounded-3xl px-(--panel-x) py-(--panel-y)">
+              <SectionHeading className="px-0">{t("whySwitch")}</SectionHeading>
               <ul className="space-y-3 max-w-3xl">
                 {relatedServiceIssues.map((issue: string, index: number) => (
                   <li key={index} className="flex items-start gap-3 text-gray-700">
@@ -172,7 +164,7 @@ export default async function LandingPage({
       {categorySlug && (
         <section>
           <Container>
-            <div className="text-center">
+            <div>
               <Link
                 href={`/services/${categorySlug}`}
                 className="inline-block py-3 px-8 bg-brand-navy text-white rounded-full font-semibold text-base hover:opacity-90 transition-opacity no-underline"

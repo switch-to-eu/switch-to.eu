@@ -4,7 +4,7 @@ title: Privacy
 
 # Privacy Policy
 
-**Effective Date:** May 30, 2025 **Last Updated:** March 2, 2026
+**Effective Date:** May 30, 2025 **Last Updated:** December 29, 2026
 
 ## Who We Are
 

@@ -188,7 +188,7 @@ A warm neutral base carries the page. A deep forest green leads, and seven satur
 - **Hairline** (black at 10%): card borders, the header rule, table row lines (8%) and dividers.
 
 ### Named Rules
-**The Few Panels Rule.** Full brand colour fills only the anchor panels: the homepage intro (green), the guides panel (sky), the featured tool (its own tool surface colour), and the newsletter (sage). Two adjacent panels never share a colour.
+**The Few Panels Rule.** Full brand colour fills only the anchor panels: the homepage intro, the category header and the contribute header (green), the guides panel (sky), the featured tool (its own tool surface colour), and the newsletter (sage). Two adjacent panels never share a colour.
 
 **The Accent Not Ground Rule.** Outside the anchor panels, saturated colour appears only in small elements. A grid of saturated cards is not allowed on the website.
 
@@ -220,11 +220,13 @@ A warm neutral base carries the page. A deep forest green leads, and seven satur
 
 ## Layout
 
-The content sits in a centred container of at most 80rem, with 12px, 24px and 32px side padding at small, medium and large widths. Sections stack with a gap of 32px on phones, 48px on small tablets and 80px from medium widths.
+The content sits in a centred container of at most 80rem, with 12px, 24px and 32px side padding at small, medium and large widths. Sections stack with a fluid gap (`--space-section`): 32px on phones, growing to 80px at medium widths. `PageLayout` sets this gap. A section or a heading adds no outer margin of its own.
+
+Panels use two fluid tokens for their padding, `--panel-x` (24px to 56px) and `--panel-y` (36px to 48px). `Banner` uses them too. Do not override the padding on one page.
 
 Panels and cards run edge to edge on phones. There they have square corners and only a top and bottom hairline. From medium widths they sit inside the container with rounded corners.
 
-Card grids go from one column to two, three and four. The gutter is 20px from medium widths. On phones the cards stack with no gap, like rows in a list. Inside panels, a 12-column grid splits the content (the intro panel is 6 and 6, the newsletter is 5 and 7).
+Card grids use the `card-grid` utility: a card is never narrower than 17rem (`--card-min`), and the column count follows from the space. The gutter is 20px from medium widths. On phones the cards stack with no gap, like rows in a list. Inside panels, a 12-column grid splits the content (the intro panel is 6 and 6, the newsletter is 5 and 7).
 
 The homepage order is: intro panel, news, guides panel, picks, featured tool, newsletter. Article pages open with the photo at full width. The title panel overlaps the bottom edge of the photo, and the photo credit sits under it.
 
@@ -270,7 +272,8 @@ Calm, solid and round. Buttons do not change size or colour loudly.
 - **Background:** card white on warm paper.
 - **Shadow Strategy:** none (see Elevation & Depth).
 - **Border:** 1px hairline. On phones, only the top and bottom edges.
-- **Internal Padding:** 20px to 28px.
+- **Internal Padding:** 24px to 28px, equal on all sides. A card without a picture needs its top padding too.
+- **Text:** left-aligned, like its button. Do not cut text with `line-clamp` unless the card links to a page with the full text.
 - **Anatomy:** the 6px colour strip, then the title in Bonbance, a meta line, two or three lines of body text, and a green pill or text link. A card has an image area only for a real photo or screenshot.
 
 ### Inputs / Fields

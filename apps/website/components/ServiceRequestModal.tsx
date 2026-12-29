@@ -141,7 +141,7 @@ export function ServiceRequestModal({
       <DialogTrigger asChild>
         <Button variant={variant} className={className}>{triggerText || t("ctaButton")}</Button>
       </DialogTrigger>
-      <DialogContent className="max-w-2xl">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>{t("serviceRequestTitle")}</DialogTitle>
           <DialogDescription>

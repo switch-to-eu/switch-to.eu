@@ -45,7 +45,7 @@ export function WebsiteAnalyzerClient() {
   };
 
   return (
-    <PageLayout gapMobile>
+    <PageLayout>
       {/* Hero */}
       <Container noPaddingMobile>
         

@@ -11,6 +11,8 @@ export interface BrandCardColors {
   shapeColor: string;
   /** Optional tint for the shape/visual area (calm palettes). */
   band?: string;
+  /** Optional thin saturated strip across the top of the card. */
+  strip?: string;
 }
 
 export interface BrandCardProps {
@@ -84,6 +86,8 @@ export function BrandCard({
   colors,
 }: BrandCardProps) {
   const card: BrandCardColors = colors ?? getCardColor(colorIndex);
+  // The text sits close under a picture. Without one, the padding is equal on all sides.
+  const hasShapeArea = Boolean(shape) && shapePosition === "top";
 
   const content = (
     <div
@@ -94,6 +98,9 @@ export function BrandCard({
         className
       )}
     >
+      {card.strip && (
+        <div aria-hidden="true" className={cn("h-1.5 shrink-0", card.strip)} />
+      )}
       {image ? (
         <div className="relative h-44 sm:h-52">
           <Image
@@ -126,7 +133,7 @@ export function BrandCard({
           "flex flex-col flex-1",
           shapePosition === "accent"
             ? "relative z-10 p-6 sm:p-8"
-            : cn("px-5 pb-5 sm:px-6 sm:pb-6", image && "pt-4"),
+            : cn("p-6", image ? "pt-4" : hasShapeArea && "pt-0"),
           contentClassName
         )}
       >
@@ -136,7 +143,7 @@ export function BrandCard({
         <p
           className={cn(
             `${card.text} text-sm sm:text-base leading-relaxed`,
-            (ctaText || recommendationLabel) && "line-clamp-3 mb-4"
+            (ctaText || recommendationLabel) && "mb-5"
           )}
         >
           {description}
