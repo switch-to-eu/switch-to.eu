@@ -22,7 +22,6 @@
   "scope": "@switch-to-eu",
   "workspace": "switch-to-eu",
   "environment": {
-    "DATABASE_URL": "",
     "REDIS_URL": "",
     "TZ": "Europe/Brussels"
   },
