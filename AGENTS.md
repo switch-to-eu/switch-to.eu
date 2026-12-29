@@ -98,7 +98,7 @@ pnpm --filter website test:e2e:ui   # Open Playwright UI for debugging
 
 ## Testing
 
-A test file is in the `test/` folder of its app or package. Its name says what it needs: `<subject>.<kind>.test.ts(x)`. The kit guard refuses other names. `@switch-to-eu/test-kit/config` (`defineTestConfig`) selects the files by kind, removes shell variables and blocks calls to real services.
+A test file is in the `test/` folder of its app or package. Its name says what it needs: `<subject>.<kind>.test.ts(x)`. The kit guard refuses other names. `@switch-to-eu/test-kit/config` (`defineTestConfig`) selects the files by kind, removes shell variables and blocks calls to real services. Only the `live` config does not use it.
 
 | Kind | Needs | Command |
 |------|-------|---------|
@@ -112,7 +112,7 @@ A test does not read `process.env`. Set a value with `vi.stubEnv`.
 
 ### Playwright smoke tests (`e2e`)
 
-They verify that all pages render without errors in a production build. Each app has its own `playwright.config.ts` and `test/smoke.e2e.test.ts`. The config builds and serves the app on its own port.
+They verify that all pages render without errors in a production build. Each app must have its own `playwright.config.ts` and `test/smoke.e2e.test.ts`, next to its unit tests. The config builds and serves the app on its own port.
 
 **Pattern:** a helper `expectPageOk(page, urlPath)` checks status 200, no error overlay and a visible body. A loop over the locales tests each page in each locale.
 
