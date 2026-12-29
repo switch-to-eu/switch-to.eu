@@ -4,7 +4,7 @@
 
 - This repository is public. Do not write secrets, private URLs or personal data in a commit, an issue or a pull request.
 - `main` is the production branch. Vercel deploys each push to `main`.
-- There is no `dev` branch. Give `--base origin/main` to a kit command that has a default base of `origin/dev`.
+- Work lands on `dev`. A pull request from `dev` into `main` is the release to production.
 - Do not run `pnpm build` while `pnpm dev` runs in the same checkout. They share the `.next` folder.
 
 ## Environment

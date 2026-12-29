@@ -21,7 +21,7 @@
     "typecheck": "node scripts/cache/turbo-cache.mjs run typecheck",
     "test": "node scripts/cache/turbo-cache.mjs run test",
     "test:redis": "vitest run --config scripts/vitest.redis.config.ts --reporter=default --reporter=json --outputFile=.reports/redis.json",
-    "format": "node scripts/kit/format-changed.mjs --base origin/main",
+    "format": "node scripts/kit/format-changed.mjs",
     "knip": "knip",
     "dupes": "jscpd apps packages"
   },
