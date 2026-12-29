@@ -1,5 +1,4 @@
 ---
-startingPrice: €9,99/maand
 description: Gebruik AI met opgeslagen chats die alleen jij kunt lezen. Volgens Proton zijn er geen logs en traint Lumo nooit op je chats, en je probeert Lumo gratis zonder account.
 features:
 - Zero-access versleutelde geschiedenis
@@ -10,23 +9,19 @@ features:
 - Bestanden koppelen uit Proton Drive
 - Projecten en Custom Lumos
 specs:
-  freePlan: Ja, beperkt, geen account nodig
-  trainsOnChats: Nee, volgens Proton
+  freePlan: Ja, met limieten, geen account nodig
+  trainsOnChats: Volgens Proton niet
   paidFrom: €9,99/maand, jaarabonnement
   dataStored: Apparaat, sync naar Proton in Europa
 pricingTiers:
-- name: Lumo Free
-  price: Gratis
-  features:
+- features:
   - Beperkt aantal berichten en chatgeschiedenis
   - Beperkt gebruik van het Max-model
   - Beperkt aantal afbeeldingen
   - 1 Project
   - Zoeken op het web
   - Kleine bestanden uploaden
-- name: Lumo Plus
-  price: €9,99/maand
-  billingNote: €119,88 per jaar, of €12,99 per maand
+- billingNote: '€119,88 per jaar, of €12,99 per maand'
   features:
   - Meer berichten en chatgeschiedenis
   - Meer gebruik van het Max-model
@@ -34,11 +29,9 @@ pricingTiers:
   - Onbeperkt Projecten
   - Onbeperkt Custom Lumos
   - Meerdere grote bestanden uploaden
-- name: Lumo for Business
-  price: €11,99/gebruiker/maand
-  billingNote: Lumo Professional, €143,88 per gebruiker per jaar
+- billingNote: 'Lumo Professional, €143,88 per gebruiker per jaar'
   features:
-  - Ook in Workspace Premium, €19,99/gebruiker/maand
+  - 'Ook in Workspace Premium, €19,99/gebruiker/maand'
   - Versleutelde chats voor teams
 metaTitle: 'Proton Lumo: Prive AI-assistent met versleutelde chats'
 metaDescription: Proton Lumo is een privacy-first AI-assistent met versleutelde chatgeschiedenis. Open-source modellen in Europa. Volgens Proton geen logs en geen training.

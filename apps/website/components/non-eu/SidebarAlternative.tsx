@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@switch-to-eu/i18n/navigation";
 import { AffiliateDisclosure } from "@/components/ui/AffiliateDisclosure";
 import {
@@ -8,6 +8,7 @@ import {
   getScreenshotUrl,
 } from "@/lib/services";
 import type { Guide, Service } from "@/lib/content/types";
+import { formatPrice, type PriceTranslator } from "@/lib/pricing";
 
 type CompactService = Pick<
   Service,
@@ -18,6 +19,7 @@ type CompactService = Pick<
   | "location"
   | "freeOption"
   | "startingPrice"
+  | "startingPriceNote"
   | "description"
   | "url"
   | "affiliateUrl"
@@ -44,6 +46,14 @@ export async function SidebarAlternative({
 }) {
   const t = await getTranslations("services.detail.nonEu.redesign.sidebar");
   const tDetail = await getTranslations("services.detail");
+  const locale = await getLocale();
+  const tPrice = (await getTranslations("price")) as unknown as PriceTranslator;
+  const startingPrice = formatPrice(
+    service.startingPrice,
+    locale,
+    tPrice,
+    service.startingPriceNote,
+  );
 
   const outboundUrl = getOutboundUrl(service);
   const screenshotUrl = getScreenshotUrl(service.screenshot);
@@ -92,7 +102,7 @@ export async function SidebarAlternative({
             {service.gdprCompliance === "compliant" && (
               <span className="inline-flex items-center gap-1.5 bg-black/5 text-[#1a1a1a] rounded-full px-2.5 py-0.5 text-xs">
                 <span aria-hidden className="w-1.5 h-1.5 rounded-full bg-brand-yellow" />
-                GDPR
+                {tDetail("gdprCompliant")}
               </span>
             )}
             {service.freeOption && (
@@ -100,9 +110,9 @@ export async function SidebarAlternative({
                 {tDetail("freeOption") || "Free plan"}
               </span>
             )}
-            {service.startingPrice && (
+            {startingPrice && (
               <span className="inline-flex items-center bg-black/5 text-[#1a1a1a] rounded-full px-2.5 py-0.5 text-xs">
-                {service.startingPrice}
+                {startingPrice}
               </span>
             )}
           </div>
@@ -115,8 +125,7 @@ export async function SidebarAlternative({
                 rel={service.affiliateUrl ? "sponsored noopener noreferrer" : "noopener noreferrer"}
                 className="inline-flex items-center justify-center px-4 py-2.5 bg-brand-green text-white rounded-full font-semibold text-sm hover:opacity-90 transition-opacity no-underline"
               >
-                {t("tryService", { name: service.name })}{" "}
-                <span aria-hidden className="ml-1.5">&rarr;</span>
+                {t("tryService", { name: service.name })}
               </a>
             )}
 
@@ -125,8 +134,7 @@ export async function SidebarAlternative({
                 href={`/guides/${firstGuideCategory}/${firstGuide.slug}`}
                 className="inline-flex items-center justify-center px-4 py-2.5 border-2 border-brand-green text-brand-green rounded-full font-semibold text-sm hover:bg-brand-green hover:text-white transition-colors no-underline"
               >
-                {t("switchGuide", { source: sourceService })}{" "}
-                <span aria-hidden className="ml-1.5">&rarr;</span>
+                {t("switchGuide", { source: sourceService })}
               </Link>
             )}
 
@@ -134,8 +142,7 @@ export async function SidebarAlternative({
               href={`/services/eu/${service.slug}`}
               className="inline-flex items-center justify-center text-[#1a1a1a] hover:text-brand-green text-xs sm:text-sm py-1.5 transition-colors underline underline-offset-2 decoration-brand-cream/50 hover:decoration-current"
             >
-              {t("learnMore", { name: service.name })}{" "}
-              <span aria-hidden className="ml-1">&rarr;</span>
+              {t("learnMore", { name: service.name })}
             </Link>
           </div>
 
@@ -171,8 +178,7 @@ export async function SidebarAlternative({
                 href={`/services/${categorySlug}`}
                 className="inline-flex items-center text-brand-green/80 hover:text-brand-green text-xs font-semibold uppercase tracking-wide mt-3 no-underline"
               >
-                {t("seeAll", { category: categoryTitle })}{" "}
-                <span aria-hidden className="ml-1">&rarr;</span>
+                {t("seeAll", { category: categoryTitle })}
               </Link>
             )}
           </div>

@@ -20,6 +20,18 @@ export async function inheritedOpenGraph(
   };
 }
 
+/**
+ * `noindex` for a page that shows the English text because its translation is
+ * not published. Search engines must not list it as a page in that language.
+ */
+export function untranslatedRobots(
+  locale: string,
+  locales: Locale[] | undefined,
+): Pick<Metadata, "robots"> {
+  if (!locales || locales.includes(locale as Locale)) return {};
+  return { robots: { index: false, follow: true } };
+}
+
 /** Title, description, canonical, hreflang and Open Graph tags for one page. */
 export async function pageMetadata({
   parent,
@@ -27,6 +39,7 @@ export async function pageMetadata({
   locale,
   title,
   description,
+  locales,
 }: {
   parent: ResolvingMetadata;
   /** Path after the locale, with no leading slash. Empty for the home page. */
@@ -34,13 +47,16 @@ export async function pageMetadata({
   locale: string;
   title: string;
   description: string;
+  /** `locales` of the document on the page. Leave out for a page without one. */
+  locales?: Locale[];
 }): Promise<Metadata> {
-  const alternates = generateLanguageAlternates(path, locale as Locale);
+  const alternates = generateLanguageAlternates(path, locale as Locale, locales);
 
   return {
     title,
     description,
     alternates,
+    ...untranslatedRobots(locale, locales),
     openGraph: {
       ...(await inheritedOpenGraph(parent, alternates.canonical)),
       type: "website",

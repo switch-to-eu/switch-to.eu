@@ -83,6 +83,7 @@
     "whySwitchDescription1": "Use EU-based digital alternatives that comply with GDPR, ensuring your data is processed with transparency and security.",
     "whySwitchDescription2": "Support the local tech ecosystem and contribute to a fairer digital economy.",
     "knowMoreButton": "Want to know more?",
+    "guideRouteTo": "to",
     "masthead": {
       "dateline": "EU tech news, alternatives and migration guides",
       "searchLabel": "Which service do you want to leave?",
@@ -431,7 +432,7 @@
       "snippetFree": "Free",
       "snippetViewPlans": "View plans",
       "snippetViewDetails": "View details",
-      "gdprCompliant": "GDPR Compliant",
+      "gdprCompliant": "Says it follows GDPR",
       "gdprPartial": "Partially Compliant",
       "gdprNonCompliant": "Non-Compliant",
       "pricing": {
@@ -519,7 +520,7 @@
             "faq": "FAQ",
             "sources": "Sources"
           },
-          "heroBack": "All {category}",
+          "heroBack": "Back to {category}",
           "sidebar": {
             "featured": "Featured alternative",
             "tryService": "Try {name}",
@@ -563,7 +564,7 @@
             "lastReviewed": "Last reviewed: {date}"
           },
           "gdprBadge": {
-            "compliant": "GDPR compliant",
+            "compliant": "Says it follows GDPR",
             "partial": "Partial GDPR compliance",
             "non-compliant": "Not GDPR compliant",
             "unknown": "GDPR status unknown"
@@ -582,7 +583,7 @@
         "learnMore": "Learn more",
         "badge": "Recommended by Switch-to.eu",
         "gdpr": {
-          "compliant": "Fully compliant",
+          "compliant": "Says it follows GDPR",
           "partial": "Partial compliance",
           "non-compliant": "Not compliant",
           "unknown": "Status unknown"
@@ -597,6 +598,20 @@
         }
       },
       "alternativeTo": "Alternative to:"
+    },
+    "region": {
+      "eu": {
+        "label": "EU",
+        "tooltip": "This service is based in the European Union and follows EU regulations"
+      },
+      "euFriendly": {
+        "label": "EU-Friendly",
+        "tooltip": "This service is based outside the EU but adheres to EU privacy standards"
+      },
+      "nonEu": {
+        "label": "Non-EU",
+        "tooltip": "This service is based outside the European Union"
+      }
     },
     "buyersGuide": {
       "picksTitle": "Our picks",
@@ -654,10 +669,10 @@
       },
       "from": "From:",
       "to": "To:",
-      "viewGuide": "View Migration Guide →",
+      "viewGuide": "View Migration Guide",
       "lookingForAlternatives": "Looking for {category} Alternatives?",
       "checkAlternatives": "Check out our comprehensive list of EU-based {category} alternatives with feature comparisons.",
-      "viewAlternatives": "View {category} Alternatives →"
+      "viewAlternatives": "View {category} Alternatives"
     },
     "cta": {
       "title": "Can't Find What You Need?",
@@ -674,7 +689,7 @@
       "editGuide": {
         "title": "Found an issue or want to improve this guide?",
         "description": "This guide is maintained by the community. If you found an error or have suggestions for improvement, please consider contributing.",
-        "link": "Edit this guide on GitHub →"
+        "link": "Edit this guide on GitHub"
       }
     }
   },
@@ -730,7 +745,8 @@
   },
   "language": {
     "en": "English",
-    "nl": "Dutch"
+    "nl": "Dutch",
+    "pt": "Portuguese"
   },
   "feedback": {
     "meta": {
@@ -817,6 +833,7 @@
     "cta": "Go home"
   },
   "news": {
+    "byline": "By {name}",
     "meta": {
       "title": "EU Tech News: Digital Sovereignty and Privacy | switch-to.eu",
       "description": "Weekday news on digital sovereignty, privacy and European alternatives to US tech. Sourced, short, and focused on what it means for you."
@@ -850,5 +867,25 @@
     "sourcesCount": "{count, plural, one {# source} other {# sources}}",
     "sampleLabel": "Sample",
     "samplesIntro": "Our news section launches soon. Until then, these sample pieces show the format: real events, with sources, but not yet through our full review."
+  },
+  "price": {
+    "free": "Free",
+    "from": "From {price}",
+    "withNote": "{price} ({note})",
+    "per": {
+      "user": "{price}/user",
+      "seat": "{price}/seat"
+    },
+    "period": {
+      "month": "{price}/month",
+      "year": "{price}/year",
+      "once": "{price} one-time"
+    },
+    "model": {
+      "custom": "Custom pricing",
+      "perSeat": "Priced per seat",
+      "perDeployment": "Priced per deployment",
+      "perMessage": "Per message"
+    }
   }
 }

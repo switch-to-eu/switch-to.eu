@@ -6,6 +6,7 @@ import type { Article } from "@/lib/content/types";
 import { markdownToPlainText } from "@/lib/markdown";
 import { formatArticleDate, readingMinutes } from "@/lib/news";
 import { ARTICLE_TYPE_PILL } from "@/components/news/article-type";
+import { Byline } from "@/components/news/Byline";
 import Image from "next/image";
 
 interface FrontPageProps {
@@ -33,6 +34,8 @@ export async function FrontPage({
   const [lead, ...rest] = articles;
   if (!lead) return null;
   const briefing = rest.slice(0, briefingCount);
+  // With no briefing column, the lead has the full width: text beside the photo.
+  const solo = briefing.length === 0;
   // Opening paragraph of the lead, as plain text, to give the lead some body.
   const excerpt = markdownToPlainText(lead.content.split(/\n\s*\n/)[0] ?? "");
   const t = await getTranslations({ locale, namespace: "news" });
@@ -54,20 +57,20 @@ export async function FrontPage({
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 md:gap-5">
           {/* Lead story */}
-          <article className="relative overflow-hidden lg:col-span-8 bg-white border-y md:border border-black/10 text-brand-green md:rounded-3xl flex flex-col">
+          <article className={`relative overflow-hidden ${solo ? "lg:col-span-12 lg:grid lg:grid-cols-12" : "lg:col-span-8 flex flex-col"} bg-white border-y md:border border-black/10 text-brand-green md:rounded-3xl`}>
             {lead.image && (
-              <div className="relative aspect-[16/9] lg:aspect-[2/1] bg-[#f3efe8]">
+              <div className={`relative aspect-[16/9] bg-[#f3efe8] ${solo ? "lg:aspect-auto lg:col-span-5 lg:order-last" : "lg:aspect-[5/2]"}`}>
                 <Image
                   src={lead.image}
                   alt={lead.imageAlt ?? ""}
                   fill
                   priority
-                  sizes="(max-width: 1024px) 100vw, 66vw"
+                  sizes={solo ? "(max-width: 1024px) 100vw, 42vw" : "(max-width: 1024px) 100vw, 66vw"}
                   className="object-cover"
                 />
               </div>
             )}
-            <div className="flex flex-col flex-1 px-6 sm:px-10 md:px-12 py-8 sm:py-10">
+            <div className={`flex flex-col flex-1 px-6 sm:px-10 md:px-12 py-8 sm:py-10 ${solo ? (lead.image ? "lg:col-span-7" : "lg:col-span-12") : ""}`}>
               <ArticleMeta article={lead} locale={locale} t={t} />
               <Heading className="font-heading leading-[1.02] text-3xl sm:text-4xl md:text-5xl mt-5 mb-4 text-balance">
                 <Link
@@ -82,36 +85,40 @@ export async function FrontPage({
               </p>
               {excerpt && (
                 <p
-                  className={`hidden sm:block text-base leading-relaxed max-w-[62ch] mb-8 ${lead.image ? "line-clamp-2" : "line-clamp-4"}`}
+                  className={`hidden sm:block text-base leading-relaxed max-w-[62ch] mb-8 ${lead.image && !solo ? "line-clamp-2" : "line-clamp-4"}`}
                 >
                   {excerpt}
                 </p>
               )}
-              <div className="mt-auto">
+              <div className="mt-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
                 <Link
                   href={`/news/${lead.slug}`}
                   tabIndex={-1}
                   aria-hidden="true"
                   className="inline-block rounded-full bg-brand-green text-white px-6 py-2.5 font-semibold text-sm hover:opacity-90 transition-opacity"
                 >
-                  {t("readMore")} →
+                  {t("readMore")}
                 </Link>
+                <Byline
+                  name={lead.author}
+                  label={t("byline", { name: lead.author })}
+                />
               </div>
             </div>
           </article>
 
           {/* Briefing column */}
-          <aside
-            aria-labelledby="briefing-title"
-            className="lg:col-span-4 bg-white md:rounded-3xl border-y md:border border-black/10 px-6 sm:px-8 py-8"
-          >
-            <Heading
-              id="briefing-title"
-              className="font-heading text-brand-green text-2xl sm:text-3xl mb-4"
+          {briefing.length > 0 && (
+            <aside
+              aria-labelledby="briefing-title"
+              className="lg:col-span-4 bg-white md:rounded-3xl border-y md:border border-black/10 px-6 sm:px-8 py-8"
             >
-              {t("briefing")}
-            </Heading>
-            {briefing.length > 0 ? (
+              <Heading
+                id="briefing-title"
+                className="font-heading text-brand-green text-2xl sm:text-3xl mb-4"
+              >
+                {t("briefing")}
+              </Heading>
               <ol className="divide-y divide-brand-green/15">
                 {briefing.map((article) => (
                   <li key={article.slug} className="py-4 first:pt-0 flex gap-4">
@@ -149,26 +156,24 @@ export async function FrontPage({
                   </li>
                 ))}
               </ol>
-            ) : (
-              <p className="text-brand-green/80">{t("empty")}</p>
-            )}
-            {showFooterLinks && (
-              <div className="mt-6 pt-5 border-t border-brand-green/15 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
-                <Link
-                  href="/news"
-                  className="inline-block py-1 text-brand-green underline underline-offset-2 hover:no-underline rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green"
-                >
-                  {t("viewAll")} →
-                </Link>
-                <a
-                  href={`/${locale}/news/feed.xml`}
-                  className="inline-block py-1 text-brand-green/80 hover:text-brand-green underline underline-offset-2 hover:no-underline rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green"
-                >
-                  {t("rss")}
-                </a>
-              </div>
-            )}
-          </aside>
+              {showFooterLinks && (
+                <div className="mt-6 pt-5 border-t border-brand-green/15 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
+                  <Link
+                    href="/news"
+                    className="inline-block py-1 text-brand-green underline underline-offset-2 hover:no-underline rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green"
+                  >
+                    {t("viewAll")}
+                  </Link>
+                  <a
+                    href={`/${locale}/news/feed.xml`}
+                    className="inline-block py-1 text-brand-green/80 hover:text-brand-green underline underline-offset-2 hover:no-underline rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green"
+                  >
+                    {t("rss")}
+                  </a>
+                </div>
+              )}
+            </aside>
+          )}
         </div>
       </Container>
     </section>

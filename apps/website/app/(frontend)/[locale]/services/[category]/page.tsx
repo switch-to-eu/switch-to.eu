@@ -1,3 +1,4 @@
+import { routing } from "@switch-to-eu/i18n/routing";
 import { getAllCategories, getAllGuides } from "@/lib/content/loader";
 import { CategoryHeader } from "@/components/category/CategoryHeader";
 import { CategoryPicks } from "@/components/category/CategoryPicks";
@@ -16,7 +17,7 @@ import { RecommendedAlternative } from "@/components/ui/RecommendedAlternative";
 import { SuggestServiceCard } from "@/components/ui/SuggestServiceCard";
 import { Container } from "@switch-to-eu/blocks/components/container";
 import { PageLayout } from "@switch-to-eu/blocks/components/page-layout";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Locale } from "next-intl";
 import { pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
@@ -41,6 +42,7 @@ export async function generateMetadata(
   parent: ResolvingMetadata
 ): Promise<Metadata> {
   const { category, locale } = await params;
+  setRequestLocale(locale as Locale);
 
   const capitalizedCategory =
     category.charAt(0).toUpperCase() + category.slice(1);
@@ -63,6 +65,7 @@ export async function generateMetadata(
       locale,
       title,
       description,
+      locales: categoryData?.locales,
     })),
     keywords: [
       capitalizedCategory,
@@ -76,7 +79,7 @@ export async function generateMetadata(
 
 export function generateStaticParams() {
   const docs = getAllCategories("en");
-  const locales = ["en", "nl"];
+  const locales = routing.locales;
   return locales.flatMap((locale) =>
     docs.map((cat) => ({ locale, category: cat.slug }))
   );
@@ -88,6 +91,7 @@ export default async function ServicesCategoryPage({
   params: Promise<{ category: string; locale: Locale }>;
 }) {
   const { category, locale } = await params;
+  setRequestLocale(locale);
 
   const t = await getTranslations("services");
 
@@ -180,6 +184,7 @@ export default async function ServicesCategoryPage({
                   </h2>
                   <RichText
                     data={categoryData.content}
+                    locales={categoryData.locales}
                     className="mdx-content text-[#1a1a1a] [&_h3]:text-brand-green"
                   />
                 </div>
@@ -236,7 +241,7 @@ export default async function ServicesCategoryPage({
               {/* Right: Description */}
               {categoryData.content && (
                 <div className="text-[#1a1a1a] text-sm sm:text-base leading-relaxed [&>p+p]:mt-3">
-                  <RichText data={categoryData.content} />
+                  <RichText data={categoryData.content} locales={categoryData.locales} />
                 </div>
               )}
             </div>

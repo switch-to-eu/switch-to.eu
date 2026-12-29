@@ -3,7 +3,6 @@ title: Web Browsers
 shortTitle: browsers
 headline: European web browsers compared
 description: Browsers with ad and tracker blocking built in, from companies in Norway, Germany, the UK and the US.
-icon: globe
 picks:
 - label: Best overall
   service: vivaldi
@@ -29,8 +28,6 @@ compare:
 # SEO
 metaTitle: 'European web browsers: Chrome alternatives compared'
 metaDescription: Vivaldi, Ecosia Browser, Waterfox and Brave compared on ad blocking, platforms and who pays for them. Our three picks for leaving Chrome, with their trade-offs.
-# Workflow
-updatedAt: '2026-11-03'
 ---
 
 ### Where is the company based?

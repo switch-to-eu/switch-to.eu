@@ -1,13 +1,6 @@
 ---
 title: Migrating from WhatsApp to Signal
 description: Step-by-step guide for switching from WhatsApp to Signal messenger
-category: messaging
-sourceService: whatsapp
-targetService: signal
-difficulty: beginner
-timeRequired: 30 minutes
-date: '2025-04-08'
-author: Switch-to.EU Team
 missingFeatures:
 - 'Cloud backup limitations: Unlike WhatsApp, Signal does not offer cloud backups to Google Drive or iCloud'
 - 'Polls: Signal does not have a poll feature'
@@ -15,9 +8,6 @@ missingFeatures:
 # SEO
 metaTitle: 'WhatsApp to Signal: Move Your Contacts and Groups'
 metaDescription: Switch from WhatsApp to Signal in about 30 minutes. Install the app, find your contacts, recreate your groups, and tell people you moved to Signal.
-# Workflow
-contentPipelineStatus: not-started
-updatedAt: '2026-04-20'
 ---
 
 <!-- section:intro -->

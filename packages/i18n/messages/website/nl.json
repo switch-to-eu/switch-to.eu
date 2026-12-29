@@ -80,6 +80,7 @@
     "whySwitchDescription1": "Gebruik EU-gebaseerde digitale alternatieven die voldoen aan de AVG, zodat uw gegevens transparant en veilig worden verwerkt.",
     "whySwitchDescription2": "Ondersteun het lokale tech-ecosysteem en draag bij aan een eerlijkere digitale economie.",
     "knowMoreButton": "Meer weten?",
+    "guideRouteTo": "naar",
     "masthead": {
       "dateline": "EU-technieuws, alternatieven en overstapgidsen",
       "searchLabel": "Welke dienst wil je verlaten?",
@@ -425,7 +426,7 @@
       "snippetFree": "Gratis",
       "snippetViewPlans": "Bekijk abonnementen",
       "snippetViewDetails": "Bekijk details",
-      "gdprCompliant": "AVG-conform",
+      "gdprCompliant": "Zegt de AVG te volgen",
       "gdprPartial": "Gedeeltelijk conform",
       "gdprNonCompliant": "Niet conform",
       "pricing": {
@@ -513,7 +514,7 @@
             "faq": "FAQ",
             "sources": "Bronnen"
           },
-          "heroBack": "Alle {category}",
+          "heroBack": "Terug naar {category}",
           "sidebar": {
             "featured": "Aanbevolen alternatief",
             "tryService": "Probeer {name}",
@@ -557,7 +558,7 @@
             "lastReviewed": "Laatst beoordeeld: {date}"
           },
           "gdprBadge": {
-            "compliant": "AVG-conform",
+            "compliant": "Zegt de AVG te volgen",
             "partial": "Gedeeltelijk AVG-conform",
             "non-compliant": "Niet AVG-conform",
             "unknown": "AVG-status onbekend"
@@ -576,7 +577,7 @@
         "learnMore": "Meer info",
         "badge": "Aanbevolen door Switch-to.eu",
         "gdpr": {
-          "compliant": "Volledig conform",
+          "compliant": "Zegt de AVG te volgen",
           "partial": "Gedeeltelijk conform",
           "non-compliant": "Niet conform",
           "unknown": "Status onbekend"
@@ -591,6 +592,20 @@
         }
       },
       "alternativeTo": "Alternatief voor:"
+    },
+    "region": {
+      "eu": {
+        "label": "EU",
+        "tooltip": "Deze dienst is gevestigd in de Europese Unie en volgt de EU-regels"
+      },
+      "euFriendly": {
+        "label": "EU-vriendelijk",
+        "tooltip": "Deze dienst is gevestigd buiten de EU, maar volgt de Europese privacynormen"
+      },
+      "nonEu": {
+        "label": "Niet-EU",
+        "tooltip": "Deze dienst is gevestigd buiten de Europese Unie"
+      }
     },
     "buyersGuide": {
       "picksTitle": "Onze keuzes",
@@ -665,7 +680,8 @@
   },
   "language": {
     "en": "English",
-    "nl": "Nederlands"
+    "nl": "Nederlands",
+    "pt": "Português"
   },
   "guides": {
     "meta": {
@@ -702,10 +718,10 @@
       },
       "from": "Van:",
       "to": "Naar:",
-      "viewGuide": "Bekijk Migratiegids →",
+      "viewGuide": "Bekijk Migratiegids",
       "lookingForAlternatives": "Op zoek naar {categor}}-alternatieven?",
       "checkAlternatives": "Bekijk onze uitgebreide lijst van EU-gebaseerde {category}-alternatieven met functievergelijkingen.",
-      "viewAlternatives": "Bekijk {category}-alternatieven →"
+      "viewAlternatives": "Bekijk {category}-alternatieven"
     },
     "cta": {
       "title": "Niet Gevonden Wat Je Zoekt?",
@@ -722,7 +738,7 @@
       "editGuide": {
         "title": "Heb je een probleem gevonden of wil je deze gids verbeteren?",
         "description": "Deze gids wordt onderhouden door de gemeenschap. Als je een fout hebt gevonden of suggesties voor verbetering hebt, overweeg dan om bij te dragen.",
-        "link": "Bewerk deze gids op GitHub →"
+        "link": "Bewerk deze gids op GitHub"
       }
     }
   },
@@ -811,6 +827,7 @@
     "cta": "Naar de startpagina"
   },
   "news": {
+    "byline": "Door {name}",
     "meta": {
       "title": "EU-technieuws over soevereiniteit en privacy | switch-to.eu",
       "description": "Nieuws op werkdagen over digitale soevereiniteit, privacy en Europese alternatieven voor Amerikaanse tech. Kort, met bronnen en wat het voor jou betekent."
@@ -844,5 +861,25 @@
     "sourcesCount": "{count, plural, one {# bron} other {# bronnen}}",
     "sampleLabel": "Voorbeeld",
     "samplesIntro": "Onze nieuwssectie start binnenkort. Tot die tijd tonen deze voorbeeldstukken het format: echte gebeurtenissen, met bronnen, maar nog niet door onze volledige review."
+  },
+  "price": {
+    "free": "Gratis",
+    "from": "Vanaf {price}",
+    "withNote": "{price} ({note})",
+    "per": {
+      "user": "{price}/gebruiker",
+      "seat": "{price}/gebruiker"
+    },
+    "period": {
+      "month": "{price}/maand",
+      "year": "{price}/jaar",
+      "once": "{price} eenmalig"
+    },
+    "model": {
+      "custom": "Prijs op aanvraag",
+      "perSeat": "Prijs per gebruiker",
+      "perDeployment": "Prijs per installatie",
+      "perMessage": "Per bericht"
+    }
   }
 }

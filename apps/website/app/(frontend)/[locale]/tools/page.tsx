@@ -1,7 +1,8 @@
 import type { Metadata, ResolvingMetadata } from "next";
 import { Container } from "@switch-to-eu/blocks/components/container";
 import { PageLayout } from "@switch-to-eu/blocks/components/page-layout";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import type { Locale } from "next-intl";
 import { pageMetadata } from "@/lib/seo";
 import { getAllToolsSorted, getToolUrl } from "@switch-to-eu/blocks/data/tools";
 import { getCardColor } from "@/lib/quiet-palette";
@@ -9,7 +10,6 @@ import { TOOL_SCHEMES, BRAND_COLORS } from "@switch-to-eu/ui/lib/tool-colors";
 import { SectionHeading } from "@switch-to-eu/blocks/components/section-heading";
 import { shapes } from "@switch-to-eu/blocks/shapes";
 import {
-  ArrowUpRightIcon,
   GlobeIcon,
   CalendarIcon,
   ListChecksIcon,
@@ -20,11 +20,12 @@ import {
 } from "lucide-react";
 
 export async function generateMetadata(
-  _props: unknown,
+  { params }: { params: Promise<{ locale: Locale }> },
   parent: ResolvingMetadata
 ): Promise<Metadata> {
+  const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations("tools");
-  const locale = await getLocale();
 
   return pageMetadata({
     parent,
@@ -59,9 +60,14 @@ const TOOL_SHAPES = [
   "coral",
 ];
 
-export default async function ToolsPage() {
+export default async function ToolsPage({
+  params,
+}: {
+  params: Promise<{ locale: Locale }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations("tools");
-  const locale = await getLocale();
   const tools = getAllToolsSorted();
 
   return (
@@ -162,12 +168,6 @@ export default async function ToolsPage() {
                           )}
                         </p>
                       </div>
-                      {isActive && (
-                        <ArrowUpRightIcon
-                          className="w-5 h-5 flex-shrink-0 mt-1 opacity-50 group-hover:opacity-100 transition-opacity"
-                          style={{ color: primaryHex }}
-                        />
-                      )}
                     </div>
                   </div>
                 </Wrapper>

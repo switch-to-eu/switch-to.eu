@@ -1,11 +1,12 @@
 import React from "react";
 import Image from "next/image";
-import { RegionBadge } from "@switch-to-eu/ui/components/region-badge";
-import { getTranslations } from "next-intl/server";
+import { RegionBadge } from "@/components/ui/RegionBadge";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@switch-to-eu/i18n/navigation";
 import { getCardColor } from "@/lib/quiet-palette";
 import { getCategorySlug, getScreenshotUrl } from "@/lib/services";
 import type { Service } from "@/lib/content/types";
+import { formatPrice, type PriceTranslator } from "@/lib/pricing";
 
 export type ServiceCardService = Pick<
   Service,
@@ -16,6 +17,7 @@ export type ServiceCardService = Pick<
   | "location"
   | "freeOption"
   | "startingPrice"
+  | "startingPriceNote"
   | "description"
   | "screenshot"
   | "angle"
@@ -32,6 +34,14 @@ export async function ServiceCard({
   colorIndex?: number;
 }) {
   const t = await getTranslations("services");
+  const locale = await getLocale();
+  const tPrice = (await getTranslations("price")) as unknown as PriceTranslator;
+  const startingPrice = formatPrice(
+    service.startingPrice,
+    locale,
+    tPrice,
+    service.startingPriceNote,
+  );
 
   const categorySlug = getCategorySlug(service.category);
   const categoryFormatted =
@@ -79,11 +89,8 @@ export async function ServiceCard({
           {/* Compact meta row */}
           <div className={`${card.text} flex flex-wrap gap-x-3 gap-y-0.5 text-xs mb-3`}>
             <span>{service.location}</span>
-            <span>{service.freeOption ? "Free tier" : "Paid"}</span>
-            {service.startingPrice &&
-              typeof service.startingPrice === "string" && (
-                <span>{service.startingPrice}</span>
-              )}
+            <span>{service.freeOption ? t("detail.freePlanPill") : t("paidOnly")}</span>
+            {startingPrice && <span>{startingPrice}</span>}
           </div>
 
           {service.angle && (

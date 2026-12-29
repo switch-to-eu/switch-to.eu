@@ -17,7 +17,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@switch-to-eu/ui/components/dialog";
-import { RegionBadge } from "@switch-to-eu/ui/components/region-badge";
+import { RegionBadge } from "@/components/ui/RegionBadge";
 import { useRouter } from "@switch-to-eu/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 

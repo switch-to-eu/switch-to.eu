@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { CONTENT_COLLECTIONS, type Fm, type Graph, list, parse, str, walk } from "./graph";
+import { CONTENT_COLLECTIONS, type Fm, type Graph, list, mergeFacts, parse, parseContent, placeText, priceText, str, walk } from "./graph";
 
 /**
  * Builds knowledge/.cache/knowledge.db, a local SQLite store over knowledge/
@@ -97,12 +97,23 @@ function hash(text: string): string {
   return crypto.createHash("sha1").update(text).digest("hex");
 }
 
+/** Removes HTML comments again until none remain, because a removal can join parts of a new comment. */
+function stripHtmlComments(text: string): string {
+  let previous: string;
+  let result = text;
+  do {
+    previous = result;
+    result = result.replace(/<!--[\s\S]*?-->/g, "");
+  } while (result !== previous);
+  return result;
+}
+
 /**
  * Splits markdown at headings. Long sections are split again at paragraphs, so
  * a search hit points at a passage, not a whole page.
  */
 export function chunkMarkdown(markdown: string, maxChars = 1400): { heading: string; text: string }[] {
-  const clean = markdown.replace(/<!--[\s\S]*?-->/g, "").replace(/\r/g, "");
+  const clean = stripHtmlComments(markdown).replace(/\r/g, "");
   const sections: { heading: string; lines: string[] }[] = [{ heading: "", lines: [] }];
   for (const line of clean.split("\n")) {
     const h = /^#{1,4}\s+(.+)$/.exec(line);
@@ -250,10 +261,12 @@ export function buildStore(root: string, graph: Graph): StoreStats {
       const slug = path.basename(path.dirname(enFile));
       const id = `${collection}/${slug}`;
       if (!graph.nodes[id]) continue;
-      const en = parse(enFile, root, id);
+      const en = parseContent(enFile, root, id);
       const nlFile = path.join(path.dirname(enFile), "nl.md");
       const nl = fs.existsSync(nlFile) ? parse(nlFile, root, id) : null;
       const d = en.data;
+      // Dutch words over English words, key by key, then over the facts.
+      const nlData = nl ? mergeFacts(en.facts ?? {}, { ...en.words, ...nl.data }) : null;
       const title = str(d.name) ?? str(d.title) ?? slug;
       const updated = date(d.updatedAt);
       const researched = date(d.lastResearchedAt);
@@ -263,8 +276,8 @@ export function buildStore(root: string, graph: Graph): StoreStats {
       alias(slug.replace(/-/g, " "), id);
       if (nl) alias(str(nl.data.name) ?? str(nl.data.title), id);
 
-      chunk(id, "en", title, "Profile", profile(d));
-      if (nl) chunk(id, "nl", title, "Profiel", profile({ ...d, ...nl.data }));
+      chunk(id, "en", title, "Profile", profile(d, "en"));
+      if (nl && nlData) chunk(id, "nl", title, "Profiel", profile(nlData, "nl"));
       for (const c of chunkMarkdown(en.body)) chunk(id, "en", title, c.heading, c.text);
       if (nl) for (const c of chunkMarkdown(nl.body)) chunk(id, "nl", title, c.heading, c.text);
       const notes = str(d.researchNotes);
@@ -283,7 +296,7 @@ export function buildStore(root: string, graph: Graph): StoreStats {
         for (const field of RESEARCH_FACTS) {
           const cite = str(citeOf[field]);
           const seen = cite ? checked.get(normalizeUrl(cite)) : undefined;
-          fact(id, field, d[field], [researched, seen].filter((x): x is string => !!x).sort().pop() ?? null, cite ?? null);
+          fact(id, field, field === "headquarters" ? placeText(d.headquarters) : d[field], [researched, seen].filter((x): x is string => !!x).sort().pop() ?? null, cite ?? null);
         }
         // Never date a fact with updatedAt: any edit (a typo, a translation) moves
         // it, and old prices would look freshly checked. Prices take the pricing
@@ -291,10 +304,13 @@ export function buildStore(root: string, graph: Graph): StoreStats {
         const pricingUrl = str(d.pricingUrl);
         const pricingSeen = pricingUrl ? checked.get(normalizeUrl(pricingUrl)) : undefined;
         const pricingDate = [researched, pricingSeen].filter((x): x is string => !!x).sort().pop() ?? null;
-        for (const field of LISTING_FACTS) fact(id, field, d[field], PRICING_FIELDS.has(field) ? pricingDate : researched);
+        for (const field of LISTING_FACTS) {
+          const value = field === "startingPrice" ? priceText(d.startingPrice, d.startingPriceNote) : field === "location" ? placeText(d.location) : d[field];
+          fact(id, field, value, PRICING_FIELDS.has(field) ? pricingDate : researched);
+        }
         const tiers = Array.isArray(d.pricingTiers) ? (d.pricingTiers as Fm[]) : [];
         if (tiers.length) {
-          fact(id, "pricingTiers", tiers.map((t) => `${str(t.name)}: ${str(t.price)}${t.billingNote ? ` (${str(t.billingNote)})` : ""}`).join("; "), pricingDate, pricingUrl);
+          fact(id, "pricingTiers", tiers.map((t) => `${str(t.name)}: ${priceText(t) ?? ""}${t.billingNote ? ` (${str(t.billingNote)})` : ""}`).join("; "), pricingDate, pricingUrl);
         }
         const sentiment = d.userSentiment as Fm | undefined;
         if (sentiment?.summary) fact(id, "userSentiment", sentiment.summary, date(sentiment.lastUpdated));
@@ -388,18 +404,18 @@ export function buildStore(root: string, graph: Graph): StoreStats {
 }
 
 /** One searchable paragraph with the frontmatter a writer looks for first. */
-function profile(d: Fm): string {
+function profile(d: Fm, locale: "en" | "nl"): string {
   const line = (label: string, value: unknown) => {
     const v = Array.isArray(value) ? list(value).join(", ") : str(value);
     return v ? `${label}: ${v}` : "";
   };
-  const tiers = (Array.isArray(d.pricingTiers) ? (d.pricingTiers as Fm[]) : []).map((t) => `${str(t.name)} ${str(t.price)}`).join(", ");
+  const tiers = (Array.isArray(d.pricingTiers) ? (d.pricingTiers as Fm[]) : []).map((t) => `${str(t.name)} ${priceText(t) ?? ""}`).join(", ");
   const faqs = (Array.isArray(d.faqs) ? (d.faqs as Fm[]) : []).map((q) => `${str(q.question)} ${str(q.answer)}`).join(" ");
   return [
     str(d.description),
     line("Region", d.region),
     line("Category", d.category),
-    line("Location", d.location),
+    line("Location", placeText(d.location, locale)),
     line("Owner", d.parentCompany),
     line("Features", d.features),
     line("Problem", d.oneLineProblem),
@@ -407,7 +423,7 @@ function profile(d: Fm): string {
     line("What you gain", d.whatYoudGain),
     line("What you lose", d.whatYoudLose),
     line("Missing features", d.missingFeatures),
-    line("Pricing", tiers || d.startingPrice),
+    line("Pricing", tiers || priceText(d.startingPrice, d.startingPriceNote)),
     line("Privacy", d.gdprNotes),
     line("Tags", d.tags),
     faqs ? `FAQ: ${faqs}` : "",

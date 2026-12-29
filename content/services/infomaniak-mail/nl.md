@@ -1,5 +1,4 @@
 ---
-startingPrice: €1,58/maand
 description: Zwitserse e-mail die je data in Zwitserland houdt. Neem een gratis @ik.me-adres met 20 GB, of gebruik je eigen domein. Van een bedrijf uit Genève, opgericht in 1994.
 features:
 - Alleen Zwitserse dataopslag
@@ -16,43 +15,33 @@ specs:
   e2eEncryption: Per e-mail, sleutels bij Infomaniak
   customDomain: Gratis, je betaalt alleen het domein
 pricingTiers:
-- name: my kSuite
-  price: Gratis
-  features:
-  - 1 adres op @ik.me, @etik.com of @ikmail.com
+- features:
+  - '1 adres op @ik.me, @etik.com of @ikmail.com'
   - 20 GB e-mailopslag
   - 15 GB cloudopslag in kDrive
   - E-mail versleutelen met één klik
   - 200 verzonden e-mails per dag
-- name: my kSuite+
-  price: €1,58/maand
-  billingNote: jaarlijks gefactureerd (€19/jaar)
+- billingNote: jaarlijks gefactureerd (€19/jaar)
   features:
-  - 1 adres op @ik.me, @etik.com of @ikmail.com
+  - '1 adres op @ik.me, @etik.com of @ikmail.com'
   - Onbeperkte e-mailopslag
   - 1 TB opslag in kDrive (optie 6 TB)
   - AI voor schrijven en vertalen in Mail
   - E-mail doorsturen
-- name: kSuite Standard
-  price: €1,58/gebruiker/maand
-  billingNote: jaarlijks gefactureerd
+- billingNote: jaarlijks gefactureerd
   features:
   - Je eigen domein
   - 2 e-mailadressen per gebruiker
   - Onbeperkte e-mailopslag
   - 50 GB opslag in kDrive per gebruiker
   - Tot 300 gebruikers
-- name: Mail Service
-  price: Vanaf €1,50/maand
-  billingNote: vanafprijs, voor 5 of meer adressen
+- billingNote: 'vanafprijs, voor 5 of meer adressen'
   features:
   - Je eigen domein
   - Onbeperkte e-mailopslag
   - Tot 1.000 adressen
-  - Alleen e-mail, geen kDrive
-- name: kSuite Business
-  price: €6,58/gebruiker/maand
-  billingNote: jaarlijks gefactureerd
+  - 'Alleen e-mail, geen kDrive'
+- billingNote: jaarlijks gefactureerd
   features:
   - Je eigen domein
   - 5 e-mailadressen per gebruiker

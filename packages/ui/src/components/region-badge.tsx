@@ -13,10 +13,14 @@ import { cn } from "../lib/utils"
 export interface RegionBadgeProps {
   region: 'eu' | 'non-eu' | 'eu-friendly'
   showTooltip?: boolean
+  /** Text on the badge. Default: English. */
+  label?: string
+  /** Text in the tooltip. Default: English. */
+  tooltip?: string
   className?: string
 }
 
-export function RegionBadge({ region, showTooltip = true, className }: RegionBadgeProps) {
+export function RegionBadge({ region, showTooltip = true, label: labelText, tooltip, className }: RegionBadgeProps) {
   let variant: "default" | "success" | "destructive" | "secondary" | "outline" | null | undefined = 'default'
   let label = ''
   let tooltipText = ''
@@ -45,7 +49,7 @@ export function RegionBadge({ region, showTooltip = true, className }: RegionBad
       variant={variant}
       className={cn(badgeClass, className)}
     >
-      {label}
+      {labelText ?? label}
     </Badge>
   )
 
@@ -60,7 +64,7 @@ export function RegionBadge({ region, showTooltip = true, className }: RegionBad
           <span className="cursor-help">{badge}</span>
         </TooltipTrigger>
         <TooltipContent>
-          <p className="whitespace-nowrap font-medium text-slate-800">{tooltipText}</p>
+          <p className="whitespace-nowrap font-medium text-slate-800">{tooltip ?? tooltipText}</p>
         </TooltipContent>
       </Tooltip>
     </TooltipProvider>

@@ -1,5 +1,4 @@
 ---
-startingPrice: €1/maand
 description: mailbox, voorheen mailbox.org, is een Duitse e-mailprovider uit Berlijn die je data op servers in Duitsland bewaart. E-mail vanaf €1 per maand, per jaar betaald.
 features:
 - Versleutelde e-mailopslag
@@ -14,18 +13,14 @@ specs:
   e2eEncryption: Optioneel, met PGP
   customDomain: Vanaf €3/maand (Standard)
 pricingTiers:
-- name: Light
-  price: €1/maand
-  billingNote: Alleen jaarlijks gefactureerd (€12 per jaar)
+- billingNote: Alleen jaarlijks gefactureerd (€12 per jaar)
   features:
   - 2 GB e-mailopslag
   - Agenda en contacten
   - 3 e-mailaliassen
-  - Support voor vragen over contract, tegoed en wachtwoord
+  - 'Support voor vragen over contract, tegoed en wachtwoord'
   - 30 dagen gratis proberen
-- name: Standard
-  price: €3/maand
-  billingNote: Jaarlijks gefactureerd (€36 per jaar), of €4/maand bij maandelijkse betaling
+- billingNote: 'Jaarlijks gefactureerd (€36 per jaar), of €4/maand bij maandelijkse betaling'
   features:
   - 20 GB e-mailopslag
   - 10 GB cloudopslag
@@ -34,9 +29,7 @@ pricingTiers:
   - Videovergaderen
   - Webchat
   - GDPR-verwerkersovereenkomst
-- name: Premium
-  price: €9/maand
-  billingNote: Jaarlijks gefactureerd (€108 per jaar), of €12/maand bij maandelijkse betaling
+- billingNote: 'Jaarlijks gefactureerd (€108 per jaar), of €12/maand bij maandelijkse betaling'
   features:
   - 50 GB e-mailopslag
   - 100 GB cloudopslag

@@ -38,7 +38,7 @@ Lean on the Suganthan MCP's pre-built analysis tools; the skill's job is transla
 
 For each candidate query/topic, check whether we already have a page targeting it:
 
-- Services: `ls content/services | grep -i '<normalized slug stem>'` and `grep -il '^name: .*<query term>' content/services/*/en.md`.
+- Services: `ls content/services | grep -i '<normalized slug stem>'` and `grep -il '^name: .*<query term>' content/services/*/data.yml`.
 - Same for `content/guides`, `content/pages`, `content/landing-pages` (match on directory name and `^title:`), and `content/categories`.
 - Also grep `metaTitle` / `keywords` lines: `grep -ril '<query term>' content/*/*/en.md`.
 - If any match found → opportunity `type = almost-ranking`; include the matched file path (e.g. `content/services/proton-mail/en.md`) in the `## Reasoning` body.

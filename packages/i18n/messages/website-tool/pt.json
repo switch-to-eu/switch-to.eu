@@ -1,0 +1,110 @@
+{
+  "common": {
+    "loading": "A carregar..."
+  },
+  "layout": {
+    "metadata": {
+      "title": "EU-Scan: vê se um site usa serviços europeus | switch-to.eu",
+      "description": "Escreve um domínio e vê onde estão sediados o alojamento, o email, a CDN, o registador do domínio e outros serviços. O EU-Scan mostra se um site usa serviços europeus."
+    },
+    "header": {
+      "home": "Início"
+    },
+    "nav": {
+      "tools": "Ferramentas"
+    },
+    "footer": {
+      "privacy": "Privacidade",
+      "terms": "Termos",
+      "copyright": "{year} switch-to.eu. Todos os direitos reservados."
+    }
+  },
+  "tools": {
+    "title": "Ferramentas",
+    "description": "Ferramentas para te ajudar a mudar para serviços europeus",
+    "euScan": {
+      "title": "EU-Scan",
+      "description": "Analisa um site e vê se usa serviços da UE"
+    },
+    "websiteAnalyzer": {
+      "pageTitle": "Vê se o teu site usa serviços europeus",
+      "urlInputPlaceholder": "p. ex. oteusite.pt",
+      "checkButton": "Verificar o meu site",
+      "urlError": "Introduz o URL de um site",
+      "invalidUrlError": "Introduz um URL válido",
+      "emptyStateTitle": "Introduz um URL para começar",
+      "emptyStateDescription": "Vê que serviços de terceiros o teu site usa e se estão sediados na UE.",
+      "howItWorksTitle": "Como funciona",
+      "step1": {
+        "number": "1",
+        "title": "Introduz o URL do teu site",
+        "description": "Escreve ou cola o domínio que queres verificar."
+      },
+      "step2": {
+        "number": "2",
+        "title": "Verificação imediata do domínio",
+        "description": "A análise detecta os serviços de terceiros e verifica onde estão sediados."
+      },
+      "step3": {
+        "number": "3",
+        "title": "Vê os resultados",
+        "description": "Vê o que o teu site usa, onde está sediado cada serviço e que alternativas europeias existem."
+      },
+      "ctaTitle": "Encontraste serviços de fora da UE?",
+      "ctaDescription": "Vê as alternativas europeias e segue os guias de migração passo a passo para mudares.",
+      "ctaButton": "Ver alternativas europeias"
+    }
+  },
+  "domainAnalyzer": {
+    "results": {
+      "howEuFriendly": "Até que ponto {domain} usa serviços europeus?",
+      "statusExcellent": "Excelente",
+      "statusImprovement": "Pode melhorar",
+      "statusAttention": "Precisa de atenção",
+      "pending": "À espera de ser processado...",
+      "complete": "Concluído",
+      "notFound": "Não encontrado",
+      "eu": "UE",
+      "euFriendly": "Recomendado fora da UE",
+      "nonEu": "Fora da UE",
+      "detectedServices": "Serviços detectados:",
+      "congratulations": "Parabéns. O teu site usa só serviços sediados na UE."
+    },
+    "domainNotFound": {
+      "title": "Domínio não encontrado",
+      "message": "Não encontrámos o domínio {domain}. Confirma se o domínio existe ou experimenta outro.",
+      "tryAgain": "Experimentar outro domínio"
+    },
+    "recommendations": {
+      "switchToEu": "Pensa em mudar para uma alternativa sediada na UE.",
+      "emailProviders": "Experimenta estes fornecedores de email:",
+      "domainRegistrars": "Experimenta estes registadores de domínios:",
+      "hostingProviders": "Experimenta estes fornecedores de alojamento:",
+      "services": "Experimenta estes serviços:",
+      "cdnProviders": "Experimenta estes fornecedores de CDN europeus:",
+      "analyticsProviders": "Experimenta estes fornecedores de estatísticas europeus:",
+      "fontProviders": "Experimenta estes fornecedores de tipos de letra europeus:",
+      "selfHosting": "ou aloja os tipos de letra no teu próprio servidor",
+      "checkAlternatives": "Vê o nosso directório de alternativas europeias."
+    },
+    "services": {
+      "mx_records": "Email",
+      "domain_registrar": "Registador do domínio",
+      "hosting": "Alojamento",
+      "services": "Serviços",
+      "cdn": "CDN"
+    },
+    "buttons": {
+      "shareResults": "Partilhar resultados",
+      "checkAgain": "Verificar outra vez"
+    },
+    "analyze": {
+      "analyzing": "A analisar {domain}...",
+      "checkingAspects": "Estamos a verificar vários aspectos deste domínio. Pode demorar um pouco."
+    },
+    "error": {
+      "title": "Erro na análise",
+      "tryAgain": "Tentar outra vez"
+    }
+  }
+}

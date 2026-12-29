@@ -8,6 +8,7 @@ export const contentType = ogContentType;
 const badges: Record<string, string> = {
   en: "Migration Guide",
   nl: "Migratiegids",
+  pt: "Guia de migração",
 };
 
 export default async function Image({

@@ -8,6 +8,7 @@ export const contentType = ogContentType;
 const badges: Record<string, string> = {
   en: "Non-EU Service",
   nl: "Niet-EU dienst",
+  pt: "Serviço fora da UE",
 };
 
 export default async function Image({

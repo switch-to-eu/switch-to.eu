@@ -26,7 +26,7 @@ Also list unapproved articles: `grep -l '^draft: true' content/articles/*/en.md`
 score = heat × relevance × freshness × development
 ```
 
-- **relevance** (does it matter to someone switching?): 1.0 base, +0.5 per linked service (max +1.5), +0.5 if a linked category exists, +0.5 if a guide covers a linked service (`grep -l "^\(source\|target\)Service: <slug>$" content/guides/*/en.md`). Range 1.0 to 3.5.
+- **relevance** (does it matter to someone switching?): 1.0 base, +0.5 per linked service (max +1.5), +0.5 if a linked category exists, +0.5 if a guide covers a linked service (`grep -l "^\(source\|target\)Service: <slug>$" content/guides/*/data.yml`). Range 1.0 to 3.5.
 - **freshness** (days since `last_covered`): never covered 1.5 · over 30 days 1.3 · 8 to 30 days 1.0 · 7 days or less 0.2.
 - **development** (is there something new to say?): new timeline events since `last_covered` with at least one `medium`/`high` source 1.5 · new events from `low` sources only 0.5 · nothing new since `last_covered` 0.1.
 

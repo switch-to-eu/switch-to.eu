@@ -117,11 +117,13 @@ All internal packages use the `@switch-to-eu/` scope. Shared dependency versions
 
 **Middleware file is `proxy.ts`**, not `middleware.ts`. The next-intl middleware entry point for both apps is named `proxy.ts`.
 
-**Content lives in markdown files in `content/`** at the repo root (no CMS, no database). Layout: `content/<collection>/<slug>/en.md` (all fields in YAML frontmatter, body = main content) plus an optional `nl.md` holding only the localized fields that differ and the translated body. Collections: `services`, `guides`, `categories`, `landing-pages`, `pages`. Relations are slugs (`category: email`, `recommendedAlternative: proton-mail`). Guide bodies use `<!-- section:name -->` / `<!-- step-start -->` markers. Services have a `region` field: `"eu"` (head office in an EU member state), `"eu-friendly"` (recommended, head office outside the EU: Switzerland, UK, EEA, or a non-European organisation we still recommend), or `"non-eu"` (a service people leave). `recommendedAlternative` picks an `eu` service where a good one exists. Full format reference: `.claude/skills/_shared/content-files.md`.
+**Content lives in markdown files in `content/`** at the repo root (no CMS, no database). Layout: `content/<collection>/<slug>/data.yml` holds the **facts** that are the same in every language (numbers, structured prices, enums, slugs, URLs, research, workflow fields such as `draft`), `en.md` holds the English **words** (YAML frontmatter, body = main content), and optional `nl.md` / `pt.md` files hold only the translated words that differ plus the translated body. A translation file with `draft: true` is skipped in production (that locale falls back to English). Never put a fact in a locale file or a word in data.yml: `.claude/skills/_shared/check-frontmatter.py` reports it. Prices are structured (`amount`, `currency`, `period`, ...) and `apps/website/lib/pricing.ts` formats them per locale with the `price` messages. `scripts/content-to-data-yml.mjs` converts old-style files. Articles have no data.yml. Collections: `services`, `guides`, `categories`, `landing-pages`, `pages`. Relations are slugs (`category: email`, `recommendedAlternative: proton-mail`). Guide bodies use `<!-- section:name -->` / `<!-- step-start -->` markers. Services have a `region` field: `"eu"` (head office in an EU member state), `"eu-friendly"` (recommended, head office outside the EU: Switzerland, UK, EEA, or a non-European organisation we still recommend), or `"non-eu"` (a service people leave). `recommendedAlternative` picks an `eu` service where a good one exists. Full format reference: `.claude/skills/_shared/content-files.md`.
 
-**Content loader** is `apps/website/lib/content/loader.ts` (types in `lib/content/types.ts`). It parses everything once per process (re-reads on every request in `next dev`) and resolves relations to objects. `lib/services.ts` wraps it with the query helpers pages use. Markdown is rendered by `components/rich-text.tsx` via `marked` (`lib/markdown.ts`). Service screenshots live in `apps/website/public/images/services/`. Guide videos are too big for git and stay on Vercel Blob (absolute URLs in step meta).
+**Content loader** is `apps/website/lib/content/loader.ts` (types in `lib/content/types.ts`). It merges data.yml, en.md and the locale file (a `pricingTiers` list merges item by item), parses everything once per process (re-reads on every request in `next dev`) and resolves relations to objects. `lib/services.ts` wraps it with the query helpers pages use. Markdown is rendered by `components/rich-text.tsx` via `marked` (`lib/markdown.ts`). Service screenshots live in `apps/website/public/images/services/`. Guide videos are too big for git and stay on Vercel Blob (absolute URLs in step meta).
 
-**Next.js plugin chain** in `apps/website/next.config.ts`: `withNextIntl(nextConfig)`. `outputFileTracingIncludes` ships `content/**/*.md` with the server bundle. Output mode is `standalone`. Workspace packages are in `transpilePackages`.
+**Next.js plugin chain** in `apps/website/next.config.ts`: `withNextIntl(nextConfig)`. `outputFileTracingIncludes` ships `content/**/*.md` and `content/**/data.yml` with the server bundle. Output mode is `standalone`. Workspace packages are in `transpilePackages`.
+
+**Website pages are static.** Pages build once per deploy, and a page can't read the request. `apps/website/app/(frontend)/[locale]/layout.tsx` is the root layout, because `<html lang>` needs the locale from the URL. Each new page and each `generateMetadata` must call `setRequestLocale(locale)` before it uses next-intl, or next-intl reads `headers()` and the page turns dynamic. Check the build's route table: pages must show `●`, not `ƒ`. `dynamicParams = false` in that layout sends unknown paths to the bilingual `app/global-not-found.tsx`. Do not remove this setting: unknown paths then return a 500. `?tab=` is read in the browser, in a small `Suspense` boundary in `ServiceSubNav`, so the listing text stays in the static HTML. `SHOW_DRAFTS` applies at build time.
 
 **`global.ts` at repo root** is a next-intl type declaration that augments the `Messages` type — it is not a general utilities file.
 
@@ -129,7 +131,7 @@ All internal packages use the `@switch-to-eu/` scope. Shared dependency versions
 
 ## i18n
 
-Locales: `en` (default), `nl`. Managed by `@switch-to-eu/i18n` package using next-intl v4.
+Locales: `en` (default), `nl`, `pt` (European Portuguese, pre-AO90 spelling, "tu": `.claude/skills/_shared/pt-pt.md`). Managed by `@switch-to-eu/i18n` package using next-intl v4.
 
 - **Routing/navigation:** Import `Link`, `redirect`, `usePathname`, `useRouter` from `@switch-to-eu/i18n/navigation` (not from `next/link`)
 - **Messages:** Located in `packages/i18n/messages/{appName}/{locale}.json` merged with `shared/{locale}.json`
@@ -183,7 +185,7 @@ Services and Guides have a `contentPipelineStatus` frontmatter field tracking pr
 
 | Skill | Type | Purpose |
 |-------|------|---------|
-| `informational-copy` | Auto-invoked | Tone of voice: direct, honest, specific, no marketing fluff |
+| `informational-copy` | Auto-invoked | Copy patterns per page type. The voice itself is in `.claude/skills/_shared/voice.md` |
 | `research` | `/research` | Vendor site + Reddit sentiment + recent news → research fields in the service's en.md |
 | `write` | `/write` | Content generation from research data |
 | `humanize` | `/humanize` | Strip AI writing patterns |
@@ -228,14 +230,15 @@ The same command builds a local search store, `knowledge/.cache/knowledge.db` (g
 /research flagged → refresh service listings flagged by news
 ```
 
-### Tone rules (from informational-copy)
+### Tone rules (full guide: `.claude/skills/_shared/voice.md`)
 
-- Write like a knowledgeable friend, not a marketing team
+- A friend who did the research tells you what changes for you, what to do, and what they would do
+- Put facts in the order that the reader asks. Fix structure before words
 - Back every claim with specifics (numbers, features, prices)
 - Evidence rules (`.claude/skills/_shared/evidence.md`): "not listed" is not "doesn't have", date what changes (`sourceUrls[].checkedAt`), no guessed motives, attribute company-only practices and Reddit views
-- Always acknowledge trade-offs ("Worth knowing:" section is mandatory)
-- No em dashes, no semicolons, no banned words (see skill for full list)
-- Active voice, short sentences, varied paragraph length
+- Always acknowledge trade-offs. Service listings keep the "Worth knowing" section. News says the trade-off in normal text
+- No em dashes, no semicolons. Normal words such as "can" and "it" are fine
+- After a rewrite, compare the old and new facts
 
 ### Draft/Publish workflow
 
@@ -296,7 +299,7 @@ Hierarchy and progressive disclosure let each group find their layer without con
 - **Warm** — a knowledgeable friend, not a regulator or an activist. Explain without patronising; disagree without sneering.
 - **Specific** — every claim backed by a number, feature, or concrete trade-off. Vague reassurance is worse than honest weakness.
 
-Emotional arc: *uncertain → informed → quietly capable.* Never: hyped, shamed, or overwhelmed. See `.claude/skills/informational-copy` for written tone rules.
+Emotional arc: *uncertain → informed → quietly capable.* Never: hyped, shamed, or overwhelmed. See `.claude/skills/_shared/voice.md` for written tone rules.
 
 ### Aesthetic Direction
 

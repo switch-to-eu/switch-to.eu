@@ -1,5 +1,4 @@
 ---
-startingPrice: $9,99/maand
 description: Privacyzoekmachine uit de VS. Volgt je zoekopdrachten niet en bouwt geen profiel op. Gratis, met een optie van $9,99/maand voor VPN en identiteitsbescherming.
 features:
 - Geen zoekgeschiedenis bijhouden

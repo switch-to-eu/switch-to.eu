@@ -1,5 +1,5 @@
 import type { Metadata, ResolvingMetadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "next-intl";
 import { Container } from "@switch-to-eu/blocks/components/container";
 import { PageLayout } from "@switch-to-eu/blocks/components/page-layout";
@@ -8,6 +8,8 @@ import { ArticleCard } from "@/components/news/ArticleCard";
 import { NewsletterCta } from "@/components/NewsletterCta";
 import { FrontPage } from "@/components/news/FrontPage";
 import { getAllArticles } from "@/lib/content/loader";
+import { NEWS_INDEX_ENABLED } from "@/lib/news";
+import { notFound } from "next/navigation";
 
 const BRIEFING_COUNT = 4;
 
@@ -19,7 +21,9 @@ export async function generateMetadata(
   },
   parent: ResolvingMetadata
 ): Promise<Metadata> {
+  if (!NEWS_INDEX_ENABLED) notFound();
   const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "news" });
   const metadata = await pageMetadata({
     parent,
@@ -42,7 +46,9 @@ export default async function NewsIndexPage({
 }: {
   params: Promise<{ locale: Locale }>;
 }) {
+  if (!NEWS_INDEX_ENABLED) notFound();
   const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "news" });
   const articles = getAllArticles(locale);
   // The front page shows the lead plus BRIEFING_COUNT headlines. Older pieces follow as cards.

@@ -1,0 +1,287 @@
+{
+  "layout": {
+    "metadata": {
+      "title": "PrivNote: notas encriptadas que se autodestroem | switch-to.eu",
+      "description": "Envia notas privadas que se apagam depois de lidas, ou ao fim de um tempo que escolhes, de 5 minutos a 30 dias. Encriptação ponta a ponta, sem conta."
+    },
+    "header": {
+      "createNote": "Nova nota",
+      "about": "Sobre",
+      "mcp": "MCP"
+    },
+    "nav": {
+      "about": "Sobre",
+      "mcp": "MCP",
+      "tools": "Ferramentas"
+    },
+    "footer": {
+      "about": "Sobre",
+      "privacy": "Política de privacidade",
+      "mcp": "Integração MCP",
+      "copyright": "{year} <link>switch-to.eu</link>, um projecto de"
+    }
+  },
+  "HomePage": {
+    "hero": {
+      "title": "Envia notas que",
+      "subtitle": "se autodestroem",
+      "description": "Cria notas encriptadas que se autodestroem. Depois de lidas, são apagadas do servidor. Não precisas de conta.",
+      "cta": "Criar nota privada",
+      "ctaMobile": "Nova nota",
+      "disclaimer": "Sem registo",
+      "floatingBadge": "Lida uma vez, depois desaparece"
+    },
+    "benefits": {
+      "title": "Como as tuas notas ficam privadas",
+      "description": "",
+      "selfDestruct": {
+        "title": "Autodestruição",
+        "description": "As notas são apagadas de vez depois de lidas ou quando o prazo termina. Não fica rasto."
+      },
+      "encrypted": {
+        "title": "Encriptação ponta a ponta",
+        "description": "As notas são encriptadas no teu browser antes de chegarem ao servidor. Só quem recebe o link as consegue desencriptar."
+      },
+      "timer": {
+        "title": "Prazo à escolha",
+        "description": "Escolhe um prazo entre 5 minutos e 7 dias. As notas apagam-se sozinhas, mesmo que ninguém as abra."
+      }
+    },
+    "howItWorks": {
+      "title": "Como funciona",
+      "description": "Nada para configurar, não precisas de conta",
+      "step1": {
+        "title": "Escreve",
+        "description": "Escreve a tua nota privada e escolhe quando expira"
+      },
+      "step2": {
+        "title": "Partilha",
+        "description": "Envia o link único a quem a vai ler"
+      },
+      "step3": {
+        "title": "Desaparece",
+        "description": "Depois de lida, a nota é destruída de vez"
+      }
+    },
+    "trust": {
+      "badges": {
+        "noEmail": "Sem email",
+        "autoDelete": "Apagada automaticamente",
+        "encrypted": "Encriptação ponta a ponta",
+        "european": "Código aberto"
+      }
+    },
+    "mcp": {
+      "title": "Integração MCP",
+      "description": "Cria notas que se autodestroem a partir de qualquer assistente de IA compatível com o Model Context Protocol. Sem abrir o browser."
+    },
+    "cta": {
+      "title": "Experimenta já",
+      "description": "Escreve uma nota e partilha o link. A nota desaparece depois de lida.",
+      "button": "Criar nota privada",
+      "buttonMobile": "Começar"
+    }
+  },
+  "CreatePage": {
+    "title": "Criar uma nota privada",
+    "description": "Escreve a tua nota abaixo. Vai ser encriptada e autodestrói-se depois de lida ou quando o prazo terminar.",
+    "contentLabel": "A tua nota",
+    "contentPlaceholder": "Escreve aqui a tua nota privada...",
+    "expiryLabel": "Autodestruir ao fim de",
+    "expiryOptions": {
+      "5m": "5 minutos",
+      "30m": "30 minutos",
+      "1h": "1 hora",
+      "24h": "24 horas",
+      "7d": "7 dias"
+    },
+    "burnAfterReading": "Destruir depois de lida",
+    "burnAfterReadingDescription": "A nota é apagada de vez assim que for aberta",
+    "passwordLabel": "Protecção com palavra-passe (opcional)",
+    "passwordPlaceholder": "Escreve uma palavra-passe",
+    "termsLabel": "Aceito a <privacy>Política de privacidade</privacy> e os <terms>Termos de serviço</terms>",
+    "createButton": "Criar nota",
+    "creatingButton": "A criar...",
+    "createError": "Algo correu mal. Tenta outra vez."
+  },
+  "SharePage": {
+    "title": "A tua nota está pronta",
+    "description": "Partilha este link com quem a vai ler. A nota autodestrói-se depois de lida.",
+    "linkLabel": "Link da nota privada",
+    "copyButton": "Copiar link",
+    "copiedButton": "Copiado",
+    "createAnother": "Criar outra nota",
+    "warning": "Este link só funciona uma vez. Depois de a nota ser lida, desaparece para sempre.",
+    "expiresIn": "Expira em {time}",
+    "burnWarning": "Esta nota é destruída assim que for aberta."
+  },
+  "ViewNote": {
+    "title": "Nota privada",
+    "revealButton": "Mostrar nota",
+    "revealWarning": "Esta nota é destruída de vez depois de a leres.",
+    "passwordRequired": "Esta nota está protegida com palavra-passe",
+    "passwordPlaceholder": "Escreve a palavra-passe",
+    "unlockButton": "Desbloquear",
+    "wrongPassword": "Palavra-passe errada. Tenta outra vez.",
+    "destroyed": "Esta nota foi destruída.",
+    "expired": "Esta nota expirou e foi apagada.",
+    "notFound": "Nota não encontrada",
+    "notFoundDescription": "Esta nota não existe, já foi lida ou expirou.",
+    "returnHome": "Criar uma nota nova",
+    "noteContent": "Conteúdo da nota",
+    "noteDestroyed": "Esta nota foi destruída de vez.",
+    "copyContent": "Copiar nota",
+    "copiedContent": "Copiado"
+  },
+  "AboutPage": {
+    "hero": {
+      "title": "Sobre o PrivNote",
+      "subtitle": "Notas privadas que se autodestroem, feitas com a privacidade no centro. Faz parte da iniciativa Switch-to.eu.",
+      "badges": {
+        "european": "Código aberto",
+        "encrypted": "Encriptação ponta a ponta",
+        "noTracking": "Sem rastreio"
+      }
+    },
+    "howItWorks": {
+      "title": "Como funciona",
+      "encrypt": {
+        "title": "Encriptar",
+        "description": "A tua nota é encriptada no teu browser com AES-256-GCM antes de sair do teu dispositivo. A chave de encriptação faz parte do link e nunca é enviada para o nosso servidor."
+      },
+      "store": {
+        "title": "Guardar por pouco tempo",
+        "description": "Os dados encriptados ficam guardados no Redis com um prazo de validade. O nosso servidor não consegue ler a tua nota: só guarda dados encriptados."
+      },
+      "destroy": {
+        "title": "Destruir",
+        "description": "Assim que quem recebe abre o link e lê a nota, ela é apagada de vez dos nossos servidores. Se ninguém a ler, o prazo apaga-a automaticamente."
+      }
+    },
+    "security": {
+      "title": "Privacidade e segurança",
+      "e2e": {
+        "title": "Encriptação ponta a ponta",
+        "description": "As notas são encriptadas com AES-256-GCM no browser. A chave de desencriptação vai no fragmento do URL, que nunca é enviado para o servidor."
+      },
+      "zeroKnowledge": {
+        "title": "Arquitectura de conhecimento zero",
+        "description": "Os nossos servidores só guardam dados encriptados. Não conseguimos ler, examinar nem registar o conteúdo das tuas notas."
+      },
+      "ephemeral": {
+        "title": "Efémeras por defeito",
+        "description": "As notas são apagadas depois de lidas (destruir depois de lida) ou expiram automaticamente no prazo que escolheste."
+      },
+      "password": {
+        "title": "Palavra-passe opcional",
+        "description": "Junta uma camada extra de segurança com uma palavra-passe. Mesmo que alguém intercepte o link, não consegue abrir a nota sem a palavra-passe."
+      }
+    },
+    "cta": "Criar uma nota privada"
+  },
+  "PrivacyPage": {
+    "hero": {
+      "title": "Política de privacidade",
+      "subtitle": "O PrivNote foi feito para ser privado de raiz. Vê como tratamos os teus dados.",
+      "lastUpdated": "Última actualização: Fevereiro de 2026"
+    },
+    "summary": {
+      "title": "Privacidade em resumo",
+      "points": [
+        "Todas as notas têm encriptação ponta a ponta: não as conseguimos ler",
+        "Sem contas, sem email, não recolhemos dados pessoais",
+        "As notas são apagadas automaticamente depois de lidas ou quando expiram",
+        "Sem estatísticas, sem cookies de rastreio, sem scripts de terceiros",
+        "Código aberto: podes verificar o código tu mesmo"
+      ]
+    },
+    "dataCollection": {
+      "title": "Recolha de dados",
+      "content": "O PrivNote recolhe o mínimo de dados para funcionar. Guardamos o conteúdo encriptado da nota, um hash opcional da palavra-passe, os dados de expiração e a opção de destruir depois de lida. Não recolhemos endereços de email, nomes, endereços IP nem quaisquer outros dados pessoais. Não usamos cookies de rastreio."
+    },
+    "encryption": {
+      "title": "Encriptação",
+      "content": "Todas as notas são encriptadas no teu browser com AES-256-GCM antes de serem enviadas para o nosso servidor. A chave de encriptação vai no fragmento do URL (a parte depois do #), que o teu browser nunca transmite ao nosso servidor. Por isso, não temos forma de desencriptar nem ler as tuas notas."
+    },
+    "dataRetention": {
+      "title": "Conservação dos dados",
+      "content": "Se a opção de destruir depois de lida estiver activa, as notas são apagadas assim que forem lidas. Caso contrário, são apagadas automaticamente quando o prazo termina (entre 5 minutos e 7 dias). Não guardamos cópias de segurança nem cópias das notas apagadas."
+    },
+    "thirdParty": {
+      "title": "Serviços de terceiros",
+      "content": "O PrivNote não usa serviços de terceiros de estatísticas, publicidade ou rastreio. A aplicação funciona sozinha e não partilha dados com terceiros."
+    },
+    "userRights": {
+      "title": "Os teus direitos",
+      "content": "Como não recolhemos dados pessoais, normalmente não há dados pessoais para consultar, alterar ou apagar. Se tiveres perguntas sobre os teus dados, podes contactar-nos através do projecto Switch-to.eu."
+    },
+    "contact": {
+      "title": "Contacto",
+      "content": "O PrivNote faz parte da iniciativa Switch-to.eu, um projecto de código aberto que ajuda as pessoas a mudar para serviços digitais europeus que respeitam a privacidade. Para perguntas sobre privacidade, visita switch-to.eu."
+    }
+  },
+  "McpPage": {
+    "hero": {
+      "title": "Integração MCP",
+      "subtitle": "Cria notas privadas directamente a partir de qualquer assistente de IA ou ferramenta compatível com MCP.",
+      "badges": {
+        "aiPowered": "Com IA",
+        "encrypted": "Encriptação ponta a ponta",
+        "open": "Protocolo aberto"
+      }
+    },
+    "whatIsMcp": {
+      "title": "O que é o MCP?",
+      "description": "O Model Context Protocol (MCP) é um padrão aberto que permite a assistentes de IA usar ferramentas e serviços externos. O PrivNote tem um endpoint MCP que permite a agentes de IA criar notas encriptadas que se autodestroem em teu nome e devolver o URL de partilha, sem saíres do teu fluxo de trabalho com IA."
+    },
+    "tools": {
+      "title": "Ferramentas disponíveis",
+      "createPrivnote": {
+        "description": "Cria uma nota privada encriptada que se autodestrói. Devolve um URL de partilha com a chave de desencriptação.",
+        "params": {
+          "content": "(obrigatório): o texto da nota a encriptar",
+          "expiry": "(opcional, por defeito: 24h): 5m, 30m, 1h, 24h ou 7d",
+          "burnAfterReading": "(opcional, por defeito: true): apagar depois da primeira leitura",
+          "password": "(opcional): proteger a nota com palavra-passe"
+        }
+      }
+    },
+    "setup": {
+      "title": "Instruções de configuração",
+      "streamableHttp": {
+        "title": "Streamable HTTP (recomendado)",
+        "description": "Se o teu cliente MCP suporta streamable HTTP, junta o URL do servidor directamente ao teu ficheiro de configuração MCP."
+      },
+      "stdio": {
+        "title": "Ponte stdio",
+        "description": "Para clientes MCP que só suportam transporte stdio, usa a ponte mcp-remote para ligar por HTTP.",
+        "note": "Precisa do mcp-remote (instalado automaticamente via npx) para fazer a ponte entre stdio e HTTP."
+      }
+    },
+    "security": {
+      "title": "Nota de segurança",
+      "description": "Quando crias notas via MCP, a chave de encriptação vai incluída no URL de partilha devolvido. O conteúdo da nota é encriptado com AES-256-GCM antes de ser guardado, por isso o servidor nunca vê o texto original. Mas a chave de encriptação passa pelo protocolo MCP: usa isto só com ferramentas de confiança e partilha o URL resultante por canais seguros."
+    },
+    "cta": "Criar uma nota privada"
+  },
+  "tools": {
+    "plotty": {
+      "tagline": "Marca reuniões em privado",
+      "description": "Uma ferramenta de agendamento com encriptação ponta a ponta, feita a pensar na privacidade. Sem contas, sem rastreio, só agendamento simples.",
+      "cta": "Experimentar o Plotty"
+    },
+    "privnote": {
+      "tagline": "Notas que se autodestroem",
+      "description": "Envia notas privadas que se autodestroem depois de lidas. Sem contas, sem rastreio, só mensagens efémeras.",
+      "cta": "Experimentar o PrivNote"
+    },
+    "keepfocus": {
+      "tagline": "Concentra-te com Pomodoro",
+      "description": "Um temporizador Pomodoro e gestor de tarefas feito a pensar na privacidade, que funciona todo no teu browser.",
+      "cta": "Experimentar o KeepFocus"
+    },
+    "more": {
+      "cta": "Em breve"
+    }
+  }
+}

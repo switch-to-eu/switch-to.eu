@@ -1,5 +1,5 @@
 import { PageLayout } from "@switch-to-eu/blocks/components/page-layout";
-import { getTranslations, getLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Metadata, ResolvingMetadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 
@@ -10,6 +10,7 @@ import { FeaturedPicksSection } from "@/components/FeaturedPicksSection";
 import { HighlightedToolSection } from "@/components/HighlightedToolSection";
 import { NewsletterCta } from "@/components/NewsletterCta";
 import { FrontPage } from "@/components/news/FrontPage";
+import { NEWS_INDEX_ENABLED } from "@/lib/news";
 import { HomeMasthead } from "@/components/home/HomeMasthead";
 import {
   getAllArticles,
@@ -19,15 +20,16 @@ import {
 } from "@/lib/content/loader";
 import type { Category, Guide, Service } from "@/lib/content/types";
 
-type Locale = "en" | "nl";
+type Locale = "en" | "nl" | "pt";
 
 
 export async function generateMetadata(
-  _props: unknown,
+  { params }: { params: Promise<{ locale: Locale }> },
   parent: ResolvingMetadata
 ): Promise<Metadata> {
+  const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations("common");
-  const locale = await getLocale();
 
   return pageMetadata({
     parent,
@@ -93,9 +95,14 @@ function fetchHomepagePicks(locale: Locale): HomepagePick[] {
   return picks;
 }
 
-export default async function Home() {
+export default async function Home({
+  params,
+}: {
+  params: Promise<{ locale: Locale }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations("home");
-  const locale = (await getLocale()) as Locale;
 
   const { featured, others } = fetchHomepageGuides(locale);
   const picks = fetchHomepagePicks(locale);
@@ -110,7 +117,12 @@ export default async function Home() {
         latestDate={articles.find((a) => !a.sample)?.date ?? null}
       />
 
-      <FrontPage articles={articles} locale={locale} title={t("latestNews")} />
+      <FrontPage
+        articles={articles}
+        locale={locale}
+        title={t("latestNews")}
+        showFooterLinks={NEWS_INDEX_ENABLED}
+      />
 
       <FeaturedGuideHero featured={featured} others={others} />
 
