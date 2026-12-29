@@ -51,6 +51,8 @@ All internal packages use the `@switch-to-eu/` scope.
 
 ## Local Development
 
+You need Node.js 24 and pnpm 12. The `packageManager` field in `package.json` pins the exact pnpm version. pnpm 11 and 12 switch to that version automatically. pnpm 9 and 10 cannot do this and the install fails, so update them first with `npm install -g pnpm@12`.
+
 ```bash
 # Clone the repository (with content submodule)
 git clone https://github.com/switch-to-eu/switch-to.eu.git

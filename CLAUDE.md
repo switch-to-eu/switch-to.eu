@@ -111,6 +111,11 @@ packages/
 
 All internal packages use the `@switch-to-eu/` scope. Shared dependency versions are pinned via pnpm catalog in `pnpm-workspace.yaml`.
 
+**pnpm 12 rules:** All pnpm settings are in `pnpm-workspace.yaml`. pnpm ignores the `pnpm` field in `package.json`, and an unknown setting stops the install.
+- A dependency with a build script must be in `allowBuilds` (`true` or `false`), or the install fails.
+- pnpm checks each lockfile entry against `minimumReleaseAge` (default: one day). When you add a newer version, pnpm writes it to `minimumReleaseAgeExclude`. Commit that change together with the lockfile, or `--frozen-lockfile` fails until the version is one day old.
+- To change the pnpm version, run `pnpm self-update <version>` and commit `package.json` and `pnpm-lock.yaml` together. The lockfile has two YAML documents: the first is for pnpm, the last is for the project.
+
 **Dependency hierarchy:** `blocks` depends on `ui` + `i18n`. All apps depend on `ui`, `i18n`, and `blocks`. The website does NOT use tRPC — it uses direct API routes. Plotty, Listy, and Privnote use `@switch-to-eu/trpc` + `@switch-to-eu/db` with Redis as their data store.
 
 ## Key Non-Obvious Details
