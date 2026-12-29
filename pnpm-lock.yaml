@@ -859,9 +859,6 @@ importers:
       next-intl:
         specifier: 'catalog:'
         version: 4.14.9(@swc/helpers@0.5.23)(@types/react@19.2.13)(next@16.4.5(@playwright/test@1.64.1)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(sass@1.107.1))(react@19.2.4)
-      next-plausible:
-        specifier: ^4.0.0
-        version: 4.0.0(next@16.4.5(@playwright/test@1.64.1)(@types/node@20.19.43)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(sass@1.107.1))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       react:
         specifier: 'catalog:'
         version: 19.2.4
@@ -998,9 +995,6 @@ importers:
       next-intl:
         specifier: 'catalog:'
         version: 4.14.9(@swc/helpers@0.5.23)(@types/react@19.2.13)(next@16.4.5(@playwright/test@1.64.1)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(sass@1.107.1))(react@19.2.4)
-      next-plausible:
-        specifier: ^4.0.0
-        version: 4.0.0(next@16.4.5(@playwright/test@1.64.1)(@types/node@20.19.43)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(sass@1.107.1))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       qrcode.react:
         specifier: ^4.2.0
         version: 4.2.0(react@19.2.4)

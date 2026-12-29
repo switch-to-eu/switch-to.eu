@@ -33,7 +33,6 @@ type ValidationMessages = {
   descriptionMinLength: string;
   descriptionNoHtml: string;
   categoryRequired: string;
-  invalidEmail: string;
 };
 
 // Define the validation schema
@@ -58,11 +57,6 @@ const formSchema = (validationMessages: ValidationMessages) =>
     category: z.enum(["bug", "feature", "feedback", "new-service", "other"], {
       error: validationMessages.categoryRequired,
     }),
-    contactInfo: z
-      .string()
-      .email({ message: validationMessages.invalidEmail })
-      .optional()
-      .or(z.literal("")),
   });
 
 // Type for the form values
@@ -89,7 +83,6 @@ export default function FeedbackForm() {
       title: "",
       description: "",
       category: undefined,
-      contactInfo: "",
     },
   });
 
@@ -212,26 +205,6 @@ export default function FeedbackForm() {
                     <Textarea
                       placeholder={t("form.descriptionPlaceholder")}
                       className="min-h-[120px] rounded-xl border-brand-sage/50 focus:ring-brand-green/20 focus:border-brand-green/50"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="contactInfo"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-black font-semibold">
-                    {t("form.contactInfoLabel")}
-                  </FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder={t("form.contactInfoPlaceholder")}
-                      className="rounded-xl border-brand-sage/50 focus:ring-brand-green/20 focus:border-brand-green/50"
                       {...field}
                     />
                   </FormControl>
