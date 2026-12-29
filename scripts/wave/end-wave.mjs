@@ -826,7 +826,6 @@ export async function runEndWave(
             throw new Error(
               `Port ${port} has a dev server of this checkout (${directory}). Stop it first: integration suites build or start the apps.`,
             );
-      console.log(`[end-wave] Turbo cache: ${runtime.TURBO_CACHE_DIR}`);
       await runIntegration(invoke, integrationWorkers({ env }), repo);
       if (wasInterrupted())
         throw new Error("Wave interrupted; refusing success.");
