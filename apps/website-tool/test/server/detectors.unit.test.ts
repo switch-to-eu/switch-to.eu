@@ -251,16 +251,29 @@ describe("detectHostingProvider", () => {
     });
   });
 
-  it("asks the European registry when the American one refers to it", async () => {
+  it.each([
+    "whois.ripe.net",
+    "whois://whois.ripe.net",
+    "whois://whois.ripe.net:43",
+  ])("asks the European registry when the American one refers to %s", async (server) => {
     whois.whoisIp
       .mockResolvedValueOnce({
-        ReferralServer: "whois.ripe.net",
+        ReferralServer: server,
         organisation: { OrgName: "RIPE Network Coordination Centre", Country: "NL" },
       })
       .mockResolvedValueOnce({
         organisation: { "org-name": "Logius", country: "NL" },
       });
     expect((await detectHostingProvider("example.com")).details).toBe("Logius");
+  });
+
+  it("does not follow a referral to a host that only contains the name", async () => {
+    whois.whoisIp.mockResolvedValue({
+      ReferralServer: "whois://whois.ripe.net.example.com",
+      organisation: { OrgName: "Some Owner", Country: "US" },
+    });
+    expect((await detectHostingProvider("example.com")).details).toBe("Some Owner");
+    expect(whois.whoisIp).toHaveBeenCalledTimes(1);
   });
 
   it("throws when the lookup fails", async () => {
