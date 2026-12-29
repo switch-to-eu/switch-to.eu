@@ -24,7 +24,7 @@ import type { CustomCategory } from "@/lib/types";
 export interface ItemActions {
   onToggle: (item: DecryptedItem) => void;
   /** Resolves to false when the text was not saved */
-  onEdit: (item: DecryptedItem, text: string) => Promise<boolean>;
+  onEdit: (item: DecryptedItem, previousText: string, text: string) => Promise<boolean>;
   onRemove: (item: DecryptedItem) => void;
   onClaim: (item: DecryptedItem) => void;
   onUnclaim: (item: DecryptedItem) => void;
@@ -61,6 +61,8 @@ export function ListItem({
   const t = useTranslations("ListPage");
   /** Text in the edit field, or null when the item is not being edited */
   const [draft, setDraft] = useState<string | null>(null);
+  /** Text at the start of the edit. A live update can change `item.text` during the edit. */
+  const editBase = useRef<string | null>(null);
   const isStartingEdit = useRef(false);
 
   const hasClaims = claimName !== undefined;
@@ -77,8 +79,12 @@ export function ListItem({
     const text = draft?.trim();
     if (!text) return;
     stopEditing();
-    if (text === item.text) return;
-    if (!(await actions.onEdit(item, text))) setDraft(text);
+    const previousText = editBase.current ?? item.text;
+    if (text === previousText) return;
+    if (await actions.onEdit(item, previousText, text)) return;
+    // The user saw the error, so the next save starts from the current text.
+    editBase.current = null;
+    setDraft(text);
   };
 
   if (draft !== null) {
@@ -207,6 +213,7 @@ export function ListItem({
             className={menuItemClass}
             onSelect={() => {
               isStartingEdit.current = true;
+              editBase.current = item.text;
               setDraft(item.text);
             }}
           >

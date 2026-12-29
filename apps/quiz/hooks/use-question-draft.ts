@@ -147,7 +147,7 @@ export function useQuestionDraft({
 
   const discard = () => {
     clearTimeout(timer.current);
-    latest.current = saved.current;
+    // load() replaces the edits only after the other version is here.
     return load();
   };
 

@@ -92,6 +92,9 @@ export function TaskItem({
     if (!event.currentTarget.contains(event.relatedTarget)) save();
   };
 
+  // Safari does not focus a clicked button, so the blur would end the edit mode before the click
+  const keepInputFocus = (event: React.MouseEvent) => event.preventDefault();
+
   return (
     <li
       ref={setNodeRef}
@@ -136,6 +139,7 @@ export function TaskItem({
             type="button"
             variant="ghost"
             size="icon"
+            onMouseDown={keepInputFocus}
             onClick={onMoveUp}
             aria-disabled={!onMoveUp}
             className={cn(ICON_BUTTON_CLASS, !onMoveUp && "opacity-40")}
@@ -148,6 +152,7 @@ export function TaskItem({
             type="button"
             variant="ghost"
             size="icon"
+            onMouseDown={keepInputFocus}
             onClick={onMoveDown}
             aria-disabled={!onMoveDown}
             className={cn(ICON_BUTTON_CLASS, !onMoveDown && "opacity-40")}

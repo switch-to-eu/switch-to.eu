@@ -175,7 +175,8 @@ function ListContent({
 
   const actions: ItemActions = {
     onToggle: (item) => void report(state.toggleItem(item.id, !item.completed), "update"),
-    onEdit: (item, text) => report(state.editItemText(item.id, item.text, text), "update"),
+    onEdit: (item, previousText, text) =>
+      report(state.editItemText(item.id, previousText, text), "update"),
     onRemove: handleRemove,
     onClaim: (item) => (claimName ? claim(item, claimName) : setNameDialog(item)),
     onUnclaim: (item) => void report(state.unclaimItem(item.id, item.claimedBy ?? ""), "claim"),
