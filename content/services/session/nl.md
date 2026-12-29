@@ -1,5 +1,4 @@
 ---
-startingPrice: Gratis
 description: Stuur berichten zonder je telefoonnummer, e-mailadres of IP-adres te delen. Session stuurt alles via een gedecentraliseerd onion-netwerk.
 features:
 - End-to-end-encryptie
@@ -15,7 +14,6 @@ specs:
   serverLocation: Ruim 1.500 nodes wereldwijd
 pricingTiers:
 - name: Gratis
-  price: Gratis
   features:
   - Onbeperkt berichten
   - Groepschats

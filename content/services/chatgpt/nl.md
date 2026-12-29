@@ -1,5 +1,4 @@
 ---
-startingPrice: $20/maand
 description: AI-chatbot van OpenAI voor gesprekken, schrijven, coderen, afbeeldingen genereren en zoeken op het web. Gratis versie beschikbaar, Plus vanaf $20/maand.
 features:
 - Tekstgeneratie en gesprekken
@@ -10,43 +9,32 @@ features:
 - Bestanden en data analyseren
 pricingTiers:
 - name: Gratis
-  price: $0/maand
   features:
   - Beperkte toegang tot GPT-5.3
   - Afbeeldingen genereren (basis)
   - Beperkt zoeken op het web
   - Advertenties (VS)
-- name: Go
-  price: $8/maand
-  features:
+- features:
   - Meer berichten dan Gratis
   - Uitgebreide modeltoegang
   - Advertenties
-- name: Plus
-  price: $20/maand
-  features:
+- features:
   - Uitgebreide berichtlimieten
   - Afbeeldingen genereren met DALL-E
   - Geavanceerde spraakmodus
   - Geen advertenties
-- name: Pro
-  price: $200/maand
-  features:
+- features:
   - Onbeperkt berichten
   - o1-pro redeneermodel
   - Voorrang bij nieuwe functies
   - Uitgebreid Deep Research
-- name: Business
-  price: $25/gebruiker/maand
-  billingNote: $30/gebruiker/maand bij maandelijkse facturering
+- billingNote: $30/gebruiker/maand bij maandelijkse facturering
   features:
   - Beheerconsole en werkruimte
   - Data niet gebruikt voor training
   - SSO en domeinverificatie
   - Gebruiksanalyse
-- name: Enterprise
-  price: Prijs op aanvraag
-  billingNote: Minimaal 150 licenties, jaarcontract
+- billingNote: 'Minimaal 150 licenties, jaarcontract'
   features:
   - Optie voor EU-dataresidentie
   - Optie zonder dataretentie

@@ -1,3 +1,4 @@
+import { routing } from "@switch-to-eu/i18n/routing";
 import { getAllCategories, getAllGuides } from "@/lib/content/loader";
 import { CategoryHeader } from "@/components/category/CategoryHeader";
 import { CategoryPicks } from "@/components/category/CategoryPicks";
@@ -64,6 +65,7 @@ export async function generateMetadata(
       locale,
       title,
       description,
+      locales: categoryData?.locales,
     })),
     keywords: [
       capitalizedCategory,
@@ -77,7 +79,7 @@ export async function generateMetadata(
 
 export function generateStaticParams() {
   const docs = getAllCategories("en");
-  const locales = ["en", "nl"];
+  const locales = routing.locales;
   return locales.flatMap((locale) =>
     docs.map((cat) => ({ locale, category: cat.slug }))
   );
@@ -175,13 +177,14 @@ export default async function ServicesCategoryPage({
         {categoryData.content && (
           <section>
             <Container noPaddingMobile>
-              <div className="bg-white border-y md:border border-black/10 md:rounded-3xl px-6 sm:px-10 md:px-14 py-10 sm:py-12">
-                <div className="max-w-3xl">
-                  <h2 className="font-heading text-3xl sm:text-4xl text-brand-green mb-2">
+              <div className="bg-white border-y md:border border-black/10 md:rounded-3xl px-(--panel-x) py-(--panel-y)">
+                <div className="max-w-[38rem]">
+                  <h2 className="font-heading text-3xl sm:text-4xl text-brand-green mb-4 sm:mb-6">
                     {tGuide("howToChoose")}
                   </h2>
                   <RichText
                     data={categoryData.content}
+                    locales={categoryData.locales}
                     className="mdx-content text-[#1a1a1a] [&_h3]:text-brand-green"
                   />
                 </div>
@@ -198,7 +201,7 @@ export default async function ServicesCategoryPage({
           <SectionHeading>
             {tGuide("allServices", { category: categoryName })}
           </SectionHeading>
-          <div className="grid gap-0 md:gap-5 auto-rows-fr grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="card-grid">
             {euServices.map((service, index) => (
               <ServiceCard
                 key={service.name}
@@ -238,7 +241,7 @@ export default async function ServicesCategoryPage({
               {/* Right: Description */}
               {categoryData.content && (
                 <div className="text-[#1a1a1a] text-sm sm:text-base leading-relaxed [&>p+p]:mt-3">
-                  <RichText data={categoryData.content} />
+                  <RichText data={categoryData.content} locales={categoryData.locales} />
                 </div>
               )}
             </div>
@@ -266,7 +269,7 @@ export default async function ServicesCategoryPage({
             {t("alternatives", { category: capitalizedCategory })}
           </SectionHeading>
 
-          <div className="grid gap-0 md:gap-5 auto-rows-fr grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="card-grid">
             {regularServices.map((service, index) => (
               <ServiceCard
                 key={service.name}

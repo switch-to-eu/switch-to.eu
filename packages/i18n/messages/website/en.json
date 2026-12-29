@@ -599,6 +599,20 @@
       },
       "alternativeTo": "Alternative to:"
     },
+    "region": {
+      "eu": {
+        "label": "EU",
+        "tooltip": "This service is based in the European Union and follows EU regulations"
+      },
+      "euFriendly": {
+        "label": "EU-Friendly",
+        "tooltip": "This service is based outside the EU but adheres to EU privacy standards"
+      },
+      "nonEu": {
+        "label": "Non-EU",
+        "tooltip": "This service is based outside the European Union"
+      }
+    },
     "buyersGuide": {
       "picksTitle": "Our picks",
       "worthKnowing": "Worth knowing:",
@@ -731,7 +745,8 @@
   },
   "language": {
     "en": "English",
-    "nl": "Dutch"
+    "nl": "Dutch",
+    "pt": "Portuguese"
   },
   "feedback": {
     "meta": {
@@ -852,5 +867,31 @@
     "sourcesCount": "{count, plural, one {# source} other {# sources}}",
     "sampleLabel": "Sample",
     "samplesIntro": "Our news section launches soon. Until then, these sample pieces show the format: real events, with sources, but not yet through our full review."
+  },
+  "languageBanner": {
+    "label": "Language",
+    "message": "This page is also available in English.",
+    "action": "Switch to English",
+    "close": "Close"
+  },
+  "price": {
+    "free": "Free",
+    "from": "From {price}",
+    "withNote": "{price} ({note})",
+    "per": {
+      "user": "{price}/user",
+      "seat": "{price}/seat"
+    },
+    "period": {
+      "month": "{price}/month",
+      "year": "{price}/year",
+      "once": "{price} one-time"
+    },
+    "model": {
+      "custom": "Custom pricing",
+      "perSeat": "Priced per seat",
+      "perDeployment": "Priced per deployment",
+      "perMessage": "Per message"
+    }
   }
 }

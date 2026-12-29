@@ -3,7 +3,6 @@ title: Cloud Storage Services
 shortTitle: cloud storage
 headline: European cloud storage compared
 description: Keep your files safe and accessible, with encryption and hosting that stays in Europe.
-icon: folder
 picks:
 - label: Best overall
   service: proton-drive
@@ -29,8 +28,6 @@ compare:
 # SEO
 metaTitle: 'European cloud storage: Google Drive alternatives compared'
 metaDescription: Proton Drive, pCloud, Tresorit and Nextcloud compared on free storage, price, encryption and where your files are kept. Our three picks, with their trade-offs.
-# Workflow
-updatedAt: '2026-11-03'
 ---
 
 ### Who has access to your files?

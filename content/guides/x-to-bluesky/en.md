@@ -1,13 +1,6 @@
 ---
 title: Migrating from X (Twitter) to Bluesky
 description: Step-by-step guide for switching from X (Twitter) to Bluesky
-category: social-media
-sourceService: x-twitter
-targetService: bluesky
-difficulty: beginner
-timeRequired: 45 minutes
-date: '2025-04-15'
-author: Switch-to.EU Team
 missingFeatures:
 - 'Direct messages: Bluesky does not currently support private messaging'
 - 'Polls: Creating polls is not yet available on Bluesky'
@@ -15,9 +8,6 @@ missingFeatures:
 # SEO
 metaTitle: 'X to Bluesky: Find Followers and Import Tweets with Porto'
 metaDescription: 'Move from X (Twitter) to Bluesky. Find the people you follow with Sky Follower Bridge, import your tweet archive with Porto, and see what doesn''t carry over.'
-# Workflow
-contentPipelineStatus: not-started
-updatedAt: '2026-04-23'
 ---
 
 <!-- section:intro -->

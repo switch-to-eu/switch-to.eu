@@ -47,7 +47,7 @@ export async function MobileNav() {
     >
       <SearchInput
         buttonVariant="ghost"
-        className="w-full justify-start text-brand-navy hover:text-brand-pink hover:bg-brand-yellow/10"
+        className="-mx-2.5 justify-start text-brand-navy hover:text-brand-pink hover:bg-brand-yellow/10"
       />
     </BlocksMobileNav>
   );

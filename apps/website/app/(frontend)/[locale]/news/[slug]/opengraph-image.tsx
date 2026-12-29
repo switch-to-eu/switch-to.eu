@@ -1,4 +1,4 @@
-import { generateOgImage, ogSize, ogContentType } from "@/lib/og/og-image";
+import { generateOgImage, ogSize, ogContentType } from "@switch-to-eu/blocks/og/og-image";
 import { findArticle } from "@/lib/content/loader";
 
 export const alt = "News";
@@ -8,6 +8,7 @@ export const contentType = ogContentType;
 const badges: Record<string, string> = {
   en: "News",
   nl: "Nieuws",
+  pt: "Notícias",
 };
 
 export default async function Image({

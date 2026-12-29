@@ -8,7 +8,7 @@ KeepFocus helps you stay productive using the Pomodoro Technique: 25-minute work
 - **URL**: https://focus.switch-to.eu
 - **Part of**: [switch-to.eu](https://www.switch-to.eu) — European alternatives to Big Tech
 - **Privacy**: No accounts, no tracking, no server-side data storage. Everything runs locally in the browser.
-- **Locales**: English (en), Dutch (nl)
+- **Locales**: English (en), Dutch (nl), European Portuguese (pt)
 
 ## Features
 

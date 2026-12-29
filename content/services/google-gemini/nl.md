@@ -1,5 +1,4 @@
 ---
-startingPrice: $19,99/maand
 description: Google's AI-assistent voor tekst, afbeeldingen, audio en video. Diep verweven met Gmail, Docs en andere Workspace-apps. Gratis versie beschikbaar, betaalde abonnementen vanaf $7,99/maand.
 features:
 - Multimodale invoer (tekst, afbeeldingen, audio, video)
@@ -9,27 +8,20 @@ features:
 - Auto Browse voor webtaken
 pricingTiers:
 - name: Gratis
-  price: Gratis
   features:
   - Gemini Flash-model (met limiet)
   - Tekst- en afbeeldingsinvoer (basis)
   - 15 GB Google-opslag
-- name: AI Plus
-  price: $7,99/maand
-  features:
+- features:
   - Uitgebreide gebruikslimieten
   - Toegang tot nieuwere modellen
   - 100 GB Google-opslag
-- name: AI Pro
-  price: $19,99/maand
-  features:
+- features:
   - Gemini 3 Pro-model
   - Deep Research
-  - Workspace AI (Gmail, Docs, Sheets, Slides)
+  - 'Workspace AI (Gmail, Docs, Sheets, Slides)'
   - 2 TB Google One-opslag
-- name: AI Ultra
-  price: $249,99/maand
-  features:
+- features:
   - Hoogste limieten voor alle functies
   - Video's maken met Veo
   - Vroege toegang tot experimentele producten

@@ -1,11 +1,12 @@
 import React from "react";
 import Image from "next/image";
-import { RegionBadge } from "@switch-to-eu/ui/components/region-badge";
-import { getTranslations } from "next-intl/server";
+import { RegionBadge } from "@/components/ui/RegionBadge";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@switch-to-eu/i18n/navigation";
 import { getCardColor } from "@/lib/quiet-palette";
 import { getCategorySlug, getScreenshotUrl } from "@/lib/services";
 import type { Service } from "@/lib/content/types";
+import { formatPrice, type PriceTranslator } from "@/lib/pricing";
 
 export type ServiceCardService = Pick<
   Service,
@@ -16,6 +17,7 @@ export type ServiceCardService = Pick<
   | "location"
   | "freeOption"
   | "startingPrice"
+  | "startingPriceNote"
   | "description"
   | "screenshot"
   | "angle"
@@ -32,6 +34,14 @@ export async function ServiceCard({
   colorIndex?: number;
 }) {
   const t = await getTranslations("services");
+  const locale = await getLocale();
+  const tPrice = (await getTranslations("price")) as unknown as PriceTranslator;
+  const startingPrice = formatPrice(
+    service.startingPrice,
+    locale,
+    tPrice,
+    service.startingPriceNote,
+  );
 
   const categorySlug = getCategorySlug(service.category);
   const categoryFormatted =
@@ -55,15 +65,15 @@ export async function ServiceCard({
               src={screenshotUrl}
               alt={service.name}
               fill
-              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               className="object-cover"
             />
           </div>
         )}
 
         {/* Content area */}
-        <div className="flex flex-col flex-1 px-5 pt-4 pb-5 sm:px-6 sm:pt-5 sm:pb-6">
-          <div className="flex items-start justify-between gap-3 mb-1">
+        <div className="flex flex-col flex-1 px-6 pt-5 pb-6">
+          <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 mb-1">
             <h3 className={`${card.text} text-lg sm:text-xl font-bold`}>
               {service.name}
             </h3>
@@ -79,11 +89,8 @@ export async function ServiceCard({
           {/* Compact meta row */}
           <div className={`${card.text} flex flex-wrap gap-x-3 gap-y-0.5 text-xs mb-3`}>
             <span>{service.location}</span>
-            <span>{service.freeOption ? "Free tier" : "Paid"}</span>
-            {service.startingPrice &&
-              typeof service.startingPrice === "string" && (
-                <span>{service.startingPrice}</span>
-              )}
+            <span>{service.freeOption ? t("detail.freePlanPill") : t("paidOnly")}</span>
+            {startingPrice && <span>{startingPrice}</span>}
           </div>
 
           {service.angle && (

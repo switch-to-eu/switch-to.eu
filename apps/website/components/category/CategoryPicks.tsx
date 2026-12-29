@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Container } from "@switch-to-eu/blocks/components/container";
 import { SectionHeading } from "@switch-to-eu/blocks/components/section-heading";
-import { RegionBadge } from "@switch-to-eu/ui/components/region-badge";
+import { RegionBadge } from "@/components/ui/RegionBadge";
 import { Link } from "@switch-to-eu/i18n/navigation";
 import { CategoryFacts } from "@/components/category/CategoryFacts";
 import { getCardColor } from "@/lib/quiet-palette";
@@ -46,10 +46,10 @@ export async function CategoryPicks({
             return (
               <article
                 key={pick.service}
-                className="flex flex-col overflow-hidden bg-white text-[#1a1a1a] border-y md:border border-black/10 md:rounded-3xl"
+                className="flex flex-col lg:grid lg:grid-rows-subgrid lg:row-span-8 lg:gap-y-0 overflow-hidden bg-white text-[#1a1a1a] border-y md:border border-black/10 md:rounded-3xl"
               >
                 <div aria-hidden="true" className={`h-1.5 ${getCardColor(index).strip}`} />
-                <div className="flex flex-col flex-1 p-6 sm:p-7">
+                <div className="flex flex-col flex-1 lg:grid lg:grid-rows-subgrid lg:row-span-7 p-6 sm:p-7">
                   <p className="mb-3">
                     <span className="inline-flex items-center rounded-full bg-brand-green/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-green">
                       {pick.label}
@@ -58,14 +58,17 @@ export async function CategoryPicks({
                   <h3 className="font-heading text-2xl leading-[1.08] text-brand-green mb-2">
                     {service.name}
                   </h3>
-                  <p className="flex flex-wrap items-center gap-2 text-sm mb-4">
+                  <p className="flex flex-wrap items-center content-start gap-2 text-sm mb-4">
                     <RegionBadge region={service.region} />
                     <span>{service.headquarters || service.location}</span>
                   </p>
 
                   <p className="leading-relaxed mb-4">{pick.reason}</p>
 
-                  <CategoryFacts facts={facts} className="mb-4" />
+                  {/* The wrapper keeps its row when a service has no facts. */}
+                  <div>
+                    <CategoryFacts facts={facts} className="mb-4" />
+                  </div>
 
                   <p className="text-sm leading-relaxed border-t border-black/10 pt-4 mb-6">
                     <strong className="font-semibold">{t("worthKnowing")}</strong>{" "}

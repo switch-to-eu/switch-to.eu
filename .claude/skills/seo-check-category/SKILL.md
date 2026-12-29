@@ -1,12 +1,12 @@
 ---
 name: seo-check-category
-description: Run an SEO audit on a category page in content/ and store the score in its frontmatter. Use when asked to "SEO check category", "audit category SEO", "score category social-media".
+description: Run an SEO audit on a category page in content/ and store the score in its data.yml. Use when asked to "SEO check category", "audit category SEO", "score category social-media".
 argument-hint: "'<category slug>'"
 ---
 
 # SEO Check Category
 
-Audit a category page against a 10-point SEO checklist. Store score and notes in `content/categories/CATEGORY_SLUG/en.md`.
+Audit a category page against a 10-point SEO checklist. Store score and notes in `content/categories/CATEGORY_SLUG/data.yml`.
 
 **Before starting, read:** `.claude/skills/_shared/seo-checklist.md` for the scoring system and note format, and `.claude/skills/_shared/content-files.md` for the file format.
 
@@ -29,7 +29,7 @@ Audit a category page against a 10-point SEO checklist. Store score and notes in
 
 ### Step 1: Fetch the category
 
-Read `content/categories/CATEGORY_SLUG/en.md` in full, including the `# SEO` group if present.
+Read `content/categories/CATEGORY_SLUG/data.yml` and `en.md` in full, including the `# SEO` group if present.
 
 ### Step 2: Run the 10-point checklist
 
@@ -39,11 +39,11 @@ No subpage audit for categories.
 
 ### Step 3: Save
 
-Edit `content/categories/CATEGORY_SLUG/en.md` (see `_shared/content-files.md`):
-- `seoScore`, `seoNotes` (`|-` block scalar), `lastSeoReviewAt` (quoted date) in the `# Workflow` group
-- Auto-populate empty `metaTitle` / `metaDescription` in the `# SEO` group (add the group comment above `# Workflow` if missing)
+Edit `content/categories/CATEGORY_SLUG/` (see `_shared/content-files.md`):
+- `seoScore`, `seoNotes` (`|-` block scalar), `lastSeoReviewAt` (quoted date) in the `# Workflow` group of `data.yml`
+- Auto-populate empty `metaTitle` / `metaDescription` in the `# SEO` group of `en.md` (add the group comment if missing)
 
-Don't add or remove `draft`. Run the validation snippet.
+Don't add or remove `draft`. Run the validation snippet on every file you changed.
 
 ### Step 4: Report
 

@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Container } from "@switch-to-eu/blocks/components/container";
 import { DecorativeShape } from "@switch-to-eu/blocks/components/decorative-shape";
-import { RegionBadge } from "@switch-to-eu/ui/components/region-badge";
+import { RegionBadge } from "@/components/ui/RegionBadge";
 import { Link } from "@switch-to-eu/i18n/navigation";
 import { CategoryFacts } from "@/components/category/CategoryFacts";
 import { AffiliateDisclosure } from "@/components/ui/AffiliateDisclosure";
@@ -41,7 +41,7 @@ export async function CategoryHeader({
   return (
     <section>
       <Container noPaddingMobile>
-        <div className="relative overflow-hidden bg-brand-green md:rounded-3xl px-6 sm:px-10 md:px-14 py-9 sm:py-12">
+        <div className="relative overflow-hidden bg-brand-green md:rounded-3xl px-(--panel-x) py-(--panel-y)">
           <DecorativeShape
             shape="sunburst"
             className="-top-16 -left-16 w-56 h-56 sm:w-72 sm:h-72"

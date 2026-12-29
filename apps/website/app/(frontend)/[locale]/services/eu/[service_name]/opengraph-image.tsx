@@ -1,4 +1,4 @@
-import { generateOgImage, ogSize, ogContentType } from "@/lib/og/og-image";
+import { generateOgImage, ogSize, ogContentType } from "@switch-to-eu/blocks/og/og-image";
 import { getServiceBySlug } from "@/lib/services";
 
 export const alt = "EU Service";
@@ -8,6 +8,7 @@ export const contentType = ogContentType;
 const badges: Record<string, string> = {
   en: "EU Service",
   nl: "EU-dienst",
+  pt: "Serviço da UE",
 };
 
 export default async function Image({

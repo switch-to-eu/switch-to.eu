@@ -1,4 +1,4 @@
-import { RegionBadge } from "@switch-to-eu/ui/components/region-badge";
+import { RegionBadge } from "@/components/ui/RegionBadge";
 import { getTranslations } from "next-intl/server";
 import { MapPin } from "lucide-react";
 import { Container } from "@switch-to-eu/blocks/components/container";
@@ -22,7 +22,7 @@ export async function FeaturedPicksSection({ picks }: Props) {
       <Container noPaddingMobile>
         <SectionHeading>{t("picksSectionTitle")}</SectionHeading>
 
-        <div className="grid gap-0 md:gap-5 sm:auto-rows-fr grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="card-grid">
           {picks.map((entry, index) => (
             <PickCard
               key={entry.category.slug}
@@ -73,7 +73,7 @@ function PickCard({
 
   return (
     <article
-      className={`${card.bg} relative flex flex-col h-full md:rounded-3xl overflow-hidden group`}
+      className={`${card.bg} relative grid grid-rows-subgrid row-span-4 gap-y-0 md:rounded-3xl overflow-hidden group`}
     >
       {/* Stretched primary link — whole card clicks through to the service page. */}
       <Link
@@ -82,44 +82,44 @@ function PickCard({
         className={`${card.text} absolute inset-0 z-0 md:rounded-3xl focus-visible:outline-solid focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-current`}
       />
 
-      <div className="relative z-10 pointer-events-none flex flex-col h-full">
-        <div aria-hidden="true" className={`h-1.5 ${card.strip}`} />
-        <div className="flex flex-col flex-1 px-5 pt-4 pb-5 sm:px-6 sm:pt-5 sm:pb-6">
-          <h3
-            className={`${card.text} font-heading font-bold leading-tight text-xl sm:text-2xl mb-2`}
-          >
-            {heading}
-          </h3>
+      <div className="relative z-10 pointer-events-none grid grid-rows-subgrid row-span-4 px-6 pt-6 pb-6">
+        <div aria-hidden="true" className={`absolute inset-x-0 top-0 h-1.5 ${card.strip}`} />
 
-          {(location || pick) && (
-            <div
-              className={`${card.text} flex flex-wrap items-center gap-x-2 gap-y-1 mb-3 text-xs uppercase tracking-wider`}
-            >
-              {pick && <RegionBadge region={pick.region} showTooltip={false} />}
-              {location && (
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-                  {location}
-                </span>
-              )}
-            </div>
+        <h3
+          className={`${card.text} font-heading font-bold leading-tight text-xl sm:text-2xl mb-2`}
+        >
+          {heading}
+        </h3>
+
+        {/* Always present, so that the rows of all cards line up. */}
+        <div
+          className={`${card.text} flex flex-wrap items-center content-start gap-x-2 gap-y-1 mb-3 text-xs uppercase tracking-wider`}
+        >
+          {pick && <RegionBadge region={pick.region} showTooltip={false} />}
+          {location && (
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+              {location}
+            </span>
           )}
+        </div>
 
-          <p
-            className={`${card.text} text-sm leading-relaxed line-clamp-3 mb-5`}
-          >
-            {description}
-          </p>
+        <p
+          className={`${card.text} text-sm leading-relaxed mb-5`}
+        >
+          {description}
+        </p>
 
+        <div className="flex flex-col items-start">
           <span
-            className={`${card.button} mt-auto self-start inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm font-semibold`}
+            className={`${card.button} inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm font-semibold`}
           >
             {learnMoreLabel}
           </span>
           {pick && (
             <Link
               href={categoryHref}
-              className={`${card.text} pointer-events-auto relative self-start text-sm font-semibold hover:underline underline-offset-2 mt-3 py-1 rounded focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current`}
+              className={`${card.text} pointer-events-auto relative text-sm font-semibold hover:underline underline-offset-2 mt-3 py-1 rounded focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current`}
             >
               {moreInCategoryLabel}
             </Link>

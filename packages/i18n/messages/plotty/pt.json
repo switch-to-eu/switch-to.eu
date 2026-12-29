@@ -1,0 +1,507 @@
+{
+    "layout": {
+        "metadata": {
+            "title": "Plotty: marca reuniões com uma sondagem | switch-to.eu",
+            "description": "Cria uma sondagem, deixa as pessoas votarem em horários e encontra o que dá jeito à maioria. O Plotty não pede conta, email nem registo."
+        },
+        "header": {
+            "createPoll": "Criar sondagem",
+            "about": "Sobre"
+        },
+        "nav": {
+            "about": "Sobre"
+        },
+        "footer": {
+            "about": "Sobre",
+            "privacy": "Política de privacidade",
+            "copyright": "{year} <link>switch-to.eu</link>, um projecto de"
+        }
+    },
+    "ErrorStates": {
+        "missingKey": {
+            "title": "Falta a chave de encriptação",
+            "message": "Para ver esta sondagem precisas da chave de encriptação. A chave deve estar no URL, a seguir ao símbolo #.",
+            "urlFormat": "Formato de URL esperado:",
+            "urlExample": "/poll/[id]#[encryption-key]"
+        },
+        "pollNotFound": {
+            "title": "Sondagem não encontrada",
+            "titleAdmin": "Sondagem não encontrada ou acesso negado",
+            "message": "Esta sondagem não existe ou pode ter sido apagada.",
+            "messageAdmin": "Esta sondagem não existe, expirou ou não tens acesso de administrador.",
+            "returnHome": "Voltar ao início"
+        },
+        "decryption": {
+            "title": "Falha na desencriptação",
+            "message": "Não foi possível desencriptar os dados da sondagem. A chave de encriptação pode ser inválida ou os dados podem estar corrompidos.",
+            "technicalDetails": "Detalhes técnicos:",
+            "returnHome": "Voltar ao início"
+        }
+    },
+    "PollHeader": {
+        "eventDetails": "Detalhes e informações do evento",
+        "responses": "respostas",
+        "dates": "datas",
+        "timeSlots": "horários",
+        "duration": "duração",
+        "bestTime": {
+            "title": "Melhor horário disponível",
+            "description": "{count} de {total} pessoas disponíveis ({percentage}%)"
+        }
+    },
+    "AvailabilityGrid": {
+        "participants": "Participantes",
+        "options": "opções",
+        "you": "Tu",
+        "you_label": "tu",
+        "allDay": "Dia inteiro",
+        "clearAll": "Limpar tudo",
+        "unsavedChanges": "Alterações por guardar",
+        "save": "Guardar",
+        "nameDialog": {
+            "titleNew": "Escreve o teu nome",
+            "titleEdit": "Edita o teu nome",
+            "descriptionNew": "Escreve o teu nome para guardares a tua disponibilidade.",
+            "descriptionEdit": "Actualiza o teu nome nesta sondagem.",
+            "nameLabel": "Nome",
+            "placeholder": "Escreve o teu nome",
+            "cancel": "Cancelar",
+            "update": "Actualizar",
+            "save": "Guardar"
+        }
+    },
+    "PollLoading": {
+        "eventDetails": "A carregar os detalhes do evento",
+        "yourAvailability": "A tua disponibilidade",
+        "loadingAvailabilityForm": "A carregar o formulário de disponibilidade",
+        "currentResponses": "Respostas actuais",
+        "loadingResponses": "A carregar as respostas dos participantes"
+    },
+    "CreatePage": {
+        "submitText": "Criar sondagem",
+        "loadingText": "A criar a tua sondagem...",
+        "successMessage": "Sondagem criada.",
+        "errorMessage": "Não foi possível criar a sondagem. Tenta outra vez.",
+        "termsLabel": "Aceito a <link>política de privacidade</link>"
+    },
+    "PollForm": {
+        "sections": {
+            "event": {
+                "title": "Evento",
+                "description": "Descreve o que estás a planear"
+            },
+            "calendar": {
+                "title": "Calendário",
+                "description": "Escolhe as datas ou horas possíveis para o teu evento"
+            },
+            "timing": {
+                "title": "Escolha de horas",
+                "description": "Opcional: define intervalos de horas para todas as datas escolhidas",
+                "toggleDescription": "Escolhe horas específicas em vez de eventos de dia inteiro",
+                "durationDescription": "Quanto tempo deve durar cada horário?",
+                "startTimesDescription": "Escolhe as horas de início dos teus horários"
+            },
+            "timeSlots": {
+                "title": "Horários",
+                "description": "Escolhe as horas de início para os teus horários de {duration} h",
+                "startTimesDescription": "Acrescenta as horas a que o teu evento pode começar"
+            }
+        },
+        "fields": {
+            "title": {
+                "label": "Título",
+                "placeholder": "Reunião mensal da equipa"
+            },
+            "location": {
+                "label": "Local",
+                "placeholder": "Café do Zé"
+            },
+            "description": {
+                "label": "Descrição",
+                "placeholder": "Olá a todos. Escolham aqui as datas que vos dão mais jeito."
+            }
+        },
+        "calendar": {
+            "todayButton": "Hoje",
+            "selectedDates": "Datas escolhidas",
+            "noDatesSelected": "Nenhuma data escolhida",
+            "chooseDates": "Escolhe datas no calendário para começar"
+        },
+        "buttons": {
+            "cancel": "Cancelar",
+            "saveChanges": "Guardar alterações",
+            "savingText": "A guardar...",
+            "createPoll": "Criar sondagem",
+            "creatingText": "A criar a tua sondagem..."
+        },
+        "timeFields": {
+            "hour": "Hora",
+            "minutes": "Minutos"
+        }
+    },
+    "HomePage": {
+        "hero": {
+            "title": "As tuas reuniões",
+            "subtitle": "a tua privacidade",
+            "description": "Cria sondagens num instante, sem registo, sem email e sem complicações. Marcar reuniões de forma simples, respeitando a tua privacidade.",
+            "cta": "Criar sondagem privada",
+            "ctaMobile": "Criar sondagem",
+            "disclaimer": "Não precisas de registo",
+            "floatingBadge": "Pronta em 30 segundos"
+        },
+        "benefits": {
+            "title": "Porque escolher o Plotty",
+            "description": "Marcar reuniões de forma simples, respeitando a tua privacidade",
+            "privacy": {
+                "title": "Privacidade primeiro",
+                "description": "Sem rastreio, sem anúncios, sem recolha de dados. Os teus dados ficam privados e são apagados automaticamente 30 dias depois do fim do evento."
+            },
+            "european": {
+                "title": "Encriptação ponta a ponta",
+                "description": "Os teus dados são encriptados no teu browser antes de chegarem aos nossos servidores. Nunca conseguimos ver o conteúdo da tua sondagem."
+            }
+        },
+        "howItWorks": {
+            "title": "Simples como 1-2",
+            "description": "Sem configurações complicadas, sem conta",
+            "step1": {
+                "title": "Cria",
+                "description": "Acrescenta as opções da reunião em 30 segundos",
+                "caption": "Opcional: acrescenta horários específicos"
+            },
+            "step2": {
+                "title": "Partilha",
+                "description": "Envia o link e os participantes votam logo",
+                "caption": "Vê os resultados em tempo real"
+            }
+        },
+        "trust": {
+            "badges": {
+                "noEmail": "Sem email",
+                "autoDelete": "Apagada depois do evento",
+                "encrypted": "Privada e segura",
+                "european": "Código aberto"
+            }
+        },
+        "cta": {
+            "title": "Experimenta já",
+            "description": "Sem registo, sem spam, sem rastreio. Só marcar reuniões, e funciona.",
+            "button": "Criar sondagem privada",
+            "buttonMobile": "Começar"
+        }
+    },
+    "PrivacyPage": {
+        "hero": {
+            "title": "Política de privacidade",
+            "subtitle": "A tua privacidade é a nossa prioridade. Esta política explica, com total transparência, como o Plotty trata os teus dados.",
+            "lastUpdated": "Última actualização: 31 de Janeiro de 2025"
+        },
+        "sections": {
+            "whoWeAre": {
+                "title": "Quem somos",
+                "content": "O Plotty faz parte do Switch-to.eu, uma iniciativa europeia que cria ferramentas digitais com a privacidade em primeiro lugar. Fazemos software de agendamento que respeita a tua privacidade, com encriptação ponta a ponta e uma arquitectura de conhecimento zero."
+            },
+            "dataCollection": {
+                "title": "Que dados recolhemos",
+                "subtitle": "Recolhemos apenas os dados mínimos necessários para prestar o serviço de agendamento:",
+                "pollData": {
+                    "title": "Informação da sondagem",
+                    "description": "Título, descrição e local do evento, e as datas e horas que escolhes ao criar a sondagem"
+                },
+                "participantData": {
+                    "title": "Respostas dos participantes",
+                    "description": "Nomes e disponibilidade indicados pelos participantes da sondagem"
+                },
+                "technicalData": {
+                    "title": "Informação técnica",
+                    "description": "Registos básicos do servidor para monitorização de segurança e desempenho (sem identificação pessoal)"
+                },
+                "noData": {
+                    "title": "O que não recolhemos",
+                    "description": "Sem endereços de email, sem rastreio de IP, sem análise de comportamento, sem perfis publicitários, sem cookies de rastreio"
+                }
+            },
+            "dataProtection": {
+                "title": "Como protegemos os teus dados",
+                "encryption": {
+                    "title": "Encriptação no teu dispositivo",
+                    "description": "Todos os dados da sondagem são encriptados no teu browser com AES-256-GCM antes de serem enviados. Usamos a WebCrypto API para encriptar do lado do cliente."
+                },
+                "zeroKnowledge": {
+                    "title": "Arquitectura de conhecimento zero",
+                    "description": "A chave de encriptação nunca chega aos nossos servidores. Não conseguimos desencriptar nem aceder ao conteúdo da tua sondagem. Só tu e quem tiver o link da sondagem podem ver os dados."
+                },
+                "europeanServers": {
+                    "title": "Armazenamento encriptado",
+                    "description": "Todos os dados são guardados como blocos encriptados que não conseguimos ler. Mesmo que os nossos servidores fossem atacados, o conteúdo da tua sondagem continuaria privado."
+                },
+                "security": {
+                    "title": "Segurança técnica",
+                    "description": "Encriptação HTTPS, ligações seguras à base de dados, actualizações de segurança regulares e retenção mínima de dados."
+                }
+            },
+            "dataRetention": {
+                "title": "Conservação de dados",
+                "automatic": {
+                    "title": "Eliminação automática",
+                    "description": "Todos os dados da sondagem são apagados automaticamente 30 dias depois da data do evento. Isto inclui todas as respostas dos participantes e os detalhes da sondagem."
+                },
+                "immediate": {
+                    "title": "Eliminação imediata",
+                    "description": "Quem cria a sondagem pode apagá-la de imediato, a qualquer momento, com o link de administrador."
+                },
+                "logs": {
+                    "title": "Registos técnicos",
+                    "description": "Os registos anónimos do servidor são guardados durante 7 dias para monitorização de segurança e depois apagados automaticamente."
+                }
+            },
+            "thirdParty": {
+                "title": "Serviços de terceiros",
+                "hosting": {
+                    "title": "Alojamento seguro",
+                    "description": "Alojado na Vercel, com infra-estrutura que diz cumprir o RGPD. Todos os dados da sondagem têm encriptação ponta a ponta."
+                },
+                "noTracking": {
+                    "title": "Sem rastreio de terceiros",
+                    "description": "Não usamos Google Analytics, píxeis do Facebook, redes de publicidade nem qualquer serviço de rastreio."
+                },
+                "openSource": {
+                    "title": "Dependências de código aberto",
+                    "description": "Feito com bibliotecas de código aberto que não recolhem dados pessoais."
+                }
+            },
+            "userRights": {
+                "title": "Os teus direitos",
+                "access": {
+                    "title": "Direito de acesso",
+                    "description": "Podes ver todos os dados da tua sondagem através dos links da sondagem e de administrador."
+                },
+                "deletion": {
+                    "title": "Direito ao apagamento",
+                    "description": "Apaga as tuas sondagens de imediato com o link de administrador, ou espera pela eliminação automática ao fim de 30 dias."
+                },
+                "portability": {
+                    "title": "Portabilidade dos dados",
+                    "description": "Exporta os dados da tua sondagem em JSON a partir da página de administração."
+                },
+                "noConsent": {
+                    "title": "Sem consentimento necessário",
+                    "description": "Como encriptamos do lado do cliente e não rastreamos utilizadores, o nosso tratamento mínimo de dados não precisa de consentimento."
+                }
+            },
+            "international": {
+                "title": "Transferências internacionais de dados",
+                "noTransfers": {
+                    "title": "Os teus dados continuam encriptados",
+                    "description": "Todos os dados da sondagem são encriptados ponta a ponta antes de saírem do teu browser. Os nossos servidores só guardam blocos encriptados que ninguém consegue ler sem a chave de encriptação."
+                }
+            },
+            "contact": {
+                "title": "Contacto e perguntas",
+                "privacy": {
+                    "title": "Perguntas sobre privacidade",
+                    "description": "Para perguntas sobre privacidade, contacta-nos através da plataforma Switch-to.eu."
+                },
+                "authority": {
+                    "title": "Autoridade de controlo",
+                    "description": "Se tiveres dúvidas sobre a forma como tratamos os dados, tens o direito de apresentar queixa à autoridade de protecção de dados do teu país."
+                }
+            },
+            "changes": {
+                "title": "Alterações à política",
+                "notification": {
+                    "title": "Como avisamos das alterações",
+                    "description": "As alterações à política são publicadas nesta página, com a data da revisão. Como não recolhemos endereços de email, não conseguimos avisar os utilizadores directamente."
+                },
+                "consent": {
+                    "title": "Utilização continuada",
+                    "description": "Se continuares a usar o Plotty depois de uma alteração à política, aceitas os novos termos."
+                }
+            }
+        },
+        "summary": {
+            "title": "Resumo de privacidade",
+            "points": [
+                "Conhecimento zero, encriptação no teu dispositivo",
+                "Sem rastreio, estatísticas nem publicidade",
+                "Dados apagados automaticamente ao fim de 30 dias",
+                "Armazenamento com encriptação ponta a ponta",
+                "Código aberto e totalmente transparente",
+                "Sem contas nem endereços de email"
+            ]
+        }
+    },
+    "tools": {
+        "plotty": {
+            "tagline": "Marca reuniões em privado",
+            "description": "Uma ferramenta de agendamento com a privacidade em primeiro lugar e encriptação ponta a ponta. Sem contas, sem rastreio, só agendamento simples.",
+            "cta": "Experimenta o Plotty"
+        },
+        "nully": {
+            "tagline": "Partilha ficheiros com segurança",
+            "description": "Partilha de ficheiros com encriptação ponta a ponta, feita na Europa. Sem contas, sem rastreio, só transferências seguras.",
+            "cta": "Experimenta o Nully"
+        },
+        "keepfocus": {
+            "tagline": "Concentra-te com Pomodoro",
+            "description": "Um temporizador Pomodoro e gestor de tarefas com a privacidade em primeiro lugar, que funciona inteiramente no teu browser.",
+            "cta": "Experimenta o KeepFocus"
+        },
+        "more": {
+            "cta": "Brevemente"
+        }
+    },
+    "AboutPage": {
+        "hero": {
+            "title": "Sobre o Plotty",
+            "subtitle": "A alternativa privada às ferramentas de agendamento das grandes tecnológicas. Feito para a privacidade, pensado para ser simples, totalmente de código aberto.",
+            "badges": {
+                "european": "Código aberto",
+                "encrypted": "Encriptação ponta a ponta",
+                "noTracking": "Sem rastreio"
+            }
+        },
+        "platform": {
+            "title": "Parte do Switch-to.eu",
+            "description": "O Plotty faz parte da iniciativa Switch-to.eu, uma plataforma de ferramentas digitais europeias que põem a tua privacidade em primeiro lugar. Estamos a criar alternativas ao capitalismo de vigilância das grandes tecnológicas, uma ferramenta de cada vez.",
+            "benefits": {
+                "sovereignty": {
+                    "title": "Soberania digital",
+                    "description": "Os teus dados são encriptados antes de saírem do teu dispositivo. Ninguém, nem nós, consegue ler o conteúdo da tua sondagem."
+                },
+                "privacy": {
+                    "title": "Privacidade desde a concepção",
+                    "description": "Cada ferramenta é construída de raiz com a privacidade como base, não como um acrescento."
+                },
+                "innovation": {
+                    "title": "Inovação europeia",
+                    "description": "A tecnologia europeia pode respeitar a privacidade e estar na linha da frente."
+                }
+            },
+            "cta": "Explorar o Switch-to.eu"
+        },
+        "plotty": {
+            "title": "O que é o Plotty?",
+            "subtitle": "O Plotty torna a marcação de reuniões tão simples como deve ser, sem abdicares da tua privacidade e sem mais uma conta.",
+            "features": {
+                "instant": {
+                    "title": "Pronto num instante",
+                    "description": "Cria sondagens em 30 segundos. Sem registo, sem verificação de email, sem complicações."
+                },
+                "realtime": {
+                    "title": "Colaboração em tempo real",
+                    "description": "Vê as respostas a chegar em directo. Todos vêem as actualizações no momento."
+                },
+                "private": {
+                    "title": "Privado a sério",
+                    "description": "Dados com encriptação ponta a ponta, apagados automaticamente depois do teu evento."
+                }
+            },
+            "perfectFor": {
+                "title": "Ideal para",
+                "teams": {
+                    "title": "Equipas remotas",
+                    "description": "Marcar reuniões rápidas entre fusos horários"
+                },
+                "events": {
+                    "title": "Planear eventos",
+                    "description": "Encontros de família, convívios, conferências"
+                },
+                "privacy": {
+                    "title": "Quem liga à privacidade",
+                    "description": "Qualquer pessoa que valorize a protecção de dados"
+                }
+            }
+        },
+        "technical": {
+            "title": "Como funciona o Plotty",
+            "subtitle": "Tecnologia actual, pensada para a privacidade, o desempenho e a facilidade de uso.",
+            "architecture": {
+                "title": "Arquitectura com a privacidade em primeiro lugar",
+                "encryption": {
+                    "title": "Encriptação no teu dispositivo",
+                    "description": "Os teus dados são encriptados no teu browser antes de saírem do teu dispositivo"
+                },
+                "realtime": {
+                    "title": "Actualizações em tempo real",
+                    "description": "Os server-sent events mantêm todos sincronizados sem pedidos repetidos ao servidor"
+                },
+                "storage": {
+                    "title": "Armazenamento mínimo",
+                    "description": "Só guardamos dados encriptados, apagados automaticamente quando expiram"
+                }
+            },
+            "details": {
+                "security": {
+                    "title": "Segurança e privacidade",
+                    "encryption": "Encriptação AES-GCM de 256 bits com a WebCrypto API",
+                    "zeroKnowledge": "Arquitectura de conhecimento zero: não conseguimos ver os teus dados",
+                    "autoDelete": "Eliminação automática 30 dias depois do evento",
+                    "noTracking": "Sem estatísticas, cookies nem scripts de rastreio"
+                },
+                "performance": {
+                    "title": "Desempenho em tempo real",
+                    "sse": "Server-Sent Events para actualizações em directo",
+                    "trpc": "tRPC para uma comunicação com a API eficiente e com tipos seguros",
+                    "optimistic": "Actualizações optimistas para resposta imediata na interface",
+                    "responsive": "Design responsivo, pensado primeiro para telemóvel"
+                },
+                "scheduling": {
+                    "title": "Agendamento avançado",
+                    "flexible": "Opção de dia inteiro ou de intervalos de horas",
+                    "multiple": "Várias horas de início com duração fixa",
+                    "granular": "Intervalos de 30 minutos para marcações precisas",
+                    "optimal": "Detecção e destaque automáticos do melhor horário"
+                },
+                "modern": {
+                    "title": "Tecnologia actual",
+                    "nextjs": "Next.js 15 com app router e internacionalização",
+                    "database": "Redis para armazenamento rápido de dados encriptados",
+                    "typescript": "TypeScript em todo o código, para fiabilidade e manutenção",
+                    "hosting": "Alojamento na Vercel com rede edge global"
+                }
+            }
+        },
+        "openSource": {
+            "title": "Código aberto e transparente",
+            "description": "O Plotty é totalmente de código aberto. Qualquer pessoa pode inspeccionar, melhorar e verificar cada linha de código. Ferramentas de privacidade devem ser transparentes.",
+            "cta": "Ver o código-fonte",
+            "benefits": {
+                "transparency": {
+                    "title": "Transparência total",
+                    "description": "Analisa cada funcionalidade, verifica o que dizemos sobre privacidade, vê exactamente como os teus dados são tratados"
+                },
+                "community": {
+                    "title": "Feito pela comunidade",
+                    "description": "Feito pela comunidade, para a comunidade. Contribui com funcionalidades, reporta problemas, ajuda a decidir o futuro"
+                },
+                "security": {
+                    "title": "Segurança pela abertura",
+                    "description": "Com código aberto, as vulnerabilidades são encontradas e corrigidas mais depressa, o que torna o Plotty mais seguro"
+                }
+            }
+        },
+        "europe": {
+            "title": "Porque a Europa importa",
+            "subtitle": "Os teus dados merecem melhor do que o capitalismo de vigilância. As ferramentas com a privacidade em primeiro lugar são alternativas reais.",
+            "gdpr": {
+                "title": "Cumprimento do RGPD",
+                "description": "Feito a pensar nas regras de privacidade mais exigentes do mundo. Os teus direitos estão protegidos de origem, não por acaso."
+            },
+            "sovereignty": {
+                "title": "Soberania dos dados",
+                "description": "Os teus dados têm encriptação ponta a ponta. Ninguém consegue ler o teu conteúdo, nem nós nem terceiros."
+            },
+            "infrastructure": {
+                "title": "Código aberto",
+                "description": "Totalmente de código aberto e auditável. Lê o código e confirma tu mesmo o que dizemos sobre privacidade."
+            }
+        },
+        "cta": {
+            "title": "Queres experimentar o Plotty?",
+            "description": "Junta-te aos milhares que já mudaram para um agendamento que respeita a privacidade. Sem registo, pronto num instante.",
+            "createPoll": "Cria a tua primeira sondagem",
+            "learnMore": "Voltar ao início"
+        }
+    }
+}

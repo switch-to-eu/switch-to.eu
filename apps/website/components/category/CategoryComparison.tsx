@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Container } from "@switch-to-eu/blocks/components/container";
 import { SectionHeading } from "@switch-to-eu/blocks/components/section-heading";
-import { RegionBadge } from "@switch-to-eu/ui/components/region-badge";
+import { RegionBadge } from "@/components/ui/RegionBadge";
 import { Link } from "@switch-to-eu/i18n/navigation";
 import { serviceHref } from "@/lib/buyers-guide";
 import type { CompareColumn, Service } from "@/lib/content/types";

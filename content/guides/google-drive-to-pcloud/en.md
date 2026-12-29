@@ -1,13 +1,6 @@
 ---
 title: Migrating from Google Drive to pCloud
 description: Step-by-step guide for switching from Google Drive to pCloud
-category: storage
-sourceService: google-drive
-targetService: pcloud
-difficulty: beginner
-timeRequired: 60 minutes
-date: '2025-04-10'
-author: Switch-to.EU Team
 missingFeatures:
 - 'Real-time collaboration: pCloud does not offer the same capabilities for real-time document collaboration as Google Drive'
 - 'Fewer integrations: pCloud has fewer integrations with other services compared to Google'
@@ -15,9 +8,6 @@ missingFeatures:
 # SEO
 metaTitle: 'Google Drive to pCloud: Move Your Files Step by Step'
 metaDescription: Move from Google Drive to pCloud step by step. Transfer your files with MultCloud, see what happens to your Google Docs, and fix common problems.
-# Workflow
-contentPipelineStatus: not-started
-updatedAt: '2026-04-20'
 ---
 
 <!-- section:intro -->

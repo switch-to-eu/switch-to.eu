@@ -1,5 +1,5 @@
 ---
-startingPrice: Gratis (zelf hosten)
+startingPriceNote: zelf hosten
 description: Sla op, synchroniseer en werk samen op jouw voorwaarden met een volledig open-source platform uit Duitsland. Zelf hosten is gratis, of kies voor beheerde Europese hosting.
 features:
 - Bestanden synchroniseren en delen
@@ -15,32 +15,25 @@ specs:
   storageLocation: Je eigen server of die van je host
 pricingTiers:
 - name: Community (zelf hosten)
-  price: Gratis
-  billingNote: Open source, geen gebruikerslimiet
+  billingNote: 'Open source, geen gebruikerslimiet'
   features:
   - Volledig Nextcloud Hub-platform
   - Onbeperkt aantal gebruikers
   - Alle community-apps
   - Hulp via het communityforum
-- name: Enterprise Standard
-  price: €71,29/gebruiker/jaar
-  billingNote: Minimaal 100 gebruikers, jaarlijks gefactureerd, excl. btw
+- billingNote: 'Minimaal 100 gebruikers, jaarlijks gefactureerd, excl. btw'
   features:
   - Alles uit Community
   - 'Reactietijd: 2 werkdagen'
   - Extra beveiliging (hardening)
   - Huisstijl en thema's
-- name: Enterprise Premium
-  price: €104,99/gebruiker/jaar
-  billingNote: Minimaal 100 gebruikers, jaarlijks gefactureerd, excl. btw
+- billingNote: 'Minimaal 100 gebruikers, jaarlijks gefactureerd, excl. btw'
   features:
   - Alles uit Standard
   - 'Reactietijd: 1 werkdag'
   - Clustering en hoge beschikbaarheid
   - Dienst voor pushmeldingen
-- name: Enterprise Ultimate
-  price: €204,75/gebruiker/jaar
-  billingNote: Minimaal 100 gebruikers, jaarlijks gefactureerd, excl. btw
+- billingNote: 'Minimaal 100 gebruikers, jaarlijks gefactureerd, excl. btw'
   features:
   - Alles uit Premium
   - 'Reactietijd: 1 uur bij kritieke problemen'

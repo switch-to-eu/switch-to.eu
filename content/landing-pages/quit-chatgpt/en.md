@@ -1,11 +1,6 @@
 ---
 title: 'Quit ChatGPT: Switch to European AI Alternatives'
 description: Join millions leaving ChatGPT. Compare European AI alternatives like Mistral Vibe (formerly Le Chat) and Proton Lumo, and what each does with your data.
-category: artificial-intelligence
-recommendedServices:
-- mistral-le-chat
-- proton-lumo
-relatedService: chatgpt
 # SEO
 metaTitle: 'Quit ChatGPT: European AI Alternatives | switch-to.eu'
 metaDescription: Join millions leaving ChatGPT. Compare European AI alternatives like Mistral Vibe (formerly Le Chat) and Proton Lumo, and what each does with your data.
@@ -22,8 +17,6 @@ keywords:
 - proton lumo
 ogTitle: 'Quit ChatGPT: European AI Alternatives That Respect Your Privacy'
 ogDescription: 2.5 million people are leaving ChatGPT. Compare European AI alternatives and what each one does with your data.
-# Workflow
-updatedAt: '2026-11-03'
 ---
 
 ## Why people are quitting ChatGPT

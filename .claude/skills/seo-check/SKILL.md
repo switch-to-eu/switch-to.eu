@@ -1,25 +1,25 @@
 ---
 name: seo-check
-description: Run an SEO audit on a content file in content/ and store the score in its frontmatter. Use when asked to "check SEO", "audit SEO", "review SEO", "score this page", or "run SEO check". Reads the markdown file, runs a 10-point checklist, stores seoScore and seoNotes.
+description: Run an SEO audit on a content file in content/ and store the score in its data.yml. Use when asked to "check SEO", "audit SEO", "review SEO", "score this page", or "run SEO check". Reads the markdown file, runs a 10-point checklist, stores seoScore and seoNotes.
 argument-hint: "'service <name>' or 'guide <slug>' or 'page <slug>'"
 ---
 
 # SEO Check Skill
 
-Audit content in `content/` against a 10-point SEO checklist. Store score and notes in the item's `en.md` frontmatter. File format: `.claude/skills/_shared/content-files.md`.
+Audit content in `content/` against a 10-point SEO checklist. Store score and notes in the item's `data.yml`. The SEO words (meta fields) live in `en.md`. File format: `.claude/skills/_shared/content-files.md`.
 
 ## Process
 
 ### Step 1: Fetch the content
 
-Determine the file from the argument:
-- "service X" → `grep -il '^name: .*X' content/services/*/en.md`
-- "guide X" → `content/guides/X/en.md`
-- "category X" → `content/categories/X/en.md`
-- "page X" → `content/pages/X/en.md`
-- "landing X" → `content/landing-pages/X/en.md`
+Determine the item folder from the argument:
+- "service X" → `grep -il '^name: .*X' content/services/*/data.yml`
+- "guide X" → `content/guides/X/`
+- "category X" → `content/categories/X/`
+- "page X" → `content/pages/X/`
+- "landing X" → `content/landing-pages/X/`
 
-Read the whole file, including the `# SEO` group (metaTitle, metaDescription, keywords, ogTitle, ogDescription) and the body. If `nl.md` exists, read it too.
+Read `data.yml` (facts, workflow fields) and the whole `en.md`, including the `# SEO` group (metaTitle, metaDescription, keywords, ogTitle, ogDescription) and the body. If `nl.md` exists, read it too.
 
 ### Step 2: Run the 10-point checklist
 
@@ -104,16 +104,16 @@ Suggested metaDescription: "[if missing or bad, suggest one]"
 
 ### Step 5: Store in the content file
 
-Edit the item's `en.md` (see `_shared/content-files.md` for groups, quoting and validation):
+Edit the item's `data.yml` (see `_shared/content-files.md` for groups, quoting and validation):
 - `seoScore`: the number (0-100), `# Workflow` group
 - `seoNotes`: the summary text as a `|-` block scalar, `# Workflow` group
 - `lastSeoReviewAt`: today's date, quoted (`'YYYY-MM-DD'`), `# Workflow` group
 
-If `metaTitle` or `metaDescription` are empty, also populate them with suggested values in the `# SEO` group (create the group comment above `# Workflow` if it's missing).
+If `metaTitle` or `metaDescription` are empty, also populate them with suggested values in the `# SEO` group of `en.md` (add the group comment at its documented place if it's missing).
 
 If `nl.md` exists, also run items 1-3 and 7 against its SEO fields (falling back to en values where a key is missing) and add an `NL:` line to `seoNotes` with any Dutch issues. Don't write suggested values into `nl.md`. That's `/translate`'s job.
 
-Don't add or remove `draft`. Run the validation snippet.
+Don't add or remove `draft`. Run the validation snippet on every file you changed.
 
 ### Step 6: Audit subpages (services only)
 
@@ -122,7 +122,7 @@ For services, also check that subpage metadata will be effective. The subpage me
 **Pricing subpage** (if `pricingTiers` or `pricingDetails` exist):
 - Check that `startingPrice` is set (used in the pricing meta description)
 - Check that `freeOption` is set correctly (used in pricing meta)
-- Check that `pricingTiers` has structured data (generates richer meta than just `pricingDetails` text)
+- Check that `pricingTiers` in `data.yml` has structured prices (generates richer meta than just `pricingDetails` text)
 - Note: pricing/security/comparison pages are in the sitemap and have auto-generated keywords
 
 **Security subpage** (if security data exists):

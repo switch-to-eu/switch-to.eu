@@ -59,7 +59,7 @@ The fallback when the store is missing or stale and you can't rebuild it. Still 
 | Node metadata | `jq --arg s "<id>" '.nodes[$s]' knowledge/graph.json` |
 | Stories by heat | `jq -r '.nodes \| to_entries[] \| select(.value.type=="story" and .value.status=="active") \| "\(.value.heat // 0)\t\(.key)\t\(.value.last_event)\t\(.value.last_covered // "never")"' knowledge/graph.json \| sort -rn` |
 | Entity summaries (cheap context) | `rg -H "^summary:" knowledge/entities/*/<slug>.md` |
-| Listed service exists | `ls content/services/<slug>/en.md` |
+| Listed service exists | `ls content/services/<slug>/data.yml` |
 
 Graph node ids: knowledge slugs are bare (`microsoft`, `2026-11-02-dutch-cloud-tender`). Site content is prefixed (`services/proton-mail`, `categories/email`, `guides/<slug>`, `articles/<slug>`).
 

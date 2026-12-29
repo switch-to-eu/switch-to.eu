@@ -1,12 +1,12 @@
 ---
 name: write-service
-description: Write or rewrite content for a service listing on switch-to.eu using research data from its content file (content/services/<slug>/en.md). Use when asked to "write a service", "write service ProtonMail", "draft service content".
+description: Write or rewrite content for a service listing on switch-to.eu using research data from its content files (content/services/<slug>/data.yml and en.md). Use when asked to "write a service", "write service ProtonMail", "draft service content".
 argument-hint: "'<service name>'"
 ---
 
 # Write Service Content
 
-Write a service listing for switch-to.eu using the research data in `content/services/<slug>/en.md`.
+Write a service listing for switch-to.eu using the research data in `content/services/<slug>/data.yml` (facts) and `en.md` (words).
 
 **Before writing, read:** `.claude/skills/_shared/voice.md` for tone and writing rules, `.claude/skills/_shared/content-files.md` for the file layout, frontmatter editing rules and draft handling, `.claude/skills/_shared/evidence.md` for what counts as proof.
 
@@ -33,9 +33,9 @@ A short, cited brief: the guides for this service, its recommended alternative (
 
 ### Step 1: Pull research data
 
-Find the service file and read it in full (frontmatter with all research fields + body):
+Find the service and read `data.yml` (facts, research fields) and `en.md` (words + body) in full:
 ```bash
-grep -il '^name: .*SERVICE_NAME' content/services/*/en.md
+grep -il '^name: .*SERVICE_NAME' content/services/*/data.yml
 ```
 
 If `researchStatus` is "not-started", tell the user to run `/research SERVICE_NAME` first.
@@ -69,17 +69,29 @@ Do NOT include:
 - License names (GPLv3, AGPL, MIT) — say "open source" or "the code is public"
 - Certificate names (ISO 27001, SOC 2) — say "passed independent security audits"
 
-**`pricingTiers`** array: Structured pricing data from research. Each tier:
+**`pricingTiers`**: Structured pricing from research. The prices are facts in `data.yml`, the words go in `en.md`, one entry per tier in the same order (see "Prices" in `_shared/content-files.md`):
 ```yaml
+# data.yml
 pricingTiers:
+- name: Free
+  amount: 0
 - name: Mail Plus
-  price: €3.99/month
-  billingNote: billed annually
+  amount: 3.99
+  currency: EUR
+  period: month
+```
+```yaml
+# en.md
+pricingTiers:
+- features:
+  - 1 GB storage
+- billingNote: billed annually
   features:
   - 15 GB storage
   - 10 email addresses
 ```
-- Free tier name: "Free" with price "Free"
+- A free tier is `amount: 0`. Never write "Free" or a formatted price like "€3.99/month" as a price value or in a note
+- Set `startingPrice` (data.yml) to the cheapest way in, and keep `freeOption` in step with a tier of `amount: 0`
 - Keep feature descriptions under 6 words
 
 **`gdprNotes`** (localized text): Rewrite research `gdprNotes` into 2-4 consumer-friendly sentences.
@@ -94,17 +106,19 @@ pricingTiers:
 ### Step 3: Save
 
 Edit `content/services/<slug>/en.md` following `_shared/content-files.md`:
-- `description`, `features`, `pricingTiers` in the `# Listing` group
+- `description`, `features`, `pricingTiers` (words) in the `# Listing` group
 - `issues` in the `# Non-EU page (only used when region is non-eu)` group
 - `gdprNotes` in its existing place in `# Research`
 - the body below the closing `---`
 
-Keep group comments and key order, quote where needed, bump `updatedAt`, then run the validation snippet.
+Price facts (`startingPrice`, `pricingTiers` amounts, `freeOption`) go in the `# Listing` group of `content/services/<slug>/data.yml`.
+
+Keep group comments and key order, quote where needed, bump `updatedAt` in `data.yml`, then run the validation snippet on `data.yml` and `en.md`.
 
 - **Existing service:** edit in place. Don't add `draft: true` (that would unpublish a live page). The PR review is the gate.
-- **New service:** create the file with `draft: true` as the first key of `# Workflow`.
+- **New service:** create `data.yml` with `draft: true` as the first key of `# Workflow`, and `en.md`.
 
-Don't touch `nl.md`. `/translate` updates it.
+Don't touch `nl.md`. `/translate` updates it. Exception: if you change the number or order of the data.yml tiers and `nl.md` has `pricingTiers`, the validator fails until the lists match. Keep its list in step (`- {}` for a new tier) and tell the user it needs `/translate`.
 
 ## Self-check before saving
 
@@ -112,6 +126,6 @@ Don't touch `nl.md`. `/translate` updates it.
 2. Any vague claims without numbers? Add specifics from research data.
 3. Did you include "Worth knowing" with at least one honest trade-off?
 4. Are features 2-4 word tags, not sentences?
-5. Did you populate `pricingTiers` with structured data?
+5. Did you populate `pricingTiers` with structured prices in `data.yml` and the words in `en.md`, same tier count?
 6. Does the content include pricing or security details that belong on their own tabs? Remove them.
 7. Did you run the self-check in `_shared/evidence.md`? Every "no X", price, issue and company practice traces to research.

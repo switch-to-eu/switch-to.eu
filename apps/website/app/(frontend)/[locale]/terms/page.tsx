@@ -23,6 +23,7 @@ export async function generateMetadata(
     locale,
     title: t("title"),
     description: t("description"),
+    locales: findPage("terms", locale)?.locales,
   });
 }
 
@@ -44,9 +45,9 @@ export default async function TermsPage({
     <PageLayout paddingTopMobile paddingBottomMobile>
       <section>
         <Container>
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-[60ch] mx-auto">
             <div className="mdx-content prose prose-lg max-w-none">
-              <RichText data={page.content} />
+              <RichText data={page.content} locales={page.locales} />
             </div>
           </div>
         </Container>

@@ -15,7 +15,7 @@ const FOCUS =
 
 /**
  * The 404 page for every unknown path. It is static and outside a locale, so it
- * cannot know the reader's language. It therefore speaks both.
+ * cannot know the reader's language. It therefore speaks all three.
  */
 export default function GlobalNotFound() {
   return (
@@ -24,8 +24,11 @@ export default function GlobalNotFound() {
         <h1 className="font-heading text-brand-green text-4xl sm:text-5xl mb-2">
           Page not found
         </h1>
-        <p lang="nl" className="font-heading text-brand-green text-2xl sm:text-3xl mb-8">
+        <p lang="nl" className="font-heading text-brand-green text-2xl sm:text-3xl mb-1">
           Pagina niet gevonden
+        </p>
+        <p lang="pt-PT" className="font-heading text-brand-green text-2xl sm:text-3xl mb-8">
+          Página não encontrada
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link
@@ -40,6 +43,13 @@ export default function GlobalNotFound() {
             className={`inline-block rounded-full border border-brand-green px-6 py-3 font-semibold text-brand-green no-underline hover:bg-brand-green/10 transition-colors ${FOCUS}`}
           >
             Naar de homepage
+          </Link>
+          <Link
+            href="/pt"
+            lang="pt-PT"
+            className={`inline-block rounded-full border border-brand-green px-6 py-3 font-semibold text-brand-green no-underline hover:bg-brand-green/10 transition-colors ${FOCUS}`}
+          >
+            Ir para a página inicial
           </Link>
         </div>
       </body>

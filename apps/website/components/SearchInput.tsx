@@ -17,7 +17,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@switch-to-eu/ui/components/dialog";
-import { RegionBadge } from "@switch-to-eu/ui/components/region-badge";
+import { RegionBadge } from "@/components/ui/RegionBadge";
 import { useRouter } from "@switch-to-eu/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 
@@ -29,6 +29,15 @@ interface SearchInputProps {
   size?: "default" | "lg";
   autoOpen?: boolean;
   showOnlyServices?: boolean;
+}
+
+function isTextField(target: EventTarget | null): boolean {
+  return (
+    target instanceof Element &&
+    target.closest(
+      'input, textarea, select, [contenteditable]:not([contenteditable="false"])'
+    ) !== null
+  );
 }
 
 export function SearchInput({
@@ -109,7 +118,11 @@ export function SearchInput({
 
   // Handle keyboard shortcut to open search dialog
   const handleKeyDown = (e: KeyboardEvent) => {
-    if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || e.key === "/") {
+    const isSearchCombo = e.key === "k" && (e.metaKey || e.ctrlKey);
+    // In a text field, "/" is text that the user types (for example a URL)
+    const isSlashShortcut = e.key === "/" && !isTextField(e.target);
+
+    if (isSearchCombo || isSlashShortcut) {
       e.preventDefault();
       setOpen((open) => !open);
     }

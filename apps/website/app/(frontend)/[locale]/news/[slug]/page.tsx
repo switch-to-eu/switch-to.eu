@@ -217,7 +217,7 @@ export default async function NewsArticlePage({
         </Container>
       </section>
 
-      <section className="pt-8 md:pt-0">
+      <section>
         <Container>
           {/* One column, one measure: note, body, language line and sources share these edges. */}
           <div className="max-w-[42.5rem] mx-auto">
@@ -255,7 +255,7 @@ export default async function NewsArticlePage({
       </section>
 
       {article.sources.length > 0 && (
-        <section className="pt-8 md:pt-0">
+        <section>
           <Container>
             <div className="max-w-[42.5rem] mx-auto bg-white border border-black/10 rounded-3xl p-6 sm:p-8">
               <h2 className="font-heading text-2xl text-brand-green mb-2">
@@ -293,7 +293,7 @@ export default async function NewsArticlePage({
             <SectionHeading>{t("mentioned")}</SectionHeading>
             <div
               role="list"
-              className="grid gap-0 md:gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+              className="card-grid [--card-min:20rem]"
             >
               {article.services.map((service, index) => (
                 <div role="listitem" key={service.slug}>
@@ -312,7 +312,7 @@ export default async function NewsArticlePage({
       {article.guides.length > 0 && (
         <section>
           <Container>
-            <SectionHeading>{t("relatedGuides")}</SectionHeading>
+            <SectionHeading className="px-0">{t("relatedGuides")}</SectionHeading>
             <ul className="space-y-2">
               {article.guides.map((guide) => (
                 <li key={guide.slug}>
@@ -332,15 +332,10 @@ export default async function NewsArticlePage({
       {moreNews.length > 0 && (
         <section aria-labelledby="more-news-title">
           <Container noPaddingMobile>
-            <h2
-              id="more-news-title"
-              className="px-3 md:px-0 pt-10 md:pt-0 font-heading text-brand-green text-3xl sm:text-4xl mb-6 sm:mb-8"
-            >
-              {t("moreNews")}
-            </h2>
+            <SectionHeading id="more-news-title">{t("moreNews")}</SectionHeading>
             <div
               role="list"
-              className="grid gap-0 md:gap-5 grid-cols-1 md:grid-cols-3"
+              className="card-grid [--card-min:20rem]"
             >
               {moreNews.map((other, index) => (
                 <ArticleCard

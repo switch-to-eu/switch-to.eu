@@ -34,14 +34,13 @@ export default async function FeedbackPage({
   const t = await getTranslations("feedback");
 
   return (
-    <PageLayout gapMobile paddingBottomMobile>
+    <PageLayout paddingBottomMobile>
       {/* Hero Section */}
         <Container noPaddingMobile>
           <Banner
             color="bg-white border-y md:border border-black/10"
           >
-            <div className="flex flex-col md:flex-row items-center gap-8">
-              <div className="flex-1">
+            <div className="max-w-2xl">
                 <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl text-[#1a1a1a] mb-4">
                   {t("hero.title")}
                 </h1>
@@ -51,7 +50,6 @@ export default async function FeedbackPage({
                 <p className="text-[#1a1a1a] text-base sm:text-lg">
                   {t("hero.description2")}
                 </p>
-              </div>
             </div>
           </Banner>
         </Container>

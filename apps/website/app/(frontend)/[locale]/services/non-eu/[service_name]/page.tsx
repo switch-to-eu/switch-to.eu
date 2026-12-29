@@ -20,7 +20,7 @@ import { Locale } from "next-intl";
 import { pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
-import { RegionBadge } from "@switch-to-eu/ui/components/region-badge";
+import { RegionBadge } from "@/components/ui/RegionBadge";
 import { Container } from "@switch-to-eu/blocks/components/container";
 import { SectionHeading } from "@switch-to-eu/blocks/components/section-heading";
 import { Banner } from "@switch-to-eu/blocks/components/banner";
@@ -122,6 +122,7 @@ export async function generateMetadata(
       locale,
       title,
       description,
+      locales: service.locales,
     })),
     keywords: [
       service.name,
@@ -213,7 +214,7 @@ export default async function ServiceDetailPage({
       <Container noPaddingMobile>
         <Link
           href={`/services/${categorySlug}`}
-          className="inline-flex items-center gap-1.5 text-brand-green/80 text-sm mb-3 px-4 sm:px-0 pt-2 no-underline hover:text-brand-green transition-colors"
+          className="inline-flex items-center gap-1.5 text-brand-green/80 text-sm mb-3 px-3 md:px-0 pt-2 no-underline hover:text-brand-green transition-colors"
         >
           <span>
             {t("redesign.heroBack", { category: service.category.shortTitle })}
@@ -222,14 +223,13 @@ export default async function ServiceDetailPage({
 
         <Banner
           color="bg-white border-y md:border border-black/10"
-          className="[&>div]:py-8 [&>div]:sm:py-10"
         >
           <div className="max-w-3xl">
-            <div className="flex items-start gap-3 mb-3">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-3">
               <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl text-[#1a1a1a]">
                 {t("redesign.h1Template", { name: service.name })}
               </h1>
-              <div className="flex-shrink-0 mt-2">
+              <div className="flex-shrink-0">
                 <RegionBadge region={service.region} />
               </div>
             </div>
@@ -273,109 +273,111 @@ export default async function ServiceDetailPage({
         </Banner>
       </Container>
 
-      <ServiceSubNav tabs={tabs} label={tTabs("navLabel")}>
-        <Container className="pt-1 sm:pt-0 md:pt-0 pb-10 sm:pb-12 md:pb-16">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-10">
-            {/* Sidebar (source order first so mobile shows the answer right after the hero) */}
-            {resolvedAlternative && (
-              <div className="lg:col-start-2 lg:row-start-1">
-                <SidebarAlternative
-                  service={resolvedAlternative}
-                  sourceService={service.name}
-                  migrationGuides={migrationGuides}
-                />
-              </div>
-            )}
-
-            <main className="min-w-0 lg:col-start-1 lg:row-start-1">
-              <TabsContent
-                value={WHY_SWITCH_KEY}
-                className="space-y-8 sm:space-y-10"
-              >
-                {(issues.length > 0 || service.content) && (
-                  <section>
-                    <h2 className="font-heading text-2xl sm:text-3xl text-brand-green mb-5">
-                      {t("redesign.whyPeopleSwitch", { name: service.name })}
-                    </h2>
-                    {issues.length > 0 && (
-                      <ul className="space-y-2 mb-6">
-                        {issues.map((issue, i) => (
-                          <li
-                            key={i}
-                            className="flex gap-2.5 text-sm sm:text-base text-foreground"
-                          >
-                            <span
-                              aria-hidden
-                              className="text-brand-orange shrink-0 mt-0.5"
-                            >
-                              &#9888;
-                            </span>
-                            <span>{issue}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                    {service.content && (
-                      <div className="mdx-content prose prose-sm sm:prose max-w-[38rem]">
-                        <RichText data={service.content} />
-                      </div>
-                    )}
-                  </section>
-                )}
-
-                {resolvedAlternative && (
-                  <GainLosePanel
-                    service={service}
-                    recommendedName={resolvedAlternative.name}
+      <div className="flex flex-col gap-(--space-section) pb-10 md:pb-12">
+        <ServiceSubNav tabs={tabs} label={tTabs("navLabel")}>
+          <Container className="pt-8 md:pt-12">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-10">
+              {/* Sidebar (source order first so mobile shows the answer right after the hero) */}
+              {resolvedAlternative && (
+                <div className="lg:col-start-2 lg:row-start-1">
+                  <SidebarAlternative
+                    service={resolvedAlternative}
+                    sourceService={service.name}
+                    migrationGuides={migrationGuides}
                   />
+                </div>
+              )}
+
+              <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+                <TabsContent
+                  value={WHY_SWITCH_KEY}
+                  className="space-y-8 sm:space-y-10"
+                >
+                  {(issues.length > 0 || service.content) && (
+                    <section>
+                      <h2 className="font-heading text-2xl sm:text-3xl text-brand-green mb-5">
+                        {t("redesign.whyPeopleSwitch", { name: service.name })}
+                      </h2>
+                      {issues.length > 0 && (
+                        <ul className="space-y-2 mb-6">
+                          {issues.map((issue, i) => (
+                            <li
+                              key={i}
+                              className="flex gap-2.5 text-sm sm:text-base text-foreground"
+                            >
+                              <span
+                                aria-hidden
+                                className="text-brand-orange shrink-0 mt-0.5"
+                              >
+                                &#9888;
+                              </span>
+                              <span>{issue}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {service.content && (
+                        <div className="mdx-content prose prose-sm sm:prose max-w-[38rem]">
+                          <RichText data={service.content} locales={service.locales} />
+                        </div>
+                      )}
+                    </section>
+                  )}
+
+                  {resolvedAlternative && (
+                    <GainLosePanel
+                      service={service}
+                      recommendedName={resolvedAlternative.name}
+                    />
+                  )}
+                </TabsContent>
+
+                {tabs.some((tab) => tab.key === "voices") && (
+                  <TabsContent value="voices" className="space-y-8 sm:space-y-10">
+                    <WhatPeopleSay service={service} />
+                  </TabsContent>
                 )}
-              </TabsContent>
 
-              {tabs.some((tab) => tab.key === "voices") && (
-                <TabsContent value="voices" className="space-y-8 sm:space-y-10">
-                  <WhatPeopleSay service={service} />
-                </TabsContent>
-              )}
+                {tabs.some((tab) => tab.key === "privacy") && (
+                  <TabsContent value="privacy" className="space-y-8 sm:space-y-10">
+                    <WhereYourDataGoes service={service} />
+                    <RecentNews service={service} />
+                  </TabsContent>
+                )}
 
-              {tabs.some((tab) => tab.key === "privacy") && (
-                <TabsContent value="privacy" className="space-y-8 sm:space-y-10">
-                  <WhereYourDataGoes service={service} />
-                  <RecentNews service={service} />
-                </TabsContent>
-              )}
+                {tabs.some((tab) => tab.key === "faq") && (
+                  <TabsContent value="faq" className="space-y-8 sm:space-y-10">
+                    <FaqAccordion service={service} />
+                  </TabsContent>
+                )}
 
-              {tabs.some((tab) => tab.key === "faq") && (
-                <TabsContent value="faq" className="space-y-8 sm:space-y-10">
-                  <FaqAccordion service={service} />
-                </TabsContent>
-              )}
+                {tabs.some((tab) => tab.key === "sources") && (
+                  <TabsContent value="sources" className="space-y-8 sm:space-y-10">
+                    <Sources service={service} />
+                  </TabsContent>
+                )}
+              </div>
+            </div>
+          </Container>
+        </ServiceSubNav>
 
-              {tabs.some((tab) => tab.key === "sources") && (
-                <TabsContent value="sources" className="space-y-8 sm:space-y-10">
-                  <Sources service={service} />
-                </TabsContent>
-              )}
-            </main>
-          </div>
-        </Container>
-      </ServiceSubNav>
-
-      {otherAlternatives.length > 0 && (
-        <Container noPaddingMobile className="pt-6 sm:pt-10 pb-10 sm:pb-14">
-          <SectionHeading>{t("redesign.otherAlternatives")}</SectionHeading>
-          <div className="grid gap-0 md:gap-5 auto-rows-fr grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
-            {otherAlternatives.map((alt, index) => (
-              <ServiceCard
-                key={alt.name}
-                service={alt}
-                showCategory={false}
-                colorIndex={index}
-              />
-            ))}
-            <SuggestServiceCard colorIndex={otherAlternatives.length} />
-          </div>
-        </Container>
-      )}
+        {otherAlternatives.length > 0 && (
+          <Container noPaddingMobile>
+            <SectionHeading>{t("redesign.otherAlternatives")}</SectionHeading>
+            <div className="card-grid">
+              {otherAlternatives.map((alt, index) => (
+                <ServiceCard
+                  key={alt.name}
+                  service={alt}
+                  showCategory={false}
+                  colorIndex={index}
+                />
+              ))}
+              <SuggestServiceCard colorIndex={otherAlternatives.length} />
+            </div>
+          </Container>
+        )}
+      </div>
     </main>
   );
 }

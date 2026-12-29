@@ -148,23 +148,19 @@ export default async function ContributeGuidePage({
   };
 
   return (
-    <PageLayout paddingTopMobile paddingBottomMobile>
+    <PageLayout>
       {/* Hero Section */}
       <section>
-        <Container>
+        <Container noPaddingMobile>
           <Banner
             color="bg-white border-y md:border border-black/10"
           >
-            <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
-              <div className="flex-1">
-                <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl text-brand-green mb-6">
-                  {t("guide.hero.title")}
-                </h1>
-                <p className="text-[#1a1a1a] text-base sm:text-lg">
-                  {t("guide.hero.description")}
-                </p>
-              </div>
-            </div>
+            <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl text-brand-green mb-4">
+              {t("guide.hero.title")}
+            </h1>
+            <p className="max-w-2xl text-[#1a1a1a] text-base sm:text-lg">
+              {t("guide.hero.description")}
+            </p>
           </Banner>
         </Container>
       </section>
@@ -172,40 +168,39 @@ export default async function ContributeGuidePage({
       {/* Guide Content */}
       <section>
         <Container>
-          <div className="prose prose-slate max-w-3xl mx-auto lg:prose-lg">
-            <h2 className="font-heading text-3xl text-brand-green mt-0">
+          <div className="mdx-content max-w-[38rem] mx-auto text-[#1a1a1a]">
+            <h2 className="font-heading text-brand-green">
               {t("guide.repositoryOverview.title")}
             </h2>
             <p>{t("guide.repositoryOverview.description")}</p>
 
-            <h2 className="font-heading text-3xl text-brand-green">
+            <h2 className="font-heading text-brand-green">
               {t("guide.whatYouCanContribute.title")}
             </h2>
             {getKnownPoints("guide.whatYouCanContribute.points")}
 
-            <h2 className="font-heading text-3xl text-brand-green">
+            <h2 className="font-heading text-brand-green">
               {t("guide.contributionProcess.title")}
             </h2>
 
-            <h3 className="font-heading text-2xl text-brand-green">
+            <h3 className="font-heading text-brand-green">
               {t("guide.contributionProcess.step1.title")}
             </h3>
             {getKnownPoints("guide.contributionProcess.step1.points")}
 
-            <h3 className="font-heading text-2xl text-brand-green">
+            <h3 className="font-heading text-brand-green">
               {t("guide.contributionProcess.step2.title")}
             </h3>
             <p>{t("guide.contributionProcess.step2.description")}</p>
             <div className="bg-brand-navy rounded-2xl p-4 overflow-x-auto my-4">
-              <pre className="text-sm text-brand-sky whitespace-pre">
-                <code>
-                  git clone https://github.com/switch-to-eu/content.git cd
-                  content
+              <pre className="bg-transparent! p-0! mb-0! text-sm text-brand-sky whitespace-pre">
+                <code className="bg-transparent! p-0!">
+                  {"git clone https://github.com/switch-to-eu/content.git\ncd content"}
                 </code>
               </pre>
             </div>
 
-            <h3 className="font-heading text-2xl text-brand-green">
+            <h3 className="font-heading text-brand-green">
               {t("guide.contributionProcess.step3.title")}
             </h3>
             <p>
@@ -213,37 +208,37 @@ export default async function ContributeGuidePage({
             </p>
             {getKnownPoints("guide.contributionProcess.step3.optionAPoints")}
 
-            <p className="mt-4">
+            <p>
               <strong>{t("guide.contributionProcess.step3.optionB")}</strong>
             </p>
             {getKnownPoints("guide.contributionProcess.step3.optionBPoints")}
 
-            <h3 className="font-heading text-2xl text-brand-green">
+            <h3 className="font-heading text-brand-green">
               {t("guide.contributionProcess.step4.title")}
             </h3>
             <p>{t("guide.contributionProcess.step4.description")}</p>
             {getKnownPoints("guide.contributionProcess.step4.points")}
 
-            <h3 className="font-heading text-2xl text-brand-green">
+            <h3 className="font-heading text-brand-green">
               {t("guide.contributionProcess.step5.title")}
             </h3>
             {getKnownPoints("guide.contributionProcess.step5.points")}
 
-            <h2 className="font-heading text-3xl text-brand-green">
+            <h2 className="font-heading text-brand-green">
               {t("guide.contentGuidelines.title")}
             </h2>
 
-            <h3 className="font-heading text-2xl text-brand-green">
+            <h3 className="font-heading text-brand-green">
               {t("guide.contentGuidelines.formatting.title")}
             </h3>
             {getKnownPoints("guide.contentGuidelines.formatting.points")}
 
-            <h3 className="font-heading text-2xl text-brand-green">
+            <h3 className="font-heading text-brand-green">
               {t("guide.contentGuidelines.writingStyle.title")}
             </h3>
             {getKnownPoints("guide.contentGuidelines.writingStyle.points")}
 
-            <h3 className="font-heading text-2xl text-brand-green">
+            <h3 className="font-heading text-brand-green">
               {t("guide.contentGuidelines.migrationGuidesStructure.title")}
             </h3>
             <p>
@@ -255,13 +250,13 @@ export default async function ContributeGuidePage({
               "guide.contentGuidelines.migrationGuidesStructure.points"
             )}
 
-            <h2 className="font-heading text-3xl text-brand-green">
+            <h2 className="font-heading text-brand-green">
               {t("guide.reviewProcess.title")}
             </h2>
             <p>{t("guide.reviewProcess.description")}</p>
             {getKnownPoints("guide.reviewProcess.points")}
 
-            <h2 className="font-heading text-3xl text-brand-green">
+            <h2 className="font-heading text-brand-green">
               {t("guide.questionsAndSupport.title")}
             </h2>
             {getKnownPoints("guide.questionsAndSupport.points")}
@@ -271,12 +266,12 @@ export default async function ContributeGuidePage({
 
       {/* CTA Section */}
       <section>
-        <Container>
+        <Container noPaddingMobile>
           <Banner
             color="bg-white border-y md:border border-black/10"
             contentClassName="text-center max-w-2xl mx-auto"
           >
-            <h2 className="font-heading text-3xl sm:text-4xl text-brand-green mb-4 sm:mb-6">
+            <h2 className="font-heading text-3xl sm:text-4xl text-balance text-brand-green mb-4">
               {t("guide.callToAction.title")}
             </h2>
             <p className="text-[#1a1a1a] text-base sm:text-lg mb-8">

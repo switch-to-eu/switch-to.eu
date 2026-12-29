@@ -1,5 +1,4 @@
 ---
-startingPrice: Gratis
 description: Chat veilig op jouw voorwaarden met versleutelde berichten die je zelf kunt hosten of in de cloud kunt draaien.
 features:
 - End-to-end-versleuteling
@@ -15,30 +14,23 @@ specs:
   serverLocation: Hangt af van je gekozen server
 pricingTiers:
 - name: Persoonlijk
-  price: Gratis
   features:
   - Element-app voor persoonlijk gebruik
   - Account op matrix.org of een andere Matrix-server
   - Standaard end-to-end versleuteld
   - Eén-op-één- en groepsgesprekken met spraak en video
-- name: Community
-  price: Gratis
-  billingNote: zelf gehost
+- billingNote: zelf gehost
   features:
   - Element op je eigen server
   - Niet-professioneel gebruik en testen
   - 1 tot 100 gebruikers
-- name: Enterprise
-  price: Prijs per gebruiker
-  billingNote: prijs niet vermeld, vanaf 100 gebruikers
+- billingNote: 'prijs niet vermeld, vanaf 100 gebruikers'
   features:
   - Zelf gehoste Element Server Suite Pro
   - Element Pro-app
-  - Single sign-on, auditing en bewaarbeleid
+  - 'Single sign-on, auditing en bewaarbeleid'
   - Support met reactie binnen 4 werkuren
-- name: Sovereign
-  price: Prijs per installatie
-  features:
+- features:
   - Alles uit Enterprise
   - Draait zonder internetverbinding
 metaTitle: 'Element: versleutelde berichten die je zelf kunt hosten'

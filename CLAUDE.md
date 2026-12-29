@@ -111,17 +111,22 @@ packages/
 
 All internal packages use the `@switch-to-eu/` scope. Shared dependency versions are pinned via pnpm catalog in `pnpm-workspace.yaml`.
 
+**pnpm 12 rules:** All pnpm settings are in `pnpm-workspace.yaml`. pnpm ignores the `pnpm` field in `package.json`, and an unknown setting stops the install.
+- A dependency with a build script must be in `allowBuilds` (`true` or `false`), or the install fails.
+- pnpm checks each lockfile entry against `minimumReleaseAge` (default: one day). When you add a newer version, pnpm writes it to `minimumReleaseAgeExclude`. Commit that change together with the lockfile, or `--frozen-lockfile` fails until the version is one day old.
+- To change the pnpm version, run `pnpm self-update <version>` and commit `package.json` and `pnpm-lock.yaml` together. The lockfile has two YAML documents: the first is for pnpm, the last is for the project.
+
 **Dependency hierarchy:** `blocks` depends on `ui` + `i18n`. All apps depend on `ui`, `i18n`, and `blocks`. The website does NOT use tRPC — it uses direct API routes. Plotty, Listy, and Privnote use `@switch-to-eu/trpc` + `@switch-to-eu/db` with Redis as their data store.
 
 ## Key Non-Obvious Details
 
 **Middleware file is `proxy.ts`**, not `middleware.ts`. The next-intl middleware entry point for both apps is named `proxy.ts`.
 
-**Content lives in markdown files in `content/`** at the repo root (no CMS, no database). Layout: `content/<collection>/<slug>/en.md` (all fields in YAML frontmatter, body = main content) plus an optional `nl.md` holding only the localized fields that differ and the translated body. Collections: `services`, `guides`, `categories`, `landing-pages`, `pages`. Relations are slugs (`category: email`, `recommendedAlternative: proton-mail`). Guide bodies use `<!-- section:name -->` / `<!-- step-start -->` markers. Services have a `region` field: `"eu"` (head office in an EU member state), `"eu-friendly"` (recommended, head office outside the EU: Switzerland, UK, EEA, or a non-European organisation we still recommend), or `"non-eu"` (a service people leave). `recommendedAlternative` picks an `eu` service where a good one exists. Full format reference: `.claude/skills/_shared/content-files.md`.
+**Content lives in markdown files in `content/`** at the repo root (no CMS, no database). Layout: `content/<collection>/<slug>/data.yml` holds the **facts** that are the same in every language (numbers, structured prices, enums, slugs, URLs, research, workflow fields such as `draft`), `en.md` holds the English **words** (YAML frontmatter, body = main content), and optional `nl.md` / `pt.md` files hold only the translated words that differ plus the translated body. A translation file with `draft: true` is skipped in production (that locale falls back to English). Never put a fact in a locale file or a word in data.yml: `.claude/skills/_shared/check-frontmatter.py` reports it. Prices are structured (`amount`, `currency`, `period`, ...) and `apps/website/lib/pricing.ts` formats them per locale with the `price` messages. `scripts/content-to-data-yml.mjs` converts old-style files. Articles have no data.yml. Collections: `services`, `guides`, `categories`, `landing-pages`, `pages`. Relations are slugs (`category: email`, `recommendedAlternative: proton-mail`). Guide bodies use `<!-- section:name -->` / `<!-- step-start -->` markers. Services have a `region` field: `"eu"` (head office in an EU member state), `"eu-friendly"` (recommended, head office outside the EU: Switzerland, UK, EEA, or a non-European organisation we still recommend), or `"non-eu"` (a service people leave). `recommendedAlternative` picks an `eu` service where a good one exists. Full format reference: `.claude/skills/_shared/content-files.md`.
 
-**Content loader** is `apps/website/lib/content/loader.ts` (types in `lib/content/types.ts`). It parses everything once per process (re-reads on every request in `next dev`) and resolves relations to objects. `lib/services.ts` wraps it with the query helpers pages use. Markdown is rendered by `components/rich-text.tsx` via `marked` (`lib/markdown.ts`). Service screenshots live in `apps/website/public/images/services/`. Guide videos are too big for git and stay on Vercel Blob (absolute URLs in step meta).
+**Content loader** is `apps/website/lib/content/loader.ts` (types in `lib/content/types.ts`). It merges data.yml, en.md and the locale file (a `pricingTiers` list merges item by item), parses everything once per process (re-reads on every request in `next dev`) and resolves relations to objects. `lib/services.ts` wraps it with the query helpers pages use. Markdown is rendered by `components/rich-text.tsx` via `marked` (`lib/markdown.ts`). Service screenshots live in `apps/website/public/images/services/`. Guide videos are too big for git and stay on Vercel Blob (absolute URLs in step meta).
 
-**Next.js plugin chain** in `apps/website/next.config.ts`: `withNextIntl(nextConfig)`. `outputFileTracingIncludes` ships `content/**/*.md` with the server bundle. Output mode is `standalone`. Workspace packages are in `transpilePackages`.
+**Next.js plugin chain** in `apps/website/next.config.ts`: `withNextIntl(nextConfig)`. `outputFileTracingIncludes` ships `content/**/*.md` and `content/**/data.yml` with the server bundle. Output mode is `standalone`. Workspace packages are in `transpilePackages`.
 
 **Website pages are static.** Pages build once per deploy, and a page can't read the request. `apps/website/app/(frontend)/[locale]/layout.tsx` is the root layout, because `<html lang>` needs the locale from the URL. Each new page and each `generateMetadata` must call `setRequestLocale(locale)` before it uses next-intl, or next-intl reads `headers()` and the page turns dynamic. Check the build's route table: pages must show `●`, not `ƒ`. `dynamicParams = false` in that layout sends unknown paths to the bilingual `app/global-not-found.tsx`. Do not remove this setting: unknown paths then return a 500. `?tab=` is read in the browser, in a small `Suspense` boundary in `ServiceSubNav`, so the listing text stays in the static HTML. `SHOW_DRAFTS` applies at build time.
 
@@ -131,12 +136,13 @@ All internal packages use the `@switch-to-eu/` scope. Shared dependency versions
 
 ## i18n
 
-Locales: `en` (default), `nl`. Managed by `@switch-to-eu/i18n` package using next-intl v4.
+Locales: `en` (default), `nl`, `pt` (European Portuguese, pre-AO90 spelling, "tu": `.claude/skills/_shared/pt-pt.md`). Managed by `@switch-to-eu/i18n` package using next-intl v4.
 
 - **Routing/navigation:** Import `Link`, `redirect`, `usePathname`, `useRouter` from `@switch-to-eu/i18n/navigation` (not from `next/link`)
 - **Messages:** Located in `packages/i18n/messages/{appName}/{locale}.json` merged with `shared/{locale}.json`
 - **Request config:** Apps use `createRequestConfig("website")`, `createRequestConfig("keepfocus")`, `createRequestConfig("plotty")`, `createRequestConfig("privnote")`, etc. from `@switch-to-eu/i18n/request`
 - All routes are under `[locale]` dynamic segment
+- **Language banner** (website): `components/layout/LanguageSwitchBanner.tsx` offers the page in the browser language. It reads the hreflang tags of the page, so a page must list only the locales in which it is published (`pageMetadata({ locales })`). A new locale needs the `languageBanner` messages, or the build stops
 
 ## Content Workflow (AI-Assisted)
 

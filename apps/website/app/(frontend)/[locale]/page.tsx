@@ -20,7 +20,7 @@ import {
 } from "@/lib/content/loader";
 import type { Category, Guide, Service } from "@/lib/content/types";
 
-type Locale = "en" | "nl";
+type Locale = "en" | "nl" | "pt";
 
 
 export async function generateMetadata(
