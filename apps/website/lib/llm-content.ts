@@ -4,6 +4,7 @@
  */
 
 import type { Service, Guide, Category } from "@/lib/content/types";
+import { formatPrice, isPaid, type PriceTranslator } from "@/lib/pricing";
 import {
   getCategorySlug,
   getCategoryTitle,
@@ -18,7 +19,12 @@ const BASE_URL = process.env.NEXT_PUBLIC_URL ?? "https://www.switch-to.eu";
 // Service → Markdown
 // ---------------------------------------------------------------------------
 
-export function serviceToMarkdown(service: Service): string {
+/** `tPrice` is `getTranslations({ locale, namespace: "price" })`. */
+export function serviceToMarkdown(
+  service: Service,
+  locale: string,
+  tPrice: PriceTranslator,
+): string {
   const lines: string[] = [];
 
   lines.push(`# ${service.name}`);
@@ -31,9 +37,17 @@ export function serviceToMarkdown(service: Service): string {
   lines.push(`- **Website**: ${service.url}`);
 
   const freeLabel = service.freeOption ? "Yes" : "No";
-  const priceNote = service.startingPrice
-    ? ` · From ${service.startingPrice}`
-    : "";
+  const startingPrice = formatPrice(
+    service.startingPrice,
+    locale,
+    tPrice,
+    service.startingPriceNote,
+  );
+  const priceNote = !startingPrice
+    ? ""
+    : isPaid(service.startingPrice)
+      ? ` · From ${startingPrice}`
+      : ` · ${startingPrice}`;
   lines.push(`- **Free option**: ${freeLabel}${priceNote}`);
 
   const gdpr = getGdprLabel(service.gdprCompliance);
@@ -76,7 +90,8 @@ export function serviceToMarkdown(service: Service): string {
       const heading = tier.name ? `### ${tier.name}` : "### Tier";
       lines.push(heading);
       lines.push("");
-      if (tier.price) lines.push(`- **Price**: ${tier.price}`);
+      const price = formatPrice(tier, locale, tPrice, tier.priceNote);
+      if (price) lines.push(`- **Price**: ${price}`);
       if (tier.billingNote) lines.push(`- **Billing**: ${tier.billingNote}`);
       if (tier.features && tier.features.length > 0) {
         lines.push("- **Includes**:");

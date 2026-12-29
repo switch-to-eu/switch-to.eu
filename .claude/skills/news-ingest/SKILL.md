@@ -69,7 +69,7 @@ For each entity the source touches:
 
 ## Step 5: Flag listed services
 
-When a new fact changes something a service listing states (price, ownership, data location, a breach, shutdown, new EU hosting), compare it with `content/services/<slug>/en.md` (`startingPrice`, `pricingTiers`, `parentCompany`, `dataStorageLocations`, `headquarters`, `recentNews`). If the listing is now out of date, append to `knowledge/flags.md` per the README:
+When a new fact changes something a service listing states (price, ownership, data location, a breach, shutdown, new EU hosting), compare it with `content/services/<slug>/data.yml` (`startingPrice`, `pricingTiers`, `parentCompany`, `dataStorageLocations`, `headquarters`) and `en.md` (`recentNews`). If the listing is now out of date, append to `knowledge/flags.md` per the README:
 
 ```
 - 2026-11-02 · services/proton-mail · price increase for Mail Plus · [[2026-11-02-proton-pricing#c1]]

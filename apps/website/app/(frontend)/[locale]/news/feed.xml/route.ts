@@ -12,6 +12,10 @@ const TITLES: Record<string, { title: string; description: string }> = {
     title: "switch-to.eu nieuws",
     description: "Nieuws op werkdagen over digitale soevereiniteit, privacy en Europese alternatieven voor Amerikaanse tech.",
   },
+  pt: {
+    title: "switch-to.eu notícias",
+    description: "Notícias nos dias úteis sobre soberania digital, privacidade e alternativas europeias à tecnologia americana.",
+  },
 };
 
 function escape(value: string): string {

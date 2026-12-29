@@ -593,6 +593,20 @@
       },
       "alternativeTo": "Alternatief voor:"
     },
+    "region": {
+      "eu": {
+        "label": "EU",
+        "tooltip": "Deze dienst is gevestigd in de Europese Unie en volgt de EU-regels"
+      },
+      "euFriendly": {
+        "label": "EU-vriendelijk",
+        "tooltip": "Deze dienst is gevestigd buiten de EU, maar volgt de Europese privacynormen"
+      },
+      "nonEu": {
+        "label": "Niet-EU",
+        "tooltip": "Deze dienst is gevestigd buiten de Europese Unie"
+      }
+    },
     "buyersGuide": {
       "picksTitle": "Onze keuzes",
       "worthKnowing": "Goed om te weten:",
@@ -666,7 +680,8 @@
   },
   "language": {
     "en": "English",
-    "nl": "Nederlands"
+    "nl": "Nederlands",
+    "pt": "Português"
   },
   "guides": {
     "meta": {
@@ -846,5 +861,25 @@
     "sourcesCount": "{count, plural, one {# bron} other {# bronnen}}",
     "sampleLabel": "Voorbeeld",
     "samplesIntro": "Onze nieuwssectie start binnenkort. Tot die tijd tonen deze voorbeeldstukken het format: echte gebeurtenissen, met bronnen, maar nog niet door onze volledige review."
+  },
+  "price": {
+    "free": "Gratis",
+    "from": "Vanaf {price}",
+    "withNote": "{price} ({note})",
+    "per": {
+      "user": "{price}/gebruiker",
+      "seat": "{price}/gebruiker"
+    },
+    "period": {
+      "month": "{price}/maand",
+      "year": "{price}/jaar",
+      "once": "{price} eenmalig"
+    },
+    "model": {
+      "custom": "Prijs op aanvraag",
+      "perSeat": "Prijs per gebruiker",
+      "perDeployment": "Prijs per installatie",
+      "perMessage": "Per bericht"
+    }
   }
 }

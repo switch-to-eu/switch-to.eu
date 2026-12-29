@@ -95,9 +95,9 @@ Add the flags to `seoNotes` under an `EVIDENCE:` heading, after `ISSUES:`. They 
 
 ## Fields to Save
 
-Write these into the item's `en.md` frontmatter (see `_shared/content-files.md` for groups, quoting and validation):
+Write these into the item's `data.yml` (see `_shared/content-files.md` for groups, quoting and validation):
 
 - `seoScore`: the number (0-100), `# Workflow` group
 - `seoNotes`: the summary text, `# Workflow` group. It is multi-line, so write it as a `|-` block scalar
 - `lastSeoReviewAt`: today's date, quoted (`'YYYY-MM-DD'`), `# Workflow` group
-- If `metaTitle` or `metaDescription` are empty, also populate them with suggested values in the `# SEO` group
+- If `metaTitle` or `metaDescription` are empty, also populate them with suggested values in the `# SEO` group of `en.md`

@@ -1,5 +1,5 @@
 ---
-startingPrice: Gratis (tot 10 GB)
+startingPriceNote: tot 10 GB
 description: Bewaar je bestanden in een Europees datacenter met eenmalige betaling en optionele zero-knowledge encryptie.
 features:
 - EU-datacenter (Luxemburg)
@@ -15,39 +15,31 @@ specs:
   storageLocation: EU (Luxemburg) of VS, jij kiest
 pricingTiers:
 - name: Gratis
-  price: Gratis
   features:
   - Tot 10 GB opslag
   - Bestanden delen
   - Synchronisatie op alle platforms
   - Ingebouwde mediaspeler
-- name: Premium 500 GB
-  price: €4,99/maand
-  billingNote: €49,99/jaar of €219 eenmalig (levenslang)
+- billingNote: '€49,99/jaar of €219 eenmalig (levenslang)'
   features:
   - 500 GB opslag
   - 30 dagen bestandsgeschiedenis
   - Delen via eigen links
   - Automatische back-up van je telefoon
-- name: Premium Plus 2 TB
-  price: €9,99/maand
-  billingNote: €99,99/jaar of €499 eenmalig (levenslang)
+- billingNote: '€99,99/jaar of €499 eenmalig (levenslang)'
   features:
   - 2 TB opslag
   - 365 dagen bestandsgeschiedenis
   - Alles uit Premium
   - Voorrang bij support
-- name: Family 2 TB
-  price: €749 eenmalig (levenslang)
+- priceNote: levenslang
   billingNote: Tot 5 gebruikers
   features:
   - 2 TB gedeelde opslag
   - Eigen account per gebruiker
   - 365 dagen bestandsgeschiedenis
   - Alle functies van Premium Plus
-- name: Crypto Add-on
-  price: €49,99/jaar
-  billingNote: €150 eenmalig (levenslang), inbegrepen bij Business
+- billingNote: '€150 eenmalig (levenslang), inbegrepen bij Business'
   features:
   - Zero-knowledge-versleuteling op je apparaat
   - Aparte Crypto-map

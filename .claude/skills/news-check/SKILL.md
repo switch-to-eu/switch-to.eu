@@ -25,7 +25,7 @@ Read `content/articles/<slug>/en.md`. For every link in the body and every `sour
 
 Go sentence by sentence through the body (and `title`, `description`):
 
-1. Is it a factual claim? (Numbers, dates, names, events, who said what, cause and effect.) Framing and the reader advice in "What this means for you" are not, but any fact inside them is (prices, features, where data is stored: check those against `content/services/<slug>/en.md`).
+1. Is it a factual claim? (Numbers, dates, names, events, who said what, cause and effect.) Framing and the reader advice in "What this means for you" are not, but any fact inside them is (prices, features, where data is stored: check those against `content/services/<slug>/data.yml` and `en.md`).
 2. Map it to a claim: `[[source#cN]]` whose source URL is linked in the article or listed in `sources`. Use `/news-write`'s claim map if it's in the conversation, but verify each mapping yourself.
 3. Classify:
    - **supported**: the claim says this.
@@ -40,7 +40,7 @@ After fixes, every link and `sources` entry must still be used. Remove `sources`
 
 - Internal links: each `/services/eu/<slug>` or `/services/non-eu/<slug>` resolves to `content/services/<slug>/en.md` and the region matches. `/services/<category>` resolves to `content/categories/<category>/en.md`. `/guides/<category>/<slug>` resolves to `content/guides/<slug>/en.md` with that `category`. `/news/<slug>` or earlier articles resolve to `content/articles/<slug>/en.md`. No `/en/` or `/nl/` prefixes.
 - Frontmatter slugs: `story` exists in `knowledge/stories`, each `entities` slug in `knowledge/entities`, each `services`/`categories`/`guides` slug in `content/`.
-- Links to draft site content (a service or guide with `draft: true`) will 404 in production: flag them.
+- Links to draft site content (a service or guide whose `data.yml` has `draft: true`) will 404 in production: flag them.
 - The story's `## Our coverage` has a line for this article. If not, add it (format in `/news-write`).
 
 ## Step 4: Humanize

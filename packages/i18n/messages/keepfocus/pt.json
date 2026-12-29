@@ -1,0 +1,247 @@
+{
+  "layout": {
+    "metadata": {
+      "title": "KeepFocus: temporizador Pomodoro e lista de tarefas | switch-to.eu",
+      "description": "Trabalha em sessões Pomodoro de 25 minutos com pausas de 5 minutos e uma lista de tarefas. O KeepFocus corre no teu browser, sem conta e sem rastreio."
+    },
+    "nav": {
+      "about": "Sobre",
+      "tools": "Ferramentas"
+    },
+    "footer": {
+      "about": "Sobre",
+      "privacy": "Política de privacidade",
+      "terms": "Termos de utilização",
+      "copyright": "{year} switch-to.eu, um projecto de"
+    }
+  },
+  "homepage": {
+    "heroTitle": "Pomodoro, sem complicações",
+    "heroDescription": "Trabalha em blocos de 25 minutos. Faz pausas curtas. Regista o que fizeste. Não precisas de conta nem de instalar nada.",
+    "howItWorks": {
+      "title": "Como funciona o Pomodoro",
+      "focus": {
+        "title": "Foco",
+        "description": "Trabalha 25 minutos com toda a concentração. Uma tarefa, sem distracções."
+      },
+      "break": {
+        "title": "Pausa",
+        "description": "Faz uma pausa de 5 minutos para recarregar. Ao fim de 4 sessões, tens direito a uma pausa mais longa, de 15 minutos."
+      },
+      "repeat": {
+        "title": "Repete",
+        "description": "Mantém o ciclo. Cada sessão ganha embalo e treina a tua capacidade de concentração."
+      }
+    }
+  },
+  "pomodoro": {
+    "timer": {
+      "start": "Começar",
+      "pause": "Pausa",
+      "reset": "Repor",
+      "pomodorosToday": "pomodoros hoje",
+      "phases": {
+        "work": "Tempo de foco",
+        "shortBreak": "Pausa curta",
+        "longBreak": "Pausa longa"
+      }
+    },
+    "tasks": {
+      "title": "Tarefas",
+      "placeholder": "Adicionar uma tarefa...",
+      "empty": "Ainda não há tarefas. Adiciona uma acima para começar.",
+      "loading": "A carregar tarefas...",
+      "completed": "Concluídas",
+      "clearCompleted": "Limpar concluídas",
+      "charactersRemaining": "caracteres restantes",
+      "setActive": "Definir como tarefa activa",
+      "deactivate": "Desactivar tarefa",
+      "dragToReorder": "Arrasta para reordenar as tarefas",
+      "emptyState": {
+        "readyToFocus": "Pronto para te concentrares?",
+        "addFirstTask": "Adiciona a tua primeira tarefa acima para começar",
+        "allTasksCompleted": "Todas as tarefas concluídas",
+        "tasksFinished": "Bom trabalho, acabaste as tuas tarefas."
+      },
+      "actions": {
+        "moveUp": "Mover para cima",
+        "moveDown": "Mover para baixo",
+        "deleteTask": "Apagar tarefa"
+      },
+      "pomodoro": "pomodoro",
+      "pomodoros": "pomodoros"
+    },
+    "settings": {
+      "title": "Definições do Pomodoro",
+      "description": "Ajusta o temporizador Pomodoro ao teu gosto.",
+      "openSettings": "Abrir definições",
+      "timerDurations": "Durações",
+      "workSession": "Sessão de trabalho",
+      "workSessionHint": "Duração das sessões de foco (1-60 minutos)",
+      "shortBreak": "Pausa curta",
+      "shortBreakHint": "Duração das pausas curtas (1-30 minutos)",
+      "longBreak": "Pausa longa",
+      "longBreakHint": "Duração das pausas longas (1-60 minutos)",
+      "longBreakInterval": "Intervalo da pausa longa",
+      "longBreakIntervalHint": "Ao fim de quantas sessões de trabalho (2-10 sessões)",
+      "autoStart": "Início automático",
+      "autoStartBreaks": "Começar pausas automaticamente",
+      "autoStartBreaksHint": "Começa a pausa logo a seguir a cada sessão de trabalho",
+      "autoStartWork": "Começar sessões automaticamente",
+      "autoStartWorkHint": "Começa a sessão de trabalho logo a seguir a cada pausa",
+      "notifications": "Notificações",
+      "soundNotifications": "Notificações sonoras",
+      "soundNotificationsHint": "Toca um som quando cada fase do temporizador termina",
+      "desktopNotifications": "Notificações no ambiente de trabalho",
+      "desktopNotificationsHint": "Mostra notificações do browser nos eventos do temporizador",
+      "actions": {
+        "save": "Guardar alterações",
+        "cancel": "Cancelar",
+        "reset": "Repor predefinições"
+      },
+      "units": {
+        "minutes": "minutos",
+        "sessions": "sessões"
+      }
+    },
+    "notifications": {
+      "workCompleteTitle": "Pomodoro concluído",
+      "shortBreakStart": "Hora de uma pausa curta.",
+      "longBreakStart": "Hora de uma pausa longa.",
+      "breakCompleteTitle": "Fim da pausa",
+      "breakComplete": "Hora de voltar ao trabalho.",
+      "permissionDenied": "As notificações no ambiente de trabalho estão desactivadas. Activa-as nas definições do browser para saberes quando cada fase termina."
+    }
+  },
+  "tools": {
+    "plotty": {
+      "tagline": "Planeia a tua semana de forma visual",
+      "description": "Um planeador semanal simples, que protege a tua privacidade e te ajuda a organizar o tempo e a manter o rumo.",
+      "cta": "Experimentar o Plotty"
+    },
+    "keepfocus": {
+      "tagline": "Concentra-te com o Pomodoro",
+      "description": "Um temporizador Pomodoro e gestor de tarefas que protege a tua privacidade e corre todo no teu browser.",
+      "cta": "Experimentar o KeepFocus"
+    },
+    "more": {
+      "cta": "Brevemente"
+    }
+  },
+  "AboutPage": {
+    "hero": {
+      "title": "Sobre o KeepFocus",
+      "subtitle": "O temporizador Pomodoro que protege a tua privacidade e te ajuda a concentrar e a fazer mais, sem entregares os teus dados.",
+      "badges": {
+        "european": "Feito na Europa",
+        "localData": "Dados só no teu dispositivo",
+        "noTracking": "Sem rastreio"
+      }
+    },
+    "keepfocus": {
+      "title": "O que é o KeepFocus?",
+      "subtitle": "O KeepFocus é um temporizador Pomodoro e gestor de tarefas que corre todo no teu browser. Foi feito a pensar na privacidade e ajuda-te a concentrar com a técnica Pomodoro.",
+      "features": {
+        "pomodoro": {
+          "title": "Técnica Pomodoro",
+          "description": "Sessões de foco de 25 minutos seguidas de pausas de 5 minutos. Um método conhecido para melhorar a concentração e a produtividade."
+        },
+        "tasks": {
+          "title": "Gestão de tarefas",
+          "description": "Organiza o teu trabalho com uma lista de tarefas simples. Vê quantos pomodoros fizeste em cada tarefa."
+        },
+        "focus": {
+          "title": "Sem distracções",
+          "description": "Uma interface simples e limpa, feita para reduzir as distracções e te ajudar a manter o foco no que importa."
+        }
+      }
+    },
+    "technical": {
+      "title": "Feito para a privacidade e o desempenho",
+      "subtitle": "O KeepFocus foi feito a pensar na tua privacidade e produtividade. Todos os dados ficam no teu dispositivo, sem contas nem rastreio.",
+      "architecture": {
+        "title": "Como funciona o KeepFocus",
+        "localStorage": {
+          "title": "Armazenamento local",
+          "description": "Todas as tuas tarefas e definições ficam guardadas no teu browser. Sem sincronização na nuvem, sem recolha de dados."
+        },
+        "webWorkers": {
+          "title": "Temporizadores em segundo plano",
+          "description": "Usa Web Workers para que o temporizador continue a contar mesmo com o separador em segundo plano."
+        },
+        "privacy": {
+          "title": "Privacidade primeiro",
+          "description": "Sem estatísticas de visitas, sem rastreio, sem contas. Os teus dados de produtividade são só teus."
+        }
+      },
+      "details": {
+        "privacy": {
+          "title": "Privacidade e segurança",
+          "localData": "Todos os dados ficam guardados no teu browser",
+          "noAnalytics": "Sem scripts de estatísticas nem de rastreio",
+          "noAccounts": "Sem contas nem registo",
+          "offline": "Funciona totalmente offline depois de abrires a página pela primeira vez"
+        },
+        "performance": {
+          "title": "Desempenho e fiabilidade",
+          "webWorkers": "Web Workers em segundo plano para contar o tempo com exactidão",
+          "notifications": "Notificações nativas do browser",
+          "responsive": "Adapta-se a qualquer dispositivo",
+          "instant": "Abre logo e responde sem atrasos"
+        },
+        "pomodoro": {
+          "title": "Funcionalidades Pomodoro",
+          "customizable": "Durações do temporizador totalmente ajustáveis",
+          "autoStart": "Início automático para não perderes o ritmo",
+          "notifications": "Notificações sonoras e no ambiente de trabalho",
+          "statistics": "Contagem dos pomodoros concluídos por dia"
+        },
+        "modern": {
+          "title": "Tecnologia actual",
+          "nextjs": "Feito com Next.js 14 e App Router",
+          "typescript": "TypeScript em todo o código, para mais fiabilidade",
+          "tailwind": "Estilos com Tailwind CSS",
+          "pwa": "Funciona como Progressive Web App"
+        }
+      }
+    },
+    "openSource": {
+      "title": "Código aberto e transparente",
+      "description": "O KeepFocus é totalmente de código aberto. Podes ver o código, contribuir com melhorias ou alojar a tua própria versão.",
+      "cta": "Ver o código",
+      "benefits": {
+        "transparency": {
+          "title": "Transparência total",
+          "description": "Todo o código está aberto para quem o quiser ver. Sem rastreio nem recolha de dados escondidos."
+        },
+        "community": {
+          "title": "Feito em comunidade",
+          "description": "Feito pela comunidade e para a comunidade. Contribuições e sugestões são sempre bem-vindas."
+        },
+        "security": {
+          "title": "Segurança primeiro",
+          "description": "Com o código aberto, especialistas em segurança podem procurar vulnerabilidades."
+        }
+      }
+    },
+    "platform": {
+      "title": "Parte do Switch-to.eu",
+      "description": "O KeepFocus faz parte da plataforma Switch-to.eu, que promove a soberania digital europeia e alternativas que protegem a privacidade, em vez das grandes tecnológicas.",
+      "benefits": {
+        "sovereignty": {
+          "title": "Soberania digital",
+          "description": "Ferramentas feitas na Europa que respeitam as leis de privacidade e os direitos digitais da UE"
+        },
+        "privacy": {
+          "title": "Privacidade de raiz",
+          "description": "Sem recolha de dados, sem capitalismo de vigilância, só ferramentas que trabalham para ti"
+        },
+        "innovation": {
+          "title": "Inovação",
+          "description": "A provar que o software europeu pode ser bonito, funcional e respeitar a privacidade"
+        }
+      },
+      "cta": "Explorar o Switch-to.eu"
+    }
+  }
+}

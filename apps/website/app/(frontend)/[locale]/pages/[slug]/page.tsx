@@ -1,16 +1,17 @@
 import { findLandingPage, getAllLandingPages } from "@/lib/content/loader";
 import { RichText } from "@/components/rich-text";
 import { notFound } from "next/navigation";
+import { routing } from "@switch-to-eu/i18n/routing";
 
 export function generateStaticParams() {
   const docs = getAllLandingPages("en");
-  const locales: Array<"en" | "nl"> = ["en", "nl"];
+  const locales = routing.locales;
   return locales.flatMap((locale) =>
     docs.map((p) => ({ locale, slug: p.slug }))
   );
 }
 import type { Metadata, ResolvingMetadata } from "next";
-import { inheritedOpenGraph } from "@/lib/seo";
+import { inheritedOpenGraph, untranslatedRobots } from "@/lib/seo";
 import { Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { generateLanguageAlternates } from "@switch-to-eu/i18n/utils";
@@ -40,7 +41,7 @@ export async function generateMetadata(
     return { title: "Not Found" };
   }
 
-  const alternates = generateLanguageAlternates(`pages/${slug}`, locale as Locale);
+  const alternates = generateLanguageAlternates(`pages/${slug}`, locale as Locale, page.locales);
 
   return {
     title: page.metaTitle || `${page.ogTitle || page.title} | switch-to.eu`,
@@ -48,6 +49,7 @@ export async function generateMetadata(
       page.metaDescription || page.ogDescription || page.description,
     keywords: page.keywords,
     alternates,
+    ...untranslatedRobots(locale, page.locales),
     openGraph: {
       ...(await inheritedOpenGraph(parent, alternates.canonical)),
       title: page.ogTitle || page.title,
@@ -124,7 +126,7 @@ export default async function LandingPage({
  prose-table:w-full prose-th:text-left prose-th:text-brand-navy prose-th:text-sm
  prose-td:text-sm prose-td:py-2"
           >
-            {page.content && <RichText data={page.content} />}
+            {page.content && <RichText data={page.content} locales={page.locales} />}
           </div>
         </Container>
       </section>

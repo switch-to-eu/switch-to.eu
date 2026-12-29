@@ -6,7 +6,7 @@ argument-hint: "'service <name>' or 'guide <source> to <target>'"
 
 # Content Writing Skill
 
-Write switch-to.eu content using research data stored in `content/services/<slug>/en.md`. Content lives in markdown files. Read `.claude/skills/_shared/content-files.md` for the layout, field shapes, frontmatter editing rules and draft handling.
+Write switch-to.eu content using research data stored in `content/services/<slug>/data.yml` (facts) and `en.md` (words). Content lives in markdown files. Read `.claude/skills/_shared/content-files.md` for the layout, field shapes, frontmatter editing rules and draft handling.
 
 ## Voice
 
@@ -90,11 +90,11 @@ A short, cited brief: the guides for this service, its recommended alternative (
 
 ### Step 1: Pull research data
 
-Find and read the service file with all its research fields:
+Find and read the service files with all their research fields:
 ```bash
-grep -il '^name: .*SERVICE_NAME' content/services/*/en.md
+grep -il '^name: .*SERVICE_NAME' content/services/*/data.yml
 ```
-Read the whole `en.md` (frontmatter + body).
+Read the whole `data.yml` (facts, research fields) and `en.md` (words + body).
 
 If `researchStatus` is "not-started", tell the user to run `/research SERVICE_NAME` first.
 
@@ -130,17 +130,29 @@ Do NOT include:
 - License names (GPLv3, AGPL, MIT, etc.) — say "open source" or "the code is public." Specific licenses belong in the security tab's certifications, not in consumer-facing content.
 - Certificate names (ISO 27001, SOC 2, etc.) — say "passed independent security audits." Details belong in the security tab.
 
-**`pricingTiers`** array: Structured pricing data extracted from research. Each tier:
+**`pricingTiers`**: Structured pricing from research. The prices are facts in `data.yml`, the words go in `en.md`, one entry per tier in the same order (see "Prices" in `_shared/content-files.md`):
 ```yaml
+# data.yml
 pricingTiers:
+- name: Free
+  amount: 0
 - name: Mail Plus
-  price: €3.99/month
-  billingNote: billed annually
+  amount: 3.99
+  currency: EUR
+  period: month
+```
+```yaml
+# en.md
+pricingTiers:
+- features:
+  - 1 GB storage
+- billingNote: billed annually
   features:
   - 15 GB storage
   - 10 email addresses
 ```
-- Use the free tier name as "Free" with price "Free"
+- A free tier is `amount: 0`. Never write "Free" or a formatted price like "€3.99/month" as a price value or in a note
+- Set `startingPrice` (data.yml) to the cheapest way in, and keep `freeOption` in step with a tier of `amount: 0`
 - Keep feature descriptions short (under 6 words)
 
 **`gdprNotes`** (localized text): Rewrite the research `gdprNotes` into 2-4 consumer-friendly sentences. This shows on the Security tab. Don't copy the research text verbatim. Translate technical/legal language into plain outcomes.
@@ -152,12 +164,12 @@ pricingTiers:
 
 ### Step 3: Save
 
-Edit `content/services/<slug>/en.md`: listing fields in the `# Listing` group, `issues` in the `# Non-EU page` group, `gdprNotes` in its place in `# Research`, body below the closing `---`. Keep group comments and key order, quote where needed (see `_shared/content-files.md`). Bump `updatedAt`. Run the validation snippet.
+Edit `content/services/<slug>/en.md`: listing words (`description`, `features`, `pricingTiers` words) in the `# Listing` group, `issues` in the `# Non-EU page` group, `gdprNotes` in its place in `# Research`, body below the closing `---`. Price facts (`startingPrice`, `pricingTiers` amounts, `freeOption`) go in the `# Listing` group of `data.yml`. Keep group comments and key order, quote where needed (see `_shared/content-files.md`). Bump `updatedAt` in `data.yml`. Run the validation snippet on `data.yml` and `en.md`.
 
 - **Existing service:** edit in place. Don't add `draft: true` (that would unpublish a live page). The PR review is the gate.
-- **New service:** create the file with `draft: true` as the first key of `# Workflow`.
+- **New service:** create `data.yml` with `draft: true` as the first key of `# Workflow`, and `en.md`.
 
-Don't touch `nl.md`. `/translate` updates it.
+Don't touch `nl.md`. `/translate` updates it. Exception: if you change the number or order of the data.yml tiers and `nl.md` has `pricingTiers`, the validator fails until the lists match. Keep its list in step (`- {}` for a new tier) and tell the user it needs `/translate`.
 
 ---
 
@@ -171,15 +183,15 @@ Same as Mode 1, for the target service (`services/<target-slug>`), and for the s
 
 ### Step 1: Pull research for both services
 
-Find and read the source (non-EU) and target (EU) service files in `content/services/*/en.md` (grep `^name:`). Note both slugs.
+Find and read the source (non-EU) and target (EU) service files in `content/services/<slug>/` (`data.yml` and `en.md`; grep `^name:` in `content/services/*/data.yml`). Note both slugs.
 
 ### Step 2: Check if guide exists
 
 ```bash
-grep -l '^sourceService: SOURCE_SLUG$' content/guides/*/en.md | xargs -r grep -l '^targetService: TARGET_SLUG$'
+grep -l '^sourceService: SOURCE_SLUG$' content/guides/*/data.yml | xargs -r grep -l '^targetService: TARGET_SLUG$'
 ```
 
-If it exists, read the whole `en.md`. If not, the new guide goes to `content/guides/<source-slug>-to-<target-slug>/en.md`.
+If it exists, read its whole `data.yml` and `en.md`. If not, the new guide goes to `content/guides/<source-slug>-to-<target-slug>/` (`data.yml` + `en.md`).
 
 ### Step 3: Write the guide sections
 
@@ -215,10 +227,10 @@ Step writing rules:
 
 ### Step 4: Save
 
-Write `content/guides/<slug>/en.md`. Frontmatter: `title`, `description`, `category` (category slug), `sourceService`, `targetService` (service slugs), `difficulty`, `timeRequired`, `missingFeatures`, then `# Workflow` with `updatedAt`. Body: the five sections with the exact markers from `_shared/content-files.md` (intro, beforeYouStart, steps, troubleshooting, outro). Run the validation snippet.
+Write `content/guides/<slug>/data.yml`: `category` (category slug), `sourceService`, `targetService` (service slugs), `difficulty`, `timeRequired`, then `# Workflow` with `updatedAt`. Write `content/guides/<slug>/en.md`: frontmatter `title`, `description`, `missingFeatures`. Body: the five sections with the exact markers from `_shared/content-files.md` (intro, beforeYouStart, steps, troubleshooting, outro). Run the validation snippet on both files.
 
 - **Existing guide:** edit in place, no `draft` key.
-- **New guide:** add `draft: true` as the first key of `# Workflow`. Also set `date: '<today>'` and `author: Switch-to.EU Team`.
+- **New guide:** add `draft: true` as the first key of the data.yml `# Workflow`. Also set `date: '<today>'` and `author: Switch-to.EU Team` in data.yml.
 
 Don't touch `nl.md`. `/translate` updates it.
 
@@ -230,7 +242,7 @@ Don't touch `nl.md`. `/translate` updates it.
 2. Any vague claims without numbers? Add specifics from research data.
 3. Did you include "Worth knowing" with at least one honest trade-off?
 4. Are features 2-4 word tags, not sentences?
-5. Did you populate `pricingTiers` with structured data?
+5. Did you populate `pricingTiers` with structured prices in `data.yml` and the words in `en.md`, same tier count?
 6. Does the content include pricing or security details that belong on their own tabs? Remove them.
 7. Did you run the self-check in `_shared/evidence.md`? Every "no X", price, issue and company practice traces to research.
 

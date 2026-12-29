@@ -1,4 +1,4 @@
-import { RegionBadge } from "@switch-to-eu/ui/components/region-badge";
+import { RegionBadge } from "@/components/ui/RegionBadge";
 import { getTranslations } from "next-intl/server";
 import { MapPin } from "lucide-react";
 import { Container } from "@switch-to-eu/blocks/components/container";

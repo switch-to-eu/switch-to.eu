@@ -9,7 +9,7 @@ import { Marked, type Tokens } from "marked";
  * links open in a new tab.
  */
 
-const LOCALE_PREFIX = /^\/(en|nl)(\/|$|#|\?)/;
+const LOCALE_PREFIX = /^\/(en|nl|pt)(\/|$|#|\?)/;
 
 function escapeAttr(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
@@ -35,7 +35,7 @@ type InlineParser = { parser: { parseInline: (tokens: Tokens.Generic[]) => strin
 
 // Name for the scrollable table region. Screen readers announce it when the
 // region takes keyboard focus.
-const TABLE_LABEL: Record<string, string> = { en: "Table", nl: "Tabel" };
+const TABLE_LABEL: Record<string, string> = { en: "Table", nl: "Tabel", pt: "Tabela" };
 
 /**
  * Wrap tables in a focusable region so they can scroll sideways on narrow

@@ -1,13 +1,6 @@
 ---
 title: Switching from ChatGPT to Mistral Vibe (formerly Le Chat)
 description: Mistral Vibe, called Le Chat until May 2026, is the AI assistant from Paris-based Mistral AI. Moving your instructions, memories and GPTs takes about an hour, plus a wait of up to 7 days for your ChatGPT export.
-category: artificial-intelligence
-sourceService: chatgpt
-targetService: mistral-le-chat
-difficulty: beginner
-timeRequired: 1 hour
-date: '2026-11-03'
-author: Switch-to.EU Team
 missingFeatures:
 - 'Chat history import: Mistral''s documentation describes no way to bring in ChatGPT chats. Your old conversations stay in the OpenAI export file.'
 - 'Editing memories by hand: ChatGPT lets you edit a saved memory directly where the controls are available. In Vibe you ask the assistant in a chat to change a Knowledge entry.'
@@ -26,26 +19,6 @@ keywords:
 - european chatgpt alternative
 ogTitle: Switching from ChatGPT to Mistral Vibe (formerly Le Chat)
 ogDescription: Export your ChatGPT data, copy your memories and GPTs, switch off training and close your OpenAI account. A step-by-step move to Mistral's assistant.
-# Workflow
-draft: true
-contentPipelineStatus: seo-checked
-updatedAt: '2026-11-03'
-seoScore: 95
-seoNotes: |-
-  Score: 95/100 (Excellent)
-  Checked: 2026-11-03
-
-  PASS: Meta Title (52 chars), Meta Description (155 chars), Keywords (7), Heading Structure, Content Length (about 1,180 words in intro, steps and troubleshooting), Internal Context, Open Graph, Readability (Flesch estimate 68, longest paragraph 83 words), Freshness
-  ISSUES:
-  - Image: PARTIAL (N/A for guides). No step videos or screenshots yet. A screenshot of the Mistral training toggle would help step 5.
-
-  EVIDENCE:
-  - Prices differ from the target listing. The guide uses Pro €14.99/month excluding VAT and Student €5.99/month (Mistral pricing page, read 2026-11-03). services/mistral-le-chat pricingTiers still say $14.99 and $7.04.
-  - Target listing evidence is older than 6 months (lastResearchedAt 2026-04-09, pricing sourceUrl has no checkedAt).
-  - The target listing's gdprNotes ("No Telemetry Mode" for Pro, "All services are hosted in the EU") conflict with Mistral's current help centre and subprocessor list, which this guide follows.
-  - The Mistral and OpenAI help pages used here are not yet in either service's sourceUrls with checkedAt.
-  - More than 3 flags: run /claims-audit mistral-le-chat.
-lastSeoReviewAt: '2026-11-03'
 ---
 
 <!-- section:intro -->

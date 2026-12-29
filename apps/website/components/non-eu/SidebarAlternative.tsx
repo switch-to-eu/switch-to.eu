@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@switch-to-eu/i18n/navigation";
 import { AffiliateDisclosure } from "@/components/ui/AffiliateDisclosure";
 import {
@@ -8,6 +8,7 @@ import {
   getScreenshotUrl,
 } from "@/lib/services";
 import type { Guide, Service } from "@/lib/content/types";
+import { formatPrice, type PriceTranslator } from "@/lib/pricing";
 
 type CompactService = Pick<
   Service,
@@ -18,6 +19,7 @@ type CompactService = Pick<
   | "location"
   | "freeOption"
   | "startingPrice"
+  | "startingPriceNote"
   | "description"
   | "url"
   | "affiliateUrl"
@@ -44,6 +46,14 @@ export async function SidebarAlternative({
 }) {
   const t = await getTranslations("services.detail.nonEu.redesign.sidebar");
   const tDetail = await getTranslations("services.detail");
+  const locale = await getLocale();
+  const tPrice = (await getTranslations("price")) as unknown as PriceTranslator;
+  const startingPrice = formatPrice(
+    service.startingPrice,
+    locale,
+    tPrice,
+    service.startingPriceNote,
+  );
 
   const outboundUrl = getOutboundUrl(service);
   const screenshotUrl = getScreenshotUrl(service.screenshot);
@@ -100,9 +110,9 @@ export async function SidebarAlternative({
                 {tDetail("freeOption") || "Free plan"}
               </span>
             )}
-            {service.startingPrice && (
+            {startingPrice && (
               <span className="inline-flex items-center bg-black/5 text-[#1a1a1a] rounded-full px-2.5 py-0.5 text-xs">
-                {service.startingPrice}
+                {startingPrice}
               </span>
             )}
           </div>

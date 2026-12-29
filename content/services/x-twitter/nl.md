@@ -7,25 +7,19 @@ features:
 - Ingebouwde Grok AI-chatbot
 - Live audio- en videokamers (Spaces)
 pricingTiers:
-- name: Basic
-  price: $3/maand
-  billingNote: $32/jaar via de website
+- billingNote: $32/jaar via de website
   features:
   - Posts bewerken
   - Langere posts
   - Basistoegang tot Grok
-- name: Premium
-  price: $8/maand
-  billingNote: $84/jaar via de website
+- billingNote: $84/jaar via de website
   features:
   - Blauw vinkje
   - 50% minder advertenties
   - Toegang tot verdienmodel voor makers
   - Toegang tot Grok AI
   - Langere posts en video-uploads
-- name: Premium+
-  price: $40/maand
-  billingNote: $395/jaar via de website
+- billingNote: $395/jaar via de website
   features:
   - Bijna geen advertenties
   - Hogere limieten voor Grok AI
