@@ -124,8 +124,8 @@ export function MobileGuideSidebar({
 
   return (
     <>
-      {/* Toggle button, at every width where the sidebar is hidden */}
-      <div className="fixed bottom-6 right-6 z-40 lg:hidden">
+      {/* Toggle button, at every width where the sidebar is hidden. It moves up while the language banner shows. */}
+      <div className="fixed bottom-6 right-6 z-40 lg:hidden [body:has(#language-banner)_&]:bottom-32">
         <Sheet open={open} onOpenChange={handleSheetOpenChange}>
           <SheetTrigger asChild>
             <Button

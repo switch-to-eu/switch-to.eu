@@ -4,7 +4,7 @@ title: Privacidade
 
 # Política de Privacidade
 
-**Data de entrada em vigor:** 30 de Maio de 2025 **Última actualização:** 2 de Março de 2026
+**Data de entrada em vigor:** 30 de Maio de 2025 **Última actualização:** 29 de Dezembro de 2026
 
 ## Quem somos
 
@@ -68,7 +68,7 @@ Estes dados são guardados no **Mailcoach** (um prestador de serviços de email 
 
 ### Armazenamento local
 
-Usamos o armazenamento local do teu browser para guardar o teu progresso nos guias de migração e as preferências das ferramentas (como as definições do temporizador KeepFocus). Estes dados:
+Usamos o armazenamento local do teu browser para guardar o teu progresso nos guias de migração, as preferências das ferramentas (como as definições do temporizador KeepFocus) e que fechaste a sugestão de idioma. Estes dados:
 
 - Ficam apenas no teu dispositivo
 - Não contêm informação pessoal

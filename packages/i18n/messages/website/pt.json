@@ -868,6 +868,12 @@
     "sampleLabel": "Exemplo",
     "samplesIntro": "A nossa secção de notícias abre em breve. Até lá, estes textos de exemplo mostram o formato: acontecimentos reais, com fontes, mas ainda sem a nossa revisão completa."
   },
+  "languageBanner": {
+    "label": "Idioma",
+    "message": "Esta página também existe em português.",
+    "action": "Muda para português",
+    "close": "Fechar"
+  },
   "price": {
     "free": "Grátis",
     "from": "Desde {price}",

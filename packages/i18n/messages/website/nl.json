@@ -862,6 +862,12 @@
     "sampleLabel": "Voorbeeld",
     "samplesIntro": "Onze nieuwssectie start binnenkort. Tot die tijd tonen deze voorbeeldstukken het format: echte gebeurtenissen, met bronnen, maar nog niet door onze volledige review."
   },
+  "languageBanner": {
+    "label": "Taal",
+    "message": "Deze pagina is er ook in het Nederlands.",
+    "action": "Naar het Nederlands",
+    "close": "Sluiten"
+  },
   "price": {
     "free": "Gratis",
     "from": "Vanaf {price}",

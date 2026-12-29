@@ -868,6 +868,12 @@
     "sampleLabel": "Sample",
     "samplesIntro": "Our news section launches soon. Until then, these sample pieces show the format: real events, with sources, but not yet through our full review."
   },
+  "languageBanner": {
+    "label": "Language",
+    "message": "This page is also available in English.",
+    "action": "Switch to English",
+    "close": "Close"
+  },
   "price": {
     "free": "Free",
     "from": "From {price}",
