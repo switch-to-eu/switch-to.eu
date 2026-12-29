@@ -1,0 +1,37 @@
+# Reviewed exceptions for the secret scan. The default rules of gitleaks stay active.
+# Each exception applies to one rule, to the named files, and to the exact values.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "File hashes that the repository kit writes. They are not secrets."
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^kit\.lock\.json$''']
+regexes = [
+  '''^ff36e85452c07e794a7715679dd02694bd57086f97db6526bac0509254453eb4$''',
+  '''^8fd58c0b1a6c7643d9d089a5263f845556ddd958ad37e1539a57b28e011e45b8$''',
+  '''^cbce44dc281be3ad2b50cb45aa7ffca571f07850cc20d7e32b6e306855e2cb94$''',
+  '''^a87393a8f8834f872dabc50b0e0cb0a5331ba74108e846dcf5050c15115ea49d$''',
+]
+
+[[allowlists]]
+description = "Fixed test key (bytes 0 to 31). It protects no data."
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = [
+  '''^packages/db/test/crypto\.unit\.test\.ts$''',
+  '''^packages/db/__tests__/crypto\.test\.ts$''',
+]
+regexes = ['''^AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=$''']
+
+[[allowlists]]
+description = "Fixed test key (an alphabet string). It protects no data."
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = [
+  '''^packages/db/test/fragment\.unit\.test\.ts$''',
+  '''^packages/db/__tests__/fragment\.test\.ts$''',
+]
+regexes = ['''^ab\+/EFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnop0=$''']
