@@ -20,13 +20,13 @@ There are several ways you can contribute to Switch-to.EU:
 
 1. Fork the repository on GitHub
 2. Clone your forked repository to your local machine
-3. Install dependencies:
+3. Install dependencies (Node 24 and pnpm 12, see "Local Development" in the README):
    ```bash
-   npm install
+   pnpm install
    ```
 4. Start the development server:
    ```bash
-   npm run dev
+   pnpm dev
    ```
 
 ### Making Changes
