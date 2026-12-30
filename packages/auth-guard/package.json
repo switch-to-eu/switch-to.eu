@@ -1,0 +1,41 @@
+{
+  "name": "@switch-to-eu/auth-guard",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared access levels, viewer guards and access inventory tests. No auth provider.",
+  "type": "module",
+  "exports": {
+    "./viewer": "./src/viewer.ts",
+    "./access": "./src/access.ts",
+    "./policy": "./src/policy.ts",
+    "./route-guard": "./src/route-guard.ts",
+    "./entry-guard": "./src/entry-guard.ts",
+    "./proxy-gate": "./src/proxy-gate.ts",
+    "./testing/procedure-access": "./src/testing/procedure-access.ts",
+    "./testing/route-access": "./src/testing/route-access.ts",
+    "./model": "./src/model.ts",
+    "./decide": "./src/decide.ts",
+    "./audit": "./src/audit.ts",
+    "./run-with-access": "./src/run-with-access.ts",
+    "./access-docs": "./src/access-docs.ts",
+    "./model-access": "./src/model-access.ts",
+    "./freshness": "./src/freshness.ts",
+    "./testing/access-docs": "./src/testing/access-docs.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@switch-to-eu/client-state": "workspace:*"
+  },
+  "devDependencies": {
+    "@switch-to-eu/typescript-config": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "kit": {
+    "kind": "tooling"
+  }
+}

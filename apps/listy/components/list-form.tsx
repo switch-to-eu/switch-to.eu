@@ -1,5 +1,6 @@
 "use client";
 
+import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -17,14 +18,9 @@ import {
   SelectValue,
 } from "@switch-to-eu/ui/components/select";
 import { LoadingButton } from "@switch-to-eu/ui/components/loading-button";
-import {
-  Field,
-  FieldLabel,
-  FieldContent,
-  FieldError,
-} from "@switch-to-eu/ui/components/field";
+import { Field, FieldLabel, FieldContent, FieldError } from "@switch-to-eu/ui/components/field";
 
-import { api } from "@/lib/trpc-client";
+import { orpc } from "@/lib/rpc-client";
 import { useHydrated } from "@switch-to-eu/blocks/hooks/use-hydrated";
 import { generateEncryptionKey, encryptData } from "@switch-to-eu/db/crypto";
 import { generateAdminUrl } from "@switch-to-eu/db/admin-url";
@@ -47,12 +43,14 @@ export function ListForm({ preset }: { preset: ListPreset }) {
   const router = useRouter();
 
   const { control, handleSubmit } = useForm<CreateListFormData>({
-    resolver: zodResolver(createListSchema({
-      required: v("required"),
-      maxLength: v("maxLength"),
-      min: v("min"),
-      max: v("max"),
-    })),
+    resolver: zodResolver(
+      createListSchema({
+        required: v("required"),
+        maxLength: v("maxLength"),
+        min: v("min"),
+        max: v("max"),
+      }),
+    ),
     defaultValues: {
       preset,
       title: "",
@@ -65,7 +63,7 @@ export function ListForm({ preset }: { preset: ListPreset }) {
   const [submitOnce] = useState(createSingleFlight);
   // Until React runs, a submit would send this text to the server unencrypted
   const isHydrated = useHydrated();
-  const createMutation = api.list.create.useMutation();
+  const createMutation = useMutation(orpc.list.create.mutationOptions());
 
   const onSubmit = async (data: CreateListFormData) => {
     try {
@@ -97,7 +95,11 @@ export function ListForm({ preset }: { preset: ListPreset }) {
   };
 
   return (
-    <form onSubmit={handleSubmit((data) => submitOnce(() => onSubmit(data)))} noValidate className="space-y-7">
+    <form
+      onSubmit={handleSubmit((data) => submitOnce(() => onSubmit(data)))}
+      noValidate
+      className="space-y-7"
+    >
       <Controller
         name="preset"
         control={control}
@@ -135,9 +137,7 @@ export function ListForm({ preset }: { preset: ListPreset }) {
                 placeholder={t("titlePlaceholder")}
                 maxLength={200}
               />
-              {fieldState.invalid && (
-                <FieldError errors={[fieldState.error]} />
-              )}
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </FieldContent>
           </Field>
         )}
@@ -166,9 +166,7 @@ export function ListForm({ preset }: { preset: ListPreset }) {
                 maxLength={500}
                 rows={2}
               />
-              {fieldState.invalid && (
-                <FieldError errors={[fieldState.error]} />
-              )}
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </FieldContent>
           </Field>
         )}
@@ -200,9 +198,7 @@ export function ListForm({ preset }: { preset: ListPreset }) {
                   ))}
                 </SelectContent>
               </Select>
-              {fieldState.invalid && (
-                <FieldError errors={[fieldState.error]} />
-              )}
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </FieldContent>
           </Field>
         )}

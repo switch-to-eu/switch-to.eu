@@ -1,0 +1,35 @@
+{
+  "name": "@switch-to-eu/forms",
+  "version": "0.0.0",
+  "private": true,
+  "description": "One form hook, one field-error shape and the form server action helper.",
+  "type": "module",
+  "exports": {
+    "./errors": "./src/form-errors.ts",
+    "./view": "./src/form-errors-view.tsx",
+    "./use-validated-form": "./src/use-validated-form.ts",
+    "./action": "./src/form-action.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@hookform/resolvers": "catalog:",
+    "@switch-to-eu/typescript-config": "workspace:*",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "react": "catalog:",
+    "react-hook-form": "catalog:",
+    "typescript": "catalog:",
+    "zod": "catalog:"
+  },
+  "peerDependencies": {
+    "@hookform/resolvers": "^5.0.0",
+    "react": "^19.0.0",
+    "react-hook-form": "^7.0.0",
+    "zod": "^4.0.0"
+  },
+  "kit": {
+    "kind": "platform"
+  }
+}

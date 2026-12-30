@@ -1,18 +1,18 @@
 import "server-only";
 
-import { TRPCError } from "@trpc/server";
+import { ORPCError } from "@switch-to-eu/rpc/server";
+import { headers } from "next/headers";
 
 import type { DomainScan } from "@/lib/types";
-import { api } from "@/server/api/trpc-server";
+import { createCaller } from "@/server/api/root";
 
 /** The stored scan, or null. The rate limit must not break the page. */
-export async function getCachedScan(
-  domain: string,
-): Promise<DomainScan | null> {
+export async function getCachedScan(domain: string): Promise<DomainScan | null> {
   try {
-    return await api.domain.getCached({ domain });
+    const caller = createCaller({ headers: await headers() });
+    return await caller.domain.getCached({ domain });
   } catch (error) {
-    if (error instanceof TRPCError && error.code === "TOO_MANY_REQUESTS") {
+    if (error instanceof ORPCError && error.code === "TOO_MANY_REQUESTS") {
       return null;
     }
     throw error;

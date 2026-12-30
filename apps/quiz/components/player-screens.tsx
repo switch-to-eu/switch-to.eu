@@ -17,7 +17,7 @@ import { QuestionHeading } from "@components/question-heading";
 import type { useCountdown } from "@hooks/use-countdown";
 import type { LiveQuiz } from "@hooks/use-live-quiz";
 import type { AnswerError, PlayerAnswer } from "@/lib/player-answer";
-import { getErrorCode } from "@/lib/trpc-client";
+import { getErrorCode } from "@switch-to-eu/rpc/client";
 
 const JOIN_ERRORS = {
   CONFLICT: "nicknameTaken",
@@ -44,7 +44,9 @@ interface JoinFormProps {
 export function JoinForm({ title, nickname, onNicknameChange, onJoin }: JoinFormProps) {
   const t = useTranslations("quiz.join");
   const [isJoining, setIsJoining] = useState(false);
-  const [error, setError] = useState<(typeof JOIN_ERRORS)[keyof typeof JOIN_ERRORS] | "failed" | null>(null);
+  const [error, setError] = useState<
+    (typeof JOIN_ERRORS)[keyof typeof JOIN_ERRORS] | "failed" | null
+  >(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -146,7 +148,13 @@ interface PlayerQuestionProps {
   onAnswer: (index: number) => void;
 }
 
-export function PlayerQuestion({ live, countdown, answer, answerError, onAnswer }: PlayerQuestionProps) {
+export function PlayerQuestion({
+  live,
+  countdown,
+  answer,
+  answerError,
+  onAnswer,
+}: PlayerQuestionProps) {
   const t = useTranslations("quiz.active");
   const { quiz, question } = live;
   if (!question) return null;

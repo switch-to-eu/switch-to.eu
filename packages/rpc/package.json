@@ -1,0 +1,53 @@
+{
+  "name": "@switch-to-eu/rpc",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The oRPC base of the tools: public access, rate limits, the route, the server caller and the browser client.",
+  "type": "module",
+  "exports": {
+    "./client": "./src/client.tsx",
+    "./contract": "./src/contract.ts",
+    "./link": "./src/link.ts",
+    "./mcp-base-url": "./src/mcp-base-url.ts",
+    "./server": "./src/server.ts"
+  },
+  "scripts": {
+    "lint": "kit-lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@orpc/client": "catalog:",
+    "@orpc/contract": "catalog:",
+    "@orpc/server": "catalog:",
+    "@orpc/tanstack-query": "catalog:",
+    "@switch-to-eu/auth-guard": "workspace:*",
+    "@switch-to-eu/data-live": "workspace:*",
+    "@switch-to-eu/db": "workspace:*",
+    "@switch-to-eu/env": "workspace:*",
+    "@switch-to-eu/observability": "workspace:*",
+    "@switch-to-eu/orpc": "workspace:*",
+    "@tanstack/react-query": "catalog:",
+    "server-only": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@switch-to-eu/eslint-config": "workspace:*",
+    "@switch-to-eu/test-kit": "workspace:*",
+    "@switch-to-eu/typescript-config": "workspace:*",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "jsdom": "^28.1.0",
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "next": "catalog:",
+    "react": "catalog:"
+  }
+}

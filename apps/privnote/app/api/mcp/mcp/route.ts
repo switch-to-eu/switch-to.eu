@@ -7,8 +7,7 @@ import { routing } from "@switch-to-eu/i18n/routing";
 import { deriveKeyCheck, hashPassword } from "@/lib/crypto";
 import { EXPIRY_OPTIONS, MAX_NOTE_LENGTH } from "@/lib/schemas";
 import { createCaller } from "@/server/api/root";
-import { createTRPCContext } from "@/server/api/trpc";
-import { getMcpBaseUrl } from "@switch-to-eu/trpc/mcp-base-url";
+import { getMcpBaseUrl } from "@switch-to-eu/rpc/mcp-base-url";
 
 // The handler does not look at the path. This folder gives the public URL /api/mcp/mcp.
 const handler = createMcpHandler(
@@ -33,15 +32,11 @@ const handler = createMcpHandler(
           expiry: z
             .enum(EXPIRY_OPTIONS)
             .default("24h")
-            .describe(
-              "How long until the note expires. Options: 5m, 30m, 1h, 24h (default), 7d.",
-            ),
+            .describe("How long until the note expires. Options: 5m, 30m, 1h, 24h (default), 7d."),
           burnAfterReading: z
             .boolean()
             .default(true)
-            .describe(
-              "If true (default), the note is permanently deleted after being read once.",
-            ),
+            .describe("If true (default), the note is permanently deleted after being read once."),
           password: z
             .string()
             .optional()
@@ -51,9 +46,7 @@ const handler = createMcpHandler(
           language: z
             .enum(routing.locales)
             .default(routing.defaultLocale)
-            .describe(
-              "Language of the page that the recipient opens: en (default), nl or pt.",
-            ),
+            .describe("Language of the page that the recipient opens: en (default), nl or pt."),
         }),
       },
       async ({ content, expiry, burnAfterReading, password, language }) => {
@@ -63,15 +56,10 @@ const handler = createMcpHandler(
           const encryptedContent = await encryptData(content, encryptionKey);
 
           // Hash password if provided
-          const passwordHash = password
-            ? await hashPassword(password, encryptionKey)
-            : undefined;
+          const passwordHash = password ? await hashPassword(password, encryptionKey) : undefined;
 
-          // Call the tRPC router directly — no HTTP round-trip
-          const reqHeaders = await headers();
-          const ctx = await createTRPCContext({ headers: reqHeaders });
-
-          const caller = createCaller(ctx);
+          // Call the router directly, without an HTTP round trip
+          const caller = createCaller({ headers: await headers() });
           const result = await caller.note.create({
             encryptedContent,
             expiry,
@@ -83,10 +71,9 @@ const handler = createMcpHandler(
 
           // Build the share URL with encryption key in fragment
           const baseUrl = await getMcpBaseUrl(5016);
-          const shareUrl = buildKeyLink(
-            `${baseUrl}/${language}/note/${result.noteId}`,
-            { key: encryptionKey },
-          );
+          const shareUrl = buildKeyLink(`${baseUrl}/${language}/note/${result.noteId}`, {
+            key: encryptionKey,
+          });
 
           const lines = [
             `Private note created successfully.`,
@@ -114,8 +101,7 @@ const handler = createMcpHandler(
             content: [{ type: "text" as const, text: lines.join("\n") }],
           };
         } catch (error) {
-          const message =
-            error instanceof Error ? error.message : "Unknown error";
+          const message = error instanceof Error ? error.message : "Unknown error";
           return {
             content: [
               {

@@ -1,8 +1,10 @@
 "use client";
 
+import { useMutation } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { api, getErrorCode } from "@/lib/trpc-client";
+import { getErrorCode } from "@switch-to-eu/rpc/client";
+import { orpc } from "@/lib/rpc-client";
 import { decryptQuestion, encryptQuestion } from "@/lib/question-crypto";
 import { createQuestionId, hasSameQuestions } from "@/lib/questions";
 import type { EditableQuestion } from "@/lib/interfaces";
@@ -49,8 +51,8 @@ export function useQuestionDraft({
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const queue = useRef<Promise<boolean>>(Promise.resolve(true));
 
-  const { mutateAsync: getQuestions } = api.quiz.getQuestions.useMutation();
-  const { mutateAsync: saveQuestions } = api.quiz.saveQuestions.useMutation();
+  const { mutateAsync: getQuestions } = useMutation(orpc.quiz.getQuestions.mutationOptions());
+  const { mutateAsync: saveQuestions } = useMutation(orpc.quiz.saveQuestions.mutationOptions());
 
   const fetchQuestions = useCallback(async () => {
     const response = await getQuestions({ quizId, adminToken });

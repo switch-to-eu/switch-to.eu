@@ -1,6 +1,6 @@
-/* eslint-disable @typescript-eslint/require-await, @typescript-eslint/no-misused-promises -- the mocks keep the async signature of the real functions. */
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import type { SearchResult } from "@/lib/types";
 import { InlineSearchInput } from "@/components/InlineSearchInput";
 
 // Mock next-intl
@@ -10,12 +10,11 @@ vi.mock("next-intl", () => ({
       searchDefaultText: "Search services, guides, categories...",
       dropdownSearchResults: "Search Results",
       noResultsMessage: `No results found for "${params?.query ?? ""}"`,
-      tryDifferentSearch:
-        "Try a different search term or browse our categories",
+      tryDifferentSearch: "Try a different search term or browse our categories",
     };
     return translations[key] ?? key;
   },
-  useLocale: () => "en",
+  useLocale: () => "nl",
 }));
 
 // Mock i18n navigation
@@ -25,87 +24,56 @@ vi.mock("@switch-to-eu/i18n/navigation", () => ({
 
 // Mock RegionBadge
 vi.mock("@switch-to-eu/ui/components/region-badge", () => ({
-  RegionBadge: ({ region }: { region: string }) => (
-    <span data-testid="region-badge">{region}</span>
-  ),
+  RegionBadge: ({ region }: { region: string }) => <span data-testid="region-badge">{region}</span>,
 }));
 
-// Control fetch behavior per test
-let fetchMock: ReturnType<typeof vi.fn>;
+const search = vi.hoisted(() => vi.fn<(input: unknown) => Promise<SearchResult[]>>());
+vi.mock("@/lib/rpc-client", () => ({ rpc: { search } }));
 
 beforeEach(() => {
-  fetchMock = vi.fn();
-  globalThis.fetch = fetchMock as unknown as typeof fetch;
-
-  fetchMock.mockResolvedValue({
-    json: async () => ({ results: [] }),
-  });
+  search.mockReset();
+  search.mockResolvedValue([]);
 });
 
 describe("InlineSearchInput", () => {
   it("should NOT show 'no results' message while search is loading", async () => {
     // Make the search fetch hang (never resolve) to simulate loading
-    let resolveSearch!: (_value: unknown) => void;
-    fetchMock.mockImplementation((url: string) => {
-      if (url.includes("/api/search?")) {
-        return new Promise((resolve) => {
+    let resolveSearch!: (results: SearchResult[]) => void;
+    search.mockImplementation(
+      () =>
+        new Promise((resolve) => {
           resolveSearch = resolve;
-        });
-      }
-      return Promise.resolve({
-        json: async () => ({ results: [] }),
-      });
-    });
+        }),
+    );
 
     render(<InlineSearchInput animatePlaceholder={false} />);
 
-    const input = screen.getByPlaceholderText(
-      "Search services, guides, categories..."
-    );
+    const input = screen.getByPlaceholderText("Search services, guides, categories...");
 
     fireEvent.focus(input);
     fireEvent.change(input, { target: { value: "whatsapp" } });
 
-    await waitFor(
-      () => {
-        const searchCalls = fetchMock.mock.calls.filter((call: string[]) =>
-          call[0]?.includes("/api/search?")
-        );
-        expect(searchCalls.length).toBeGreaterThan(0);
-      },
-      { timeout: 1000 }
-    );
+    await waitFor(() => expect(search).toHaveBeenCalled(), { timeout: 1000 });
 
-    expect(
-      screen.queryByText(/No results found for/i)
-    ).not.toBeInTheDocument();
+    expect(screen.queryByText(/No results found for/i)).not.toBeInTheDocument();
 
-    resolveSearch({
-      json: async () => ({ results: [] }),
-    });
+    resolveSearch([]);
   });
 
   it("should not render dropdown or call the API for queries shorter than 3 characters", async () => {
     render(<InlineSearchInput animatePlaceholder={false} />);
 
-    const input = screen.getByPlaceholderText(
-      "Search services, guides, categories..."
-    );
+    const input = screen.getByPlaceholderText("Search services, guides, categories...");
 
     fireEvent.focus(input);
     fireEvent.change(input, { target: { value: "cg" } });
 
     await new Promise((r) => setTimeout(r, 400));
 
-    const searchCalls = fetchMock.mock.calls.filter((call: string[]) =>
-      call[0]?.includes("/api/search")
-    );
-    expect(searchCalls).toHaveLength(0);
+    expect(search).not.toHaveBeenCalled();
 
     expect(screen.queryByText("Search Results")).not.toBeInTheDocument();
-    expect(
-      screen.queryByText(/No results found for/i)
-    ).not.toBeInTheDocument();
+    expect(screen.queryByText(/No results found for/i)).not.toBeInTheDocument();
   });
 
   it("should not fetch anything on mount", async () => {
@@ -113,26 +81,13 @@ describe("InlineSearchInput", () => {
 
     await new Promise((r) => setTimeout(r, 100));
 
-    expect(fetchMock).not.toHaveBeenCalled();
+    expect(search).not.toHaveBeenCalled();
   });
 
   it("should show 'no results' message only after loading completes with empty results", async () => {
-    fetchMock.mockImplementation((url: string) => {
-      if (url.includes("/api/search?")) {
-        return Promise.resolve({
-          json: async () => ({ results: [] }),
-        });
-      }
-      return Promise.resolve({
-        json: async () => ({ results: [] }),
-      });
-    });
-
     render(<InlineSearchInput animatePlaceholder={false} />);
 
-    const input = screen.getByPlaceholderText(
-      "Search services, guides, categories..."
-    );
+    const input = screen.getByPlaceholderText("Search services, guides, categories...");
 
     fireEvent.focus(input);
     fireEvent.change(input, { target: { value: "xyznonexistent" } });
@@ -141,41 +96,25 @@ describe("InlineSearchInput", () => {
       () => {
         expect(screen.getByText(/No results found for/i)).toBeInTheDocument();
       },
-      { timeout: 1000 }
+      { timeout: 1000 },
     );
   });
 
   it("should show results when search returns matches", async () => {
-    fetchMock.mockImplementation((url: string) => {
-      if (url.includes("/api/search?")) {
-        return Promise.resolve({
-          json: async () => ({
-            results: [
-              {
-                id: "signal",
-                type: "service",
-                title: "Signal",
-                description: "Encrypted messaging",
-                url: "/services/eu/signal",
-                region: "eu",
-                location: "EU",
-                category: "messaging",
-                freeOption: true,
-              },
-            ],
-          }),
-        });
-      }
-      return Promise.resolve({
-        json: async () => ({ results: [] }),
-      });
-    });
+    search.mockResolvedValue([
+      {
+        id: "signal",
+        type: "service",
+        title: "Signal",
+        description: "Encrypted messaging",
+        url: "/services/eu/signal",
+        region: "eu",
+      },
+    ]);
 
     render(<InlineSearchInput animatePlaceholder={false} />);
 
-    const input = screen.getByPlaceholderText(
-      "Search services, guides, categories..."
-    );
+    const input = screen.getByPlaceholderText("Search services, guides, categories...");
 
     fireEvent.focus(input);
     fireEvent.change(input, { target: { value: "signal" } });
@@ -184,11 +123,25 @@ describe("InlineSearchInput", () => {
       () => {
         expect(screen.getByText("Signal")).toBeInTheDocument();
       },
-      { timeout: 1000 }
+      { timeout: 1000 },
     );
 
-    expect(
-      screen.queryByText(/No results found for/i)
-    ).not.toBeInTheDocument();
+    expect(screen.queryByText(/No results found for/i)).not.toBeInTheDocument();
+  });
+
+  it("asks for results in the language of the page", async () => {
+    render(<InlineSearchInput animatePlaceholder={false} />);
+
+    fireEvent.change(screen.getByPlaceholderText("Search services, guides, categories..."), {
+      target: { value: "signal" },
+    });
+
+    await waitFor(
+      () =>
+        expect(search).toHaveBeenCalledWith(
+          expect.objectContaining({ query: "signal", locale: "nl" }),
+        ),
+      { timeout: 1000 },
+    );
   });
 });

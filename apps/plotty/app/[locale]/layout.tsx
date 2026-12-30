@@ -2,7 +2,7 @@ import { type Metadata } from "next";
 import { Calendar } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
-import { TRPCReactProvider } from "@/lib/trpc-client";
+import { RpcProvider } from "@switch-to-eu/rpc/client";
 import { Header } from "@switch-to-eu/blocks/components/header";
 import { Footer } from "@switch-to-eu/blocks/components/footer";
 import { CreateLink } from "@switch-to-eu/blocks/components/create-link";
@@ -31,19 +31,19 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-  const t = await getTranslations({ locale, namespace: 'layout.metadata' });
+  const t = await getTranslations({ locale, namespace: "layout.metadata" });
 
   const baseUrl = env.NEXT_PUBLIC_URL;
 
   return {
     metadataBase: new URL(baseUrl),
-    title: t('title'),
-    description: t('description'),
+    title: t("title"),
+    description: t("description"),
     openGraph: {
       type: "website",
       siteName: "switch-to.eu",
-      title: t('title'),
-      description: t('description'),
+      title: t("title"),
+      description: t("description"),
       locale,
     },
     twitter: { card: "summary_large_image" },
@@ -56,7 +56,7 @@ export async function generateMetadata({
 
 export default async function LocaleLayout({
   children,
-  params
+  params,
 }: {
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
@@ -66,19 +66,17 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  const t = await getTranslations({ locale, namespace: 'layout.header' });
-  const navT = await getTranslations({ locale, namespace: 'layout.nav' });
-  const footerT = await getTranslations({ locale, namespace: 'layout.footer' });
-  const toolsT = await getTranslations({ locale, namespace: 'footerTools' });
+  const t = await getTranslations({ locale, namespace: "layout.header" });
+  const navT = await getTranslations({ locale, namespace: "layout.nav" });
+  const footerT = await getTranslations({ locale, namespace: "layout.footer" });
+  const toolsT = await getTranslations({ locale, namespace: "footerTools" });
   const chromeT = await getTranslations({ locale, namespace: "chrome" });
 
-  const navItems: MainNavItem[] = [
-    { title: navT('about'), href: mainSiteUrl(locale, '/about') },
-  ];
+  const navItems: MainNavItem[] = [{ title: navT("about"), href: mainSiteUrl(locale, "/about") }];
 
   return (
     <NextIntlClientProvider>
-      <TRPCReactProvider>
+      <RpcProvider>
         <div className="flex min-h-screen flex-col bg-background">
           <HtmlLang />
           <SkipLink />
@@ -90,7 +88,9 @@ export default async function LocaleLayout({
                     <Calendar className="h-4 w-4 text-tool-primary" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-lg font-black text-tool-primary tracking-wide uppercase sm:text-xl leading-none">Plotty</span>
+                    <span className="text-lg font-black text-tool-primary tracking-wide uppercase sm:text-xl leading-none">
+                      Plotty
+                    </span>
                     <BrandIndicator locale={locale} variant="compact" className="-mt-0.5" asSpan />
                   </div>
                 </div>
@@ -99,13 +99,13 @@ export default async function LocaleLayout({
             navigation={
               <>
                 <NavMenu navItems={navItems} />
-                <CreateLink>{t('createPoll')}</CreateLink>
+                <CreateLink>{t("createPoll")}</CreateLink>
                 <NavLanguageSelector locale={locale as Locale} />
               </>
             }
             mobileNavigation={
               <MobileNav navItems={navItems} locale={locale as Locale}>
-                <CreateLink className="w-full">{t('createPoll')}</CreateLink>
+                <CreateLink className="w-full">{t("createPoll")}</CreateLink>
               </MobileNav>
             }
           />
@@ -121,27 +121,29 @@ export default async function LocaleLayout({
           <Footer
             currentToolId="plotty"
             feedbackToolId="plotty"
-            toolsSectionTitle={toolsT('sectionTitle')}
-            linksSectionTitle={toolsT('linksTitle')}
+            toolsSectionTitle={toolsT("sectionTitle")}
+            linksSectionTitle={toolsT("linksTitle")}
             links={[
               {
-                label: footerT('about'),
-                href: mainSiteUrl(locale, '/about'),
+                label: footerT("about"),
+                href: mainSiteUrl(locale, "/about"),
               },
               {
-                label: footerT('privacy'),
-                href: '/privacy',
+                label: footerT("privacy"),
+                href: "/privacy",
               },
             ]}
             branding={
               <div className="flex flex-col gap-1">
-                <span className="text-lg font-black tracking-wide uppercase text-white">Plotty</span>
+                <span className="text-lg font-black tracking-wide uppercase text-white">
+                  Plotty
+                </span>
                 <BrandIndicator locale={locale} />
               </div>
             }
           />
         </div>
-      </TRPCReactProvider>
+      </RpcProvider>
     </NextIntlClientProvider>
   );
 }

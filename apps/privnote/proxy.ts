@@ -5,5 +5,5 @@ import { headerOptions } from "./config/security-headers";
 export default createSecureI18nProxy(headerOptions);
 
 export const config = {
-  matcher: ["/((?!api|trpc|_next|_vercel|.*\\..*).*)",],
+  matcher: ["/((?!api|rpc|_next|_vercel|.*\\..*).*)"],
 };

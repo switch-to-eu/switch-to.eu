@@ -1,48 +1,45 @@
 {
-    "name": "@switch-to-eu/db",
-    "version": "0.0.0",
-    "type": "module",
-    "private": true,
-    "scripts": {
-        "lint": "kit-lint",
-        "typecheck": "tsc --noEmit",
-        "test": "vitest run",
-        "test:watch": "vitest"
-    },
-    "dependencies": {
-        "@switch-to-eu/env": "workspace:*",
-        "octokit": "catalog:",
-        "redis": "catalog:",
-        "uuid": "catalog:",
-        "zod": "catalog:"
-    },
-    "peerDependencies": {
-        "next": "catalog:"
-    },
-    "devDependencies": {
-        "@switch-to-eu/eslint-config": "workspace:*",
-        "@switch-to-eu/test-kit": "workspace:*",
-        "@switch-to-eu/trpc": "workspace:*",
-        "@switch-to-eu/typescript-config": "workspace:*",
-        "@testcontainers/redis": "catalog:",
-        "@trpc/server": "catalog:",
-        "@types/node": "catalog:",
-        "superjson": "catalog:",
-        "testcontainers": "catalog:",
-        "typescript": "catalog:",
-        "vite": "catalog:",
-        "vitest": "catalog:"
-    },
-    "exports": {
-        "./redis": "./src/redis.ts",
-        "./crypto": "./src/crypto.ts",
-        "./admin": "./src/admin.ts",
-        "./admin-url": "./src/admin-url.ts",
-        "./expiration": "./src/expiration.ts",
-        "./mock-redis": "./src/mock-redis.ts",
-        "./test-redis": "./src/test-redis.ts",
-        "./test-redis-setup": "./src/test-redis-setup.ts",
-        "./github": "./src/github.ts",
-        "./env": "./src/env.ts"
-    }
+  "name": "@switch-to-eu/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./redis": "./src/redis.ts",
+    "./crypto": "./src/crypto.ts",
+    "./admin": "./src/admin.ts",
+    "./admin-url": "./src/admin-url.ts",
+    "./expiration": "./src/expiration.ts",
+    "./mock-redis": "./src/mock-redis.ts",
+    "./test-redis": "./src/test-redis.ts",
+    "./test-redis-setup": "./src/test-redis-setup.ts",
+    "./github": "./src/github.ts",
+    "./env": "./src/env.ts"
+  },
+  "scripts": {
+    "lint": "kit-lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@switch-to-eu/env": "workspace:*",
+    "octokit": "catalog:",
+    "redis": "catalog:",
+    "uuid": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@switch-to-eu/eslint-config": "workspace:*",
+    "@switch-to-eu/test-kit": "workspace:*",
+    "@switch-to-eu/typescript-config": "workspace:*",
+    "@testcontainers/redis": "catalog:",
+    "@types/node": "catalog:",
+    "testcontainers": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "next": "catalog:"
+  }
 }

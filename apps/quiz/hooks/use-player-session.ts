@@ -1,9 +1,11 @@
 "use client";
 
+import { useMutation } from "@tanstack/react-query";
 import { useCallback, useEffect, useState } from "react";
 import { decryptData, encryptData } from "@switch-to-eu/db/crypto";
 
-import { api, getErrorCode } from "@/lib/trpc-client";
+import { getErrorCode } from "@switch-to-eu/rpc/client";
+import { orpc } from "@/lib/rpc-client";
 import { readSessionId, removeSessionId, saveSessionId } from "@/lib/player-session";
 import { getAnswerTo, updateAnswer, type PlayerAnswer } from "@/lib/player-answer";
 import type { DecryptedAnswer } from "@/lib/interfaces";
@@ -15,17 +17,23 @@ interface PlayerSession {
 }
 
 /** The player in this browser: join, continue after a reload, and answer. */
-export function usePlayerSession(quizId: string, encryptionKey: string, participants?: ParticipantInfo[]) {
+export function usePlayerSession(
+  quizId: string,
+  encryptionKey: string,
+  participants?: ParticipantInfo[],
+) {
   /** undefined while the server checks a stored session */
   const [session, setSession] = useState<PlayerSession | null>();
   const [answer, setAnswer] = useState<PlayerAnswer | null>(null);
 
-  const { mutateAsync: joinQuiz } = api.quiz.join.useMutation();
-  const { mutateAsync: sendAnswer } = api.quiz.submitAnswer.useMutation();
-  const { mutateAsync: resumeSession } = api.quiz.resume.useMutation({
-    retry: (count, error) =>
-      count < 5 && !["FORBIDDEN", "NOT_FOUND"].includes(error.data?.code ?? ""),
-  });
+  const { mutateAsync: joinQuiz } = useMutation(orpc.quiz.join.mutationOptions());
+  const { mutateAsync: sendAnswer } = useMutation(orpc.quiz.submitAnswer.mutationOptions());
+  const { mutateAsync: resumeSession } = useMutation(
+    orpc.quiz.resume.mutationOptions({
+      retry: (count, error) =>
+        count < 5 && !["FORBIDDEN", "NOT_FOUND"].includes(getErrorCode(error) ?? ""),
+    }),
+  );
 
   const resume = useCallback(async () => {
     const sessionId = readSessionId(quizId);

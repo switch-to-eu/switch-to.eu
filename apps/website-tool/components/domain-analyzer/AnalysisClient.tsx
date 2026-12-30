@@ -5,14 +5,11 @@ import { useLocale, useTranslations } from "next-intl";
 import { Check, RotateCw, Share2 } from "lucide-react";
 
 import { Container } from "@switch-to-eu/blocks/components/container";
+import { getErrorCode, useLive } from "@switch-to-eu/rpc/client";
 import { Button } from "@switch-to-eu/ui/components/button";
 
-import { api } from "@/lib/trpc-client";
-import {
-  createAnalysisTemplate,
-  type AnalysisStep,
-  type DomainScan,
-} from "@/lib/types";
+import { rpc } from "@/lib/rpc-client";
+import { createAnalysisTemplate, type AnalysisStep, type DomainScan } from "@/lib/types";
 import { summarize, summaryCounts } from "@/lib/verdict";
 import { DomainHeader } from "./DomainHeader";
 import { StepRow } from "./StepRow";
@@ -20,27 +17,24 @@ import { StepRow } from "./StepRow";
 type Phase = "scanning" | "done" | "not-found" | "error";
 
 function useDomainAnalysis(domain: string, initialScan: DomainScan | null) {
-  const [steps, setSteps] = useState<AnalysisStep[]>(
-    initialScan?.steps ?? createAnalysisTemplate,
-  );
+  const [steps, setSteps] = useState<AnalysisStep[]>(initialScan?.steps ?? createAnalysisTemplate);
   const [scannedAt, setScannedAt] = useState(initialScan?.scannedAt ?? null);
   const [phase, setPhase] = useState<Phase>(initialScan ? "done" : "scanning");
 
-  // onData/onError callbacks fire per SSE event — no useEffect race conditions
-  api.domain.analyze.useSubscription(
-    { domain },
-    {
-      enabled: phase === "scanning",
-      onData(data) {
-        setSteps(data.steps);
-        setScannedAt(data.scannedAt);
-        if (data.scannedAt) setPhase("done");
-      },
-      onError(error) {
-        setPhase(error.data?.code === "NOT_FOUND" ? "not-found" : "error");
-      },
+  useLive({
+    key: domain,
+    enabled: phase === "scanning",
+    open: (options) => rpc.domain.analyze({ domain }, options),
+    isLast: (data) => data.scannedAt !== null,
+    onData(data) {
+      setSteps(data.steps);
+      setScannedAt(data.scannedAt);
+      if (data.scannedAt) setPhase("done");
     },
-  );
+    onError(error) {
+      setPhase(getErrorCode(error) === "NOT_FOUND" ? "not-found" : "error");
+    },
+  });
 
   const rescan = () => {
     setSteps(createAnalysisTemplate());
@@ -57,10 +51,7 @@ interface AnalysisClientProps {
 }
 
 export function AnalysisClient({ domain, initialScan }: AnalysisClientProps) {
-  const { steps, scannedAt, phase, rescan } = useDomainAnalysis(
-    domain,
-    initialScan,
-  );
+  const { steps, scannedAt, phase, rescan } = useDomainAnalysis(domain, initialScan);
   const t = useTranslations("domainAnalyzer");
 
   const done = phase === "done";
@@ -75,11 +66,7 @@ export function AnalysisClient({ domain, initialScan }: AnalysisClientProps) {
   return (
     <>
       <Container noPaddingMobile>
-        <DomainHeader
-          domain={domain}
-          summary={hasSteps ? summary : null}
-          done={done}
-        />
+        <DomainHeader domain={domain} summary={hasSteps ? summary : null} done={done} />
       </Container>
 
       <Container>
@@ -88,19 +75,13 @@ export function AnalysisClient({ domain, initialScan }: AnalysisClientProps) {
         </p>
 
         {phase === "error" && (
-          <Message
-            title={t("error.title")}
-            text={t("error.message", { domain })}
-          >
+          <Message title={t("error.title")} text={t("error.message", { domain })}>
             <Button onClick={rescan}>{t("error.tryAgain")}</Button>
           </Message>
         )}
 
         {phase === "not-found" && (
-          <Message
-            title={t("notFound.title")}
-            text={t("notFound.message", { domain })}
-          />
+          <Message title={t("notFound.title")} text={t("notFound.message", { domain })} />
         )}
 
         {hasSteps && (
@@ -148,9 +129,7 @@ function Message({
       role="alert"
       className="flex flex-col items-start gap-4 rounded-3xl border border-black/10 bg-white p-6 sm:p-8"
     >
-      <h2 className="font-heading text-2xl uppercase text-tool-primary">
-        {title}
-      </h2>
+      <h2 className="font-heading text-2xl uppercase text-tool-primary">{title}</h2>
       <p className="max-w-prose wrap-anywhere">{text}</p>
       {children}
     </div>
@@ -179,13 +158,7 @@ function ScanDate({ value }: { value: string }) {
   return <time dateTime={value}>{t("scannedAt", { date })}</time>;
 }
 
-function ShareButton({
-  domain,
-  disabled,
-}: {
-  domain: string;
-  disabled: boolean;
-}) {
+function ShareButton({ domain, disabled }: { domain: string; disabled: boolean }) {
   const t = useTranslations("domainAnalyzer");
   const [result, setResult] = useState<"shared" | "shareFailed" | null>(null);
 
@@ -214,22 +187,11 @@ function ShareButton({
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <Button
-        variant="secondary"
-        onClick={() => void share()}
-        disabled={disabled}
-      >
-        {result === "shared" ? (
-          <Check aria-hidden="true" />
-        ) : (
-          <Share2 aria-hidden="true" />
-        )}
+      <Button variant="secondary" onClick={() => void share()} disabled={disabled}>
+        {result === "shared" ? <Check aria-hidden="true" /> : <Share2 aria-hidden="true" />}
         {t(result === "shared" ? "buttons.shared" : "buttons.share")}
       </Button>
-      <p
-        role="status"
-        className={result === "shareFailed" ? "order-first text-sm" : "sr-only"}
-      >
+      <p role="status" className={result === "shareFailed" ? "order-first text-sm" : "sr-only"}>
         {result && t(`buttons.${result}`)}
       </p>
     </div>

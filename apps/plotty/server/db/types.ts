@@ -14,7 +14,7 @@ export interface RedisVoteHash {
   updatedAt: string; // ISO 8601
 }
 
-// tRPC output types
+// Output types of the procedures
 export interface PollResponse {
   id: string;
   encryptedData: string;

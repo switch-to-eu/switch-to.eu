@@ -1,11 +1,12 @@
+import { useMutation } from "@tanstack/react-query";
 import { useState, useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
-import { api } from "@/lib/trpc-client";
+import { orpc } from "@/lib/rpc-client";
 import { encryptData } from "@switch-to-eu/db/crypto";
 import type { DecryptedPoll, EncryptedVoteData } from "@/lib/interfaces";
 import { createSingleFlight } from "@/lib/single-flight";
-import { isConflict } from "@/lib/trpc-errors";
+import { isConflict } from "@/lib/rpc-errors";
 
 interface UseVoteOptions {
   pollId: string;
@@ -14,12 +15,10 @@ interface UseVoteOptions {
 
 export function useVote({ pollId, encryptionKey }: UseVoteOptions) {
   const t = useTranslations("Toasts");
-  const voteMutation = api.poll.vote.useMutation();
+  const voteMutation = useMutation(orpc.poll.vote.mutationOptions());
 
   // Current user state - ID-based
-  const [currentParticipantId, setCurrentParticipantId] = useState<
-    string | null
-  >(null);
+  const [currentParticipantId, setCurrentParticipantId] = useState<string | null>(null);
 
   // Our last saved version. The live update that carries it arrives a moment later.
   const savedVersion = useRef(0);
@@ -30,8 +29,7 @@ export function useVote({ pollId, encryptionKey }: UseVoteOptions) {
   // Load the saved participant ID, and follow it: with the poll open in two tabs,
   // the second tab would otherwise add the same person again.
   useEffect(() => {
-    const load = () =>
-      setCurrentParticipantId((id) => localStorage.getItem(storageKey) ?? id);
+    const load = () => setCurrentParticipantId((id) => localStorage.getItem(storageKey) ?? id);
     load();
     window.addEventListener("storage", load);
     return () => window.removeEventListener("storage", load);
@@ -59,9 +57,7 @@ export function useVote({ pollId, encryptionKey }: UseVoteOptions) {
         id: pollId,
         participantId,
         encryptedVote,
-        expectedVersion: existing
-          ? Math.max(existing.version, savedVersion.current)
-          : undefined,
+        expectedVersion: existing ? Math.max(existing.version, savedVersion.current) : undefined,
       });
 
       savedVersion.current = saved.version;
