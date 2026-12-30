@@ -9,5 +9,6 @@ export const config = {
   // - … if they start with `/api`, `/rpc`, `/_next` or `/_vercel`
   // - … the ones containing a dot (e.g. `favicon.ico`)
   // Result pages have a dot in the scanned domain, so they are listed here.
-  matcher: ["/((?!api|rpc|_next|_vercel|.*\\..*).*)", "/domain/:path*", "/:locale/domain/:path*"],
+  // Name the locales: `/rpc/domain/…` must not match.
+  matcher: ["/((?!api|rpc|_next|_vercel|.*\\..*).*)", "/domain/:path*", "/:locale(en|nl|pt)/domain/:path*"],
 };
