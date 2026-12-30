@@ -3,15 +3,11 @@
 import { useEffect, useState } from "react";
 import { decryptData } from "@switch-to-eu/db/crypto";
 
-import { api } from "@/lib/trpc-client";
+import { useLive } from "@switch-to-eu/rpc/client";
+import { rpc } from "@/lib/rpc-client";
 import { computeScoring, type ScoringResult } from "@/lib/compute-scoring";
 import type { DecryptedQuizData, QuestionContent } from "@/lib/interfaces";
-import type {
-  ParticipantInfo,
-  QuizGone,
-  QuizResponse,
-  QuizStateUpdate,
-} from "@/server/db/types";
+import type { ParticipantInfo, QuizGone, QuizResponse, QuizStateUpdate } from "@/server/db/types";
 
 export interface LiveQuiz {
   quiz: QuizResponse;
@@ -20,7 +16,9 @@ export interface LiveQuiz {
   /** Clock of the server minus the clock of this device, in ms */
   clockOffset: number;
   /** In the active state */
-  question: (QuestionContent & { totalAnswers: number; timerSeconds: number; startedAt: string }) | null;
+  question:
+    | (QuestionContent & { totalAnswers: number; timerSeconds: number; startedAt: string })
+    | null;
   /** In the results and finished states. Computed from server data, so a reload changes nothing. */
   scoring: ScoringResult | null;
 }
@@ -76,17 +74,17 @@ export function useLiveQuiz(quizId: string, encryptionKey: string) {
   } | null>(null);
   const [result, setResult] = useState<Result>({ status: "loading" });
 
-  const { status, error, reset } = api.quiz.subscribe.useSubscription(
-    { quizId },
-    {
-      enabled: isValidId && !!encryptionKey,
-      onData: (update) =>
-        setReceived({
-          update,
-          clockOffset: "gone" in update ? 0 : update.serverNow - Date.now(),
-        }),
-    },
-  );
+  const { status, error, reset } = useLive({
+    key: quizId,
+    enabled: isValidId && !!encryptionKey,
+    open: (options) => rpc.quiz.subscribe({ quizId }, options),
+    isLast: (update) => "gone" in update,
+    onData: (update) =>
+      setReceived({
+        update,
+        clockOffset: "gone" in update ? 0 : update.serverNow - Date.now(),
+      }),
+  });
 
   useEffect(() => {
     if (!received) return;
@@ -120,7 +118,6 @@ export function useLiveQuiz(quizId: string, encryptionKey: string) {
   return {
     result: isValidId ? result : ({ status: "notFound" } satisfies Result),
     isReconnecting:
-      status === "error" ||
-      (status === "connecting" && (result.status === "ready" || !!error)),
+      status === "error" || (status === "connecting" && (result.status === "ready" || !!error)),
   };
 }

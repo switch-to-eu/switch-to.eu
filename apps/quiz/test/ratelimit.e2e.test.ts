@@ -1,7 +1,9 @@
 import { test, expect } from "@playwright/test";
 
 const BASE = "http://localhost:5018";
-const TRPC_URL = `${BASE}/api/trpc`;
+const RPC_URL = `${BASE}/rpc`;
+/** The route refuses a call without this header, against cross-site requests. */
+const RPC_HEADERS = { "x-csrf-token": "orpc" };
 const MCP_URL = `${BASE}/api/mcp/mcp`;
 
 function randomIp() {
@@ -11,16 +13,16 @@ function randomIp() {
 // Run tests in parallel
 test.describe.configure({ mode: "parallel" });
 
-// --- tRPC rate limiting ---
+// --- RPC rate limiting ---
 
-test("tRPC quiz.health is rate-limited per IP", async ({ request }) => {
+test("RPC quiz.health is rate-limited per IP", async ({ request }) => {
   const ip = randomIp();
 
   // Blast 25 concurrent requests — limit is 20/min (set via RATE_LIMIT_MAX in playwright config)
   const results = await Promise.all(
     Array.from({ length: 25 }, () =>
-      request.get(`${TRPC_URL}/quiz.health`, {
-        headers: { "x-forwarded-for": ip },
+      request.get(`${RPC_URL}/quiz/health`, {
+        headers: { ...RPC_HEADERS, "x-forwarded-for": ip },
       }),
     ),
   );
@@ -33,8 +35,8 @@ test("tRPC quiz.health is rate-limited per IP", async ({ request }) => {
   expect(limited).toBe(5);
 
   // A different IP should still work
-  const other = await request.get(`${TRPC_URL}/quiz.health`, {
-    headers: { "x-forwarded-for": randomIp() },
+  const other = await request.get(`${RPC_URL}/quiz/health`, {
+    headers: { ...RPC_HEADERS, "x-forwarded-for": randomIp() },
   });
   expect(other.status()).toBe(200);
 });
@@ -62,9 +64,7 @@ async function mcpCreateQuiz(
         arguments: {
           title: "Rate limit test",
           description: "",
-          questions: [
-            { text: "Q?", options: ["A", "B"], correctIndex: 0 },
-          ],
+          questions: [{ text: "Q?", options: ["A", "B"], correctIndex: 0 }],
           timerSeconds: 0,
           expirationHours: 1,
         },
@@ -82,16 +82,16 @@ async function mcpCreateQuiz(
 test("MCP create_quiz is rate-limited per IP", async ({ request }) => {
   const testIp = randomIp();
 
-  // Exhaust the 20-req/min rate limit with cheap tRPC health calls first
+  // Exhaust the 20-req/min rate limit with cheap RPC health calls first
   await Promise.all(
     Array.from({ length: 20 }, () =>
-      request.get(`${TRPC_URL}/quiz.health`, {
-        headers: { "x-forwarded-for": testIp },
+      request.get(`${RPC_URL}/quiz/health`, {
+        headers: { ...RPC_HEADERS, "x-forwarded-for": testIp },
       }),
     ),
   );
 
-  // Now the MCP call (which internally calls tRPC) should be rate-limited
+  // Now the MCP call (which calls the same procedures) should be rate-limited
   const text = await mcpCreateQuiz(request, testIp);
   expect(text).toContain("Too many requests");
 

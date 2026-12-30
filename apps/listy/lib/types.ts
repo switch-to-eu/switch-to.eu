@@ -43,7 +43,7 @@ export interface RedisItemHash {
   updatedAt: string; // ISO 8601
 }
 
-// --- tRPC output types ---
+// --- Output types of the procedures ---
 
 export interface ListResponse {
   id: string;

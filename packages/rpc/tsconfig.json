@@ -1,0 +1,6 @@
+{
+  "extends": "@switch-to-eu/typescript-config/nextjs.json",
+  "compilerOptions": { "allowImportingTsExtensions": true },
+  "include": ["src", "test", "vitest.config.ts"],
+  "exclude": ["node_modules"]
+}

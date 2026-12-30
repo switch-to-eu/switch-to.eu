@@ -1,7 +1,8 @@
+import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@switch-to-eu/i18n/navigation";
-import { api } from "@/lib/trpc-client";
+import { orpc } from "@/lib/rpc-client";
 
 interface UseDeletePollOptions {
   pollId: string;
@@ -11,7 +12,7 @@ interface UseDeletePollOptions {
 export function useDeletePoll({ pollId, adminToken }: UseDeletePollOptions) {
   const router = useRouter();
   const t = useTranslations("Toasts");
-  const deletePollMutation = api.poll.delete.useMutation();
+  const deletePollMutation = useMutation(orpc.poll.delete.mutationOptions());
 
   const deletePoll = async () => {
     try {

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { api } from "@/lib/trpc-client";
+import { rpc } from "@/lib/rpc-client";
 import { decryptData } from "@switch-to-eu/db/crypto";
 import { useFragment } from "@switch-to-eu/blocks/hooks/use-fragment";
 import type {
@@ -9,7 +9,7 @@ import type {
   Participant,
 } from "@/lib/interfaces";
 import { getPollError, type PollError } from "@/lib/poll-error";
-import { getErrorCode } from "@/lib/trpc-errors";
+import { getErrorCode, useLive } from "@switch-to-eu/rpc/client";
 
 /** A normal reconnect takes about 3 seconds. Only a longer gap is worth a message. */
 const OFFLINE_DELAY_MS = 6000;
@@ -39,7 +39,11 @@ export function useLoadPoll({ pollId }: { pollId: string }): UseLoadPollReturn {
     error: subscriptionError,
     status,
     reset,
-  } = api.poll.subscribe.useSubscription({ id: pollId }, { enabled: !!pollId });
+  } = useLive({
+    key: pollId,
+    enabled: !!pollId,
+    open: (options) => rpc.poll.subscribe({ id: pollId }, options),
+  });
 
   const [isOffline, setIsOffline] = useState(false);
   const hasConnectionError = !!subscriptionError && status === "connecting";
@@ -64,7 +68,7 @@ export function useLoadPoll({ pollId }: { pollId: string }): UseLoadPollReturn {
         // Phase 1: Decrypt poll structure
         const structure = await decryptData<EncryptedPollStructure>(
           pollResponse.encryptedData,
-          encryptionKey
+          encryptionKey,
         );
 
         // Phase 2: Decrypt each vote individually
@@ -73,7 +77,7 @@ export function useLoadPoll({ pollId }: { pollId: string }): UseLoadPollReturn {
           try {
             const { name, availability } = await decryptData<EncryptedVoteData>(
               vote.encryptedVote,
-              encryptionKey
+              encryptionKey,
             );
             participants.push({
               id: vote.participantId,

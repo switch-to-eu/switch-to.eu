@@ -11,7 +11,12 @@ const nextConfig: NextConfig = {
   output: "standalone",
   transpilePackages: [
     "@switch-to-eu/ui",
-    "@switch-to-eu/trpc",
+    "@switch-to-eu/auth-guard",
+    "@switch-to-eu/data-live",
+    "@switch-to-eu/forms",
+    "@switch-to-eu/observability",
+    "@switch-to-eu/orpc",
+    "@switch-to-eu/rpc",
     "@switch-to-eu/db",
     "@switch-to-eu/i18n",
     "@switch-to-eu/blocks",

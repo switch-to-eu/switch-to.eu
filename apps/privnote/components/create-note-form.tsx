@@ -3,13 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation } from "@tanstack/react-query";
+import { getErrorCode } from "@switch-to-eu/rpc/client";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { generateEncryptionKey, encryptData } from "@switch-to-eu/db/crypto";
 import { mainSiteUrl } from "@switch-to-eu/blocks/data/main-site";
 import { buildKeyLink } from "@switch-to-eu/blocks/lib/fragment";
 import { getPathname, Link } from "@switch-to-eu/i18n/navigation";
 
-import { api } from "@/lib/trpc-client";
+import { orpc } from "@/lib/rpc-client";
 import { deriveKeyCheck, hashPassword } from "@/lib/crypto";
 import { useHydrated } from "@switch-to-eu/blocks/hooks/use-hydrated";
 import {
@@ -56,17 +58,16 @@ export function CreateNoteForm() {
   const isHydrated = useHydrated();
   const busy = useRef(false);
 
-  const { control, handleSubmit, watch, getValues, reset } =
-    useForm<CreateNoteFormData>({
-      resolver: zodResolver(
-        createNoteSchema({
-          required: v("required"),
-          maxLength: v("maxLength"),
-          termsRequired: v("termsRequired"),
-        }),
-      ),
-      defaultValues: draft ?? EMPTY_FORM,
-    });
+  const { control, handleSubmit, watch, getValues, reset } = useForm<CreateNoteFormData>({
+    resolver: zodResolver(
+      createNoteSchema({
+        required: v("required"),
+        maxLength: v("maxLength"),
+        termsRequired: v("termsRequired"),
+      }),
+    ),
+    defaultValues: draft ?? EMPTY_FORM,
+  });
 
   // Save on each change: the new form mounts before this one unmounts.
   useEffect(() => {
@@ -78,7 +79,7 @@ export function CreateNoteForm() {
 
   const contentLength = watch("content").length;
 
-  const createNote = api.note.create.useMutation({ networkMode: "always" });
+  const createNote = useMutation(orpc.note.create.mutationOptions({ networkMode: "always" }));
 
   const onSubmit = async (data: CreateNoteFormData) => {
     if (busy.current) return;
@@ -126,15 +127,13 @@ export function CreateNoteForm() {
       // A full page load, so that the note does not stay in memory.
       window.location.href = `${shareUrl}&${details}`;
     } catch (cause) {
-      const code = (cause as { data?: { code?: string } | null }).data?.code;
-      setError(code === "TOO_MANY_REQUESTS" ? "too_many" : "failed");
+      setError(getErrorCode(cause) === "TOO_MANY_REQUESTS" ? "too_many" : "failed");
       busy.current = false;
       setIsSubmitting(false);
     }
   };
 
-  const consentLink =
-    "text-tool-primary underline underline-offset-2 hover:no-underline";
+  const consentLink = "text-tool-primary underline underline-offset-2 hover:no-underline";
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-7">
@@ -153,22 +152,16 @@ export function CreateNoteForm() {
                 readOnly={!isHydrated}
                 id={field.name}
                 aria-invalid={fieldState.invalid}
-                aria-describedby={
-                  fieldState.invalid ? "content-error" : undefined
-                }
+                aria-describedby={fieldState.invalid ? "content-error" : undefined}
                 placeholder={t("contentPlaceholder")}
                 className="max-h-[50vh] min-h-48 overflow-y-auto font-mono"
               />
-              {fieldState.invalid && (
-                <FieldError id="content-error" errors={[fieldState.error]} />
-              )}
+              {fieldState.invalid && <FieldError id="content-error" errors={[fieldState.error]} />}
               {contentLength >= COUNTER_FROM && (
                 <p
                   className={cn(
                     "text-right text-sm tabular-nums",
-                    contentLength > MAX_NOTE_LENGTH
-                      ? "text-destructive"
-                      : "text-muted-foreground",
+                    contentLength > MAX_NOTE_LENGTH ? "text-destructive" : "text-muted-foreground",
                   )}
                 >
                   {t("characterCount", {
@@ -187,9 +180,7 @@ export function CreateNoteForm() {
         control={control}
         render={({ field }) => (
           <fieldset>
-            <legend className="mb-3 text-sm font-medium">
-              {t("expiryLabel")}
-            </legend>
+            <legend className="mb-3 text-sm font-medium">{t("expiryLabel")}</legend>
             <div className="flex flex-wrap gap-2">
               {EXPIRY_OPTIONS.map((option) => (
                 <label
@@ -225,9 +216,7 @@ export function CreateNoteForm() {
               aria-describedby="burn-description"
             />
             <FieldContent>
-              <FieldLabel htmlFor={field.name}>
-                {t("burnAfterReading")}
-              </FieldLabel>
+              <FieldLabel htmlFor={field.name}>{t("burnAfterReading")}</FieldLabel>
               <FieldDescription id="burn-description">
                 {field.value ? t("burnOn") : t("burnOff")}
               </FieldDescription>
@@ -275,18 +264,11 @@ export function CreateNoteForm() {
               className="mt-0.5"
             />
             <div className="flex flex-col gap-1">
-              <label
-                htmlFor={field.name}
-                className="cursor-pointer text-sm text-muted-foreground"
-              >
+              <label htmlFor={field.name} className="cursor-pointer text-sm text-muted-foreground">
                 {t.rich("termsLabel", {
                   // New tabs, so that the note in this form stays.
                   privacy: (chunks) => (
-                    <Link
-                      href="/privacy"
-                      target="_blank"
-                      className={consentLink}
-                    >
+                    <Link href="/privacy" target="_blank" className={consentLink}>
                       {chunks}
                     </Link>
                   ),
@@ -302,9 +284,7 @@ export function CreateNoteForm() {
                   ),
                 })}
               </label>
-              {fieldState.error && (
-                <FieldError id="terms-error" errors={[fieldState.error]} />
-              )}
+              {fieldState.error && <FieldError id="terms-error" errors={[fieldState.error]} />}
             </div>
           </div>
         )}

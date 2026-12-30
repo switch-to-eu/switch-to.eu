@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/require-await -- the mock keeps the async signature of the redis client. */
 /**
  * Lightweight in-memory mock for the `redis` v4 package.
- * Implements the subset of RedisClientType methods used by our tRPC routers.
+ * Implements the subset of RedisClientType methods used by our routers.
  * Use in vitest tests with vi.mock("@switch-to-eu/db/redis", ...).
  */
 export class MockRedis {
@@ -97,7 +97,13 @@ export class MockRedis {
     let deleted = 0;
     for (const key of keyArray) {
       this.ttls.delete(key);
-      if (this.hashes.delete(key) || this.sets.delete(key) || this.counters.delete(key) || this.strings.delete(key) || this.lists.delete(key)) {
+      if (
+        this.hashes.delete(key) ||
+        this.sets.delete(key) ||
+        this.counters.delete(key) ||
+        this.strings.delete(key) ||
+        this.lists.delete(key)
+      ) {
         deleted++;
       }
     }
@@ -118,10 +124,7 @@ export class MockRedis {
    * Minimal eval implementation for Lua scripts used in our routers.
    * Executes the script logic in JS instead of actual Lua.
    */
-  async eval(
-    script: string,
-    options: { keys: string[]; arguments: string[] },
-  ): Promise<unknown> {
+  async eval(script: string, options: { keys: string[]; arguments: string[] }): Promise<unknown> {
     const { keys, arguments: args } = options;
     // submitAnswer atomic check-and-set script
     if (script.includes("HEXISTS") && script.includes("RPUSH")) {

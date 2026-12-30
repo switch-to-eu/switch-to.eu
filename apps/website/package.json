@@ -26,6 +26,7 @@
     "@switch-to-eu/db": "workspace:*",
     "@switch-to-eu/env": "workspace:*",
     "@switch-to-eu/i18n": "workspace:*",
+    "@switch-to-eu/rpc": "workspace:*",
     "@switch-to-eu/security-headers": "workspace:*",
     "@switch-to-eu/ui": "workspace:*",
     "@tailwindcss/typography": "catalog:",

@@ -5,7 +5,7 @@ import { FileWarning } from "lucide-react";
 import { fontVariables } from "@switch-to-eu/ui/fonts";
 import { getTranslations } from "next-intl/server";
 
-import { TRPCReactProvider } from "@/lib/trpc-client";
+import { RpcProvider } from "@switch-to-eu/rpc/client";
 import { Header } from "@switch-to-eu/blocks/components/header";
 import { Footer } from "@switch-to-eu/blocks/components/footer";
 import { CreateLink } from "@switch-to-eu/blocks/components/create-link";
@@ -77,8 +77,8 @@ export default async function LocaleLayout({
       title: navT("tools"),
       dropdown: "mega",
       children: allTools
-        .filter(tool => tool.id !== "privnote")
-        .map(tool => ({
+        .filter((tool) => tool.id !== "privnote")
+        .map((tool) => ({
           title: tool.name,
           href: tool.url,
           description: toolsT(tool.id as Parameters<typeof toolsT>[0]),
@@ -93,7 +93,7 @@ export default async function LocaleLayout({
     <html lang={locale} className={fontVariables}>
       <body>
         <NextIntlClientProvider>
-          <TRPCReactProvider>
+          <RpcProvider>
             <div className="flex min-h-screen flex-col bg-background">
               <SkipLink />
               <Header
@@ -151,13 +151,15 @@ export default async function LocaleLayout({
                 ]}
                 branding={
                   <div className="flex flex-col gap-1">
-                    <span className="text-lg font-black tracking-wide uppercase text-white">PrivNote</span>
+                    <span className="text-lg font-black tracking-wide uppercase text-white">
+                      PrivNote
+                    </span>
                     <BrandIndicator locale={locale} />
                   </div>
                 }
               />
             </div>
-          </TRPCReactProvider>
+          </RpcProvider>
         </NextIntlClientProvider>
       </body>
     </html>

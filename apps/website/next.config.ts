@@ -15,6 +15,12 @@ const nextConfig: NextConfig = {
     "@switch-to-eu/i18n",
     "@switch-to-eu/blocks",
     "@switch-to-eu/env",
+    "@switch-to-eu/auth-guard",
+    "@switch-to-eu/db",
+    "@switch-to-eu/forms",
+    "@switch-to-eu/observability",
+    "@switch-to-eu/orpc",
+    "@switch-to-eu/rpc",
     "@switch-to-eu/security-headers",
   ],
   // Content lives in /content at the repo root (markdown words + data.yml
@@ -27,9 +33,7 @@ const nextConfig: NextConfig = {
   pageExtensions: ["ts", "tsx", "js", "jsx", "md", "mdx"],
   images: {
     // Guide videos live on Vercel Blob (too large for git).
-    remotePatterns: [
-      { protocol: "https", hostname: "*.public.blob.vercel-storage.com" },
-    ],
+    remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
   },
   redirects() {
     return [

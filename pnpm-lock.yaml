@@ -231,6 +231,18 @@ catalogs:
     '@modelcontextprotocol/server':
       specifier: 2.5.0
       version: 2.5.0
+    '@orpc/client':
+      specifier: 1.17.3
+      version: 1.17.3
+    '@orpc/contract':
+      specifier: 1.17.3
+      version: 1.17.3
+    '@orpc/server':
+      specifier: 1.17.3
+      version: 1.17.3
+    '@orpc/tanstack-query':
+      specifier: 1.17.3
+      version: 1.17.3
     '@playwright/test':
       specifier: ^1.64.1
       version: 1.64.1
@@ -241,20 +253,11 @@ catalogs:
       specifier: ^0.5.20
       version: 0.5.20
     '@tanstack/react-query':
-      specifier: ^5.105.3
-      version: 5.105.3
+      specifier: 5.108.6
+      version: 5.108.6
     '@testcontainers/redis':
       specifier: ^11.14.0
       version: 11.14.0
-    '@trpc/client':
-      specifier: ^11.24.0
-      version: 11.24.0
-    '@trpc/react-query':
-      specifier: ^11.24.0
-      version: 11.24.0
-    '@trpc/server':
-      specifier: ^11.24.0
-      version: 11.24.0
     '@types/node':
       specifier: 24.19.4
       version: 24.19.4
@@ -321,6 +324,12 @@ catalogs:
     postcss:
       specifier: ^8.5.32
       version: 8.5.32
+    posthog-js:
+      specifier: 1.457.11
+      version: 1.457.11
+    posthog-node:
+      specifier: 6.7.0
+      version: 6.7.0
     prettier:
       specifier: ^3.9.10
       version: 3.9.10
@@ -351,9 +360,6 @@ catalogs:
     sonner:
       specifier: ^2.0.8
       version: 2.0.8
-    superjson:
-      specifier: ^2.2.6
-      version: 2.2.6
     tailwind-merge:
       specifier: ^3.7.0
       version: 3.7.0
@@ -493,9 +499,6 @@ importers:
       sonner:
         specifier: 'catalog:'
         version: 2.0.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      superjson:
-        specifier: 'catalog:'
-        version: 2.2.6
       tailwind-merge:
         specifier: 'catalog:'
         version: 3.7.0
@@ -593,27 +596,18 @@ importers:
       '@switch-to-eu/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
+      '@switch-to-eu/rpc':
+        specifier: workspace:*
+        version: link:../../packages/rpc
       '@switch-to-eu/security-headers':
         specifier: workspace:*
         version: link:../../packages/security-headers
-      '@switch-to-eu/trpc':
-        specifier: workspace:*
-        version: link:../../packages/trpc
       '@switch-to-eu/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@tanstack/react-query':
         specifier: 'catalog:'
-        version: 5.105.3(@types/react@19.3.3)(react@19.3.1)
-      '@trpc/client':
-        specifier: 'catalog:'
-        version: 11.24.0(@trpc/server@11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2))(typescript@7.1.2)
-      '@trpc/react-query':
-        specifier: 'catalog:'
-        version: 11.24.0(@tanstack/react-query@5.105.3(@types/react@19.3.3)(react@19.3.1))(@trpc/client@11.24.0(@trpc/server@11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2))(typescript@7.1.2))(@trpc/server@11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2))(react@19.3.1)(typescript@7.1.2)
-      '@trpc/server':
-        specifier: 'catalog:'
-        version: 11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2)
+        version: 5.108.6(@types/react@19.3.3)(react@19.3.1)
       class-variance-authority:
         specifier: 'catalog:'
         version: 0.7.1
@@ -650,9 +644,6 @@ importers:
       sonner:
         specifier: 'catalog:'
         version: 2.0.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      superjson:
-        specifier: 'catalog:'
-        version: 2.2.6
       tailwind-merge:
         specifier: 'catalog:'
         version: 3.7.0
@@ -723,27 +714,18 @@ importers:
       '@switch-to-eu/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
+      '@switch-to-eu/rpc':
+        specifier: workspace:*
+        version: link:../../packages/rpc
       '@switch-to-eu/security-headers':
         specifier: workspace:*
         version: link:../../packages/security-headers
-      '@switch-to-eu/trpc':
-        specifier: workspace:*
-        version: link:../../packages/trpc
       '@switch-to-eu/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@tanstack/react-query':
         specifier: 'catalog:'
-        version: 5.105.3(@types/react@19.3.3)(react@19.3.1)
-      '@trpc/client':
-        specifier: 'catalog:'
-        version: 11.24.0(@trpc/server@11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2))(typescript@7.1.2)
-      '@trpc/react-query':
-        specifier: 'catalog:'
-        version: 11.24.0(@tanstack/react-query@5.105.3(@types/react@19.3.3)(react@19.3.1))(@trpc/client@11.24.0(@trpc/server@11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2))(typescript@7.1.2))(@trpc/server@11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2))(react@19.3.1)(typescript@7.1.2)
-      '@trpc/server':
-        specifier: 'catalog:'
-        version: 11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2)
+        version: 5.108.6(@types/react@19.3.3)(react@19.3.1)
       class-variance-authority:
         specifier: 'catalog:'
         version: 0.7.1
@@ -783,9 +765,6 @@ importers:
       sonner:
         specifier: 'catalog:'
         version: 2.0.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      superjson:
-        specifier: 'catalog:'
-        version: 2.2.6
       tailwind-merge:
         specifier: 'catalog:'
         version: 3.7.0
@@ -862,27 +841,18 @@ importers:
       '@switch-to-eu/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
+      '@switch-to-eu/rpc':
+        specifier: workspace:*
+        version: link:../../packages/rpc
       '@switch-to-eu/security-headers':
         specifier: workspace:*
         version: link:../../packages/security-headers
-      '@switch-to-eu/trpc':
-        specifier: workspace:*
-        version: link:../../packages/trpc
       '@switch-to-eu/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@tanstack/react-query':
         specifier: 'catalog:'
-        version: 5.105.3(@types/react@19.3.3)(react@19.3.1)
-      '@trpc/client':
-        specifier: 'catalog:'
-        version: 11.24.0(@trpc/server@11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2))(typescript@7.1.2)
-      '@trpc/react-query':
-        specifier: 'catalog:'
-        version: 11.24.0(@tanstack/react-query@5.105.3(@types/react@19.3.3)(react@19.3.1))(@trpc/client@11.24.0(@trpc/server@11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2))(typescript@7.1.2))(@trpc/server@11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2))(react@19.3.1)(typescript@7.1.2)
-      '@trpc/server':
-        specifier: 'catalog:'
-        version: 11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2)
+        version: 5.108.6(@types/react@19.3.3)(react@19.3.1)
       class-variance-authority:
         specifier: 'catalog:'
         version: 0.7.1
@@ -919,9 +889,6 @@ importers:
       sonner:
         specifier: 'catalog:'
         version: 2.0.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      superjson:
-        specifier: 'catalog:'
-        version: 2.2.6
       tailwind-merge:
         specifier: 'catalog:'
         version: 3.7.0
@@ -1001,27 +968,18 @@ importers:
       '@switch-to-eu/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
+      '@switch-to-eu/rpc':
+        specifier: workspace:*
+        version: link:../../packages/rpc
       '@switch-to-eu/security-headers':
         specifier: workspace:*
         version: link:../../packages/security-headers
-      '@switch-to-eu/trpc':
-        specifier: workspace:*
-        version: link:../../packages/trpc
       '@switch-to-eu/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@tanstack/react-query':
         specifier: 'catalog:'
-        version: 5.105.3(@types/react@19.3.3)(react@19.3.1)
-      '@trpc/client':
-        specifier: 'catalog:'
-        version: 11.24.0(@trpc/server@11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2))(typescript@7.1.2)
-      '@trpc/react-query':
-        specifier: 'catalog:'
-        version: 11.24.0(@tanstack/react-query@5.105.3(@types/react@19.3.3)(react@19.3.1))(@trpc/client@11.24.0(@trpc/server@11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2))(typescript@7.1.2))(@trpc/server@11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2))(react@19.3.1)(typescript@7.1.2)
-      '@trpc/server':
-        specifier: 'catalog:'
-        version: 11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2)
+        version: 5.108.6(@types/react@19.3.3)(react@19.3.1)
       class-variance-authority:
         specifier: 'catalog:'
         version: 0.7.1
@@ -1064,9 +1022,6 @@ importers:
       sonner:
         specifier: 'catalog:'
         version: 2.0.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      superjson:
-        specifier: 'catalog:'
-        version: 2.2.6
       tailwind-merge:
         specifier: 'catalog:'
         version: 3.7.0
@@ -1225,6 +1180,9 @@ importers:
       '@switch-to-eu/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
+      '@switch-to-eu/rpc':
+        specifier: workspace:*
+        version: link:../../packages/rpc
       '@switch-to-eu/security-headers':
         specifier: workspace:*
         version: link:../../packages/security-headers
@@ -1391,12 +1349,12 @@ importers:
       '@switch-to-eu/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
+      '@switch-to-eu/rpc':
+        specifier: workspace:*
+        version: link:../../packages/rpc
       '@switch-to-eu/security-headers':
         specifier: workspace:*
         version: link:../../packages/security-headers
-      '@switch-to-eu/trpc':
-        specifier: workspace:*
-        version: link:../../packages/trpc
       '@switch-to-eu/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -1405,16 +1363,7 @@ importers:
         version: 0.5.20(tailwindcss@4.3.5)
       '@tanstack/react-query':
         specifier: 'catalog:'
-        version: 5.105.3(@types/react@19.3.3)(react@19.3.1)
-      '@trpc/client':
-        specifier: 'catalog:'
-        version: 11.24.0(@trpc/server@11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2))(typescript@7.1.2)
-      '@trpc/react-query':
-        specifier: 'catalog:'
-        version: 11.24.0(@tanstack/react-query@5.105.3(@types/react@19.3.3)(react@19.3.1))(@trpc/client@11.24.0(@trpc/server@11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2))(typescript@7.1.2))(@trpc/server@11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2))(react@19.3.1)(typescript@7.1.2)
-      '@trpc/server':
-        specifier: 'catalog:'
-        version: 11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2)
+        version: 5.108.6(@types/react@19.3.3)(react@19.3.1)
       class-variance-authority:
         specifier: 'catalog:'
         version: 0.7.1
@@ -1448,9 +1397,6 @@ importers:
       server-only:
         specifier: 'catalog:'
         version: 0.0.1
-      superjson:
-        specifier: 'catalog:'
-        version: 2.2.6
       tailwind-merge:
         specifier: 'catalog:'
         version: 3.7.0
@@ -1500,6 +1446,25 @@ importers:
       vite:
         specifier: 'catalog:'
         version: 8.4.6(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.107.1)(tsx@4.23.15)(yaml@2.9.1)
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@24.19.4)(jsdom@28.1.0)(vite@8.4.6(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.107.1)(tsx@4.23.15)(yaml@2.9.1))
+
+  packages/auth-guard:
+    dependencies:
+      '@switch-to-eu/client-state':
+        specifier: workspace:*
+        version: link:../client-state
+    devDependencies:
+      '@switch-to-eu/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.19.4
+      typescript:
+        specifier: 'catalog:'
+        version: 7.1.2
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@24.19.4)(jsdom@28.1.0)(vite@8.4.6(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.107.1)(tsx@4.23.15)(yaml@2.9.1))
@@ -1559,6 +1524,56 @@ importers:
         specifier: 'catalog:'
         version: 7.1.2
 
+  packages/client-state:
+    dependencies:
+      next:
+        specifier: '>=16'
+        version: 16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1)
+    devDependencies:
+      '@switch-to-eu/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.19.4
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      typescript:
+        specifier: 'catalog:'
+        version: 7.1.2
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+
+  packages/data-live:
+    dependencies:
+      '@orpc/client':
+        specifier: 'catalog:'
+        version: 1.17.3(@opentelemetry/api@1.9.1)
+    devDependencies:
+      '@switch-to-eu/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@tanstack/react-query':
+        specifier: 'catalog:'
+        version: 5.108.6(@types/react@19.3.3)(react@19.3.1)
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.19.4
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      typescript:
+        specifier: 'catalog:'
+        version: 7.1.2
+
   packages/db:
     dependencies:
       '@switch-to-eu/env':
@@ -1586,24 +1601,15 @@ importers:
       '@switch-to-eu/test-kit':
         specifier: workspace:*
         version: link:../test-kit
-      '@switch-to-eu/trpc':
-        specifier: workspace:*
-        version: link:../trpc
       '@switch-to-eu/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
       '@testcontainers/redis':
         specifier: 'catalog:'
         version: 11.14.0(bare-buffer@3.7.1)
-      '@trpc/server':
-        specifier: 'catalog:'
-        version: 11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2)
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.4
-      superjson:
-        specifier: 'catalog:'
-        version: 2.2.6
       testcontainers:
         specifier: 'catalog:'
         version: 11.14.0(bare-buffer@3.7.1)
@@ -1688,6 +1694,33 @@ importers:
         specifier: 6.0.3
         version: 6.0.3
 
+  packages/forms:
+    devDependencies:
+      '@hookform/resolvers':
+        specifier: 'catalog:'
+        version: 5.9.2(@standard-schema/spec@1.1.0)(react-hook-form@7.91.0(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7)
+      '@switch-to-eu/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.19.4
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-hook-form:
+        specifier: 'catalog:'
+        version: 7.91.0(@types/react@19.3.3)(react@19.3.1)
+      typescript:
+        specifier: 'catalog:'
+        version: 7.1.2
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+
   packages/i18n:
     dependencies:
       '@switch-to-eu/env':
@@ -1771,6 +1804,131 @@ importers:
         specifier: 'catalog:'
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@24.19.4)(jsdom@28.1.0)(vite@8.4.6(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.107.1)(tsx@4.23.15)(yaml@2.9.1))
 
+  packages/observability:
+    dependencies:
+      posthog-js:
+        specifier: 'catalog:'
+        version: 1.457.11(@types/react@19.3.3)(react@19.3.1)
+      posthog-node:
+        specifier: 'catalog:'
+        version: 6.7.0(@opentelemetry/api@1.9.1)
+      react:
+        specifier: '>=18'
+        version: 19.3.1
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+
+  packages/orpc:
+    dependencies:
+      '@orpc/contract':
+        specifier: 'catalog:'
+        version: 1.17.3(@opentelemetry/api@1.9.1)
+      '@orpc/server':
+        specifier: 'catalog:'
+        version: 1.17.3(@opentelemetry/api@1.9.1)(ws@8.23.4)
+      '@switch-to-eu/auth-guard':
+        specifier: workspace:*
+        version: link:../auth-guard
+      '@switch-to-eu/forms':
+        specifier: workspace:*
+        version: link:../forms
+      '@switch-to-eu/observability':
+        specifier: workspace:*
+        version: link:../observability
+    devDependencies:
+      '@switch-to-eu/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.19.4
+      typescript:
+        specifier: 'catalog:'
+        version: 7.1.2
+
+  packages/rpc:
+    dependencies:
+      '@orpc/client':
+        specifier: 'catalog:'
+        version: 1.17.3(@opentelemetry/api@1.9.1)
+      '@orpc/contract':
+        specifier: 'catalog:'
+        version: 1.17.3(@opentelemetry/api@1.9.1)
+      '@orpc/server':
+        specifier: 'catalog:'
+        version: 1.17.3(@opentelemetry/api@1.9.1)(ws@8.23.4)
+      '@orpc/tanstack-query':
+        specifier: 'catalog:'
+        version: 1.17.3(@opentelemetry/api@1.9.1)(@orpc/client@1.17.3(@opentelemetry/api@1.9.1))(@tanstack/query-core@5.108.6)
+      '@switch-to-eu/auth-guard':
+        specifier: workspace:*
+        version: link:../auth-guard
+      '@switch-to-eu/data-live':
+        specifier: workspace:*
+        version: link:../data-live
+      '@switch-to-eu/db':
+        specifier: workspace:*
+        version: link:../db
+      '@switch-to-eu/env':
+        specifier: workspace:*
+        version: link:../env
+      '@switch-to-eu/observability':
+        specifier: workspace:*
+        version: link:../observability
+      '@switch-to-eu/orpc':
+        specifier: workspace:*
+        version: link:../orpc
+      '@tanstack/react-query':
+        specifier: 'catalog:'
+        version: 5.108.6(@types/react@19.3.3)(react@19.3.1)
+      server-only:
+        specifier: 'catalog:'
+        version: 0.0.1
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@switch-to-eu/eslint-config':
+        specifier: workspace:*
+        version: link:../eslint-config
+      '@switch-to-eu/test-kit':
+        specifier: workspace:*
+        version: link:../test-kit
+      '@switch-to-eu/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@testing-library/react':
+        specifier: ^16.3.3
+        version: 16.3.3(@testing-library/dom@10.4.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.19.4
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      jsdom:
+        specifier: ^28.1.0
+        version: 28.1.0
+      next:
+        specifier: 'catalog:'
+        version: 16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
+      typescript:
+        specifier: 'catalog:'
+        version: 7.1.2
+      vite:
+        specifier: 'catalog:'
+        version: 8.4.6(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.107.1)(tsx@4.23.15)(yaml@2.9.1)
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@24.19.4)(jsdom@28.1.0)(vite@8.4.6(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.107.1)(tsx@4.23.15)(yaml@2.9.1))
+
   packages/security-headers:
     devDependencies:
       '@playwright/test':
@@ -1804,55 +1962,6 @@ importers:
       eslint:
         specifier: 'catalog:'
         version: 10.16.0(jiti@2.7.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.1.2
-
-  packages/trpc:
-    dependencies:
-      '@switch-to-eu/env':
-        specifier: workspace:*
-        version: link:../env
-      '@tanstack/react-query':
-        specifier: 'catalog:'
-        version: 5.105.3(@types/react@19.3.3)(react@19.3.1)
-      '@trpc/client':
-        specifier: 'catalog:'
-        version: 11.24.0(@trpc/server@11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2))(typescript@7.1.2)
-      '@trpc/react-query':
-        specifier: 'catalog:'
-        version: 11.24.0(@tanstack/react-query@5.105.3(@types/react@19.3.3)(react@19.3.1))(@trpc/client@11.24.0(@trpc/server@11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2))(typescript@7.1.2))(@trpc/server@11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2))(react@19.3.1)(typescript@7.1.2)
-      '@trpc/server':
-        specifier: 'catalog:'
-        version: 11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2)
-      next:
-        specifier: 'catalog:'
-        version: 16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1)
-      react:
-        specifier: 'catalog:'
-        version: 19.3.1
-      server-only:
-        specifier: 'catalog:'
-        version: 0.0.1
-      superjson:
-        specifier: 'catalog:'
-        version: 2.2.6
-      zod:
-        specifier: 'catalog:'
-        version: 4.6.7
-    devDependencies:
-      '@switch-to-eu/eslint-config':
-        specifier: workspace:*
-        version: link:../eslint-config
-      '@switch-to-eu/typescript-config':
-        specifier: workspace:*
-        version: link:../typescript-config
-      '@types/node':
-        specifier: 'catalog:'
-        version: 24.19.4
-      '@types/react':
-        specifier: 'catalog:'
-        version: 19.3.3
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -3210,6 +3319,63 @@ packages:
     resolution: {integrity: sha512-gLyJlPHPZYdAk1JENA9LeHejZe1Ti77/pTeFm/nMXmQH/HFZlcS/O2XJB+L8fkbrNSqhdtlvjBVjxwUYanNH5Q==}
     engines: {node: '>=8.0.0'}
 
+  '@orpc/client@1.17.3':
+    resolution: {integrity: sha512-6vGRv0f+fXoSxOg0vDtHcYzpHJKgifHN0ftwKx47FY6xxfWbMJBYj9EUJ2dYWI6FAbLIzvLZ8G/8MDawJ0Usiw==}
+
+  '@orpc/contract@1.17.3':
+    resolution: {integrity: sha512-NVahBy1pnzJLSr+ZMh4kkgUvzr2mtYnxO2pN/nyB4bVhb5t07EoxUfKK3mVZhCRhs2Z4ZcUtUCl7b/nYSHG+mA==}
+
+  '@orpc/interop@1.17.3':
+    resolution: {integrity: sha512-96imTWU5/bCmLJtK4cdJ0k7i9ZHGu4tX/yWAOhNG6m+LKGqUUUQGif6s0X1+xob57ZVfcMhLcgS947yLGWtvHw==}
+
+  '@orpc/server@1.17.3':
+    resolution: {integrity: sha512-mIVI7kJ82Qv49m/Zf4sctaRn+mZaEVJf/IWbsGAszK3Oqek0jg+AKDV1g1uBVx2mFDJ2cmKcP1du1FRAqMmuQg==}
+    peerDependencies:
+      crossws: '>=0.3.4'
+      ws: ^8.23.0
+    peerDependenciesMeta:
+      crossws:
+        optional: true
+      ws:
+        optional: true
+
+  '@orpc/shared@1.17.3':
+    resolution: {integrity: sha512-vwWARrgFyaNkSNUfQL14np3GSMlfeaecbPsKhPo8diDfGo04aSuuznJeKGzim3w9FL0lS1cRjTsyO9KwlLJ6Kw==}
+    peerDependencies:
+      '@opentelemetry/api': '>=1.9.0'
+    peerDependenciesMeta:
+      '@opentelemetry/api':
+        optional: true
+
+  '@orpc/standard-server-aws-lambda@1.17.3':
+    resolution: {integrity: sha512-O7REcSrANaLTspH2QSbj3YLZGknS/NlKvugHTBppalg1SSnrllJuUVmtJoWy9P7MMCnOPJh362giLjJ/KulXow==}
+
+  '@orpc/standard-server-fastify@1.17.3':
+    resolution: {integrity: sha512-Un65odkfuHxyp9g8NLi1gbIAj2+QLHqpneZBt9yrQ91fwf6E/IiLxeoIfjBHyoMpQcHkG+LljzquLSmjy3AcwA==}
+    peerDependencies:
+      fastify: '>=5.6.1'
+    peerDependenciesMeta:
+      fastify:
+        optional: true
+
+  '@orpc/standard-server-fetch@1.17.3':
+    resolution: {integrity: sha512-WyA/FQIuHZKh3rAb0Vsy/xc12KTjmo7H63F+dwNyfrMEM6byWEfHm9Yh/w2ynOFP8GRnfUQrIKv5oKMWMJpvTA==}
+
+  '@orpc/standard-server-node@1.17.3':
+    resolution: {integrity: sha512-1/oC1kgM+FQmQVTQmzhQ0wLCE/+QUuk7gEwhuLZdtLHTPOcuNY++39sS+9AWQj+/1jKzn+3EHmUjeQjcdw/YpQ==}
+
+  '@orpc/standard-server-peer@1.17.3':
+    resolution: {integrity: sha512-Co7fI7XaOdZqcAAlbpPfMxiyWr7qRXY0wS/3bKZqi752R3IHpAjzqR0lo1ueOX8BGRgeFSnr8BUexJ9jw6VvZA==}
+
+  '@orpc/standard-server@1.17.3':
+    resolution: {integrity: sha512-Tsi2+q0wliCRsZbwIlUjXkd9emscNisYESgXq7MNDHpni1NJLMMHFL+1HdIV3/EC1v6bMm3fG68GyWKzETi5TQ==}
+
+  '@orpc/tanstack-query@1.17.3':
+    resolution: {integrity: sha512-Ob4IiDSZHsVkdmAUorhuUq1EuDHRNRaW969LTnBuZA5ext7No5bz244AfSjQIKa9BH1sgwAj9cw21CHMdJiGyw==}
+    peerDependencies:
+      '@orpc/client': 1.17.3
+      '@tanstack/query-core': '>=5.80.2'
+
   '@oxc-parser/binding-android-arm-eabi@0.161.0':
     resolution: {integrity: sha512-7rZxHs0ZndC5wp8OAooueAJp+qMjycAvhGerKMg8Kc3y2x7pdvqJ6m9YxIwZ/cao0/w9R5/HL63zRMWrL7+PYQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -3801,6 +3967,15 @@ packages:
     resolution: {integrity: sha512-IaYGml/nSOiZWROfPtuIL7neuu9qDOZ3TNvNljUIrhDMxiGTgPjzj/g9p9RxpS2tSepPDRY+UwAaEeiKtUvIAg==}
     engines: {node: '>=20'}
     hasBin: true
+
+  '@posthog/browser-common@0.15.8':
+    resolution: {integrity: sha512-tG0obJQcMmyIRloqylxM9BuE5FAkhjKYveG/HIiv8zvnvBLgBDaKQ+Hl9qlTwPYxduOAdORRI7YxUaVpHUECVQ==}
+
+  '@posthog/core@1.74.5':
+    resolution: {integrity: sha512-B7tID2oO24Vk/+dhlDCx+JFOuDyWXynmkCroeH8XK5We/ONJrQxE7yniGHhpNtq/S+iIHSd7WI0RqYrFqvDkeg==}
+
+  '@posthog/types@1.430.2':
+    resolution: {integrity: sha512-lArG9BNKELOS0nf2POs5muxeouUjc8ZkLx/Dy5dVk0dLoL5v8UygaySyGfMdTlw9GsbLRspNVw+0Ctz86rYwCA==}
 
   '@protobufjs/aspromise@1.1.2':
     resolution: {integrity: sha512-j+gKExEuLmKwvz3OgROXtrJ2UG2x8Ch2YZUxahh+s1F2HZ+wAceUNLkvy6zKCPVRkU++ZWQrdxsUeQXmcg4uoQ==}
@@ -4885,11 +5060,11 @@ packages:
     peerDependencies:
       tailwindcss: '>=3.0.0 || >=4.0.0 || insiders'
 
-  '@tanstack/query-core@5.105.3':
-    resolution: {integrity: sha512-v1rbNy7MB/4Akth7CQH+CerV13K7Ok9hAusEsfz4sCjDdu3/kOSJPoWfoB+YjdEX1eBFBWKNAGE5nqZCgdlHDw==}
+  '@tanstack/query-core@5.108.6':
+    resolution: {integrity: sha512-HvF8gQzWHTd3rSQcY/0wa11qeeCXSd5AOiqzJGiE6tSnA81Y61/aEgt9j94FcBPscMNof+ViDnWPBCOOrxW2fw==}
 
-  '@tanstack/react-query@5.105.3':
-    resolution: {integrity: sha512-dj5hGWZmwoc9NG4enoXuYbiYwb5FxgJYPVv06eUgicMTfEMTRXn08Xv9D/r1V8TfjAv+BpxdvZFzJ1h3hSWZcQ==}
+  '@tanstack/react-query@5.108.6':
+    resolution: {integrity: sha512-kPEd8Vx2KoF80G7PhIdTJ3FHGGLtg9lUgIH4E92HlxCCIit8sa3GuKejEo4V2jezU7ebv3rmRuKMinAYXz+jPA==}
     peerDependencies:
       '@types/react': ^18 || ^19
       react: ^18 || ^19
@@ -4927,42 +5102,6 @@ packages:
       '@types/react':
         optional: true
       '@types/react-dom':
-        optional: true
-
-  '@trpc/client@11.24.0':
-    resolution: {integrity: sha512-D9zoHnF/LGL5SpVnDaSO3b9ymF0jgfnawxtU7HkDjVbcmXeWiAGnJT6fD2UTfEmP63+i57VE49RQqRO0Ig7WJg==}
-    peerDependencies:
-      '@trpc/server': 11.24.0
-      typescript: '>=5.7.2'
-
-  '@trpc/react-query@11.24.0':
-    resolution: {integrity: sha512-Fv0E18+X9t9dN8vs7LezSp+iRGdvHsTCQiUd2aj5XtitPfxuQGiWqb5ovM3fjFzItpIKfdYGZva8r2i1p2PTNA==}
-    peerDependencies:
-      '@tanstack/react-query': ^5.80.3
-      '@trpc/client': 11.24.0
-      '@trpc/server': 11.24.0
-      react: '>=18.2.0'
-      typescript: '>=5.7.2'
-
-  '@trpc/server@11.24.0':
-    resolution: {integrity: sha512-CxpaiIY58ItaLpGxwYTxHHYx5evRAJ4B2Eq94axvg28nwihDgjQIUiLG8T49DZ/t4R2tPHHdeLkF6t0kyjD5YQ==}
-    peerDependencies:
-      '@types/aws-lambda': '*'
-      '@types/express': '*'
-      '@types/ws': '*'
-      fastify: '*'
-      next: '*'
-      typescript: '>=5.7.2'
-    peerDependenciesMeta:
-      '@types/aws-lambda':
-        optional: true
-      '@types/express':
-        optional: true
-      '@types/ws':
-        optional: true
-      fastify:
-        optional: true
-      next:
         optional: true
 
   '@turbo/darwin-64@2.11.17':
@@ -5086,6 +5225,9 @@ packages:
 
   '@types/tough-cookie@4.0.5':
     resolution: {integrity: sha512-/Ad8+nIOV7Rl++6f1BdKxFSMgmoqEoYbHRpPcx3JEfv8VRsQe9Z4mCXeJBzxs7mbHY/XOZZuXlRNfhpVPbs6ZA==}
+
+  '@types/trusted-types@2.0.7':
+    resolution: {integrity: sha512-ScaPdn1dQczgbl0QFTeTOmVHFULt394XJgOQNoyVhZ6r2vLnMLJfBPd53SB52T/3G36VI1/g2MZaX0cwDuXsfw==}
 
   '@types/unist@2.0.11':
     resolution: {integrity: sha512-CmBKiL6NNo/OqgmMn95Fk9Whlp2mtvIv+KNpQKN2F4SjvrEesubTRWGYSg+BnWZOnlCaSTU1sMpsBOzgbYhnsA==}
@@ -5681,9 +5823,12 @@ packages:
   convert-source-map@2.0.0:
     resolution: {integrity: sha512-Kvp459HrV2FEJ1CAsi1Ku+MY3kasH19TFykTz2xWmMeq6bk2NU3XXvfJ+Q61m0xktWwt+1HSYf3JZsTms3aRJg==}
 
-  copy-anything@4.1.5:
-    resolution: {integrity: sha512-vePst2VLTSqPglW7Q98VwFpGiGpOHTyXIo81MO5VyLecA5zMbZw/P/V1vmwD1jksa2iJpn/YkDrJ3XhTfzUyhQ==}
+  cookie@1.1.1:
+    resolution: {integrity: sha512-ei8Aos7ja0weRpFzJnEA9UHJ/7XQmqglbRwnf2ATjcB9Wq874VKH9kfjjirM6UhU2/E5fFYadylyhFldcqSidQ==}
     engines: {node: '>=18'}
+
+  core-js@3.52.0:
+    resolution: {integrity: sha512-mlIMGqd1XxzbdIJzEYnhj5V/z4ciyZ4V4xsw13z2ZINqviuET66XPGcqsUIWd4pcu7DIc9Ar/p9iwZV6PNDviA==}
 
   core-util-is@1.0.3:
     resolution: {integrity: sha512-ZQBvi1DcpJ4GDqanjucZ2Hj3wEO5pZDS89BWbkcrvdxksJorwUDDZamX9ldFkp9aw2lmBDLgkObEA4DWNJ9FYQ==}
@@ -5827,6 +5972,9 @@ packages:
 
   dom-accessibility-api@0.6.3:
     resolution: {integrity: sha512-7ZgogeTnjuHbo+ct10G9Ffp0mif17idi0IyWNVA/wcwcm7NPOD/WEHVP3n7n3MhXqxoIYm8d6MuZohYWIZ4T3w==}
+
+  dompurify@3.5.2:
+    resolution: {integrity: sha512-RvrJuC66vrhoj+qX7KJCM8b4831WYkav0NakRZhnAT283CIBYTfl87wAkqO6r9OPKJDoaNcMexNQRIDW94azOg==}
 
   dotenv@16.0.3:
     resolution: {integrity: sha512-7GO6HghkA5fYG9TYnNxi14/7K9f5occMlp3zXAuSxn7CKCxt9xbNWG7yF8hTCSUchlfWSe3uLmlPfigevRItzQ==}
@@ -6062,6 +6210,9 @@ packages:
     peerDependenciesMeta:
       picomatch:
         optional: true
+
+  fflate@0.4.9:
+    resolution: {integrity: sha512-zdxgIEddhfsyCaWpJ2SdXEP8ZMrKJ6+5jl4OupODcywU0IhRk6gdXuVGcPICyfx2H97hVK7xmJtRLPjkxAX8Vw==}
 
   file-entry-cache@11.1.7:
     resolution: {integrity: sha512-aSZGs82wJcgA4Glc/SYnd93U8Odp/p2NhksStVjstLTS4aqKShQ2MKP13iE+yVibPCAhr/kePUSceis7dcSs3A==}
@@ -7019,6 +7170,9 @@ packages:
   once@1.4.0:
     resolution: {integrity: sha512-lNaJgI+2Q5URQBkccEKHTQOPaXdUxnZZElQTZY0MFUAuaEqe1E+Nyvgdz/aIyNi6Z9MzO5dv1H8n58/GELp3+w==}
 
+  openapi-types@12.1.3:
+    resolution: {integrity: sha512-N4YtSYJqghVu4iek2ZUvcN/0aqH1kRDuNqzcycDxhOUpg7GdvLa2F3DgS6yBNhInhv2r/6I0Flkn7CqL8+nIcw==}
+
   optionator@0.9.4:
     resolution: {integrity: sha512-6IpQ7mKUxRcZNLIObR0hz7lxsapSSIYNZJwXPGeF0mTVqGKFIXj1DQcMoT22S3ROcLyY/rz0PWaWZ9ayWmad9g==}
     engines: {node: '>= 0.8.0'}
@@ -7152,6 +7306,40 @@ packages:
     resolution: {integrity: sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA==}
     engines: {node: ^10 || ^12 || >=14}
 
+  posthog-js@1.457.11:
+    resolution: {integrity: sha512-HaNIvdm4eVt1DYwQ7HsBcPNncLqR/w+yzL9RorWSGzxQI/cQ+09x91tacTSNK9idpQdIPS5CO08R6dMxXC10wg==}
+    peerDependencies:
+      '@types/react': '>=16.8.0'
+      react: '>=16.8.0'
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      react:
+        optional: true
+
+  posthog-node@6.7.0:
+    resolution: {integrity: sha512-EK+VhBgOcM1pb0N3nTAgLq5ApA0X/GsnQKjvzvF6MMdg16IJiHmyfEI0aCMZ17eyMeuDSnbYizDc8PnSWzO6UA==}
+    engines: {node: '>=22.22.0'}
+    peerDependencies:
+      '@opentelemetry/api': ^1.2.0
+      '@react-email/render': ^2.1.0
+      rxjs: ^7.0.0
+    peerDependenciesMeta:
+      '@opentelemetry/api':
+        optional: true
+      '@react-email/render':
+        optional: true
+      rxjs:
+        optional: true
+
+  preact@10.29.8:
+    resolution: {integrity: sha512-ej2aVZ+vZ8WO7tvlQWRM9N63A0KzF9q4mWJfDUHgYaIofWY9hu74QdnQrjoPMmZi2/nZ5gN0bJCQF49xQqx09Q==}
+    peerDependencies:
+      preact-render-to-string: '>=5'
+    peerDependenciesMeta:
+      preact-render-to-string:
+        optional: true
+
   prelude-ls@1.2.1:
     resolution: {integrity: sha512-vkcDPrRZo1QZLbn5RLGPpg/WmIQ65qoWWhcGKf/b5eplkkarX0m9z8ppCat4mlOqUsWpyNuYgO3VRyrYHSzX5g==}
     engines: {node: '>= 0.8.0'}
@@ -7270,8 +7458,15 @@ packages:
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
+  query-selector-shadow-dom@1.0.1:
+    resolution: {integrity: sha512-lT5yCqEBgfoMYpf3F2xQRK7zEr1rhIIZuceDK6+xRkJQ4NMbHTwXqk4NkwDwQMNqXgG9r9fyHnzwNVs6zV5KRw==}
+
   queue-microtask@1.2.3:
     resolution: {integrity: sha512-NuaNSa6flKT5JaSYQzJok04JzTL1CA6aGhv5rfLW3PgqA+M2ChpZQnAC8h8i4ZFkBS8X5RqkDBHA7r4hej3K9A==}
+
+  radash@12.1.1:
+    resolution: {integrity: sha512-h36JMxKRqrAxVD8201FrCpyeNuUY9Y5zZwujr20fFO77tpUtGa6EZzfKw/3WaiBX95fq7+MpsuMLNdSnORAwSA==}
+    engines: {node: '>=14.18.0'}
 
   radix-ui@1.8.1:
     resolution: {integrity: sha512-HPfpVGizO9xANlsFSauruLhRe/3+iOt3vPX0MXYle/UQi3gorQrSYtBcdiv0BZYewcl2rvL59qrIuLFMGAmUrw==}
@@ -7697,16 +7892,16 @@ packages:
       babel-plugin-macros:
         optional: true
 
-  superjson@2.2.6:
-    resolution: {integrity: sha512-H+ue8Zo4vJmV2nRjpx86P35lzwDT3nItnIsocgumgr0hHMQ+ZGq5vrERg9kJBo5AWGmxZDhzDo+WVIJqkB0cGA==}
-    engines: {node: '>=16'}
-
   supports-preserve-symlinks-flag@1.0.0:
     resolution: {integrity: sha512-ot0WnXS9fgdkgIcePe6RHNk1WA8+muPa6cSjeR3V8K27q9BB1rTE3R1p7Hv0z1ZyAc8s6Vvv8DIyWf681MAt0w==}
     engines: {node: '>= 0.4'}
 
   symbol-tree@3.2.4:
     resolution: {integrity: sha512-9QNk5KwDF+Bvz+PyObkmSYjI5ksVUYtjW7AU22r2NKcfLJcXp96hkDWU3+XndOsUb+AQ9QhfzfCT2O+CNWT5Tw==}
+
+  tagged-tag@1.0.0:
+    resolution: {integrity: sha512-yEFYrVhod+hdNyx7g5Bnkkb0G6si8HJurOoOEgC8B/O0uXLHlaey/65KRv6cuWBNhBgHKAROVpc7QyYqE5gFng==}
+    engines: {node: '>=20'}
 
   tailwind-merge@3.7.0:
     resolution: {integrity: sha512-XPPUyAc+cvspz3lHTcR/QgPfW2A0lv/xQNIjX3HGhLR+Nq2lHaLq5MtTesHn8GUr3W3DguT2KT5x3NVgRtYwmA==}
@@ -7845,6 +8040,10 @@ packages:
   type-check@0.4.0:
     resolution: {integrity: sha512-XleUoc9uwGXqjWwXaUTZAmzMcFZ5858QA2vvx1Ur5xIcixXIP+8LnFDgRplU30us6teqdlskFfu+ae4K79Ooew==}
     engines: {node: '>= 0.8.0'}
+
+  type-fest@5.10.0:
+    resolution: {integrity: sha512-NoSdpq/WEiAg5sjmBkmV/hfxv6HJH4NqPNrqjtSO5CwRmpsDfaf4begxW34KdJykH/l1yHtwBWQkCRdoXO8mPA==}
+    engines: {node: '>=20'}
 
   typed-array-buffer@1.0.3:
     resolution: {integrity: sha512-nAYYwfY3qnzX30IkA6AQZjVbtK6duGontcQm1WSG1MD94YLqK0515GNApXkoxKOWMusVssAHWLh9SeaoefYFGw==}
@@ -8080,6 +8279,12 @@ packages:
   walk-up-path@4.0.0:
     resolution: {integrity: sha512-3hu+tD8YzSLGuFYtPRb48vdhKMi0KQV5sn+uWr8+7dMEq/2G/dtLrdDinkLjqq5TIbIBjYJ4Ax/n3YiaW7QM8A==}
     engines: {node: 20 || >=22}
+
+  web-vitals@6.2.1:
+    resolution: {integrity: sha512-rLcLXA2sx6+9dE88NHFubwTtGxpK4yYBLj6qHPdFoCaLr0cXGb4efOqtKLlm4loGA4OEKHIQKMKzZkKyOh5ctw==}
+
+  web-vitals@6.2.3:
+    resolution: {integrity: sha512-Dmy+vdO1UPMqXiAtZSNayhl4f794Bxfd94W4HIj2HlYtczEQfEOon969memlcpcHrTuOKLa5baFjX7WbgmOq+A==}
 
   webidl-conversions@7.0.0:
     resolution: {integrity: sha512-VwddBukDzu71offAQR975unBIGqfKZpM+8ZX6ySk8nYhVoo5CYaZyzt3YBvYtRtO+aoGlqxPg/B87NGVZ/fu6g==}
@@ -9261,6 +9466,105 @@ snapshots:
 
   '@opentelemetry/api@1.9.1': {}
 
+  '@orpc/client@1.17.3(@opentelemetry/api@1.9.1)':
+    dependencies:
+      '@orpc/shared': 1.17.3(@opentelemetry/api@1.9.1)
+      '@orpc/standard-server': 1.17.3(@opentelemetry/api@1.9.1)
+      '@orpc/standard-server-fetch': 1.17.3(@opentelemetry/api@1.9.1)
+      '@orpc/standard-server-peer': 1.17.3(@opentelemetry/api@1.9.1)
+    transitivePeerDependencies:
+      - '@opentelemetry/api'
+
+  '@orpc/contract@1.17.3(@opentelemetry/api@1.9.1)':
+    dependencies:
+      '@orpc/client': 1.17.3(@opentelemetry/api@1.9.1)
+      '@orpc/shared': 1.17.3(@opentelemetry/api@1.9.1)
+      '@standard-schema/spec': 1.1.0
+      openapi-types: 12.1.3
+    transitivePeerDependencies:
+      - '@opentelemetry/api'
+
+  '@orpc/interop@1.17.3': {}
+
+  '@orpc/server@1.17.3(@opentelemetry/api@1.9.1)(ws@8.23.4)':
+    dependencies:
+      '@orpc/client': 1.17.3(@opentelemetry/api@1.9.1)
+      '@orpc/contract': 1.17.3(@opentelemetry/api@1.9.1)
+      '@orpc/interop': 1.17.3
+      '@orpc/shared': 1.17.3(@opentelemetry/api@1.9.1)
+      '@orpc/standard-server': 1.17.3(@opentelemetry/api@1.9.1)
+      '@orpc/standard-server-aws-lambda': 1.17.3(@opentelemetry/api@1.9.1)
+      '@orpc/standard-server-fastify': 1.17.3(@opentelemetry/api@1.9.1)
+      '@orpc/standard-server-fetch': 1.17.3(@opentelemetry/api@1.9.1)
+      '@orpc/standard-server-node': 1.17.3(@opentelemetry/api@1.9.1)
+      '@orpc/standard-server-peer': 1.17.3(@opentelemetry/api@1.9.1)
+      cookie: 1.1.1
+    optionalDependencies:
+      ws: 8.23.4
+    transitivePeerDependencies:
+      - '@opentelemetry/api'
+      - fastify
+
+  '@orpc/shared@1.17.3(@opentelemetry/api@1.9.1)':
+    dependencies:
+      radash: 12.1.1
+      type-fest: 5.10.0
+    optionalDependencies:
+      '@opentelemetry/api': 1.9.1
+
+  '@orpc/standard-server-aws-lambda@1.17.3(@opentelemetry/api@1.9.1)':
+    dependencies:
+      '@orpc/shared': 1.17.3(@opentelemetry/api@1.9.1)
+      '@orpc/standard-server': 1.17.3(@opentelemetry/api@1.9.1)
+      '@orpc/standard-server-fetch': 1.17.3(@opentelemetry/api@1.9.1)
+      '@orpc/standard-server-node': 1.17.3(@opentelemetry/api@1.9.1)
+    transitivePeerDependencies:
+      - '@opentelemetry/api'
+
+  '@orpc/standard-server-fastify@1.17.3(@opentelemetry/api@1.9.1)':
+    dependencies:
+      '@orpc/shared': 1.17.3(@opentelemetry/api@1.9.1)
+      '@orpc/standard-server': 1.17.3(@opentelemetry/api@1.9.1)
+      '@orpc/standard-server-node': 1.17.3(@opentelemetry/api@1.9.1)
+    transitivePeerDependencies:
+      - '@opentelemetry/api'
+
+  '@orpc/standard-server-fetch@1.17.3(@opentelemetry/api@1.9.1)':
+    dependencies:
+      '@orpc/shared': 1.17.3(@opentelemetry/api@1.9.1)
+      '@orpc/standard-server': 1.17.3(@opentelemetry/api@1.9.1)
+    transitivePeerDependencies:
+      - '@opentelemetry/api'
+
+  '@orpc/standard-server-node@1.17.3(@opentelemetry/api@1.9.1)':
+    dependencies:
+      '@orpc/shared': 1.17.3(@opentelemetry/api@1.9.1)
+      '@orpc/standard-server': 1.17.3(@opentelemetry/api@1.9.1)
+      '@orpc/standard-server-fetch': 1.17.3(@opentelemetry/api@1.9.1)
+    transitivePeerDependencies:
+      - '@opentelemetry/api'
+
+  '@orpc/standard-server-peer@1.17.3(@opentelemetry/api@1.9.1)':
+    dependencies:
+      '@orpc/shared': 1.17.3(@opentelemetry/api@1.9.1)
+      '@orpc/standard-server': 1.17.3(@opentelemetry/api@1.9.1)
+    transitivePeerDependencies:
+      - '@opentelemetry/api'
+
+  '@orpc/standard-server@1.17.3(@opentelemetry/api@1.9.1)':
+    dependencies:
+      '@orpc/shared': 1.17.3(@opentelemetry/api@1.9.1)
+    transitivePeerDependencies:
+      - '@opentelemetry/api'
+
+  '@orpc/tanstack-query@1.17.3(@opentelemetry/api@1.9.1)(@orpc/client@1.17.3(@opentelemetry/api@1.9.1))(@tanstack/query-core@5.108.6)':
+    dependencies:
+      '@orpc/client': 1.17.3(@opentelemetry/api@1.9.1)
+      '@orpc/shared': 1.17.3(@opentelemetry/api@1.9.1)
+      '@tanstack/query-core': 5.108.6
+    transitivePeerDependencies:
+      - '@opentelemetry/api'
+
   '@oxc-parser/binding-android-arm-eabi@0.161.0':
     optional: true
 
@@ -9574,6 +9878,22 @@ snapshots:
   '@playwright/test@1.64.1':
     dependencies:
       playwright: 1.64.1
+
+  '@posthog/browser-common@0.15.8':
+    dependencies:
+      '@posthog/core': 1.74.5
+      '@posthog/types': 1.430.2
+      dompurify: 3.5.2
+      fflate: 0.4.9
+      preact: 10.29.8
+    transitivePeerDependencies:
+      - preact-render-to-string
+
+  '@posthog/core@1.74.5':
+    dependencies:
+      '@posthog/types': 1.430.2
+
+  '@posthog/types@1.430.2': {}
 
   '@protobufjs/aspromise@1.1.2': {}
 
@@ -10583,11 +10903,11 @@ snapshots:
       postcss-selector-parser: 6.1.5
       tailwindcss: 4.3.5
 
-  '@tanstack/query-core@5.105.3': {}
+  '@tanstack/query-core@5.108.6': {}
 
-  '@tanstack/react-query@5.105.3(@types/react@19.3.3)(react@19.3.1)':
+  '@tanstack/react-query@5.108.6(@types/react@19.3.3)(react@19.3.1)':
     dependencies:
-      '@tanstack/query-core': 5.105.3
+      '@tanstack/query-core': 5.108.6
       react: 19.3.1
     optionalDependencies:
       '@types/react': 19.3.3
@@ -10645,26 +10965,6 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.3
       '@types/react-dom': 19.3.0(@types/react@19.3.3)
-
-  '@trpc/client@11.24.0(@trpc/server@11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2))(typescript@7.1.2)':
-    dependencies:
-      '@trpc/server': 11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2)
-      typescript: 7.1.2
-
-  '@trpc/react-query@11.24.0(@tanstack/react-query@5.105.3(@types/react@19.3.3)(react@19.3.1))(@trpc/client@11.24.0(@trpc/server@11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2))(typescript@7.1.2))(@trpc/server@11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2))(react@19.3.1)(typescript@7.1.2)':
-    dependencies:
-      '@tanstack/react-query': 5.105.3(@types/react@19.3.3)(react@19.3.1)
-      '@trpc/client': 11.24.0(@trpc/server@11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2))(typescript@7.1.2)
-      '@trpc/server': 11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2)
-      react: 19.3.1
-      typescript: 7.1.2
-
-  '@trpc/server@11.24.0(@types/aws-lambda@8.10.164)(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1))(typescript@7.1.2)':
-    dependencies:
-      typescript: 7.1.2
-    optionalDependencies:
-      '@types/aws-lambda': 8.10.164
-      next: 16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.9.1)(@playwright/test@1.64.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.107.1)
 
   '@turbo/darwin-64@2.11.17':
     optional: true
@@ -10796,6 +11096,9 @@ snapshots:
       '@types/node': 18.19.130
 
   '@types/tough-cookie@4.0.5': {}
+
+  '@types/trusted-types@2.0.7':
+    optional: true
 
   '@types/unist@2.0.11': {}
 
@@ -11349,7 +11652,9 @@ snapshots:
 
   convert-source-map@2.0.0: {}
 
-  copy-anything@4.1.5: {}
+  cookie@1.1.1: {}
+
+  core-js@3.52.0: {}
 
   core-util-is@1.0.3: {}
 
@@ -11504,6 +11809,10 @@ snapshots:
   dom-accessibility-api@0.5.16: {}
 
   dom-accessibility-api@0.6.3: {}
+
+  dompurify@3.5.2:
+    optionalDependencies:
+      '@types/trusted-types': 2.0.7
 
   dotenv@16.0.3: {}
 
@@ -11893,6 +12202,8 @@ snapshots:
   fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:
       picomatch: 4.0.7
+
+  fflate@0.4.9: {}
 
   file-entry-cache@11.1.7:
     dependencies:
@@ -13072,6 +13383,8 @@ snapshots:
     dependencies:
       wrappy: 1.0.2
 
+  openapi-types@12.1.3: {}
+
   optionator@0.9.4:
     dependencies:
       deep-is: 0.1.4
@@ -13268,6 +13581,32 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.3.0
 
+  posthog-js@1.457.11(@types/react@19.3.3)(react@19.3.1):
+    dependencies:
+      '@posthog/browser-common': 0.15.8
+      '@posthog/core': 1.74.5
+      '@posthog/types': 1.430.2
+      core-js: 3.52.0
+      dompurify: 3.5.2
+      fflate: 0.4.9
+      preact: 10.29.8
+      query-selector-shadow-dom: 1.0.1
+      web-vitals: 6.2.3
+      web-vitals-soft-navs: web-vitals@6.2.1
+    optionalDependencies:
+      '@types/react': 19.3.3
+      react: 19.3.1
+    transitivePeerDependencies:
+      - preact-render-to-string
+
+  posthog-node@6.7.0(@opentelemetry/api@1.9.1):
+    dependencies:
+      '@posthog/core': 1.74.5
+    optionalDependencies:
+      '@opentelemetry/api': 1.9.1
+
+  preact@10.29.8: {}
+
   prelude-ls@1.2.1: {}
 
   prettier-plugin-tailwindcss@0.6.14(prettier@3.9.10):
@@ -13338,7 +13677,11 @@ snapshots:
     dependencies:
       react: 19.3.1
 
+  query-selector-shadow-dom@1.0.1: {}
+
   queue-microtask@1.2.3: {}
+
+  radash@12.1.1: {}
 
   radix-ui@1.8.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
@@ -13973,13 +14316,11 @@ snapshots:
     optionalDependencies:
       '@babel/core': 7.29.13
 
-  superjson@2.2.6:
-    dependencies:
-      copy-anything: 4.1.5
-
   supports-preserve-symlinks-flag@1.0.0: {}
 
   symbol-tree@3.2.4: {}
+
+  tagged-tag@1.0.0: {}
 
   tailwind-merge@3.7.0: {}
 
@@ -14146,6 +14487,10 @@ snapshots:
   type-check@0.4.0:
     dependencies:
       prelude-ls: 1.2.1
+
+  type-fest@5.10.0:
+    dependencies:
+      tagged-tag: 1.0.0
 
   typed-array-buffer@1.0.3:
     dependencies:
@@ -14411,6 +14756,10 @@ snapshots:
       xml-name-validator: 5.0.0
 
   walk-up-path@4.0.0: {}
+
+  web-vitals@6.2.1: {}
+
+  web-vitals@6.2.3: {}
 
   webidl-conversions@7.0.0: {}
 

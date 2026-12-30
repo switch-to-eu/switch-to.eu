@@ -1,0 +1,22 @@
+{
+  "name": "@switch-to-eu/observability",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared error and log path: privacy scrubber, tracker port, server logger and RPC error helpers.",
+  "type": "module",
+  "exports": {
+    "./kit/boundary": "./src/kit/boundary.tsx",
+    "./kit/*": "./src/kit/*.ts"
+  },
+  "dependencies": {
+    "posthog-js": "catalog:",
+    "posthog-node": "catalog:",
+    "zod": "catalog:"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "kit": {
+    "kind": "platform"
+  }
+}

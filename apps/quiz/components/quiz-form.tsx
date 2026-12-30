@@ -1,5 +1,6 @@
 "use client";
 
+import { useMutation } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { Controller, useForm, type FieldPath } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -8,16 +9,12 @@ import { Loader2 } from "lucide-react";
 import { generateEncryptionKey, encryptData } from "@switch-to-eu/db/crypto";
 import { buildKeyLink } from "@switch-to-eu/blocks/lib/fragment";
 
-import { api, getErrorCode } from "@/lib/trpc-client";
+import { getErrorCode } from "@switch-to-eu/rpc/client";
+import { orpc } from "@/lib/rpc-client";
 import { Button } from "@switch-to-eu/ui/components/button";
 import { Input } from "@switch-to-eu/ui/components/input";
 import { Switch } from "@switch-to-eu/ui/components/switch";
-import {
-  Field,
-  FieldLabel,
-  FieldContent,
-  FieldError,
-} from "@switch-to-eu/ui/components/field";
+import { Field, FieldLabel, FieldContent, FieldError } from "@switch-to-eu/ui/components/field";
 import { ChoiceGroup } from "@components/choice-group";
 import { QuestionListEditor } from "@components/question-list-editor";
 import { useHydrated } from "@switch-to-eu/blocks/hooks/use-hydrated";
@@ -50,18 +47,26 @@ export function QuizForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<"rateLimit" | "failed" | null>(null);
 
-  const { control, handleSubmit, reset, subscribe, watch, formState: { isSubmitted } } =
-    useForm<QuizFormData>({
-      resolver: zodResolver(createQuizFormSchema({
+  const {
+    control,
+    handleSubmit,
+    reset,
+    subscribe,
+    watch,
+    formState: { isSubmitted },
+  } = useForm<QuizFormData>({
+    resolver: zodResolver(
+      createQuizFormSchema({
         required: v("required"),
         maxLength: v("maxLength"),
-      })),
-      shouldFocusError: false,
-      defaultValues: EMPTY_FORM,
-    });
+      }),
+    ),
+    shouldFocusError: false,
+    defaultValues: EMPTY_FORM,
+  });
 
   const isLocked = isSubmitting || !isHydrated;
-  const createQuiz = api.quiz.create.useMutation();
+  const createQuiz = useMutation(orpc.quiz.create.mutationOptions());
   const scoringEnabled = watch("scoringEnabled");
 
   // A reload, the back button or a language switch does not lose the questions

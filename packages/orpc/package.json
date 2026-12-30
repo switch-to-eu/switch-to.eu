@@ -1,0 +1,29 @@
+{
+  "name": "@switch-to-eu/orpc",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The oRPC 1.x adapter of auth-guard: access in the contract, one guard per RPC entry point.",
+  "type": "module",
+  "exports": {
+    "./server": "./src/index.ts",
+    "./contract": "./src/contract.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@orpc/contract": "catalog:",
+    "@orpc/server": "catalog:",
+    "@switch-to-eu/auth-guard": "workspace:*",
+    "@switch-to-eu/forms": "workspace:*",
+    "@switch-to-eu/observability": "workspace:*"
+  },
+  "devDependencies": {
+    "@switch-to-eu/typescript-config": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  },
+  "kit": {
+    "kind": "platform"
+  }
+}

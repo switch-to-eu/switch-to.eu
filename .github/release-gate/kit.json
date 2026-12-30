@@ -1,21 +1,23 @@
 {
   "stack": {
-    "apps": [
-      "next-app",
-      "next-website"
-    ],
-    "mcp": [
-      "mcp-handler"
-    ]
+    "api": ["orpc"],
+    "apps": ["next-app", "next-website"],
+    "mcp": ["mcp-handler"]
   },
   "modules": [
     "agent-config",
+    "auth-guard",
+    "client-state",
     "core-cache",
     "core-drift",
     "core-test-env",
     "core-wave",
+    "data-live",
     "env-schema",
     "eslint-config",
+    "forms",
+    "observability",
+    "orpc",
     "release-gate",
     "security-headers",
     "tool-versions",
@@ -39,16 +41,7 @@
     "directory": "Library/Caches/turbo/switch-to-eu",
     "override": "SWITCH_TO_EU_TURBO_CACHE_DIR"
   },
-  "devServerPorts": [
-    5010,
-    5011,
-    5012,
-    5013,
-    5014,
-    5015,
-    5016,
-    5018
-  ],
+  "devServerPorts": [5010, 5011, 5012, 5013, 5014, 5015, 5016, 5018],
   "testKit": {
     "devDependencies": {
       "@switch-to-eu/eslint-config": "workspace:*",
@@ -58,13 +51,8 @@
       "typescript": "catalog:"
     },
     "tsconfig": {
-      "include": [
-        "src/**/*",
-        "vitest.config.ts"
-      ],
-      "exclude": [
-        "node_modules"
-      ]
+      "include": ["src/**/*", "vitest.config.ts"],
+      "exclude": ["node_modules"]
     },
     "eslintModule": "@switch-to-eu/eslint-config/library",
     "typescriptConfig": "@switch-to-eu/typescript-config/base.json"
@@ -111,10 +99,7 @@
     "examples": [
       {
         "file": ".env.example",
-        "schemas": [
-          "apps/*/src/env*.ts",
-          "packages/{db,i18n,knowledge,trpc}/src/env.ts"
-        ]
+        "schemas": ["apps/*/src/env*.ts", "packages/{db,i18n,knowledge,rpc}/src/env.ts"]
       }
     ]
   }
