@@ -70,9 +70,9 @@ export function Footer({
       {links.length > 0 && (
         <div>
           {linksSectionTitle && (
-            <h3 className="text-sm font-semibold text-white mb-3">
+            <h2 className="text-sm font-semibold text-white mb-3">
               {linksSectionTitle}
-            </h3>
+            </h2>
           )}
           <ul className="space-y-2">
             {links.map((link, index) => {
@@ -114,7 +114,7 @@ export function Footer({
         {copyright !== undefined ? (
           copyright && <p className="text-xs text-white/75">{copyright}</p>
         ) : (
-          <FooterCopyright />
+          <FooterCopyright linkToMainSite={Boolean(currentToolId)} />
         )}
       </div>
     </div>

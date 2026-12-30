@@ -1,8 +1,7 @@
 import type { Metadata, ResolvingMetadata } from "next";
-import { useTranslations } from "next-intl";
-import { hasLocale } from "next-intl";
+import { hasLocale, useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { Shield, Database, Eye, Clock } from "lucide-react";
 import { routing } from "@switch-to-eu/i18n/routing";
 import { createPageMetadata } from "@switch-to-eu/i18n/seo";
 
@@ -12,36 +11,26 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-  return createPageMetadata(parent, "privacy", locale);
+  const t = await getTranslations({ locale, namespace: "layout.pages.privacy" });
+  return createPageMetadata(parent, "privacy", locale, {
+    title: t("title"),
+    description: t("description"),
+  });
 }
+
+const SECTIONS = ["encryption", "readable", "deletion", "browser", "mcp"] as const;
 
 export default function PrivacyPage() {
   const t = useTranslations("privacy");
 
-  const sections = [
-    { icon: Shield, key: "encryption" as const },
-    { icon: Database, key: "data" as const },
-    { icon: Eye, key: "noTracking" as const },
-    { icon: Clock, key: "expiration" as const },
-  ];
-
   return (
-    <main className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="font-heading text-3xl sm:text-4xl uppercase text-tool-primary mb-4">{t("title")}</h1>
-      <p className="text-muted-foreground mb-8">{t("intro")}</p>
-
+    <main className="mx-auto max-w-3xl px-4 py-8 sm:py-12">
+      <h1 className="mb-8 font-heading text-4xl uppercase text-tool-primary sm:text-5xl">{t("title")}</h1>
       <div className="space-y-8">
-        {sections.map(({ icon: Icon, key }) => (
-          <section key={key} className="flex gap-4">
-            <div className="flex-shrink-0 mt-1">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-tool-primary text-white">
-                <Icon className="h-5 w-5" />
-              </div>
-            </div>
-            <div>
-              <h2 className="font-heading text-lg uppercase text-tool-primary mb-2">{t(`${key}.title`)}</h2>
-              <p className="text-muted-foreground">{t(`${key}.description`)}</p>
-            </div>
+        {SECTIONS.map((key) => (
+          <section key={key}>
+            <h2 className="mb-2 font-heading text-2xl uppercase text-tool-primary">{t(`${key}.title`)}</h2>
+            <p className="max-w-[65ch] text-lg">{t(`${key}.description`)}</p>
           </section>
         ))}
       </div>

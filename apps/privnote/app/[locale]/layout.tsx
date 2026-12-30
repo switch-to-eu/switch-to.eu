@@ -1,20 +1,21 @@
 import "./styles/globals.css";
 
 import { type Metadata } from "next";
-import { FileWarning, Plus } from "lucide-react";
+import { FileWarning } from "lucide-react";
 import { fontVariables } from "@switch-to-eu/ui/fonts";
 import { getTranslations } from "next-intl/server";
 
 import { TRPCReactProvider } from "@/lib/trpc-client";
 import { Header } from "@switch-to-eu/blocks/components/header";
 import { Footer } from "@switch-to-eu/blocks/components/footer";
-import { Button } from "@switch-to-eu/ui/components/button";
+import { CreateLink } from "@switch-to-eu/blocks/components/create-link";
 import { BrandIndicator } from "@switch-to-eu/blocks/components/brand-indicator";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { routing, type Locale } from "@switch-to-eu/i18n/routing";
 import { notFound } from "next/navigation";
 import { Link } from "@switch-to-eu/i18n/navigation";
 import { NavLanguageSelector } from "@switch-to-eu/blocks/components/nav-language-selector";
+import { SkipLink } from "@switch-to-eu/blocks/components/skip-link";
 import { NavMenu } from "@switch-to-eu/blocks/components/nav-menu";
 import { MobileNav } from "@switch-to-eu/blocks/components/mobile-nav";
 import { type MainNavItem } from "@switch-to-eu/blocks/components/nav-types";
@@ -69,7 +70,6 @@ export default async function LocaleLayout({
   const footerT = await getTranslations({ locale, namespace: "layout.footer" });
   const toolsT = await getTranslations({ locale, namespace: "footerTools" });
 
-
   const allTools = getAllToolsSorted();
   const navItems: MainNavItem[] = [
     {
@@ -93,7 +93,8 @@ export default async function LocaleLayout({
       <body>
         <NextIntlClientProvider>
           <TRPCReactProvider>
-            <div className="min-h-screen bg-muted">
+            <div className="flex min-h-screen flex-col bg-background">
+              <SkipLink />
               <Header
                 logo={
                   <Link href="/">
@@ -118,28 +119,19 @@ export default async function LocaleLayout({
                 navigation={
                   <>
                     <NavMenu navItems={navItems} />
-                    
                     <NavLanguageSelector locale={locale as Locale} />
-                      <Link href="/create">
-                      <Button size="sm" variant="outline" className="border-tool-primary text-tool-primary hover:bg-tool-primary/10 hover:text-tool-primary">
-                        <Plus className="mr-2 h-4 w-4" />
-                        {t("createNote")}
-                      </Button>
-                    </Link>
+                    <CreateLink>{t("createNote")}</CreateLink>
                   </>
                 }
                 mobileNavigation={
                   <MobileNav navItems={navItems} locale={locale as Locale}>
-                    <Link href="/create">
-                      <Button size="sm" variant="outline" className="w-full border-tool-primary text-tool-primary hover:bg-tool-primary/10 hover:text-tool-primary">
-                        <Plus className="mr-2 h-4 w-4" />
-                        {t("createNote")}
-                      </Button>
-                    </Link>
+                    <CreateLink className="w-full">{t("createNote")}</CreateLink>
                   </MobileNav>
                 }
               />
-              {children}
+              <div id="main" tabIndex={-1} className="flex-1 outline-none">
+                {children}
+              </div>
               <HeaderFeedback toolId="privnote" />
               <Footer
                 currentToolId="privnote"

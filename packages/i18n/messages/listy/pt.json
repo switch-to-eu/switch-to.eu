@@ -4,93 +4,119 @@
             "title": "Listy: listas partilhadas privadas, sem conta | switch-to.eu",
             "description": "Cria e partilha listas com encriptação ponta a ponta para compras, jantares partilhados e tarefas. Sem conta e sem registo: partilhas um link com quem escolheres."
         },
+        "pages": {
+            "create": {
+                "title": "Cria uma lista | Listy | switch-to.eu",
+                "description": "Escolhe um tipo de lista e partilha o link. Não precisas de conta."
+            },
+            "list": {
+                "title": "Lista partilhada | Listy | switch-to.eu",
+                "description": "Abre o link para veres a lista. Não precisas de conta."
+            },
+            "privacy": {
+                "title": "Privacidade | Listy | switch-to.eu",
+                "description": "O que o Listy guarda, o que não conseguimos ler e quando uma lista é apagada."
+            }
+        },
         "header": {
-            "createList": "Criar lista",
-            "about": "Sobre"
+            "createList": "Criar lista"
         },
         "nav": {
             "about": "Sobre"
         },
         "footer": {
             "about": "Sobre",
-            "privacy": "Política de privacidade",
-            "copyright": "{year} <link>switch-to.eu</link>, um projecto de"
+            "privacy": "Política de privacidade"
         }
     },
     "HomePage": {
         "hero": {
-            "title": "As tuas listas",
-            "subtitle": "a tua privacidade",
-            "description": "Cria listas partilhadas num instante: compras, jantares partilhados, tarefas. Sem conta, sem rastreio, com encriptação ponta a ponta.",
-            "cta": "Criar lista privada",
-            "disclaimer": "Sem registo"
+            "title": "Faz uma lista. Partilha o link.",
+            "description": "Quem tem o link pode juntar itens e riscá-los. Ninguém precisa de conta. O texto é encriptado no teu browser, por isso não o conseguimos ler.",
+            "cta": "Criar uma lista"
         },
-        "trust": {
-            "badges": {
-                "noAccount": "Não precisas de conta",
-                "encrypted": "Encriptação ponta a ponta",
-                "autoDelete": "Apagada ao fim de 30 dias",
-                "openSource": "Código aberto"
-            }
-        },
-        "benefits": {
-            "title": "Porquê o Listy",
-            "description": "Listas partilhadas simples que respeitam a tua privacidade",
-            "privacy": {
-                "title": "Privacidade primeiro",
-                "description": "Sem rastreio, sem anúncios, sem exploração de dados. As tuas listas são encriptadas no teu browser antes de chegarem aos nossos servidores."
+        "examples": {
+            "plain": {
+                "cta": "Começar uma lista de tarefas",
+                "rows": {
+                    "a": "Reservar o parque de campismo",
+                    "b": "Pedir uma tenda emprestada",
+                    "c": "Atestar o carro"
+                }
             },
-            "encrypted": {
-                "title": "Encriptação ponta a ponta",
-                "description": "Só quem tem o link vê a tua lista. Nunca conseguimos ler os teus dados, nem que quiséssemos."
+            "shopping": {
+                "cta": "Começar uma lista de compras",
+                "rows": {
+                    "a": "Maçãs",
+                    "b": "Leite",
+                    "c": "Iogurte de aveia"
+                }
+            },
+            "potluck": {
+                "cta": "Começar uma lista de quem leva o quê",
+                "names": {
+                    "a": "Marta",
+                    "b": "Tiago"
+                },
+                "rows": {
+                    "a": "Salada de batata",
+                    "b": "Pão e patés",
+                    "c": "Cadeiras de abrir"
+                }
             }
-        },
-        "cta": {
-            "title": "Experimenta já",
-            "description": "Sem registo, sem spam, sem rastreio. Só listas que funcionam.",
-            "button": "Criar lista privada"
         }
     },
     "CreatePage": {
-        "title": "Criar uma lista nova",
-        "subtitle": "Escolhe um tipo, dá-lhe um nome e partilha o link.",
+        "title": "Criar uma lista",
         "presetLabel": "Que tipo de lista?",
         "presets": {
             "plain": {
-                "title": "Lista de verificação",
-                "description": "Uma lista simples com caixas para marcar"
+                "title": "Lista de tarefas",
+                "description": "Itens para riscar"
             },
             "shopping": {
                 "title": "Lista de compras",
-                "description": "Mercearia e coisas para comprar"
+                "description": "Itens por categoria"
             },
             "potluck": {
                 "title": "Quem leva o quê",
-                "description": "Reserva o que vais levar a um encontro"
+                "description": "Cada pessoa põe o nome num item"
             }
         },
-        "titleLabel": "Título da lista",
-        "titlePlaceholder": "ex.: Churrasco de fim-de-semana, Compras, Campismo",
+        "titleLabel": "Nome da lista",
+        "titlePlaceholder": "Por exemplo: Churrasco de sábado",
         "descriptionLabel": "Descrição",
-        "descriptionPlaceholder": "Detalhes opcionais sobre esta lista",
+        "descriptionPlaceholder": "Uma data, uma morada ou uma nota",
         "optional": "opcional",
-        "expirationLabel": "Apagar automaticamente ao fim de",
-        "terms": "Percebo que os dados da lista são encriptados e que o link é a única forma de lhe aceder. Se perder o link, não é possível recuperar a lista.",
-        "submit": "Criar lista privada",
-        "creating": "A criar...",
-        "success": "Lista criada. Partilha o link com outras pessoas.",
+        "expirationLabel": "Apagar a lista ao fim de",
+        "expiration": {
+            "1": "1 dia",
+            "3": "3 dias",
+            "7": "1 semana",
+            "14": "2 semanas",
+            "30": "1 mês",
+            "90": "3 meses"
+        },
+        "linkNotice": "Só se entra na lista com o link. Se o perderes, não conseguimos recuperar a lista.",
+        "submit": "Criar lista",
+        "creating": "A criar a lista...",
         "error": "Não foi possível criar a lista. Tenta outra vez."
     },
     "ListPage": {
         "presets": {
-            "plain": "Lista de verificação",
-            "shopping": "Compras",
+            "plain": "Lista de tarefas",
+            "shopping": "Lista de compras",
             "potluck": "Quem leva o quê",
             "custom": "Personalizada"
         },
-        "progress": "{completed}/{total} feitos",
+        "loading": "A carregar a lista",
+        "progress": "{completed} de {total} feitos",
+        "expires": "Apaga-se a {date}",
+        "addItem": "Juntar um item",
         "addItemPlaceholder": "Junta um item...",
+        "add": "Juntar",
         "categorySelect": "Categoria",
+        "addToCategory": "Juntar um item a {category}",
         "categories": {
             "produce": "Fruta e legumes",
             "bakery": "Pão e pastelaria",
@@ -103,72 +129,141 @@
             "household": "Casa e higiene",
             "other": "Outros"
         },
-        "emptyList": "Ainda não há itens. Junta o primeiro acima.",
+        "empty": {
+            "plain": "Ainda não há nada aqui. Junta o primeiro item.",
+            "shopping": "Ainda não há nada aqui. Escreve um item e escolhe a categoria.",
+            "potluck": "Ainda não há nada aqui. Junta o que faz falta. Depois cada pessoa pode pôr o nome num item.",
+            "custom": "Ainda não há nada aqui. Junta o primeiro item."
+        },
+        "itemActions": "Mais acções para {item}",
+        "editItem": "Editar",
+        "editItemLabel": "Editar {item}",
+        "saveItem": "Guardar",
+        "removeItem": "Remover",
+        "moveTo": "Mover para",
         "claim": "Eu levo",
-        "claimPlaceholder": "O teu nome",
+        "claimLabel": "Eu levo: {item}",
+        "unclaim": "Já não levo",
+        "unclaimLabel": "Tirar o teu nome de {item}",
         "claimedBy": "{name} leva",
-        "claimingAs": "A reservar como {name}",
+        "claimingAs": "O teu nome nesta lista é {name}",
+        "changeName": "Mudar o nome",
+        "claimPlaceholder": "O teu nome",
         "nameDialogTitle": "Como te chamas?",
-        "nameDialogDescription": "O teu nome aparece quando reservas itens.",
+        "nameDialogDescription": "Quem tem o link vê o teu nome ao lado dos itens que levas.",
+        "nameDialogChange": "O nome novo aparece nos itens que escolheres a partir de agora. Os anteriores ficam com o nome antigo.",
         "nameDialogConfirm": "Guardar",
-        "copyShareLink": "Copiar link de partilha",
+        "removeClaim": "Tirar o nome de {name}",
+        "removeClaimTitle": "Tirar o nome de {name}?",
+        "removeClaimDescription": "{name} ficou de levar \"{item}\" e não recebe nenhum aviso.",
+        "removeClaimConfirm": "Tirar o nome",
+        "claimTaken": "{name} foi mais rápido.",
+        "itemRemoved": "Removido: {item}",
+        "clearCompleted": "{count, plural, one {Remover # item feito} other {Remover # itens feitos}}",
+        "itemsCleared": "{count, plural, one {# item feito removido} other {# itens feitos removidos}}",
+        "undo": "Desfazer",
+        "restoreError": "Não foi possível desfazer. Tenta outra vez.",
+        "share": {
+            "title": "Partilha esta lista",
+            "guestLink": "Link para todos",
+            "copyGuest": "Copiar link",
+            "guestHint": "Quem tem este link vê a lista e pode mudar os itens.",
+            "adminLink": "O teu link de dono",
+            "copyAdmin": "Copiar link de dono",
+            "adminHint": "Guarda este só para ti. Também abre as definições e permite apagar a lista.",
+            "copied": "Copiado",
+            "copyFailed": "O teu browser não deixou copiar. Selecciona o link e copia-o tu."
+        },
+        "shareButton": "Partilhar",
+        "invalidAdmin": "Este link de dono não é válido. Podes usar a lista, mas não podes mudar as definições nem apagá-la.",
         "deleteList": "Apagar lista",
         "deleteConfirmTitle": "Apagar esta lista?",
-        "deleteConfirmDescription": "A lista e todos os itens vão ser apagados de vez. Não é possível desfazer.",
+        "deleteConfirmDescription": "A lista e todos os itens são apagados para toda a gente. Não é possível desfazer.",
         "cancel": "Cancelar",
         "confirmDelete": "Apagar",
-        "linkCopied": "Link de partilha copiado.",
-        "deleteSuccess": "Lista apagada.",
-        "missingKey": "Link inválido",
-        "missingKeyDescription": "Falta a chave de encriptação neste link. Pede o link certo a quem criou a lista.",
-        "errorTitle": "Algo correu mal",
-        "addItemError": "Não foi possível juntar o item.",
-        "toggleError": "Não foi possível actualizar o item.",
-        "removeError": "Não foi possível remover o item.",
-        "claimError": "Não foi possível reservar o item.",
-        "unclaimError": "Não foi possível cancelar a reserva do item.",
-        "moveError": "Não foi possível mover o item.",
-        "deleteError": "Não foi possível apagar a lista.",
+        "deleteSuccess": "A lista foi apagada.",
+        "problems": {
+            "missingKey": {
+                "title": "Este link não está completo",
+                "description": "Falta a última parte do link, depois do #. Pede o link inteiro a quem o enviou."
+            },
+            "decrypt": {
+                "title": "Este link não abre a lista",
+                "description": "A chave no fim do link não é a certa. Pede o link inteiro a quem o enviou."
+            },
+            "gone": {
+                "title": "Esta lista não está aqui",
+                "description": "Foi apagada, a data de fim já passou ou o link não está completo."
+            },
+            "network": {
+                "title": "Sem ligação",
+                "description": "Não conseguimos chegar à lista. Verifica a tua ligação à internet e tenta outra vez."
+            }
+        },
+        "createNew": "Criar uma lista nova",
+        "retry": "Tentar outra vez",
+        "offline": "Sem ligação. Estás a ver a última versão que recebemos.",
+        "errors": {
+            "add": "Não foi possível juntar o item. Tenta outra vez.",
+            "update": "Não foi possível guardar a alteração. Tenta outra vez.",
+            "remove": "Não foi possível remover. Tenta outra vez.",
+            "claim": "Não foi possível guardar o teu nome no item. Tenta outra vez.",
+            "conflict": "Alguém acabou de mudar este item. Vê o texto novo e tenta outra vez.",
+            "tooMany": "Demasiadas alterações em pouco tempo. Espera um minuto e tenta outra vez.",
+            "delete": "Não foi possível apagar a lista. Tenta outra vez.",
+            "settings": "Não foi possível guardar as definições. Tenta outra vez."
+        },
         "settings": {
             "title": "Definições",
             "presetLabel": "Tipo de lista",
-            "enableCategories": "Activar categorias",
-            "enableClaims": "Activar reservas de itens",
+            "enableCategories": "Categorias",
+            "enableClaims": "As pessoas podem pôr o nome nos itens",
             "categoriesTitle": "Categorias",
-            "addCategory": "Juntar categoria...",
-            "updateError": "Não foi possível actualizar as definições."
+            "addCategory": "Junta uma categoria...",
+            "addCategoryLabel": "Categoria nova",
+            "renameCategory": "Mudar o nome de {category}",
+            "categoryName": "Nome da categoria",
+            "deleteCategory": "Apagar {category}",
+            "save": "Guardar",
+            "deleteCategoryTitle": "Apagar {category}?",
+            "deleteCategoryDescription": "{count, plural, one {# item passa} other {# itens passam}} para {target}.",
+            "categoryDeleted": "{category} apagada"
         }
-    },
-    "AdminPage": {
-        "title": "Administração da lista",
-        "placeholder": "Painel de administração em breve..."
     },
     "PrivacyPage": {
-        "title": "Política de privacidade",
-        "placeholder": "Política de privacidade em breve..."
-    },
-    "AboutPage": {
-        "title": "Sobre o Listy",
-        "placeholder": "Página sobre o Listy em breve..."
-    },
-    "tools": {
-        "plotty": {
-            "tagline": "Marca reuniões em privado",
-            "description": "Uma ferramenta de agendamento com encriptação ponta a ponta, feita a pensar na privacidade. Sem contas, sem rastreio, só agendamento simples.",
-            "cta": "Experimentar o Plotty"
+        "title": "Privacidade",
+        "sections": {
+            "stored": {
+                "title": "O que guardamos",
+                "body": "O teu browser encripta o nome da lista, a descrição, os itens, os nomes das categorias e os nomes das pessoas. Guardamos esse texto encriptado e não o conseguimos ler.",
+                "extra": "Isto conseguimos ler: o tipo de lista que escolheste, que itens estão riscados, quando a lista e os itens foram criados ou alterados e a data de fim. Do link de dono guardamos só um hash. Serve para o verificar, mas não para o voltar a ler."
+            },
+            "access": {
+                "title": "Quem pode ler uma lista",
+                "body": "A chave está na última parte do link, depois do #. O teu browser não nos envia essa parte.",
+                "extra": "Quem tem o link pode ler a lista e juntar, mudar ou remover itens. Se perderes o link, não conseguimos recuperar a lista."
+            },
+            "deletion": {
+                "title": "Quando uma lista é apagada",
+                "body": "Escolhes o prazo quando crias a lista, de 1 dia a 3 meses. Nessa data, a lista e os itens são apagados automaticamente.",
+                "extra": "Com o link de dono podes apagar a lista mais cedo."
+            },
+            "ip": {
+                "title": "O teu endereço IP",
+                "body": "Para evitar abusos, contamos os pedidos por endereço IP. Essa contagem é apagada ao fim de um minuto.",
+                "extra": "O nosso alojamento é da Vercel, uma empresa americana. Ela trata o teu endereço IP para te enviar a página."
+            },
+            "browser": {
+                "title": "O que fica no teu browser",
+                "body": "Se puseres o teu nome num item, o teu browser guarda esse nome para essa lista. Um cookie pode guardar a tua língua.",
+                "extra": "O Listy não tem estatísticas nem anúncios."
+            },
+            "feedback": {
+                "title": "Feedback",
+                "body": "Se usares o botão Feedback, a tua mensagem passa a ser uma issue pública no GitHub.",
+                "extra": "Não ponhas lá o link de uma lista."
+            }
         },
-        "listy": {
-            "tagline": "Partilha listas em privado",
-            "description": "Listas partilhadas com encriptação ponta a ponta. Compras, jantares partilhados, tarefas. Sem contas e sem rastreio.",
-            "cta": "Experimentar o Listy"
-        },
-        "keepfocus": {
-            "tagline": "Concentra-te com Pomodoro",
-            "description": "Um temporizador Pomodoro e gestor de tarefas feito a pensar na privacidade, que funciona todo no teu browser.",
-            "cta": "Experimentar o KeepFocus"
-        },
-        "more": {
-            "cta": "Em breve"
-        }
+        "more": "Lê sobre os teus direitos e como nos contactar na <link>política de privacidade do switch-to.eu</link>."
     }
 }

@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
 import { api } from "@/lib/trpc-client";
 import { decryptData } from "@switch-to-eu/db/crypto";
 import { useFragment } from "@switch-to-eu/blocks/hooks/use-fragment";
@@ -8,69 +8,59 @@ import type {
   EncryptedVoteData,
   Participant,
 } from "@/lib/interfaces";
+import { getPollError, type PollError } from "@/lib/poll-error";
+import { getErrorCode } from "@/lib/trpc-errors";
 
-interface BestTime {
-  key: string;
-  date: string;
-  count: number;
-  percentage: number;
-}
-
-interface UseLoadPollOptions {
-  pollId: string;
-}
+/** A normal reconnect takes about 3 seconds. Only a longer gap is worth a message. */
+const OFFLINE_DELAY_MS = 6000;
 
 interface UseLoadPollReturn {
+  /** Null while loading */
   poll: DecryptedPoll | null;
-  isLoading: boolean;
-  isDecrypting: boolean;
+  error: PollError | null;
+  /** The poll is on screen, but answers from others do not come in */
+  isOffline: boolean;
+  reconnect: () => void;
   encryptionKey: string;
-  missingKey: boolean;
-  decryptionError: string | null;
-  pollQueryError: boolean;
-  bestTimes: BestTime[];
-  topTime?: BestTime;
+  adminToken: string;
 }
 
-export function useLoadPoll({
-  pollId,
-}: UseLoadPollOptions): UseLoadPollReturn {
+export function useLoadPoll({ pollId }: { pollId: string }): UseLoadPollReturn {
   const fragment = useFragment();
-
-  const [poll, setPoll] = useState<DecryptedPoll | null>(null);
-  const [isDecrypting, setIsDecrypting] = useState(false);
-  const [decryptionError, setDecryptionError] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [pollQueryError, setPollQueryError] = useState(false);
-
-  // Derive encryption key from fragment — supports both #rawKey (legacy) and #key=xxx
-  const encryptionKey = fragment.params.key || "";
+  const encryptionKey = fragment.params.key ?? "";
   const missingKey = fragment.ready && !encryptionKey;
 
+  const [poll, setPoll] = useState<DecryptedPoll | null>(null);
+  const [wrongKey, setWrongKey] = useState<string | null>(null);
+
   // Use SSE subscription for real-time updates
-  const { data: subscriptionData, error: subscriptionError } =
-    api.poll.subscribe.useSubscription(
-      { id: pollId },
-      {
-        enabled: !!pollId,
-        onError: () => {
-          setPollQueryError(true);
-        },
-      }
-    );
+  const {
+    data: subscriptionData,
+    error: subscriptionError,
+    status,
+    reset,
+  } = api.poll.subscribe.useSubscription({ id: pollId }, { enabled: !!pollId });
+
+  const [isOffline, setIsOffline] = useState(false);
+  const hasConnectionError = !!subscriptionError && status === "connecting";
+  useEffect(() => {
+    if (!hasConnectionError) return;
+    const timer = setTimeout(() => setIsOffline(true), OFFLINE_DELAY_MS);
+    return () => {
+      clearTimeout(timer);
+      setIsOffline(false);
+    };
+  }, [hasConnectionError]);
 
   // Load and decrypt poll data when subscription data changes
   useEffect(() => {
     if (!subscriptionData || !encryptionKey) return;
+    let isStale = false;
 
     const loadPoll = async () => {
-      setIsDecrypting(true);
-      setDecryptionError(null);
-      setPollQueryError(false);
+      const { poll: pollResponse, votes } = subscriptionData;
 
       try {
-        const { poll: pollResponse, votes } = subscriptionData;
-
         // Phase 1: Decrypt poll structure
         const structure = await decryptData<EncryptedPollStructure>(
           pollResponse.encryptedData,
@@ -81,113 +71,56 @@ export function useLoadPoll({
         const participants: Participant[] = [];
         for (const vote of votes) {
           try {
-            const voteData = await decryptData<EncryptedVoteData>(
+            const { name, availability } = await decryptData<EncryptedVoteData>(
               vote.encryptedVote,
               encryptionKey
             );
             participants.push({
               id: vote.participantId,
-              name: voteData.name,
-              availability: voteData.availability,
+              version: vote.version,
+              name,
+              availability,
             });
           } catch {
             // Graceful degradation: skip votes that fail to decrypt
           }
         }
 
-        const decryptedPoll: DecryptedPoll = {
+        if (isStale) return;
+        setWrongKey(null);
+        setPoll({
+          ...structure,
           id: pollResponse.id,
-          title: structure.title,
-          description: structure.description,
-          location: structure.location,
-          dates: structure.dates,
-          fixedDuration: structure.fixedDuration,
-          selectedStartTimes: structure.selectedStartTimes,
-          allowHourSelection: structure.allowHourSelection,
           participants,
           createdAt: pollResponse.createdAt,
           expiresAt: pollResponse.expiresAt,
           version: pollResponse.version,
-        };
-
-        setPoll(decryptedPoll);
+        });
       } catch {
-        setDecryptionError(
-          "Failed to decrypt poll data. The encryption key may be invalid."
-        );
-      } finally {
-        setIsDecrypting(false);
-        setIsLoading(false);
+        if (!isStale) setWrongKey(encryptionKey);
       }
     };
 
     void loadPoll();
+    return () => {
+      isStale = true;
+    };
   }, [subscriptionData, encryptionKey]);
 
-  // Handle subscription errors
-  useEffect(() => {
-    if (subscriptionError) {
-      setPollQueryError(true);
-      setIsLoading(false);
-    }
-  }, [subscriptionError]);
-
-  // Calculate best times from poll data
-  const bestTimes = useMemo(() => {
-    if (!poll?.participants?.length) return [];
-
-    const timeSlots: BestTime[] = [];
-
-    // Check if this is a timed poll with time slots
-    if (poll.allowHourSelection && poll.selectedStartTimes && poll.fixedDuration && poll.selectedStartTimes.length > 0) {
-      // For timed polls: calculate best time slots (date + time combinations)
-      poll.dates.forEach((date) => {
-        poll.selectedStartTimes!.forEach((startTime) => {
-          const slotKey = `${date}T${startTime}`;
-          const count = poll.participants.filter(
-            (participant) => participant.availability[slotKey]
-          ).length;
-          const percentage = Math.round((count / poll.participants.length) * 100);
-
-          timeSlots.push({
-            key: slotKey,
-            date: slotKey,
-            count,
-            percentage,
-          });
-        });
-      });
-    } else {
-      // For date-only polls: use original logic
-      poll.dates.forEach((date) => {
-        const count = poll.participants.filter(
-          (participant) => participant.availability[date]
-        ).length;
-        const percentage = Math.round((count / poll.participants.length) * 100);
-
-        timeSlots.push({
-          key: date,
-          date,
-          count,
-          percentage,
-        });
-      });
-    }
-
-    return timeSlots.sort((a, b) => b.count - a.count);
-  }, [poll]);
-
-  const topTime = bestTimes[0];
+  const error = getPollError({
+    hasPoll: poll !== null,
+    hasBadKey: missingKey || (wrongKey !== null && wrongKey === encryptionKey),
+    status,
+    errorCode: getErrorCode(subscriptionError),
+    isOffline,
+  });
 
   return {
     poll,
-    isLoading,
-    isDecrypting,
+    error,
+    isOffline: isOffline || status === "error",
+    reconnect: reset,
     encryptionKey,
-    missingKey,
-    decryptionError,
-    pollQueryError,
-    bestTimes,
-    topTime,
+    adminToken: fragment.params.token ?? "",
   };
 }

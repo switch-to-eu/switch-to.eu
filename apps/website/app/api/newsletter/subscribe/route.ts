@@ -1,18 +1,26 @@
 import { NextResponse } from "next/server";
+import { z } from "zod";
+
+const subscriberSchema = z.object({
+  email: z.string().min(1),
+  first_name: z.string().nullish(),
+  language: z.string().nullish(),
+});
 
 export async function POST(request: Request) {
   try {
     // Extract the subscriber data from the request
-    const data = await request.json() as { email?: string; first_name?: string; language?: string };
-    const { email, first_name, language } = data;
+    const parsed = subscriberSchema.safeParse(await request.json());
 
     // Validate the input
-    if (!email) {
+    if (!parsed.success) {
       return NextResponse.json(
         { message: "Email is required" },
         { status: 400 }
       );
     }
+
+    const { email, first_name, language } = parsed.data;
 
     // Get environment variables
     const MAIL_COACH_API_KEY = process.env.MAIL_COACH_API_KEY;

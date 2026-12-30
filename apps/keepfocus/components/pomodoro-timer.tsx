@@ -1,164 +1,203 @@
 "use client";
 
-import React from 'react';
+import { useEffect, useRef } from 'react';
 import { useTranslations } from 'next-intl';
-import { Play, Pause, RotateCcw, Settings } from 'lucide-react';
+import { Play, Pause, RotateCcw, Settings, SkipForward } from 'lucide-react';
+import { toast } from 'sonner';
 import { Button } from '@switch-to-eu/ui/components/button';
 import { cn } from '@switch-to-eu/ui/lib/utils';
 import { usePomodoroTimer } from '../hooks/use-pomodoro-timer';
 import { usePomodoroSettings } from '../hooks/use-pomodoro-settings';
+import { formatTime } from '../lib/timer-utils';
 import { SettingsDialog } from './settings-dialog';
 
-interface PomodoroTimerProps {
-  className?: string;
+const QUIET_BUTTON_CLASS = 'text-current hover:bg-current/10';
+
+/** True if the key press belongs to the focused element, such as a text field. */
+function isKeyUsedBy(target: EventTarget | null, key: string): boolean {
+  if (!(target instanceof Element)) return false;
+  if (target.closest('input, textarea, select, [contenteditable], [role="dialog"], [role="menu"]')) {
+    return true;
+  }
+  return key === ' ' && target.closest('button, a, summary, [role="button"]') !== null;
 }
 
-export function PomodoroTimer({
-  className,
-}: PomodoroTimerProps) {
-  const t = useTranslations();
-  const { settings } = usePomodoroSettings();
-
+export function PomodoroTimer() {
+  const t = useTranslations('pomodoro');
+  const { settings, isLoading } = usePomodoroSettings();
   const {
+    session,
     phase,
     timeLeft,
     isRunning,
-    completedPomodoros,
+    isStarted,
+    completedToday,
+    notice,
     start,
     pause,
     reset,
-    formatTime,
-  } = usePomodoroTimer({
-    settings,
-    onPomodoroComplete: () => {
-    },
-    onPhaseChange: (newPhase) => {
-      console.log(`Phase changed to: ${newPhase}`);
-    },
+    skip,
+    undo,
+  } = usePomodoroTimer({ settings, isLoading });
+
+  // Reset and Skip throw away a started session, so both can be undone
+  const discardSession = (discard: () => void, message: string) => {
+    discard();
+    if (isStarted) {
+      toast(message, {
+        id: 'timer',
+        action: { label: t('timer.undo'), onClick: () => undo(session) },
+      });
+    }
+  };
+  const toggle = isRunning ? pause : start;
+  const handleReset = () => discardSession(reset, t('timer.resetDone'));
+  const handleSkip = () =>
+    discardSession(skip, t('timer.skipDone', { phase: t(`timer.phases.${phase}`) }));
+
+  // After a click on Reset or Skip the focus goes to Start. Otherwise Space, the
+  // shortcut for Start, would press the clicked button again.
+  const startButtonRef = useRef<HTMLButtonElement>(null);
+  const handleClick = (event: React.MouseEvent, action: () => void) => {
+    action();
+    const isPointerClick = event.detail > 0;
+    if (isPointerClick) startButtonRef.current?.focus({ preventScroll: true });
+  };
+
+  const shortcuts: Record<string, () => void> = {
+    ' ': toggle,
+    r: handleReset,
+    s: handleSkip,
+  };
+  const latestShortcuts = useRef(shortcuts);
+  useEffect(() => {
+    latestShortcuts.current = shortcuts;
   });
 
-  const getPhaseContainerClass = () => {
-    switch (phase) {
-      case 'work':
-        return 'phase-work';
-      case 'shortBreak':
-        return 'phase-short-break';
-      case 'longBreak':
-        return 'phase-long-break';
-      default:
-        return 'phase-work';
-    }
-  };
+  useEffect(() => {
+    if (!settings.keyboardShortcuts) return;
 
-  const getPhaseBadgeClass = () => {
-    switch (phase) {
-      case 'work':
-        return 'bg-brand-navy/10 text-brand-navy';
-      case 'shortBreak':
-        return 'bg-brand-sage/10 text-brand-green';
-      case 'longBreak':
-        return 'bg-brand-sky/15 text-brand-navy';
-      default:
-        return 'bg-brand-navy/10 text-brand-navy';
-    }
-  };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const { key, target, defaultPrevented, repeat, metaKey, ctrlKey, altKey } = event;
+      if (defaultPrevented || repeat || metaKey || ctrlKey || altKey) return;
+
+      const run = latestShortcuts.current[key.toLowerCase()];
+      if (!run || isKeyUsedBy(target, key)) return;
+      event.preventDefault();
+      run();
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [settings.keyboardShortcuts]);
+
+  const isWork = phase === 'work';
+  const keyShortcut = (keys: string) => (settings.keyboardShortcuts ? keys : undefined);
 
   return (
-    <div className={cn(
-      "relative w-full rounded-3xl overflow-hidden transition-all duration-500 border-2 border-brand-navy",
-      getPhaseContainerClass(),
-      className
-    )}>
-      {/* Decorative shapes */}
-      <div
-        className="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-brand-navy/8 animate-shape-float pointer-events-none"
-        aria-hidden="true"
-        style={{ animationDuration: '8s' }}
-      />
-      <div
-        className="absolute -bottom-8 -left-8 w-32 h-32 bg-brand-sky/10 animate-shape-float pointer-events-none"
-        aria-hidden="true"
-        style={{
-          borderRadius: '60% 40% 30% 70% / 60% 30% 70% 40%',
-          animationDuration: '9s',
-          animationDelay: '-3s'
-        }}
-      />
-      <div
-        className="absolute top-1/3 -right-4 w-16 h-16 bg-brand-navy/5 rotate-45 animate-shape-float pointer-events-none"
-        aria-hidden="true"
-        style={{ animationDuration: '7s', animationDelay: '-1.5s' }}
-      />
-
-      <div className="relative z-10 px-6 sm:px-10 md:px-12 py-10 sm:py-14 flex flex-col items-center">
-
-        {/* Settings button - top right */}
-        <div className="absolute top-5 right-5">
-          <SettingsDialog
-            trigger={
-              <Button
-                variant="ghost"
-                size="sm"
-                className="h-10 w-10 p-0 text-brand-navy/30 hover:text-brand-navy/60 rounded-full transition-colors bg-transparent hover:bg-brand-navy/5"
-              >
-                <Settings className="h-4 w-4" />
-              </Button>
-            }
-          />
-        </div>
-
-        {/* Phase label badge */}
-        <div className="mb-4">
-          <span className={cn(
-            "inline-flex items-center px-4 py-1.5 rounded-full text-sm font-medium",
-            getPhaseBadgeClass()
-          )}>
-            {t(`pomodoro.timer.phases.${phase}`)}
-          </span>
-        </div>
-
-        {/* Pomodoro count */}
-        <div className="text-brand-navy/50 text-sm mb-10">
-          {completedPomodoros} {t('pomodoro.timer.pomodorosToday')}
-        </div>
-
-        {/* Main timer display */}
-        <div className="text-brand-navy text-8xl md:text-9xl font-mono font-black tracking-tight leading-none mb-12 transition-colors duration-300">
-          {formatTime(timeLeft)}
-        </div>
-
-        {/* Primary action button - large pill */}
-        <div className="mb-6">
-          <button
-            onClick={isRunning ? pause : start}
-            className={cn(
-              "h-16 px-12 text-lg font-semibold rounded-full transition-all duration-200 hover:opacity-90 flex items-center gap-3",
-              "bg-brand-yellow text-brand-navy"
-            )}
+    <section
+      aria-label={t(`timer.phases.${phase}`)}
+      className={cn(
+        "relative flex w-full flex-col items-center self-start rounded-3xl px-4 pt-6 pb-8 text-center transition-colors duration-200 sm:px-10 sm:pt-10 sm:pb-10",
+        isWork ? "bg-tool-primary text-tool-primary-foreground" : "bg-brand-sage text-tool-surface-foreground"
+      )}
+    >
+      <SettingsDialog
+        isTimerStarted={isStarted}
+        trigger={
+          <Button
+            variant="ghost"
+            size="icon"
+            className={cn("absolute end-3 [inset-block-start:0.75rem] size-11", QUIET_BUTTON_CLASS)}
+            aria-label={t('settings.open')}
+            title={t('settings.open')}
           >
-            {isRunning ? (
-              <>
-                <Pause className="h-5 w-5" />
-                {t('pomodoro.timer.pause')}
-              </>
-            ) : (
-              <>
-                <Play className="h-5 w-5" />
-                {t('pomodoro.timer.start')}
-              </>
-            )}
-          </button>
-        </div>
+            <Settings className="size-5" />
+          </Button>
+        }
+      />
 
-        {/* Reset - ghost pill */}
-        <button
-          onClick={reset}
-          className="text-brand-navy/40 hover:text-brand-navy rounded-full px-6 py-2 text-sm flex items-center gap-2 transition-colors hover:bg-brand-navy/5"
-        >
-          <RotateCcw className="h-4 w-4" />
-          {t('pomodoro.timer.reset')}
-        </button>
+      <h2 className="px-10 font-heading text-3xl uppercase sm:text-4xl">
+        {t(`timer.phases.${phase}`)}
+      </h2>
+      <p className="mt-1 text-sm">
+        {t('timer.completedToday', { count: completedToday })}
+      </p>
+
+      <div
+        role="timer"
+        aria-label={t('timer.timeLeft')}
+        className="my-6 font-bold text-[clamp(4.5rem,24vw,8rem)] leading-none tabular-nums sm:my-8"
+      >
+        {formatTime(timeLeft)}
       </div>
-    </div>
+
+      <Button
+        ref={startButtonRef}
+        size="lg"
+        onClick={toggle}
+        aria-keyshortcuts={keyShortcut('Space')}
+        className={cn(
+          "h-14 min-w-44 px-10 text-lg",
+          isWork && "bg-brand-yellow text-tool-accent-foreground hover:bg-brand-yellow/90"
+        )}
+      >
+        {isRunning ? <Pause className="size-5" /> : <Play className="size-5" />}
+        {isRunning ? t('timer.pause') : t('timer.start')}
+      </Button>
+
+      <div className="mt-3 flex flex-wrap justify-center gap-2">
+        <Button
+          variant="ghost"
+          onClick={(event) => handleClick(event, handleReset)}
+          aria-keyshortcuts={keyShortcut('R')}
+          className={QUIET_BUTTON_CLASS}
+        >
+          <RotateCcw />
+          {t('timer.reset')}
+        </Button>
+        <Button
+          variant="ghost"
+          onClick={(event) => handleClick(event, handleSkip)}
+          aria-keyshortcuts={keyShortcut('S')}
+          className={QUIET_BUTTON_CLASS}
+        >
+          <SkipForward />
+          {t('timer.skip')}
+        </Button>
+      </div>
+
+      {/* Below the buttons, so that they stay in place when the text appears */}
+      <div role="status">
+        {notice && (
+          <p className="mt-4 text-balance">
+            {notice.completed && (
+              <strong>{t(`notifications.completed.${notice.completed}`)}. </strong>
+            )}
+            {t(`notifications.next.${notice.next}`)}
+          </p>
+        )}
+      </div>
+
+      {settings.keyboardShortcuts && (
+        <ul
+          aria-label={t('timer.shortcuts.label')}
+          className="mt-5 hidden flex-wrap justify-center gap-x-4 gap-y-2 text-sm [@media(hover:hover)_and_(pointer:fine)]:flex"
+        >
+          {([
+            [t('timer.shortcuts.space'), t('timer.shortcuts.startPause')],
+            ['R', t('timer.shortcuts.reset')],
+            ['S', t('timer.shortcuts.skip')],
+          ] as const).map(([key, action]) => (
+            <li key={key} className="flex items-center gap-1.5">
+              <kbd className="rounded-md border border-current/50 px-1.5 py-0.5 font-sans text-xs">
+                {key}
+              </kbd>
+              {action}
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }

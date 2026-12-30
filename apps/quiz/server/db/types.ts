@@ -16,7 +16,12 @@ export interface RedisQuizHash {
 
 /** Redis hash for quiz:{id}:q:{index} */
 export interface RedisQuestionHash {
-  encryptedQuestion: string;   // Encrypted JSON: { text, options: string[4], correctIndex: number }
+  encryptedQuestion: string;   // Encrypted JSON: { text, options }
+  /**
+   * Encrypted JSON: { correctIndex }. Players get it with the results only.
+   * Empty in quizzes from before this field: there, encryptedQuestion also has correctIndex.
+   */
+  encryptedAnswerKey: string;
   timerOverride: string;       // Optional per-question timer (empty string if not set)
 }
 
@@ -35,27 +40,6 @@ export interface RedisAnswerHash {
 /** Quiz states */
 export type QuizState = "draft" | "lobby" | "active" | "results" | "finished";
 
-/**
- * Document title prefixes per quiz state.
- * Used by the player page to set document.title and by e2e tests to detect state.
- */
-export const QUIZ_STATE_TITLES: Record<QuizState, string> = {
-  draft: "[draft]",
-  lobby: "[lobby]",
-  active: "[active]",
-  results: "[results]",
-  finished: "[finished]",
-};
-
-/** Valid state transitions */
-export const VALID_TRANSITIONS: Record<QuizState, QuizState[]> = {
-  draft: ["lobby"],
-  lobby: ["active", "draft"],
-  active: ["results"],
-  results: ["active", "finished"],
-  finished: ["draft"],
-};
-
 /** tRPC response types */
 export interface QuizResponse {
   id: string;
@@ -73,27 +57,34 @@ export interface QuizResponse {
 }
 
 export interface ParticipantInfo {
-  sessionId: string;
+  /** Public id. Never the session id, which gives the right to answer for this player. */
+  id: string;
   nickname: string;
   joinedAt: string;
 }
 
+/** A question with its answer key, for the host */
 export interface QuestionResponse {
   index: number;
   encryptedQuestion: string;
+  encryptedAnswerKey: string;
   timerOverride: number | null;
 }
 
-export interface AnswerInfo {
-  sessionId: string;
-  encryptedAnswer: string;
-  position: number;
-  answeredAt: string;
+/** A played question with all answers, in the order that they arrived */
+export interface PlayedQuestion {
+  index: number;
+  encryptedQuestion: string;
+  encryptedAnswerKey: string;
+  answers: Array<{ participantId: string; encryptedAnswer: string }>;
 }
 
 export interface QuizStateUpdate {
   quiz: QuizResponse;
   participants: ParticipantInfo[];
+  /** Clock of the server, because the clock of a phone can be wrong */
+  serverNow: number;
+  /** In the active state */
   currentQuestion?: {
     index: number;
     encryptedQuestion: string;
@@ -101,7 +92,11 @@ export interface QuizStateUpdate {
     timerSeconds: number;
     startedAt: string;
   };
-  answers?: AnswerInfo[];
-  /** All questions — included in draft/lobby state so the admin UI updates via SSE without extra fetches */
-  allQuestions?: QuestionResponse[];
+  /** All questions so far, in the results and finished states */
+  played?: PlayedQuestion[];
+}
+
+/** The quiz was deleted, has expired or never existed */
+export interface QuizGone {
+  gone: true;
 }

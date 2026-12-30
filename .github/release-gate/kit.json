@@ -1,0 +1,99 @@
+{
+  "stack": {
+    "apps": [
+      "next-app",
+      "next-website"
+    ],
+    "mcp": [
+      "mcp-handler"
+    ]
+  },
+  "modules": [
+    "agent-config",
+    "core-cache",
+    "core-drift",
+    "core-test-env",
+    "core-wave",
+    "eslint-config",
+    "release-gate",
+    "tool-versions",
+    "typescript-config"
+  ],
+  "scope": "@switch-to-eu",
+  "workspace": "switch-to-eu",
+  "environment": {
+    "REDIS_URL": "",
+    "TZ": "Europe/Brussels"
+  },
+  "snapshotSwitch": "SWITCH_TO_EU_TEST_DB_NO_SNAPSHOT",
+  "providerKeys": [
+    "GITHUB_APP_PRIVATE_KEY",
+    "INDEXNOW_SUBMIT_SECRET",
+    "IP_INFO_TOKEN",
+    "JINA_READER_API_KEY",
+    "MAIL_COACH_API_KEY"
+  ],
+  "cache": {
+    "directory": "Library/Caches/turbo/switch-to-eu",
+    "override": "SWITCH_TO_EU_TURBO_CACHE_DIR"
+  },
+  "devServerPorts": [
+    5010,
+    5011,
+    5012,
+    5013,
+    5014,
+    5015,
+    5016,
+    5018
+  ],
+  "testKit": {
+    "devDependencies": {
+      "@switch-to-eu/eslint-config": "workspace:*",
+      "@switch-to-eu/typescript-config": "workspace:*",
+      "@types/node": "catalog:",
+      "eslint": "catalog:",
+      "typescript": "catalog:"
+    },
+    "tsconfig": {
+      "include": [
+        "src/**/*",
+        "vitest.config.ts"
+      ],
+      "exclude": [
+        "node_modules"
+      ]
+    },
+    "eslintModule": "@switch-to-eu/eslint-config/library",
+    "typescriptConfig": "@switch-to-eu/typescript-config/base.json"
+  },
+  "rootFiles": {
+    "content": "The website reads its markdown content from this folder.",
+    "knowledge": "The news pipeline keeps its knowledge graph in this folder.",
+    "neo4j": "Docker files for the local Neo4j database.",
+    ".vercelignore": "The Vercel CLI reads this file from the root.",
+    "CONTRIBUTING.md": "GitHub shows this file to contributors.",
+    "CREDITS.md": "Credits for the open source project.",
+    "Caddyfile": "The script dev:proxy reads this file.",
+    "artfiact.md": "An old note. The owner decides if it can go.",
+    "skills-lock.json": "The skills command writes this file at the root.",
+    "tsconfig.json": "Editor config for files outside the packages."
+  },
+  "versions": {
+    "exceptions": {
+      "whoiser": {
+        "version": "2.0.0-beta.10",
+        "reason": "The latest dist-tag of whoiser is this beta. Version 2 has no stable release.",
+        "until": "2027-03-26"
+      }
+    }
+  },
+  "rootIntegrationSuites": [
+    {
+      "name": "redis",
+      "task": "test:redis",
+      "report": ".reports/redis.json",
+      "testFile": "apps/listy/test/server/list-router.db.test.ts"
+    }
+  ]
+}

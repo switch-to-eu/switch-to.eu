@@ -1,110 +1,103 @@
 {
-  "common": {
-    "loading": "Loading..."
-  },
   "layout": {
     "metadata": {
-      "title": "EU-Scan: Check How EU-Friendly a Website Is | switch-to.eu",
-      "description": "Enter a domain and see where its hosting, email, CDN, domain registrar and other services are based. EU-Scan shows how EU-friendly a website is."
-    },
-    "header": {
-      "home": "Home"
+      "title": "EU-Scan: see where a website's providers are based | switch-to.eu",
+      "description": "Enter a domain and see where the providers of its hosting, email, CDN, domain registration and page tools are based."
     },
     "nav": {
       "tools": "Tools"
     },
     "footer": {
       "privacy": "Privacy",
-      "terms": "Terms",
-      "copyright": "{year} switch-to.eu. All rights reserved."
+      "terms": "Terms"
     }
   },
-  "tools": {
-    "title": "Tools",
-    "description": "Tools to help you switch to EU services",
-    "euScan": {
-      "title": "EU-Scan",
-      "description": "Analyze a website to check if it's EU-based"
-    },
-    "websiteAnalyzer": {
-      "pageTitle": "Check how EU-friendly your website is",
-      "urlInputPlaceholder": "e.g. yourwebsite.com",
-      "checkButton": "Check My Website",
-      "urlError": "Please enter a website URL",
-      "invalidUrlError": "Please enter a valid website URL",
-      "emptyStateTitle": "Enter a URL to start",
-      "emptyStateDescription": "See which third-party services your website uses and whether they're based in the EU.",
-      "howItWorksTitle": "How It Works",
-      "step1": {
-        "number": "1",
-        "title": "Enter Your Website URL",
-        "description": "Type or paste the domain you want to check."
-      },
-      "step2": {
-        "number": "2",
-        "title": "Instant Domain Check",
-        "description": "The scan detects third-party services and checks where they're based."
-      },
-      "step3": {
-        "number": "3",
-        "title": "View Results",
-        "description": "See what your site uses, where each service is based, and what EU alternatives exist."
-      },
-      "ctaTitle": "Found non-EU services?",
-      "ctaDescription": "Browse EU-based alternatives and follow step-by-step migration guides to switch over.",
-      "ctaButton": "Browse EU alternatives"
+  "home": {
+    "pageTitle": "Check how <nowrap>EU-friendly</nowrap> a website is",
+    "checksTitle": "What the scan checks",
+    "checks": {
+      "mx_records": "The company that receives the domain's email, from the public mail server records.",
+      "domain_registrar": "The company that the domain is registered with, from the public registration data.",
+      "hosting": "The company behind the network that the website runs on.",
+      "services": "Known analytics, advertising and consent tools in the page code.",
+      "cdn": "A network that sits in front of the website and passes on its pages, such as Cloudflare."
     }
+  },
+  "domainForm": {
+    "label": "Website address",
+    "labelAnother": "Scan another domain",
+    "placeholder": "e.g. yourwebsite.com",
+    "submit": "Scan",
+    "empty": "Enter a website address.",
+    "invalid": "This is not a website address. Enter a domain such as example.com."
   },
   "domainAnalyzer": {
-    "results": {
-      "howEuFriendly": "How EU-friendly is {domain}?",
-      "statusExcellent": "Excellent",
-      "statusImprovement": "Room for improvement",
-      "statusAttention": "Needs attention",
-      "pending": "Waiting to process...",
-      "complete": "Complete",
-      "notFound": "Not Found",
-      "eu": "EU",
-      "euFriendly": "EU-friendly",
-      "nonEu": "Non-EU",
-      "detectedServices": "Detected services:",
-      "congratulations": "Congratulations! Your website is using 100% EU-based services."
-    },
-    "domainNotFound": {
-      "title": "Domain Not Found",
-      "message": "We couldn't find the domain {domain}. Please check if the domain exists or try another one.",
-      "tryAgain": "Try another domain"
-    },
-    "recommendations": {
-      "switchToEu": "Consider switching to an EU-based alternative.",
-      "emailProviders": "Consider these email providers:",
-      "domainRegistrars": "Consider these domain registrars:",
-      "hostingProviders": "Consider these hosting providers:",
-      "services": "Consider these services:",
-      "cdnProviders": "Consider these EU CDN providers:",
-      "analyticsProviders": "Consider these EU analytics providers:",
-      "fontProviders": "Consider these EU font providers:",
-      "selfHosting": "or self-host your fonts",
-      "checkAlternatives": "Check our EU alternatives directory for options."
+    "metadata": {
+      "title": "{domain}: where its providers are based | switch-to.eu",
+      "description": "See where the providers of hosting, email, domain registration, CDN and page tools for {domain} are based.",
+      "imageResult": "EU-Scan result: {counts}."
     },
     "services": {
       "mx_records": "Email",
-      "domain_registrar": "Domain Registrar",
+      "domain_registrar": "Domain registrar",
       "hosting": "Hosting",
-      "services": "Services",
+      "services": "Page tools",
       "cdn": "CDN"
     },
-    "buttons": {
-      "shareResults": "Share Results",
-      "checkAgain": "Check again"
+    "progress": "{done} of {total} checks done",
+    "summary": {
+      "eu": "{count} EU or EU-friendly",
+      "nonEu": "{count} non-EU",
+      "unknown": "{count} unknown",
+      "none": "{count} not detected",
+      "failed": "{count} failed"
     },
-    "analyze": {
-      "analyzing": "Analyzing {domain}...",
-      "checkingAspects": "We're checking various aspects of this domain. This might take a moment."
+    "allEu": "All {total} checks found an EU or EU-friendly provider.",
+    "scannedAt": "Scanned {date}",
+    "outcome": {
+      "eu": "EU",
+      "euFriendly": "EU-friendly",
+      "nonEu": "Non-EU",
+      "unknown": "Unknown",
+      "none": "Not detected",
+      "failed": "Check failed"
+    },
+    "details": {
+      "checking": "Checking",
+      "serverLocation": "Server location: {country}",
+      "unknownOrigin": "We don't know where this provider is based.",
+      "unknownProvider": "We couldn't identify the provider.",
+      "failed": "We couldn't finish this check, so it says nothing about the provider.",
+      "retry": "Scan again",
+      "none": {
+        "mx_records": "This domain has no mail server.",
+        "domain_registrar": "We couldn't identify the provider.",
+        "hosting": "This domain has no web server.",
+        "services": "The page code has none of the tools that we look for.",
+        "cdn": "We found no sign of a CDN."
+      }
+    },
+    "legend": "EU-friendly means that the head office is outside the EU, in a country such as Switzerland or the UK, or that we recommend the provider anyway.",
+    "limits": "The scan reads public records and the code of one page. It doesn't see tools that load later, for example after you accept cookies.",
+    "alternatives": {
+      "label": "Alternatives:",
+      "compareEmail": "Compare email services",
+      "gmailGuide": "Move from Gmail to Proton Mail"
+    },
+    "buttons": {
+      "share": "Share results",
+      "shared": "Link copied",
+      "shareFailed": "Copying failed. Copy the link from the address bar.",
+      "rescan": "Scan again"
+    },
+    "notFound": {
+      "title": "Domain not found",
+      "message": "We couldn't find {domain}. Check the spelling, or scan another domain."
     },
     "error": {
-      "title": "Analysis Error",
-      "tryAgain": "Try Again"
+      "title": "The scan stopped",
+      "message": "The scan of {domain} stopped before it finished. Try again in a minute.",
+      "tryAgain": "Try again"
     }
   }
 }

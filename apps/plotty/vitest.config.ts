@@ -1,19 +1,16 @@
-import { defineConfig } from "vitest/config";
-import path from "path";
+import path from "node:path";
 
-export default defineConfig({
-  test: {
-    globals: true,
-    environment: "node",
-    include: ["__tests__/**/*.test.ts"],
-  },
+import { defineTestConfig } from "@switch-to-eu/test-kit/config";
+
+export default defineTestConfig({
+  test: { globals: true },
   resolve: {
     alias: {
-      "@/lib": path.resolve(__dirname, "./lib"),
-      "@/server": path.resolve(__dirname, "./server"),
-      "@components": path.resolve(__dirname, "./components"),
-      "@hooks": path.resolve(__dirname, "./hooks"),
-      "@i18n": path.resolve(__dirname, "./i18n"),
+      "@/lib": path.resolve(import.meta.dirname, "./lib"),
+      "@/server": path.resolve(import.meta.dirname, "./server"),
+      "@components": path.resolve(import.meta.dirname, "./components"),
+      "@hooks": path.resolve(import.meta.dirname, "./hooks"),
+      "@i18n": path.resolve(import.meta.dirname, "./i18n"),
     },
   },
 });

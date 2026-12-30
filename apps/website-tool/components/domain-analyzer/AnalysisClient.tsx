@@ -1,50 +1,30 @@
 "use client";
 
-import { useState, useCallback } from "react";
-import {
-  Share2Icon,
-  CheckCircle2Icon,
-  XCircleIcon,
-  Clock,
-  LightbulbIcon,
-  MinusCircleIcon,
-} from "lucide-react";
-import { AnalysisStep, Service } from "@/lib/types";
-import { useTranslations } from "next-intl";
-import { Link } from "@switch-to-eu/i18n/navigation";
-import { api } from "@/lib/trpc-client";
+import { useState, useSyncExternalStore } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { Check, RotateCw, Share2 } from "lucide-react";
 
-import ReactCountryFlag from "react-country-flag";
-import { cn } from "@switch-to-eu/ui/lib/utils";
-import { DomainHeader } from "./DomainHeader";
 import { Container } from "@switch-to-eu/blocks/components/container";
+import { Button } from "@switch-to-eu/ui/components/button";
 
-// ---------------------------------------------------------------------------
-// Types
-// ---------------------------------------------------------------------------
+import { api } from "@/lib/trpc-client";
+import {
+  createAnalysisTemplate,
+  type AnalysisStep,
+  type DomainScan,
+} from "@/lib/types";
+import { summarize, summaryCounts } from "@/lib/verdict";
+import { DomainHeader } from "./DomainHeader";
+import { StepRow } from "./StepRow";
 
 type Phase = "scanning" | "done" | "not-found" | "error";
 
-interface AnalysisClientProps {
-  domain: string;
-  formattedDomain: string;
-  initialResults: AnalysisStep[] | null;
-}
-
-// ---------------------------------------------------------------------------
-// Hook — encapsulates all subscription + state logic
-// ---------------------------------------------------------------------------
-
-function useDomainAnalysis(
-  domain: string,
-  initialResults: AnalysisStep[] | null,
-) {
-  const [results, setResults] = useState<AnalysisStep[]>(
-    initialResults || [],
+function useDomainAnalysis(domain: string, initialScan: DomainScan | null) {
+  const [steps, setSteps] = useState<AnalysisStep[]>(
+    initialScan?.steps ?? createAnalysisTemplate,
   );
-  const [phase, setPhase] = useState<Phase>(
-    initialResults ? "done" : "scanning",
-  );
+  const [scannedAt, setScannedAt] = useState(initialScan?.scannedAt ?? null);
+  const [phase, setPhase] = useState<Phase>(initialScan ? "done" : "scanning");
 
   // onData/onError callbacks fire per SSE event — no useEffect race conditions
   api.domain.analyze.useSubscription(
@@ -52,421 +32,206 @@ function useDomainAnalysis(
     {
       enabled: phase === "scanning",
       onData(data) {
-        setResults(data.results);
-        if (data.complete) setPhase("done");
+        setSteps(data.steps);
+        setScannedAt(data.scannedAt);
+        if (data.scannedAt) setPhase("done");
       },
-      onError(err) {
-        setPhase(err.data?.code === "NOT_FOUND" ? "not-found" : "error");
+      onError(error) {
+        setPhase(error.data?.code === "NOT_FOUND" ? "not-found" : "error");
       },
     },
   );
 
-  const rescan = useCallback(() => {
-    setResults([]);
+  const rescan = () => {
+    setSteps(createAnalysisTemplate());
+    setScannedAt(null);
     setPhase("scanning");
-  }, []);
+  };
 
-  return { results, phase, rescan } as const;
+  return { steps, scannedAt, phase, rescan };
 }
 
-// ---------------------------------------------------------------------------
-// EU status helpers (shared by steps and services)
-// ---------------------------------------------------------------------------
-
-type EUVerdict = "eu" | "eu-friendly" | "non-eu" | "unknown";
-
-function getEUVerdict(
-  isEU: boolean | null,
-  euFriendly: boolean | null,
-): EUVerdict {
-  if (isEU === true) return "eu";
-  if (euFriendly === true) return "eu-friendly";
-  if (isEU === false) return "non-eu";
-  return "unknown";
+interface AnalysisClientProps {
+  domain: string;
+  initialScan: DomainScan | null;
 }
 
-function StepIcon({ step }: { step: AnalysisStep }) {
-  if (step.status === "pending")
-    return <Clock className="w-5 h-5 text-muted-foreground/40" />;
-  if (step.status === "processing")
-    return (
-      <div className="w-5 h-5 rounded-full border-2 border-brand-green border-t-transparent animate-spin" />
-    );
+export function AnalysisClient({ domain, initialScan }: AnalysisClientProps) {
+  const { steps, scannedAt, phase, rescan } = useDomainAnalysis(
+    domain,
+    initialScan,
+  );
+  const t = useTranslations("domainAnalyzer");
 
-  const verdict = getEUVerdict(step.isEU, step.euFriendly);
-  if (verdict === "eu" || verdict === "eu-friendly")
-    return <CheckCircle2Icon className="w-5 h-5 text-brand-green" />;
-  if (verdict === "non-eu")
-    return <XCircleIcon className="w-5 h-5 text-brand-red" />;
-  return <MinusCircleIcon className="w-5 h-5 text-muted-foreground/40" />;
-}
-
-function EUBadge({
-  isEU,
-  euFriendly,
-  size = "sm",
-  t,
-}: {
-  isEU: boolean | null;
-  euFriendly: boolean | null;
-  size?: "sm" | "xs";
-  t: ReturnType<typeof useTranslations>;
-}) {
-  const verdict = getEUVerdict(isEU, euFriendly);
-  const sizeClass =
-    size === "xs"
-      ? "text-xs px-2 py-0.5"
-      : "text-sm px-3 py-1";
-
-  const colorClass =
-    verdict === "eu" || verdict === "eu-friendly"
-      ? "bg-brand-sage/30 text-brand-green"
-      : verdict === "non-eu"
-        ? "bg-brand-red/10 text-brand-red"
-        : "bg-muted text-muted-foreground";
-
-  const label =
-    verdict === "eu"
-      ? t("results.eu")
-      : verdict === "eu-friendly"
-        ? t("results.euFriendly")
-        : verdict === "non-eu"
-          ? t("results.nonEu")
-          : t("results.notFound");
+  const done = phase === "done";
+  const hasSteps = done || phase === "scanning";
+  const summary = summarize(steps);
+  const announcement = done
+    ? summaryCounts(summary)
+        .map(({ key, count }) => t(`summary.${key}`, { count }))
+        .join(", ")
+    : t("progress", { done: summary.done, total: summary.total });
 
   return (
-    <span className={cn("rounded-full font-medium", sizeClass, colorClass)}>
-      {label}
-    </span>
+    <>
+      <Container noPaddingMobile>
+        <DomainHeader
+          domain={domain}
+          summary={hasSteps ? summary : null}
+          done={done}
+        />
+      </Container>
+
+      <Container>
+        <p role="status" className="sr-only">
+          {hasSteps && announcement}
+        </p>
+
+        {phase === "error" && (
+          <Message
+            title={t("error.title")}
+            text={t("error.message", { domain })}
+          >
+            <Button onClick={rescan}>{t("error.tryAgain")}</Button>
+          </Message>
+        )}
+
+        {phase === "not-found" && (
+          <Message
+            title={t("notFound.title")}
+            text={t("notFound.message", { domain })}
+          />
+        )}
+
+        {hasSteps && (
+          <>
+            {/* Has the same height during a scan, so the results do not move */}
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+              <p className="min-h-5 text-sm max-sm:w-full">
+                {scannedAt && <ScanDate value={scannedAt} />}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <ShareButton domain={domain} disabled={!done} />
+                <Button variant="secondary" onClick={rescan} disabled={!done}>
+                  <RotateCw aria-hidden="true" />
+                  {t("buttons.rescan")}
+                </Button>
+              </div>
+            </div>
+            <ul className="divide-y divide-black/10 rounded-3xl border border-black/10 bg-white px-5 sm:px-8">
+              {steps.map((step) => (
+                <StepRow key={step.type} step={step} onRetry={rescan} />
+              ))}
+            </ul>
+            <div className="mt-6 max-w-prose space-y-2 text-sm leading-relaxed">
+              <p>{t("legend")}</p>
+              <p>{t("limits")}</p>
+            </div>
+          </>
+        )}
+      </Container>
+    </>
   );
 }
 
-// ---------------------------------------------------------------------------
-// Main component
-// ---------------------------------------------------------------------------
+function Message({
+  title,
+  text,
+  children,
+}: {
+  title: string;
+  text: string;
+  children?: React.ReactNode;
+}) {
+  return (
+    <div
+      role="alert"
+      className="flex flex-col items-start gap-4 rounded-3xl border border-black/10 bg-white p-6 sm:p-8"
+    >
+      <h2 className="font-heading text-2xl uppercase text-tool-primary">
+        {title}
+      </h2>
+      <p className="max-w-prose wrap-anywhere">{text}</p>
+      {children}
+    </div>
+  );
+}
 
-export function AnalysisClient({
-  domain,
-  formattedDomain,
-  initialResults,
-}: AnalysisClientProps) {
-  const { results, phase, rescan } = useDomainAnalysis(domain, initialResults);
+const DATE_LOCALES: Record<string, string> = { en: "en-GB", pt: "pt-PT" };
+
+const subscribeToNothing = () => () => {};
+
+/** Date in the time zone of the visitor, so only the browser can write it. */
+function ScanDate({ value }: { value: string }) {
   const t = useTranslations("domainAnalyzer");
+  const locale = useLocale();
+  const inBrowser = useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false,
+  );
+  if (!inBrowser) return null;
 
-  const scanning = phase === "scanning";
-  const done = phase === "done";
+  const date = new Date(value).toLocaleString(DATE_LOCALES[locale] ?? locale, {
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
+  return <time dateTime={value}>{t("scannedAt", { date })}</time>;
+}
+
+function ShareButton({
+  domain,
+  disabled,
+}: {
+  domain: string;
+  disabled: boolean;
+}) {
+  const t = useTranslations("domainAnalyzer");
+  const [result, setResult] = useState<"shared" | "shareFailed" | null>(null);
 
   const share = async () => {
+    const url = window.location.href;
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share({
+          title: t("metadata.title", { domain }),
+          text: t("metadata.description", { domain }),
+          url,
+        });
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+      }
+    }
     try {
-      await navigator.share({
-        title: "EU Domain Analyzer",
-        text: "Check if your domain is EU friendly",
-        url: window.location.href,
-      });
+      await navigator.clipboard.writeText(url);
+      setResult("shared");
+      setTimeout(() => setResult(null), 2000);
     } catch {
-      // user cancelled or not supported
+      setResult("shareFailed");
     }
   };
 
   return (
-    <div>
-      <Container noPaddingMobile>
-        <DomainHeader domain={formattedDomain} results={results} />
-      </Container>
-
-      <Container className="flex gap-4 py-4 flex-col">
-        {/* Action buttons */}
-        {results.length > 0 && (
-          <div className="flex justify-end gap-3">
-            <button
-              className="px-5 py-2 border border-border rounded-full text-foreground text-sm font-semibold hover:bg-muted transition-colors flex items-center gap-2"
-              onClick={share}
-            >
-              <Share2Icon className="w-4 h-4" />
-              {t("buttons.shareResults")}
-            </button>
-            <button
-              className="px-5 py-2 bg-brand-green text-white rounded-full text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-50"
-              onClick={rescan}
-              disabled={!done}
-            >
-              {t("buttons.checkAgain")}
-            </button>
-          </div>
+    <div className="flex flex-wrap items-center gap-3">
+      <Button
+        variant="secondary"
+        onClick={() => void share()}
+        disabled={disabled}
+      >
+        {result === "shared" ? (
+          <Check aria-hidden="true" />
+        ) : (
+          <Share2 aria-hidden="true" />
         )}
-
-        {/* Initial loading state */}
-        {scanning && results.length === 0 && (
-          <div className="w-full bg-white rounded-3xl border border-border p-8 text-center">
-            <div className="w-8 h-8 rounded-full border-2 border-brand-green border-t-transparent animate-spin mx-auto mb-4" />
-            <h3 className="font-semibold text-lg text-foreground mb-2">
-              {t.rich("analyze.analyzing", { domain: formattedDomain })}
-            </h3>
-            <p className="text-sm text-muted-foreground">
-              {t("analyze.checkingAspects")}
-            </p>
-          </div>
-        )}
-
-        {/* Error */}
-        {phase === "error" && (
-          <div className="w-full bg-brand-red/10 text-brand-red rounded-3xl border border-brand-red/20 p-6 text-center">
-            <h3 className="font-semibold text-lg mb-2">{t("error.title")}</h3>
-            <Link
-              href="/"
-              className="inline-block mt-4 px-6 py-2 bg-brand-green text-white rounded-full font-semibold text-sm hover:opacity-90 transition-opacity"
-            >
-              {t("error.tryAgain")}
-            </Link>
-          </div>
-        )}
-
-        {/* Domain not found */}
-        {phase === "not-found" && (
-          <div className="w-full bg-brand-yellow/10 text-foreground rounded-3xl border border-brand-yellow/30 p-6 text-center">
-            <h3 className="font-semibold text-lg mb-2">
-              {t("domainNotFound.title")}
-            </h3>
-            <p>
-              {t.rich("domainNotFound.message", { domain: formattedDomain })}
-            </p>
-          </div>
-        )}
-
-        {/* Results */}
-        {results.length > 0 && (phase === "scanning" || phase === "done") && (
-          <AnalysisResults results={results} done={done} />
-        )}
-      </Container>
-    </div>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Results list
-// ---------------------------------------------------------------------------
-
-function AnalysisResults({
-  results,
-  done,
-}: {
-  results: AnalysisStep[];
-  done: boolean;
-}) {
-  const t = useTranslations("domainAnalyzer");
-
-  const overallVerdict = done ? getOverallVerdict(results) : null;
-
-  return (
-    <div>
-      {overallVerdict === "green" && (
-        <div className="bg-brand-sage/30 rounded-2xl p-4 mb-4">
-          <p className="text-brand-green flex items-center gap-2">
-            <CheckCircle2Icon className="w-5 h-5" />
-            <span>{t("results.congratulations")}</span>
-          </p>
-        </div>
-      )}
-
-      <div className="space-y-4">
-        {results.map((step) => (
-          <StepCard key={step.type} step={step} showTip={done} t={t} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function getOverallVerdict(
-  results: AnalysisStep[],
-): "green" | "yellow" | "red" | null {
-  if (results.some((s) => s.status !== "complete")) return null;
-
-  const hasNonEU = results.some(
-    (s) => s.isEU === false && s.euFriendly === false,
-  );
-  const hasEU = results.some(
-    (s) => s.isEU === true || s.euFriendly === true,
-  );
-
-  if (!hasNonEU) return "green";
-  if (!hasEU) return "red";
-  return "yellow";
-}
-
-// ---------------------------------------------------------------------------
-// Single step card
-// ---------------------------------------------------------------------------
-
-function StepCard({
-  step,
-  showTip,
-  t,
-}: {
-  step: AnalysisStep;
-  showTip: boolean;
-  t: ReturnType<typeof useTranslations>;
-}) {
-  const verdict = getEUVerdict(step.isEU, step.euFriendly);
-
-  return (
-    <div className="border border-border bg-white rounded-2xl p-4 transition-all">
-      {/* Header row */}
-      <div className="flex justify-between items-center">
-        <div className="flex items-center gap-3">
-          <StepIcon step={step} />
-          <h3 className="font-medium text-foreground">
-            {t(`services.${step.type}`) || step.type}
-          </h3>
-        </div>
-        {step.status === "complete" && (
-          <EUBadge isEU={step.isEU} euFriendly={step.euFriendly} t={t} />
-        )}
-      </div>
-
-      {/* Details */}
-      {step.status === "complete" && step.details && (
-        <StepDetails details={step.details} t={t} />
-      )}
-
-      {step.status === "pending" && (
-        <p className="text-sm text-muted-foreground/50 mt-2 pl-8">
-          {t("results.pending")}
-        </p>
-      )}
-
-      {/* Recommendation tip */}
-      {showTip && verdict === "non-eu" && step.status === "complete" && (
-        <RecommendationTip type={step.type} t={t} />
-      )}
-    </div>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Step details (string or service list)
-// ---------------------------------------------------------------------------
-
-function StepDetails({
-  details,
-  t,
-}: {
-  details: string | Service[];
-  t: ReturnType<typeof useTranslations>;
-}) {
-  if (typeof details === "string") {
-    return (
-      <p className="text-sm text-muted-foreground pl-8">{details}</p>
-    );
-  }
-
-  if (details.length === 0) return null;
-
-  return (
-    <div className="pl-8 space-y-2">
-      <p className="text-sm text-muted-foreground">
-        {t("results.detectedServices")}
+        {t(result === "shared" ? "buttons.shared" : "buttons.share")}
+      </Button>
+      <p
+        role="status"
+        className={result === "shareFailed" ? "order-first text-sm" : "sr-only"}
+      >
+        {result && t(`buttons.${result}`)}
       </p>
-      <ul className="space-y-1">
-        {details.map((service, i) => (
-          <li key={i} className="flex items-center gap-2 text-sm">
-            {service.isEU || service.euFriendly ? (
-              <CheckCircle2Icon className="w-4 h-4 text-brand-green" />
-            ) : (
-              <XCircleIcon className="w-4 h-4 text-brand-red" />
-            )}
-            <span className="text-foreground">{service.name}</span>
-            <EUBadge
-              isEU={service.isEU}
-              euFriendly={service.euFriendly}
-              size="xs"
-              t={t}
-            />
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Recommendations
-// ---------------------------------------------------------------------------
-
-const RECOMMENDATIONS: Record<
-  AnalysisStep["type"],
-  { label: string; links: { href: string; name: string; country: string }[] }
-> = {
-  mx_records: {
-    label: "recommendations.emailProviders",
-    links: [
-      { href: "https://proton.me/mail", name: "Proton Mail (Swiss)", country: "CH" },
-      { href: "https://mailbox.org/en/", name: "Mailbox.org", country: "DE" },
-    ],
-  },
-  domain_registrar: {
-    label: "recommendations.domainRegistrars",
-    links: [
-      { href: "https://www.gandi.net/", name: "Gandi", country: "FR" },
-    ],
-  },
-  hosting: {
-    label: "recommendations.hostingProviders",
-    links: [
-      { href: "https://www.hetzner.com/", name: "Hetzner", country: "DE" },
-    ],
-  },
-  services: {
-    label: "recommendations.services",
-    links: [
-      { href: "https://matomo.org/matomo-cloud", name: "Matomo cloud", country: "ZZ" },
-      { href: "https://plausible.io/", name: "Plausible", country: "EE" },
-    ],
-  },
-  cdn: {
-    label: "recommendations.cdnProviders",
-    links: [
-      { href: "https://bunny.net/", name: "Bunny.net", country: "SI" },
-    ],
-  },
-};
-
-function RecommendationTip({
-  type,
-  t,
-}: {
-  type: AnalysisStep["type"];
-  t: ReturnType<typeof useTranslations>;
-}) {
-  const rec = RECOMMENDATIONS[type];
-  if (!rec) return null;
-
-  return (
-    <div className="mt-4 bg-brand-green/5 border border-brand-green/10 rounded-xl p-3">
-      <div className="flex items-start gap-3">
-        <LightbulbIcon className="w-5 h-5 text-brand-green shrink-0 mt-0.5" />
-        <div className="space-y-1.5">
-          <div className="text-sm text-foreground">{t(rec.label as Parameters<typeof t>[0])}</div>
-          <div className="flex flex-wrap gap-2">
-            {rec.links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-brand-green underline hover:no-underline font-medium text-sm"
-              >
-                <ReactCountryFlag
-                  countryCode={link.country}
-                  style={{ width: "1em", height: "1em" }}
-                  svg
-                />
-                {link.name}
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
     </div>
   );
 }

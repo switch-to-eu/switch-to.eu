@@ -3,7 +3,12 @@ import { TRPCError } from "@trpc/server";
 import { randomInt } from "crypto";
 import type { RedisClientType } from "@switch-to-eu/db/redis";
 
-import { createTRPCRouter, publicProcedure } from "@/server/api/trpc";
+import {
+  changeProcedure,
+  createProcedure,
+  createTRPCRouter,
+  readProcedure,
+} from "@/server/api/trpc";
 import { getRedisSubscriber } from "@switch-to-eu/db/redis";
 import { generateAdminToken, hashAdminToken, verifyAdminToken } from "@switch-to-eu/db/admin";
 import { calculateTTLSeconds } from "@switch-to-eu/db/expiration";
@@ -14,6 +19,7 @@ import type {
   VoteResponse,
   PollWithVotesResponse,
 } from "@/server/db/types";
+import { EXPIRY_STEPS } from "@/lib/expiry";
 
 // --- Utility functions ---
 
@@ -73,7 +79,35 @@ async function publishPollUpdate(
   await redis.publish(`poll:channel:${pollId}`, "updated");
 }
 
+/** Set a new expiry date and refresh the TTL of the poll and all its votes */
+async function setPollExpiry(
+  redis: RedisClientType,
+  pollId: string,
+  expiresAt: string
+): Promise<void> {
+  const ttl = calculateTTLSeconds(expiresAt);
+  await redis.hSet(`poll:${pollId}`, { expiresAt });
+  await redis.expire(`poll:${pollId}`, ttl);
+
+  const participantIds = await redis.sMembers(`poll:${pollId}:votes`);
+  await redis.expire(`poll:${pollId}:votes`, ttl);
+  for (const pid of participantIds) {
+    await redis.expire(`poll:${pollId}:vote:${pid}`, ttl);
+  }
+}
+
+function requireAdmin(adminToken: string, poll: RedisPollHash): void {
+  if (!verifyAdminToken(adminToken, poll.adminToken)) {
+    throw new TRPCError({
+      code: "NOT_FOUND",
+      message: "Poll not found or invalid admin token",
+    });
+  }
+}
+
 // --- Constants ---
+
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 const MAX_ENCRYPTED_DATA_SIZE = 65_536; // 64 KB
 const MAX_ENCRYPTED_VOTE_SIZE = 16_384; // 16 KB
@@ -86,8 +120,13 @@ const pollIdSchema = z
   .length(10, "Poll ID must be 10 characters")
   .regex(/^[A-Za-z0-9]+$/, "Invalid poll ID format");
 
+// Only coarse steps, because an exact date would tell the server when the event is.
+const expiryDaysSchema = z.literal(EXPIRY_STEPS);
+
 const createPollInput = z.object({
   encryptedData: z.string().min(1, "Encrypted data is required").max(MAX_ENCRYPTED_DATA_SIZE),
+  expiryDays: expiryDaysSchema.optional(),
+  // Sent by pages that were open before expiryDays existed
   expiresAt: z.date().optional(),
 });
 
@@ -100,6 +139,13 @@ const updatePollInput = z.object({
   adminToken: z.string().min(1, "Admin token is required"),
   encryptedData: z.string().min(1, "Encrypted data is required").max(MAX_ENCRYPTED_DATA_SIZE),
   expectedVersion: z.number().int().optional(),
+  // Counted from the creation of the poll. It can only extend the poll.
+  expiryDays: expiryDaysSchema.optional(),
+});
+
+const verifyAdminInput = z.object({
+  id: pollIdSchema,
+  adminToken: z.string().min(1, "Admin token is required"),
 });
 
 const deletePollInput = z.object({
@@ -127,14 +173,17 @@ const voteInput = z.object({
 // --- Router ---
 
 export const pollRouter = createTRPCRouter({
-  create: publicProcedure
+  create: createProcedure
     .input(createPollInput)
     .mutation(async ({ ctx, input }) => {
       const pollId = generatePollId();
       const adminToken = generateAdminToken();
-      const now = new Date().toISOString();
+      const createdAt = Date.now();
+      const now = new Date(createdAt).toISOString();
       const expiresAt = (
-        input.expiresAt ?? new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
+        input.expiryDays === undefined && input.expiresAt
+          ? input.expiresAt
+          : new Date(createdAt + (input.expiryDays ?? 30) * DAY_MS)
       ).toISOString();
 
       try {
@@ -171,7 +220,7 @@ export const pollRouter = createTRPCRouter({
       }
     }),
 
-  get: publicProcedure.input(getPollInput).query(async ({ ctx, input }) => {
+  get: readProcedure.input(getPollInput).query(async ({ ctx, input }) => {
     const poll = await getValidPoll(ctx.redis, input.id);
     const votes = await getPollVotes(ctx.redis, input.id);
 
@@ -187,17 +236,12 @@ export const pollRouter = createTRPCRouter({
     } satisfies PollWithVotesResponse;
   }),
 
-  update: publicProcedure
+  update: changeProcedure
     .input(updatePollInput)
     .mutation(async ({ ctx, input }) => {
       const poll = await getValidPoll(ctx.redis, input.id);
 
-      if (!verifyAdminToken(input.adminToken, poll.adminToken)) {
-        throw new TRPCError({
-          code: "NOT_FOUND",
-          message: "Poll not found or invalid admin token",
-        });
-      }
+      requireAdmin(input.adminToken, poll);
 
       // Optimistic concurrency check
       const currentVersion = parseInt(poll.version, 10) || 1;
@@ -219,18 +263,36 @@ export const pollRouter = createTRPCRouter({
         version: String(newVersion),
       });
 
+      let expiresAt = poll.expiresAt;
+      if (input.expiryDays) {
+        const wanted = new Date(poll.createdAt).getTime() + input.expiryDays * DAY_MS;
+        if (wanted > new Date(poll.expiresAt).getTime()) {
+          expiresAt = new Date(wanted).toISOString();
+          await setPollExpiry(ctx.redis, input.id, expiresAt);
+        }
+      }
+
       await publishPollUpdate(ctx.redis, input.id);
 
       return {
         id: input.id,
         encryptedData: input.encryptedData,
         createdAt: poll.createdAt,
-        expiresAt: poll.expiresAt,
+        expiresAt,
         version: newVersion,
       } satisfies PollResponse;
     }),
 
-  vote: publicProcedure.input(voteInput).mutation(async ({ ctx, input }) => {
+  // Changes nothing. It is a mutation because the input of a query goes into the
+  // URL, and the admin token must not end up in server logs.
+  verifyAdmin: changeProcedure
+    .input(verifyAdminInput)
+    .mutation(async ({ ctx, input }) => {
+      requireAdmin(input.adminToken, await getValidPoll(ctx.redis, input.id));
+      return { valid: true };
+    }),
+
+  vote: changeProcedure.input(voteInput).mutation(async ({ ctx, input }) => {
     const poll = await getValidPoll(ctx.redis, input.id);
 
     const voteKey = `poll:${input.id}:vote:${input.participantId}`;
@@ -294,17 +356,12 @@ export const pollRouter = createTRPCRouter({
     } satisfies VoteResponse;
   }),
 
-  delete: publicProcedure
+  delete: changeProcedure
     .input(deletePollInput)
     .mutation(async ({ ctx, input }) => {
       const poll = await getValidPoll(ctx.redis, input.id);
 
-      if (!verifyAdminToken(input.adminToken, poll.adminToken)) {
-        throw new TRPCError({
-          code: "NOT_FOUND",
-          message: "Poll not found or invalid admin token",
-        });
-      }
+      requireAdmin(input.adminToken, poll);
 
       // Hard delete: remove poll + all vote keys
       const participantIds = await ctx.redis.sMembers(
@@ -319,39 +376,22 @@ export const pollRouter = createTRPCRouter({
       ];
 
       await ctx.redis.del(keysToDelete);
+      await publishPollUpdate(ctx.redis, input.id);
 
       return { message: "Poll deleted successfully" };
     }),
 
-  extend: publicProcedure
+  extend: changeProcedure
     .input(extendPollInput)
     .mutation(async ({ ctx, input }) => {
       const poll = await getValidPoll(ctx.redis, input.id);
 
-      if (!verifyAdminToken(input.adminToken, poll.adminToken)) {
-        throw new TRPCError({
-          code: "NOT_FOUND",
-          message: "Poll not found or invalid admin token",
-        });
-      }
+      requireAdmin(input.adminToken, poll);
 
       const newExpiresAt = new Date();
       newExpiresAt.setDate(newExpiresAt.getDate() + input.days);
       const expiresAtStr = newExpiresAt.toISOString();
-      const ttl = calculateTTLSeconds(expiresAtStr);
-
-      // Update poll expiry
-      await ctx.redis.hSet(`poll:${input.id}`, { expiresAt: expiresAtStr });
-      await ctx.redis.expire(`poll:${input.id}`, ttl);
-
-      // Update TTL on all vote keys
-      const participantIds = await ctx.redis.sMembers(
-        `poll:${input.id}:votes`
-      );
-      await ctx.redis.expire(`poll:${input.id}:votes`, ttl);
-      for (const pid of participantIds) {
-        await ctx.redis.expire(`poll:${input.id}:vote:${pid}`, ttl);
-      }
+      await setPollExpiry(ctx.redis, input.id, expiresAtStr);
 
       return {
         id: input.id,
@@ -360,7 +400,7 @@ export const pollRouter = createTRPCRouter({
       };
     }),
 
-  health: publicProcedure.query(async ({ ctx }) => {
+  health: readProcedure.query(async ({ ctx }) => {
     try {
       await ctx.redis.ping();
       return {
@@ -376,7 +416,7 @@ export const pollRouter = createTRPCRouter({
     }
   }),
 
-  subscribe: publicProcedure
+  subscribe: readProcedure
     .input(getPollInput)
     .subscription(async function* (opts) {
       const { ctx, input } = opts;
@@ -396,15 +436,11 @@ export const pollRouter = createTRPCRouter({
         };
       };
 
-      // Yield initial state
-      yield await fetchFullState();
-
-      // Listen for updates via Redis Pub/Sub
+      // Listen first, so that no update gets lost after the initial state
       const subscriber = await getRedisSubscriber();
       const channel = `poll:channel:${input.id}`;
 
       // Create a promise-based message queue
-      // eslint-disable-next-line no-unused-vars
       let resolveNext: ((value: string) => void) | null = null;
       const messageQueue: string[] = [];
 
@@ -429,6 +465,8 @@ export const pollRouter = createTRPCRouter({
       signal?.addEventListener("abort", abortHandler);
 
       try {
+        yield await fetchFullState();
+
         while (!signal?.aborted) {
           // Wait for next message
           await new Promise<string>((resolve) => {
@@ -449,13 +487,8 @@ export const pollRouter = createTRPCRouter({
 
           if (signal?.aborted) break;
 
-          // Re-fetch full state on notification
-          try {
-            yield await fetchFullState();
-          } catch {
-            // Poll may have been deleted/expired, stop subscription
-            break;
-          }
+          // Throws NOT_FOUND after a delete, so open pages learn that the poll is gone
+          yield await fetchFullState();
         }
       } finally {
         signal?.removeEventListener("abort", abortHandler);

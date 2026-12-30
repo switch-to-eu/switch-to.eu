@@ -3,320 +3,283 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { nanoid } from "nanoid";
-import { Plus, Pencil, X, Check, List, ShoppingCart, Users, SlidersHorizontal } from "lucide-react";
+import { toast } from "sonner";
+import { Plus, Pencil, Check, Trash2, X } from "lucide-react";
 
 import { Switch } from "@switch-to-eu/ui/components/switch";
-import { Label } from "@switch-to-eu/ui/components/label";
 import { Button } from "@switch-to-eu/ui/components/button";
-import { cn } from "@switch-to-eu/ui/lib/utils";
-
-import { getDefaultCategories, SHOPPING_CATEGORIES } from "@/lib/categories";
-import type { DecryptedList } from "@hooks/use-list";
-import type { DecryptedListData, ListSettings, CustomCategory } from "@/lib/types";
+import { Input } from "@switch-to-eu/ui/components/input";
+import { ConfirmDialog } from "@components/confirm-dialog";
+import { ListTypePicker } from "@components/list-type-picker";
+import type { DecryptedItem } from "@hooks/use-list";
+import {
+  LIST_TYPES,
+  TYPE_SETTINGS,
+  getItemCategory,
+  getListType,
+  resolveCategories,
+  type ListType,
+  type ShoppingCategory,
+} from "@/lib/categories";
+import type { SettingsUpdater } from "@/lib/list-state";
+import type { CustomCategory, ListSettings } from "@/lib/types";
 
 interface AdminSettingsProps {
-  list: DecryptedList;
   settings: ListSettings;
-  // eslint-disable-next-line no-unused-vars
-  onUpdate: (newListData: DecryptedListData) => Promise<void>;
+  items: DecryptedItem[];
+  categoryLabels: Record<ShoppingCategory, string>;
+  onUpdate: (update: SettingsUpdater) => void;
 }
 
-const PRESET_CONFIG = {
-  plain: { enableCategories: false, enableClaims: false },
-  shopping: { enableCategories: true, enableClaims: false },
-  potluck: { enableCategories: false, enableClaims: true },
-} as const;
-
-const CARD_ICONS = {
-  plain: List,
-  shopping: ShoppingCart,
-  potluck: Users,
-  custom: SlidersHorizontal,
-} as const;
-
-export function AdminSettings({ list, settings, onUpdate }: AdminSettingsProps) {
+export function AdminSettings({
+  settings,
+  items,
+  categoryLabels,
+  onUpdate,
+}: AdminSettingsProps) {
   const t = useTranslations("ListPage");
 
-  // Determine which preset matches current settings (if any)
-  const matchedPreset = Object.entries(PRESET_CONFIG).find(
-    ([, config]) =>
-      config.enableCategories === settings.enableCategories &&
-      config.enableClaims === settings.enableClaims,
-  )?.[0] as keyof typeof PRESET_CONFIG | undefined;
+  const listType = getListType(settings);
+  const [isCustomOpen, setIsCustomOpen] = useState(listType === "custom");
+  const activeType = isCustomOpen ? "custom" : listType;
 
-  const [customMode, setCustomMode] = useState(!matchedPreset);
-
-  const categoryLabels = Object.fromEntries(
-    SHOPPING_CATEGORIES.map((id) => [id, t(`categories.${id}` as Parameters<typeof t>[0])]),
-  );
-
-  const buildListData = (newSettings: ListSettings): DecryptedListData => ({
-    title: list.title,
-    description: list.description,
-    settings: newSettings,
-  });
-
-  const handlePresetClick = (preset: "plain" | "shopping" | "potluck") => {
-    setCustomMode(false);
-    const presetDefaults = PRESET_CONFIG[preset];
-    const newSettings: ListSettings = {
-      ...presetDefaults,
-      categories: presetDefaults.enableCategories
-        ? getDefaultCategories(categoryLabels)
-        : undefined,
-    };
-    void onUpdate(buildListData(newSettings));
+  const handleTypeChange = (type: ListType) => {
+    setIsCustomOpen(type === "custom");
+    // "Custom" only opens the switches. The other types keep the saved
+    // categories, so they are back when the admin changes the type again.
+    if (type !== "custom") onUpdate((current) => ({ ...current, ...TYPE_SETTINGS[type] }));
   };
 
-  const handleCustomClick = () => {
-    setCustomMode(true);
-  };
-
-  const handleToggleCategories = (enabled: boolean) => {
-    const newSettings: ListSettings = {
-      ...settings,
-      enableCategories: enabled,
-      categories: enabled
-        ? settings.categories ?? getDefaultCategories(categoryLabels)
-        : undefined,
-    };
-    void onUpdate(buildListData(newSettings));
-  };
-
-  const handleToggleClaims = (enabled: boolean) => {
-    const newSettings: ListSettings = {
-      ...settings,
-      enableClaims: enabled,
-    };
-    void onUpdate(buildListData(newSettings));
-  };
-
-  const handleAddCategory = (label: string) => {
-    const newCategory: CustomCategory = { id: nanoid(8), label };
-    const newSettings: ListSettings = {
-      ...settings,
-      categories: [...(settings.categories ?? []), newCategory],
-    };
-    void onUpdate(buildListData(newSettings));
-  };
-
-  const handleRenameCategory = (id: string, newLabel: string) => {
-    const newSettings: ListSettings = {
-      ...settings,
-      categories: (settings.categories ?? []).map((c) =>
-        c.id === id ? { ...c, label: newLabel } : c,
-      ),
-    };
-    void onUpdate(buildListData(newSettings));
-  };
-
-  const handleDeleteCategory = (id: string) => {
-    const newSettings: ListSettings = {
-      ...settings,
-      categories: (settings.categories ?? []).filter((c) => c.id !== id),
-    };
-    void onUpdate(buildListData(newSettings));
-  };
-
-  const activeCard = customMode ? "custom" : matchedPreset;
-  const cards = ["plain", "shopping", "potluck", "custom"] as const;
+  const updateCategories = (change: (categories: CustomCategory[]) => CustomCategory[]) =>
+    onUpdate((current) => ({
+      ...current,
+      categories: change(resolveCategories(current, categoryLabels)),
+    }));
 
   return (
-    <div className="rounded-lg border bg-muted p-4 space-y-5">
-      <h3 className="text-sm font-semibold text-foreground">
+    <div className="space-y-6 p-5">
+      <h2 className="font-heading text-2xl uppercase text-tool-primary">
         {t("settings.title")}
-      </h3>
+      </h2>
 
-      {/* Preset quick-select + custom */}
-      <div className="space-y-2">
-        <Label className="text-xs text-muted-foreground">{t("settings.presetLabel")}</Label>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          {cards.map((card) => {
-            const Icon = CARD_ICONS[card];
-            const isActive = activeCard === card;
-            return (
-              <button
-                key={card}
-                type="button"
-                onClick={() =>
-                  card === "custom"
-                    ? handleCustomClick()
-                    : handlePresetClick(card)
-                }
-                className={cn(
-                  "flex flex-col items-center gap-1.5 rounded-lg border p-3 text-center transition-all",
-                  isActive
-                    ? "border-tool-primary bg-tool-surface/10 text-tool-primary"
-                    : "border-border bg-card text-muted-foreground hover:border-border",
-                )}
-              >
-                <Icon className="h-4 w-4" />
-                <span className="text-xs font-medium">
-                  {t(`presets.${card}` as Parameters<typeof t>[0])}
-                </span>
-              </button>
-            );
-          })}
+      <ListTypePicker
+        name="settings-type"
+        label={t("settings.presetLabel")}
+        options={LIST_TYPES.map((type) => ({ type, title: t(`presets.${type}`) }))}
+        value={activeType}
+        onChange={handleTypeChange}
+        className="sm:grid-cols-2"
+      />
+
+      {isCustomOpen && (
+        <div className="space-y-4">
+          <SwitchRow
+            id="enable-categories"
+            label={t("settings.enableCategories")}
+            checked={settings.enableCategories}
+            onChange={(enableCategories) =>
+              onUpdate((current) => ({ ...current, enableCategories }))
+            }
+          />
+          <SwitchRow
+            id="enable-claims"
+            label={t("settings.enableClaims")}
+            checked={settings.enableClaims}
+            onChange={(enableClaims) => onUpdate((current) => ({ ...current, enableClaims }))}
+          />
         </div>
-      </div>
+      )}
 
-      {/* Feature toggles — only visible in custom mode */}
-      {customMode && (
-        <>
-          <div className="space-y-3">
-            <div className="flex items-center justify-between">
-              <Label htmlFor="enable-categories" className="text-sm text-muted-foreground">
-                {t("settings.enableCategories")}
-              </Label>
-              <Switch
-                id="enable-categories"
-                checked={settings.enableCategories}
-                onCheckedChange={handleToggleCategories}
-              />
-            </div>
-            <div className="flex items-center justify-between">
-              <Label htmlFor="enable-claims" className="text-sm text-muted-foreground">
-                {t("settings.enableClaims")}
-              </Label>
-              <Switch
-                id="enable-claims"
-                checked={settings.enableClaims}
-                onCheckedChange={handleToggleClaims}
-              />
-            </div>
-          </div>
-
-          {/* Category management */}
-          {settings.enableCategories && (
-            <CategoryManager
-              categories={settings.categories ?? []}
-              onAdd={handleAddCategory}
-              onRename={handleRenameCategory}
-              onDelete={handleDeleteCategory}
-            />
-          )}
-        </>
+      {settings.enableCategories && (
+        <CategoryManager
+          categories={resolveCategories(settings, categoryLabels)}
+          items={items}
+          onUpdate={updateCategories}
+        />
       )}
     </div>
   );
 }
 
+function SwitchRow({
+  id,
+  label,
+  checked,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+}) {
+  return (
+    <div className="flex items-center justify-between gap-4">
+      <label htmlFor={id} className="flex-1 cursor-pointer py-1 text-sm">
+        {label}
+      </label>
+      <Switch id={id} checked={checked} onCheckedChange={onChange} />
+    </div>
+  );
+}
+
+const iconButtonClass = "size-11 text-muted-foreground md:size-9";
+
 function CategoryManager({
   categories,
-  onAdd,
-  onRename,
-  onDelete,
+  items,
+  onUpdate,
 }: {
   categories: CustomCategory[];
-  // eslint-disable-next-line no-unused-vars
-  onAdd: (label: string) => void;
-  // eslint-disable-next-line no-unused-vars
-  onRename: (id: string, label: string) => void;
-  // eslint-disable-next-line no-unused-vars
-  onDelete: (id: string) => void;
+  items: DecryptedItem[];
+  onUpdate: (change: (categories: CustomCategory[]) => CustomCategory[]) => void;
 }) {
   const t = useTranslations("ListPage");
-  const [newCategoryText, setNewCategoryText] = useState("");
-  const [editingId, setEditingId] = useState<string | null>(null);
-  const [editingText, setEditingText] = useState("");
+  const [newLabel, setNewLabel] = useState("");
+  const [editing, setEditing] = useState<{ id: string; label: string } | null>(null);
+  const [deleting, setDeleting] = useState<CustomCategory | null>(null);
 
-  const handleAddSubmit = (e: React.FormEvent) => {
+  const countItems = (id: string) =>
+    items.filter((item) => getItemCategory(item.category, categories) === id).length;
+
+  const handleAdd = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newCategoryText.trim()) return;
-    onAdd(newCategoryText.trim());
-    setNewCategoryText("");
+    const label = newLabel.trim();
+    if (!label) return;
+    const category = { id: nanoid(8), label };
+    onUpdate((current) => [...current, category]);
+    setNewLabel("");
   };
 
-  const startEditing = (cat: CustomCategory) => {
-    setEditingId(cat.id);
-    setEditingText(cat.label);
+  const handleRename = (e: React.FormEvent) => {
+    e.preventDefault();
+    const label = editing?.label.trim();
+    const id = editing?.id;
+    if (!label) return;
+    setEditing(null);
+    if (label === categories.find((c) => c.id === id)?.label) return;
+    onUpdate((current) => current.map((c) => (c.id === id ? { id: c.id, label } : c)));
   };
 
-  const confirmEdit = () => {
-    if (editingId && editingText.trim()) {
-      onRename(editingId, editingText.trim());
-    }
-    setEditingId(null);
-    setEditingText("");
+  const deleteCategory = (category: CustomCategory) => {
+    const index = categories.findIndex((c) => c.id === category.id);
+    onUpdate((current) => current.filter((c) => c.id !== category.id));
+    toast(t("settings.categoryDeleted", { category: category.label }), {
+      action: {
+        label: t("undo"),
+        onClick: () =>
+          onUpdate((current) =>
+            current.some((c) => c.id === category.id)
+              ? current
+              : [...current.slice(0, index), category, ...current.slice(index)],
+          ),
+      },
+    });
   };
+
+  const handleDelete = (category: CustomCategory) => {
+    if (countItems(category.id) > 0) setDeleting(category);
+    else deleteCategory(category);
+  };
+
+  // Where the items of the category in the dialog go
+  const target = deleting && categories.filter((c) => c.id !== deleting.id).at(-1);
 
   return (
-    <div className="space-y-2">
-      <Label className="text-xs text-muted-foreground">{t("settings.categoriesTitle")}</Label>
-      <div className="rounded-lg border bg-card overflow-hidden">
-        {categories.map((cat) => (
-          <div
-            key={cat.id}
-            className="flex items-center gap-2 px-3 py-2 border-b border-border last:border-b-0"
-          >
-            {editingId === cat.id ? (
-              <>
-                <input
-                  value={editingText}
-                  onChange={(e) => setEditingText(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && confirmEdit()}
-                  className="flex-1 text-sm bg-transparent outline-none"
+    <div>
+      <h3 className="mb-3 font-sans font-semibold">{t("settings.categoriesTitle")}</h3>
+      <ul className="divide-y divide-black/10 rounded-2xl border border-black/10">
+        {categories.map((category) => (
+          <li key={category.id}>
+            {editing?.id === category.id ? (
+              <form onSubmit={handleRename} className="flex items-center gap-1 px-2 py-1">
+                <Input
                   autoFocus
+                  value={editing.label}
+                  onChange={(e) => setEditing({ id: category.id, label: e.target.value })}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") setEditing(null);
+                  }}
+                  aria-label={t("settings.categoryName")}
+                  maxLength={100}
+                  className="flex-1"
                 />
                 <Button
+                  type="submit"
                   variant="ghost"
-                  size="sm"
-                  onClick={confirmEdit}
-                  className="h-7 w-7 p-0 text-tool-primary hover:text-tool-primary"
+                  size="icon"
+                  disabled={!editing.label.trim()}
+                  aria-label={t("settings.save")}
+                  className="size-11 text-tool-primary md:size-9"
                 >
-                  <Check className="h-3.5 w-3.5" />
+                  <Check aria-hidden="true" />
                 </Button>
                 <Button
+                  type="button"
                   variant="ghost"
-                  size="sm"
-                  onClick={() => setEditingId(null)}
-                  className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground"
+                  size="icon"
+                  onClick={() => setEditing(null)}
+                  aria-label={t("cancel")}
+                  className={iconButtonClass}
                 >
-                  <X className="h-3.5 w-3.5" />
+                  <X aria-hidden="true" />
                 </Button>
-              </>
+              </form>
             ) : (
-              <>
-                <span className="flex-1 text-sm text-foreground">{cat.label}</span>
+              <div className="flex items-center gap-1 py-0.5 pr-1.5 pl-4">
+                <span className="min-w-0 flex-1 text-sm wrap-anywhere">{category.label}</span>
                 <Button
                   variant="ghost"
-                  size="sm"
-                  onClick={() => startEditing(cat)}
-                  className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground"
+                  size="icon"
+                  onClick={() => setEditing({ id: category.id, label: category.label })}
+                  aria-label={t("settings.renameCategory", { category: category.label })}
+                  className={iconButtonClass}
                 >
-                  <Pencil className="h-3 w-3" />
+                  <Pencil aria-hidden="true" />
                 </Button>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => onDelete(cat.id)}
-                  className="h-7 w-7 p-0 text-muted-foreground hover:text-destructive"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </Button>
-              </>
+                {categories.length > 1 && (
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => handleDelete(category)}
+                    aria-label={t("settings.deleteCategory", { category: category.label })}
+                    className={iconButtonClass}
+                  >
+                    <Trash2 aria-hidden="true" />
+                  </Button>
+                )}
+              </div>
             )}
-          </div>
+          </li>
         ))}
+      </ul>
 
-        {/* Add category input */}
-        <form
-          onSubmit={handleAddSubmit}
-          className={cn(
-            "flex items-center gap-2 px-3 py-2",
-            categories.length > 0 && "border-t border-border",
-          )}
-        >
-          <Plus className="h-4 w-4 text-muted-foreground shrink-0" />
-          <input
-            value={newCategoryText}
-            onChange={(e) => setNewCategoryText(e.target.value)}
-            placeholder={t("settings.addCategory")}
-            maxLength={100}
-            className="flex-1 text-sm bg-transparent outline-none placeholder:text-muted-foreground"
-          />
-        </form>
-      </div>
+      <form onSubmit={handleAdd} className="mt-3 flex gap-2">
+        <Input
+          value={newLabel}
+          onChange={(e) => setNewLabel(e.target.value)}
+          aria-label={t("settings.addCategoryLabel")}
+          placeholder={t("settings.addCategory")}
+          maxLength={100}
+          className="flex-1"
+        />
+        <Button type="submit" variant="outline">
+          <Plus aria-hidden="true" />
+          {t("add")}
+        </Button>
+      </form>
+
+      {deleting && target && (
+        <ConfirmDialog
+          title={t("settings.deleteCategoryTitle", { category: deleting.label })}
+          description={t("settings.deleteCategoryDescription", {
+            count: countItems(deleting.id),
+            target: target.label,
+          })}
+          confirmLabel={t("confirmDelete")}
+          onConfirm={() => deleteCategory(deleting)}
+          onClose={() => setDeleting(null)}
+        />
+      )}
     </div>
   );
 }

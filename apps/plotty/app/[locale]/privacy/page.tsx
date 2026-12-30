@@ -1,6 +1,6 @@
 import type { Metadata, ResolvingMetadata } from "next";
-import { useTranslations } from "next-intl";
-import { hasLocale } from "next-intl";
+import { useTranslations, hasLocale } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@switch-to-eu/i18n/routing";
 import { createPageMetadata } from "@switch-to-eu/i18n/seo";
@@ -11,335 +11,117 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-  return createPageMetadata(parent, "privacy", locale);
+  const t = await getTranslations({
+    locale,
+    namespace: "layout.pages.privacy",
+  });
+  return createPageMetadata(parent, "privacy", locale, {
+    title: t("title"),
+    description: t("description"),
+  });
 }
 
+/** Each entry is a key below `sections` in the messages, with a title and a description. */
+const sections = [
+  {
+    key: "dataCollection",
+    items: [
+      "dataCollection.pollData",
+      "dataCollection.participantData",
+      "dataCollection.technicalData",
+      "dataCollection.noData",
+    ],
+  },
+  {
+    key: "dataProtection",
+    items: [
+      "dataProtection.encryption",
+      "dataProtection.zeroKnowledge",
+      "dataProtection.europeanServers",
+      "dataProtection.security",
+    ],
+  },
+  {
+    key: "dataRetention",
+    items: [
+      "dataRetention.automatic",
+      "dataRetention.immediate",
+      "dataRetention.logs",
+    ],
+  },
+  {
+    key: "thirdParty",
+    items: [
+      "thirdParty.hosting",
+      "thirdParty.noTracking",
+      "thirdParty.openSource",
+    ],
+  },
+  {
+    key: "userRights",
+    items: [
+      "userRights.access",
+      "userRights.deletion",
+      "userRights.portability",
+      "userRights.noConsent",
+    ],
+  },
+  { key: "international", items: ["international.noTransfers"] },
+  { key: "contact", items: ["contact.privacy", "contact.authority"] },
+  { key: "changes", items: ["changes.notification", "changes.consent"] },
+] as const;
+
+const heading = "font-heading text-3xl text-tool-primary uppercase";
+
 export default function PrivacyPage() {
-  const t = useTranslations('PrivacyPage');
+  const t = useTranslations("PrivacyPage");
 
   return (
-    <div className="bg-card">
-      <div className="container mx-auto max-w-4xl py-16 px-6">
-        {/* Header */}
-        <div className="mb-12">
-          <h1 className="text-4xl font-bold text-foreground mb-4">
-            {t('hero.title')}
-          </h1>
-          <p className="text-lg text-muted-foreground mb-4">
-            {t('hero.subtitle')}
-          </p>
-          <p className="text-sm text-muted-foreground">
-            {t('hero.lastUpdated')}
-          </p>
-        </div>
+    <div className="mx-auto max-w-3xl space-y-12 px-6 py-12 sm:py-16">
+      <header className="space-y-4">
+        <h1 className="font-heading text-4xl text-tool-primary uppercase sm:text-5xl">
+          {t("hero.title")}
+        </h1>
+        <p className="text-lg">{t("hero.subtitle")}</p>
+        <p className="text-sm">{t("hero.lastUpdated")}</p>
+      </header>
 
-        {/* Privacy Summary */}
-        <div className="mb-12 p-6 bg-success/10 rounded-lg border border-success/20">
-          <h2 className="text-2xl font-semibold text-foreground mb-4">
-            {t('summary.title')}
-          </h2>
-          <ul className="space-y-2">
-            {(t.raw('summary.points') as string[]).map((point: string, index: number) => (
-              <li key={index} className="text-foreground">• {point}</li>
+      <section className="rounded-3xl border border-black/10 bg-card p-6 sm:p-8">
+        <h2 className={heading}>{t("summary.title")}</h2>
+        <ul className="mt-4 list-disc space-y-2 pl-5">
+          {(t.raw("summary.points") as string[]).map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2 className={heading}>{t("sections.whoWeAre.title")}</h2>
+        <p className="mt-4 leading-relaxed">
+          {t("sections.whoWeAre.content")}
+        </p>
+      </section>
+
+      {sections.map(({ key, items }) => (
+        <section key={key}>
+          <h2 className={heading}>{t(`sections.${key}.title`)}</h2>
+          {key === "dataCollection" && (
+            <p className="mt-4">{t("sections.dataCollection.subtitle")}</p>
+          )}
+          <div className="mt-4 space-y-5">
+            {items.map((item) => (
+              <div key={item}>
+                <h3 className="font-sans text-lg font-semibold">
+                  {t(`sections.${item}.title`)}
+                </h3>
+                <p className="mt-1 leading-relaxed">
+                  {t(`sections.${item}.description`)}
+                </p>
+              </div>
             ))}
-          </ul>
-        </div>
-
-        {/* Content Sections */}
-        <div className="prose prose-gray max-w-none">
-          
-          {/* Who We Are */}
-          <section className="mb-12">
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
-              {t('sections.whoWeAre.title')}
-            </h2>
-            <p className="text-foreground leading-relaxed">
-              {t('sections.whoWeAre.content')}
-            </p>
-          </section>
-
-          {/* What Data We Collect */}
-          <section className="mb-12">
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
-              {t('sections.dataCollection.title')}
-            </h2>
-            <p className="text-foreground mb-6">
-              {t('sections.dataCollection.subtitle')}
-            </p>
-            
-            <div className="space-y-6">
-              <div>
-                <h3 className="text-lg font-medium text-foreground mb-2">
-                  {t('sections.dataCollection.pollData.title')}
-                </h3>
-                <p className="text-foreground">
-                  {t('sections.dataCollection.pollData.description')}
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-lg font-medium text-foreground mb-2">
-                  {t('sections.dataCollection.participantData.title')}
-                </h3>
-                <p className="text-foreground">
-                  {t('sections.dataCollection.participantData.description')}
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-lg font-medium text-foreground mb-2">
-                  {t('sections.dataCollection.technicalData.title')}
-                </h3>
-                <p className="text-foreground">
-                  {t('sections.dataCollection.technicalData.description')}
-                </p>
-              </div>
-
-              <div className="p-4 bg-success/10 rounded-lg border border-success/20">
-                <h3 className="text-lg font-medium text-foreground mb-2">
-                  {t('sections.dataCollection.noData.title')}
-                </h3>
-                <p className="text-foreground">
-                  {t('sections.dataCollection.noData.description')}
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* How We Protect Your Data */}
-          <section className="mb-12">
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
-              {t('sections.dataProtection.title')}
-            </h2>
-            
-            <div className="space-y-6">
-              <div>
-                <h3 className="text-lg font-medium text-foreground mb-2">
-                  {t('sections.dataProtection.encryption.title')}
-                </h3>
-                <p className="text-foreground">
-                  {t('sections.dataProtection.encryption.description')}
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-lg font-medium text-foreground mb-2">
-                  {t('sections.dataProtection.zeroKnowledge.title')}
-                </h3>
-                <p className="text-foreground">
-                  {t('sections.dataProtection.zeroKnowledge.description')}
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-lg font-medium text-foreground mb-2">
-                  {t('sections.dataProtection.europeanServers.title')}
-                </h3>
-                <p className="text-foreground">
-                  {t('sections.dataProtection.europeanServers.description')}
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-lg font-medium text-foreground mb-2">
-                  {t('sections.dataProtection.security.title')}
-                </h3>
-                <p className="text-foreground">
-                  {t('sections.dataProtection.security.description')}
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* Data Retention */}
-          <section className="mb-12">
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
-              {t('sections.dataRetention.title')}
-            </h2>
-            
-            <div className="space-y-6">
-              <div>
-                <h3 className="text-lg font-medium text-foreground mb-2">
-                  {t('sections.dataRetention.automatic.title')}
-                </h3>
-                <p className="text-foreground">
-                  {t('sections.dataRetention.automatic.description')}
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-lg font-medium text-foreground mb-2">
-                  {t('sections.dataRetention.immediate.title')}
-                </h3>
-                <p className="text-foreground">
-                  {t('sections.dataRetention.immediate.description')}
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-lg font-medium text-foreground mb-2">
-                  {t('sections.dataRetention.logs.title')}
-                </h3>
-                <p className="text-foreground">
-                  {t('sections.dataRetention.logs.description')}
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* Third-Party Services */}
-          <section className="mb-12">
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
-              {t('sections.thirdParty.title')}
-            </h2>
-            
-            <div className="space-y-6">
-              <div>
-                <h3 className="text-lg font-medium text-foreground mb-2">
-                  {t('sections.thirdParty.hosting.title')}
-                </h3>
-                <p className="text-foreground">
-                  {t('sections.thirdParty.hosting.description')}
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-lg font-medium text-foreground mb-2">
-                  {t('sections.thirdParty.noTracking.title')}
-                </h3>
-                <p className="text-foreground">
-                  {t('sections.thirdParty.noTracking.description')}
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-lg font-medium text-foreground mb-2">
-                  {t('sections.thirdParty.openSource.title')}
-                </h3>
-                <p className="text-foreground">
-                  {t('sections.thirdParty.openSource.description')}
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* Your Rights */}
-          <section className="mb-12">
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
-              {t('sections.userRights.title')}
-            </h2>
-            
-            <div className="space-y-6">
-              <div>
-                <h3 className="text-lg font-medium text-foreground mb-2">
-                  {t('sections.userRights.access.title')}
-                </h3>
-                <p className="text-foreground">
-                  {t('sections.userRights.access.description')}
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-lg font-medium text-foreground mb-2">
-                  {t('sections.userRights.deletion.title')}
-                </h3>
-                <p className="text-foreground">
-                  {t('sections.userRights.deletion.description')}
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-lg font-medium text-foreground mb-2">
-                  {t('sections.userRights.portability.title')}
-                </h3>
-                <p className="text-foreground">
-                  {t('sections.userRights.portability.description')}
-                </p>
-              </div>
-
-              <div className="p-4 bg-success/10 rounded-lg border border-success/20">
-                <h3 className="text-lg font-medium text-foreground mb-2">
-                  {t('sections.userRights.noConsent.title')}
-                </h3>
-                <p className="text-foreground">
-                  {t('sections.userRights.noConsent.description')}
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* International Data Transfers */}
-          <section className="mb-12">
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
-              {t('sections.international.title')}
-            </h2>
-            
-            <div className="p-4 bg-tool-primary/10 rounded-lg border border-tool-primary/20">
-              <h3 className="text-lg font-medium text-foreground mb-2">
-                {t('sections.international.noTransfers.title')}
-              </h3>
-              <p className="text-foreground">
-                {t('sections.international.noTransfers.description')}
-              </p>
-            </div>
-          </section>
-
-          {/* Contact & Questions */}
-          <section className="mb-12">
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
-              {t('sections.contact.title')}
-            </h2>
-            
-            <div className="space-y-6">
-              <div>
-                <h3 className="text-lg font-medium text-foreground mb-2">
-                  {t('sections.contact.privacy.title')}
-                </h3>
-                <p className="text-foreground">
-                  {t('sections.contact.privacy.description')}
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-lg font-medium text-foreground mb-2">
-                  {t('sections.contact.authority.title')}
-                </h3>
-                <p className="text-foreground">
-                  {t('sections.contact.authority.description')}
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* Policy Updates */}
-          <section className="mb-12">
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
-              {t('sections.changes.title')}
-            </h2>
-            
-            <div className="space-y-6">
-              <div>
-                <h3 className="text-lg font-medium text-foreground mb-2">
-                  {t('sections.changes.notification.title')}
-                </h3>
-                <p className="text-foreground">
-                  {t('sections.changes.notification.description')}
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-lg font-medium text-foreground mb-2">
-                  {t('sections.changes.consent.title')}
-                </h3>
-                <p className="text-foreground">
-                  {t('sections.changes.consent.description')}
-                </p>
-              </div>
-            </div>
-          </section>
-
-        </div>
-      </div>
+          </div>
+        </section>
+      ))}
     </div>
   );
 }

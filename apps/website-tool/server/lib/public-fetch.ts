@@ -25,11 +25,13 @@ for (const [network, prefix] of [
   privateAddresses.addSubnet(network, prefix, "ipv4");
 }
 for (const [network, prefix] of [
-  ["::", 128],
-  ["::1", 128],
+  ["::", 96],
   ["64:ff9b::", 96],
+  ["64:ff9b:1::", 48],
   ["100::", 64],
   ["2001:db8::", 32],
+  // 6to4: the address holds an IPv4 address, which can be private
+  ["2002::", 16],
   ["fc00::", 7],
   ["fe80::", 10],
   ["ff00::", 8],
@@ -79,7 +81,8 @@ export async function fetchPublicUrl(
     if (response.status < 300 || response.status >= 400 || !location) {
       return response;
     }
-    await response.body?.cancel();
+    // Do not wait: the cancel never resolves on a response that Next.js cloned.
+    void response.body?.cancel().catch(() => {});
     url = new URL(location, url);
   }
   throw new Error("Too many redirects");

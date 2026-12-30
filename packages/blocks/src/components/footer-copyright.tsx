@@ -1,13 +1,20 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@switch-to-eu/i18n/navigation";
+import { mainSiteUrl } from "../data/main-site";
 
 const linkClassName =
   "text-orange-400 hover:text-orange-300 transition-colors font-semibold underline";
 
-export function FooterCopyright() {
+interface FooterCopyrightProps {
+  /** Set on the tool apps, where "/" is the home page of the tool. */
+  linkToMainSite?: boolean;
+}
+
+export function FooterCopyright({ linkToMainSite = false }: FooterCopyrightProps) {
   const t = useTranslations("footer");
+  const locale = useLocale();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -15,11 +22,16 @@ export function FooterCopyright() {
       &copy;{" "}
       {t.rich("copyright", {
         year: String(currentYear),
-        link: (chunks) => (
-          <Link href="/" className={linkClassName}>
-            {chunks}
-          </Link>
-        ),
+        link: (chunks) =>
+          linkToMainSite ? (
+            <a href={mainSiteUrl(locale, "/")} className={linkClassName}>
+              {chunks}
+            </a>
+          ) : (
+            <Link href="/" className={linkClassName}>
+              {chunks}
+            </Link>
+          ),
       })}{" "}
       <a
         href="https://www.vinnie.studio/"

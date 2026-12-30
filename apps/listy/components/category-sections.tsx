@@ -1,76 +1,64 @@
 "use client";
 
-import { useState, useMemo, useCallback } from "react";
+import { useState, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { Plus } from "lucide-react";
 import {
   DndContext,
   DragOverlay,
   PointerSensor,
+  MeasuringStrategy,
+  pointerWithin,
   useSensor,
   useSensors,
   useDroppable,
   useDraggable,
-  type DragStartEvent,
   type DragEndEvent,
-  type DraggableAttributes,
-  type DraggableSyntheticListeners,
 } from "@dnd-kit/core";
+import { Button } from "@switch-to-eu/ui/components/button";
 import { cn } from "@switch-to-eu/ui/lib/utils";
-import { ListItem } from "@components/list-item";
+import { ListItem, type ItemActions } from "@components/list-item";
 import type { DecryptedItem } from "@hooks/use-list";
+import { getItemCategory } from "@/lib/categories";
 import type { CustomCategory } from "@/lib/types";
 
 interface CategorySectionsProps {
   items: DecryptedItem[];
   categories: CustomCategory[];
-  preset: string;
-  // eslint-disable-next-line no-unused-vars
-  onToggle: (itemId: string, completed: boolean) => Promise<void>;
-  // eslint-disable-next-line no-unused-vars
-  onRemove: (itemId: string) => Promise<void>;
-  // eslint-disable-next-line no-unused-vars
-  onAdd: (text: string, category: string) => Promise<void>;
-  // eslint-disable-next-line no-unused-vars
-  onMoveToCategory: (itemId: string, newCategory: string) => Promise<void>;
-  // eslint-disable-next-line no-unused-vars
-  onClaim?: (itemId: string) => void;
-  // eslint-disable-next-line no-unused-vars
-  onUnclaim?: (itemId: string) => Promise<void>;
-  enableClaims?: boolean;
-  isMutating: boolean;
+  actions: ItemActions;
+  claimName?: string;
+  onAddTo: (categoryId: string) => void;
 }
 
+// Dragging works with the mouse only, and the menu of an item does the same.
+// So a screen reader gets no instructions and no messages about it.
+const silentDragging = {
+  announcements: {
+    onDragStart: () => undefined,
+    onDragOver: () => undefined,
+    onDragEnd: () => undefined,
+    onDragCancel: () => undefined,
+  },
+  screenReaderInstructions: { draggable: "" },
+};
+
+/** One card for each category that has items. */
 export function CategorySections({
   items,
   categories,
-  preset,
-  onToggle,
-  onRemove,
-  onAdd,
-  onMoveToCategory,
-  onClaim,
-  onUnclaim,
-  enableClaims,
-  isMutating,
+  actions,
+  claimName,
+  onAddTo,
 }: CategorySectionsProps) {
-  const [activeItem, setActiveItem] = useState<DecryptedItem | null>(null);
+  const [draggedItem, setDraggedItem] = useState<DecryptedItem | null>(null);
 
-  const fallbackCategory = categories[categories.length - 1]?.id ?? "other";
-
-  const grouped = useMemo(() => {
-    const categoryIds = new Set(categories.map((c) => c.id));
-    const map = new Map<string, DecryptedItem[]>();
+  const itemsByCategory = useMemo(() => {
+    const map = new Map<string, DecryptedItem[]>(categories.map(({ id }) => [id, []]));
     for (const item of items) {
-      const cat = item.category && categoryIds.has(item.category)
-        ? item.category
-        : fallbackCategory;
-      const arr = map.get(cat) || [];
-      arr.push(item);
-      map.set(cat, arr);
+      map.get(getItemCategory(item.category, categories) ?? "")?.push(item);
     }
     return map;
-  }, [items, categories, fallbackCategory]);
+  }, [items, categories]);
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -78,227 +66,147 @@ export function CategorySections({
     }),
   );
 
-  const handleDragStart = useCallback(
-    (event: DragStartEvent) => {
-      const item = items.find((i) => i.id === event.active.id);
-      setActiveItem(item ?? null);
-    },
-    [items],
-  );
+  const handleDragEnd = ({ active, over }: DragEndEvent) => {
+    setDraggedItem(null);
+    const item = items.find((i) => i.id === active.id);
+    if (!item || !over || over.id === getItemCategory(item.category, categories)) return;
+    actions.onMove(item, String(over.id));
+  };
 
-  const handleDragEnd = useCallback(
-    (event: DragEndEvent) => {
-      setActiveItem(null);
-      const { active, over } = event;
-      if (!over) return;
-
-      const targetCategory = over.id as string;
-      const itemId = active.id as string;
-      const sourceCategory =
-        (active.data.current as { category?: string })?.category ||
-        fallbackCategory;
-
-      if (targetCategory !== sourceCategory) {
-        void onMoveToCategory(itemId, targetCategory);
-      }
-    },
-    [onMoveToCategory, fallbackCategory],
-  );
+  const emptyCategories = categories.filter(({ id }) => !itemsByCategory.get(id)?.length);
 
   return (
     <DndContext
+      id="listy-categories"
       sensors={sensors}
-      onDragStart={handleDragStart}
+      collisionDetection={pointerWithin}
+      // The empty categories appear after the drag starts, so measure during it
+      measuring={{ droppable: { strategy: MeasuringStrategy.Always } }}
+      autoScroll={{ threshold: { x: 0, y: 0.08 } }}
+      accessibility={silentDragging}
+      onDragStart={({ active }) =>
+        setDraggedItem(items.find((i) => i.id === active.id) ?? null)
+      }
       onDragEnd={handleDragEnd}
+      onDragCancel={() => setDraggedItem(null)}
     >
-      <div className="space-y-1.5">
-        {categories.map((cat) => {
-          const catItems = grouped.get(cat.id) || [];
+      <div className="space-y-3">
+        {categories.map((category) => {
+          const categoryItems = itemsByCategory.get(category.id) ?? [];
+          if (categoryItems.length === 0) return null;
           return (
             <CategoryCard
-              key={cat.id}
-              category={cat.id}
-              label={cat.label}
-              items={catItems}
-              preset={preset}
-              onToggle={onToggle}
-              onRemove={onRemove}
-              onAdd={onAdd}
-              onClaim={enableClaims ? onClaim : undefined}
-              onUnclaim={enableClaims ? onUnclaim : undefined}
-              isMutating={isMutating}
+              key={category.id}
+              category={category}
+              categories={categories}
+              items={categoryItems}
+              actions={actions}
+              claimName={claimName}
+              onAddTo={onAddTo}
             />
           );
         })}
+
+        {draggedItem && emptyCategories.length > 0 && (
+          <div aria-hidden="true" className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {emptyCategories.map((category) => (
+              <EmptyCategory key={category.id} category={category} />
+            ))}
+          </div>
+        )}
       </div>
 
       <DragOverlay>
-        {activeItem ? (
-          <div className="rounded-lg border bg-card shadow-lg p-3 opacity-90">
-            <span className="text-sm">{activeItem.text}</span>
+        {draggedItem && (
+          <div className="rounded-2xl border border-tool-primary bg-card p-3 text-sm wrap-anywhere">
+            {draggedItem.text}
           </div>
-        ) : null}
+        )}
       </DragOverlay>
     </DndContext>
   );
 }
 
-/** Unified category card — always shows header + inline add input. Droppable zone. */
 function CategoryCard({
   category,
-  label,
+  categories,
   items,
-  preset,
-  onToggle,
-  onRemove,
-  onAdd,
-  onClaim,
-  onUnclaim,
-  isMutating,
-}: {
-  category: string;
-  label: string;
+  actions,
+  claimName,
+  onAddTo,
+}: Omit<CategorySectionsProps, "items"> & {
+  category: CustomCategory;
   items: DecryptedItem[];
-  preset: string;
-  // eslint-disable-next-line no-unused-vars
-  onToggle: (itemId: string, completed: boolean) => Promise<void>;
-  // eslint-disable-next-line no-unused-vars
-  onRemove: (itemId: string) => Promise<void>;
-  // eslint-disable-next-line no-unused-vars
-  onAdd: (text: string, category: string) => Promise<void>;
-  // eslint-disable-next-line no-unused-vars
-  onClaim?: (itemId: string) => void;
-  // eslint-disable-next-line no-unused-vars
-  onUnclaim?: (itemId: string) => Promise<void>;
-  isMutating: boolean;
 }) {
   const t = useTranslations("ListPage");
-  const { setNodeRef, isOver } = useDroppable({ id: category });
-  const completedCount = items.filter((i) => i.completed).length;
-  const hasItems = items.length > 0;
+  const { setNodeRef, isOver } = useDroppable({ id: category.id });
+
+  return (
+    <section
+      ref={setNodeRef}
+      aria-labelledby={`category-${category.id}`}
+      className={cn(
+        "overflow-clip rounded-3xl border border-black/10 bg-card",
+        isOver && "border-tool-primary",
+      )}
+    >
+      <div className="flex items-center gap-3 bg-tool-surface/30 py-0.5 pr-1.5 pl-4">
+        <h2
+          id={`category-${category.id}`}
+          className="min-w-0 flex-1 font-sans text-sm font-semibold text-tool-primary wrap-anywhere"
+        >
+          {category.label}
+        </h2>
+        <span className="text-sm text-muted-foreground tabular-nums">
+          {items.filter((item) => item.completed).length}/{items.length}
+        </span>
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => onAddTo(category.id)}
+          aria-label={t("addToCategory", { category: category.label })}
+          className="size-11 text-tool-primary md:size-9"
+        >
+          <Plus aria-hidden="true" />
+        </Button>
+      </div>
+      <ul className="divide-y divide-black/10">
+        {items.map((item) => (
+          <DraggableItem
+            key={item.id}
+            item={item}
+            actions={actions}
+            claimName={claimName}
+            category={{ options: categories, value: category.id }}
+          />
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function DraggableItem(props: React.ComponentProps<typeof ListItem>) {
+  const { listeners, setNodeRef, isDragging } = useDraggable({ id: props.item.id });
+
+  return (
+    <li ref={setNodeRef}>
+      <ListItem {...props} dragListeners={listeners} isDragging={isDragging} />
+    </li>
+  );
+}
+
+function EmptyCategory({ category }: { category: CustomCategory }) {
+  const { setNodeRef, isOver } = useDroppable({ id: category.id });
 
   return (
     <div
       ref={setNodeRef}
       className={cn(
-        "rounded-lg border bg-card overflow-hidden transition-colors",
-        isOver && "border-teal-400 bg-teal-50/30",
+        "flex min-h-14 items-center justify-center rounded-2xl border border-dashed border-input p-2 text-center text-sm text-muted-foreground",
+        isOver && "border-tool-primary bg-tool-surface/50 text-tool-primary",
       )}
     >
-      <div className="flex items-center justify-between px-3 py-2 bg-muted/80">
-        <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
-          {label}
-        </h3>
-        {hasItems && (
-          <span className="text-xs text-muted-foreground">
-            {completedCount}/{items.length}
-          </span>
-        )}
-      </div>
-
-      {hasItems && (
-        <div className="divide-y divide-neutral-100">
-          {items.map((item) => (
-            <DraggableItem key={item.id} item={item} category={category}>
-              {(dragHandleProps, isDragging) => (
-                <ListItem
-                  item={item}
-                  preset={preset}
-                  compact
-                  onToggle={onToggle}
-                  onRemove={onRemove}
-                  onClaim={onClaim}
-                  onUnclaim={onUnclaim}
-                  dragHandleProps={dragHandleProps}
-                  isDragging={isDragging}
-                />
-              )}
-            </DraggableItem>
-          ))}
-        </div>
-      )}
-
-      <InlineAddInput
-        category={category}
-        onAdd={onAdd}
-        isMutating={isMutating}
-        placeholder={t("addItemPlaceholder")}
-        hasItems={hasItems}
-      />
+      {category.label}
     </div>
-  );
-}
-
-/** Render-prop wrapper that makes a list item draggable without coupling ListItem to dnd-kit. */
-function DraggableItem({
-  item,
-  category,
-  children,
-}: {
-  item: DecryptedItem;
-  category: string;
-  children: (
-    // eslint-disable-next-line no-unused-vars
-    dragHandleProps: {
-      attributes: DraggableAttributes;
-      listeners: DraggableSyntheticListeners;
-    },
-    // eslint-disable-next-line no-unused-vars
-    isDragging: boolean,
-  ) => React.ReactNode;
-}) {
-  const { attributes, listeners, setNodeRef, isDragging } = useDraggable({
-    id: item.id,
-    data: { category },
-  });
-
-  return (
-    <div ref={setNodeRef}>
-      {children({ attributes, listeners }, isDragging)}
-    </div>
-  );
-}
-
-/** Minimal inline input for adding items. Always visible in every category card. */
-function InlineAddInput({
-  category,
-  onAdd,
-  isMutating,
-  placeholder,
-  hasItems,
-}: {
-  category: string;
-  // eslint-disable-next-line no-unused-vars
-  onAdd: (text: string, category: string) => Promise<void>;
-  isMutating: boolean;
-  placeholder: string;
-  hasItems: boolean;
-}) {
-  const [text, setText] = useState("");
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!text.trim() || isMutating) return;
-    await onAdd(text.trim(), category);
-    setText("");
-  };
-
-  return (
-    <form
-      onSubmit={handleSubmit}
-      className={cn(
-        "flex items-center gap-2 px-3 py-2.5",
-        hasItems && "border-t border-border",
-      )}
-    >
-      <Plus className="h-4 w-4 text-muted-foreground shrink-0" />
-      <input
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        placeholder={placeholder}
-        maxLength={500}
-        className="flex-1 text-sm bg-transparent outline-none placeholder:text-muted-foreground"
-      />
-    </form>
   );
 }

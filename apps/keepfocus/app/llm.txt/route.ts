@@ -1,21 +1,23 @@
 export function GET() {
   const markdown = `# KeepFocus
 
-> Pomodoro timer and focus tracker by switch-to.eu. No account needed, no data stored on servers.
+> Pomodoro timer and task list by switch-to.eu. No account needed, no tasks or sessions stored on servers.
 
-KeepFocus helps you stay productive using the Pomodoro Technique: 25-minute work sessions followed by 5-minute breaks. All data stays in your browser.
+KeepFocus runs the Pomodoro Technique: 25-minute work sessions followed by 5-minute breaks. Tasks, settings and the timer stay in the browser.
 
 - **URL**: https://focus.switch-to.eu
 - **Part of**: [switch-to.eu](https://www.switch-to.eu) — European alternatives to Big Tech
-- **Privacy**: No accounts, no tracking, no server-side data storage. Everything runs locally in the browser.
+- **Privacy**: No account and no analytics. Tasks, settings and sessions are stored in the browser only.
 - **Locales**: English (en), Dutch (nl), European Portuguese (pt)
 
 ## Features
 
-- Pomodoro timer (25 min work / 5 min break)
-- Task management during focus sessions
-- Session tracking and statistics
-- Works entirely in the browser — no sign-up required
+- Pomodoro timer: 25 minutes of work, 5 minutes of break, 15 minutes of break after four sessions. All times can be changed
+- The timer continues after a reload
+- Task list with reordering and undo
+- Count of the pomodoros completed today
+- Sound and optional browser notification at the end of a session
+- Keyboard shortcuts for start, pause, reset and skip
 
 ## Pages
 

@@ -44,6 +44,7 @@ export async function FaqAccordion({ service }: { service: Service }) {
               </summary>
               <div
                 className="prose prose-sm pb-4 max-w-none text-foreground/85"
+                // eslint-disable-next-line @switch-to-eu/security/react-dangerously-set-inner-html -- the HTML comes from the markdown files in content/, which are reviewed in this repository.
                 dangerouslySetInnerHTML={{ __html: html }}
               />
             </details>

@@ -4,6 +4,16 @@
     "nl": "Nederlands",
     "pt": "Português"
   },
+  "chrome": {
+    "by": "de",
+    "language": "Idioma: {name}",
+    "skipToContent": "Saltar para o conteúdo",
+    "close": "Fechar",
+    "notifications": "Notificações",
+    "notFoundTitle": "Página não encontrada",
+    "notFoundText": "Esta página não existe. Verifica o endereço ou recomeça na página inicial.",
+    "notFoundHome": "Ir para a página inicial"
+  },
   "footer": {
     "copyright": "{year} <link>switch-to.eu</link>, um projecto de"
   },
@@ -15,7 +25,7 @@
     "keepfocus": "Mantém o foco com Pomodoro",
     "privnote": "Notas privadas que se autodestroem",
     "quiz": "Quizzes ao vivo para turmas e equipas",
-    "eu-scan": "Analisa qualquer site quanto à conformidade com a UE",
+    "eu-scan": "Vê onde estão sediados os serviços por trás de um site",
     "comingSoon": "Em breve"
   },
   "validation": {
@@ -44,6 +54,7 @@
       "featureCategory": "Pedir funcionalidade",
       "feedbackCategory": "Feedback geral",
       "otherCategory": "Outro",
+      "publicNote": "O teu feedback fica visível num issue público no GitHub.",
       "submitButton": "Enviar feedback",
       "submitting": "A enviar...",
       "successMessage": "Obrigado pelo teu feedback. Criámos um registo com ele.",

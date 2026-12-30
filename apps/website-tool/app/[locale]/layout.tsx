@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PlausibleProvider from "next-plausible";
 import { Globe } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { notFound } from "next/navigation";
 
@@ -11,6 +11,8 @@ import { BrandIndicator } from "@switch-to-eu/blocks/components/brand-indicator"
 import { routing, type Locale } from "@switch-to-eu/i18n/routing";
 import { Link } from "@switch-to-eu/i18n/navigation";
 import { NavLanguageSelector } from "@switch-to-eu/blocks/components/nav-language-selector";
+import { HtmlLang } from "@switch-to-eu/blocks/components/html-lang";
+import { SkipLink } from "@switch-to-eu/blocks/components/skip-link";
 import { NavMenu } from "@switch-to-eu/blocks/components/nav-menu";
 import { MobileNav } from "@switch-to-eu/blocks/components/mobile-nav";
 import type { MainNavItem } from "@switch-to-eu/blocks/components/nav-types";
@@ -63,6 +65,7 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
+  setRequestLocale(locale);
 
   const navT = await getTranslations({ locale, namespace: "layout.nav" });
   const footerT = await getTranslations({
@@ -93,7 +96,9 @@ export default async function LocaleLayout({
     <PlausibleProvider src="https://plausible.io/js/pa-sqalhzlYPOApv7CvaJ1VA.js">
     <NextIntlClientProvider>
       <TRPCReactProvider>
-        <div className="min-h-screen bg-muted">
+        <div className="flex min-h-screen flex-col bg-background">
+          <HtmlLang />
+          <SkipLink />
           <Header
             logo={
               <Link href="/">
@@ -125,7 +130,9 @@ export default async function LocaleLayout({
               <MobileNav navItems={navItems} locale={locale as Locale} />
             }
           />
-          {children}
+          <div id="main" tabIndex={-1} className="flex-1 outline-none">
+            {children}
+          </div>
           <HeaderFeedback toolId="eu-scan" />
           <Footer
             currentToolId="eu-scan"

@@ -1,5 +1,4 @@
 import { type Metadata } from "next";
-import PlausibleProvider from "next-plausible";
 import { Package } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -11,9 +10,13 @@ import { BrandIndicator } from "@switch-to-eu/blocks/components/brand-indicator"
 import { routing } from "@switch-to-eu/i18n/routing";
 import { Link } from "@switch-to-eu/i18n/navigation";
 import { NavLanguageSelector } from "@switch-to-eu/blocks/components/nav-language-selector";
+import { HtmlLang } from "@switch-to-eu/blocks/components/html-lang";
+import { SkipLink } from "@switch-to-eu/blocks/components/skip-link";
 import { NavMenu } from "@switch-to-eu/blocks/components/nav-menu";
 import { MobileNav } from "@switch-to-eu/blocks/components/mobile-nav";
 import type { MainNavItem } from "@switch-to-eu/blocks/components/nav-types";
+import { Toaster } from "@switch-to-eu/ui/components/toaster";
+import { Toaster as SonnerToaster } from "sonner";
 import { HeaderFeedback } from "@switch-to-eu/blocks/components/header-feedback";
 import { getAllToolsSorted } from "@switch-to-eu/blocks/data/tools";
 import { mainSiteUrl } from "@switch-to-eu/blocks/data/main-site";
@@ -65,7 +68,7 @@ export default async function LocaleLayout({
   const navT = await getTranslations({ locale, namespace: 'layout.nav' });
   const footerT = await getTranslations({ locale, namespace: 'layout.footer' });
   const toolsT = await getTranslations({ locale, namespace: 'footerTools' });
-
+  const chromeT = await getTranslations({ locale, namespace: "chrome" });
 
   const allTools = getAllToolsSorted();
   const navItems: MainNavItem[] = [
@@ -86,9 +89,10 @@ export default async function LocaleLayout({
   ];
 
   return (
-    <PlausibleProvider src="https://plausible.io/js/pa-J4Zhp6KZ_MTg7FvEMT75p.js">
     <NextIntlClientProvider>
-      <div className="min-h-screen bg-muted">
+      <div className="flex min-h-screen flex-col bg-background">
+        <HtmlLang />
+        <SkipLink />
         <Header
           logo={
             <Link href="/">
@@ -113,7 +117,14 @@ export default async function LocaleLayout({
             <MobileNav navItems={navItems} locale={locale} />
           }
         />
-        {children}
+        <div id="main" tabIndex={-1} className="flex-1 outline-none">
+          {children}
+        </div>
+        <Toaster
+          sonner={SonnerToaster}
+          label={chromeT("notifications")}
+          closeLabel={chromeT("close")}
+        />
         <HeaderFeedback toolId="keepfocus" />
         <Footer
           currentToolId="keepfocus"
@@ -141,6 +152,5 @@ export default async function LocaleLayout({
         />
       </div>
     </NextIntlClientProvider>
-    </PlausibleProvider>
   );
 }

@@ -12,6 +12,13 @@ export const localeNames: Record<Locale, string> = {
   pt: "PT",
 };
 
+/** Accessible names. They start with the visible code, so speech input can use it. */
+export const localeLabels: Record<Locale, string> = {
+  en: "EN, English",
+  nl: "NL, Nederlands",
+  pt: "PT, Português",
+};
+
 export const routing = defineRouting({
   locales: locales,
   defaultLocale: defaultLocale,

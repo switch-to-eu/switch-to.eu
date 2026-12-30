@@ -3,29 +3,16 @@
   "version": "0.0.0",
   "private": true,
   "exports": {
-    "./components/*": {
-      "types": "./src/components/*.tsx",
-      "default": "./src/components/*.tsx"
-    },
-    "./data/*": {
-      "types": "./src/data/*.ts",
-      "default": "./src/data/*.ts"
-    },
-    "./hooks/*": {
-      "types": "./src/hooks/*.ts",
-      "default": "./src/hooks/*.ts"
-    },
-    "./og/*": {
-      "types": "./src/og/*.tsx",
-      "default": "./src/og/*.tsx"
-    },
-    "./shapes": {
-      "types": "./src/shapes/index.ts",
-      "default": "./src/shapes/index.ts"
-    }
+    "./components/*": "./src/components/*.tsx",
+    "./data/*": "./src/data/*.ts",
+    "./hooks/*": "./src/hooks/*.ts",
+    "./lib/*": "./src/lib/*.ts",
+    "./og/*": "./src/og/*.tsx",
+    "./shapes": "./src/shapes/index.ts"
   },
   "scripts": {
-    "lint": "eslint .",
+    "lint": "kit-lint",
+    "typecheck": "tsc --noEmit",
     "clean": "rm -rf .turbo node_modules"
   },
   "peerDependencies": {
@@ -46,9 +33,9 @@
   "devDependencies": {
     "@switch-to-eu/eslint-config": "workspace:*",
     "@switch-to-eu/typescript-config": "workspace:*",
+    "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "eslint": "catalog:",
     "typescript": "catalog:"
   }
 }

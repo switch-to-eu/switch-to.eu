@@ -3,10 +3,14 @@ import { notFound } from "next/navigation";
 import { routing } from "@switch-to-eu/i18n/routing";
 import { createPageMetadata } from "@switch-to-eu/i18n/seo";
 import { Link } from "@switch-to-eu/i18n/navigation";
-import { Shield, CheckCircle, Lock, ListChecks } from "lucide-react";
+import { Check, Plus } from "lucide-react";
 import { Button } from "@switch-to-eu/ui/components/button";
-import { Card, CardDescription, CardHeader, CardTitle } from "@switch-to-eu/ui/components/card";
+import { cn } from "@switch-to-eu/ui/lib/utils";
+import { Banner } from "@switch-to-eu/blocks/components/banner";
+import { Container } from "@switch-to-eu/blocks/components/container";
+import { PageLayout } from "@switch-to-eu/blocks/components/page-layout";
 import { hasLocale, useTranslations } from "next-intl";
+import { LIST_PRESETS, type ListPreset } from "@/lib/schemas";
 
 export async function generateMetadata(
   { params }: { params: Promise<{ locale: string }> },
@@ -18,137 +22,107 @@ export async function generateMetadata(
 }
 
 export default function Home() {
-  const t = useTranslations('HomePage');
+  const t = useTranslations("HomePage");
 
   return (
-    <>
-      {/* Hero Section */}
-      <div className="relative overflow-hidden py-20 sm:py-24 lg:py-32">
-        <div className="absolute inset-0 bg-gradient-to-br from-tool-surface/10 via-tool-surface/5 to-card"></div>
-
-        <div className="relative z-10 container mx-auto">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="mb-6 text-5xl font-bold sm:mb-8 sm:text-6xl lg:text-7xl">
-              <span className="bg-gradient-to-r from-tool-primary to-tool-accent bg-clip-text text-transparent">
-                {t('hero.title')}
-              </span>
-              <br />
-              <span className="text-foreground">{t('hero.subtitle')}</span>
-            </h1>
-
-            <p className="mx-auto mb-8 max-w-2xl text-xl text-muted-foreground sm:mb-10 sm:text-2xl">
-              {t('hero.description')}
-            </p>
-
-            <div className="inline-block">
-              <Link href="/create" className="inline-block">
-                <Button
-                  variant="default"
-                  size="lg"
-                  className="px-8 py-4 text-lg font-semibold shadow-xl transition-all hover:scale-105"
-                >
-                  <ListChecks className="mr-3 h-6 w-6" />
-                  {t('hero.cta')}
-                </Button>
-              </Link>
-              <p className="mt-2 text-sm text-muted-foreground">
-                {t('hero.disclaimer')}
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Trust Badges */}
-      <div className="bg-card py-8 sm:py-12">
-        <div className="container mx-auto">
-          <div className="flex flex-wrap justify-center gap-6 sm:gap-8">
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <CheckCircle className="h-5 w-5 text-success" />
-              {t('trust.badges.noAccount')}
-            </div>
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <CheckCircle className="h-5 w-5 text-success" />
-              {t('trust.badges.encrypted')}
-            </div>
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <CheckCircle className="h-5 w-5 text-success" />
-              {t('trust.badges.autoDelete')}
-            </div>
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <CheckCircle className="h-5 w-5 text-success" />
-              {t('trust.badges.openSource')}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Benefits */}
-      <div className="bg-muted py-16 sm:py-20">
-        <div className="container mx-auto">
-          <div className="mb-12 text-center sm:mb-16">
-            <h2 className="mb-4 text-4xl font-bold text-foreground sm:text-5xl">
-              {t('benefits.title')}
-            </h2>
-            <p className="mx-auto max-w-2xl text-xl text-muted-foreground">
-              {t('benefits.description')}
-            </p>
-          </div>
-
-          <div className="grid gap-8 md:grid-cols-2 max-w-4xl mx-auto">
-            <Card className="border-0 bg-gradient-to-br from-card to-tool-surface/10 shadow-lg transition-all hover:scale-105 hover:shadow-xl p-8">
-              <CardHeader className="text-center p-0">
-                <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-tool-primary to-tool-accent">
-                  <Shield className="h-8 w-8 text-white" />
-                </div>
-                <CardTitle className="text-2xl text-foreground mb-4">
-                  {t('benefits.privacy.title')}
-                </CardTitle>
-                <CardDescription className="text-lg text-muted-foreground">
-                  {t('benefits.privacy.description')}
-                </CardDescription>
-              </CardHeader>
-            </Card>
-
-            <Card className="border-0 bg-gradient-to-br from-card to-tool-surface/10 shadow-lg transition-all hover:scale-105 hover:shadow-xl p-8 relative overflow-hidden">
-              <CardHeader className="text-center p-0 relative z-10">
-                <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-r from-tool-primary to-tool-accent">
-                  <Lock className="h-8 w-8 text-white" />
-                </div>
-                <CardTitle className="text-2xl text-foreground mb-4">
-                  {t('benefits.encrypted.title')}
-                </CardTitle>
-                <CardDescription className="text-lg text-muted-foreground">
-                  {t('benefits.encrypted.description')}
-                </CardDescription>
-              </CardHeader>
-            </Card>
-          </div>
-        </div>
-      </div>
-
-      {/* CTA */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-tool-primary via-tool-accent to-tool-primary py-16 sm:py-20">
-        <div className="absolute inset-0 bg-black/20"></div>
-        <div className="relative z-10 container mx-auto text-center">
-          <h2 className="mb-4 text-4xl font-bold text-white sm:text-5xl">
-            {t('cta.title')}
-          </h2>
-          <p className="mx-auto mb-8 max-w-2xl text-xl text-white/90 sm:mb-10">
-            {t('cta.description')}
+    <PageLayout as="div" paddingBottomMobile className="gap-6 sm:gap-8">
+      <Container noPaddingMobile>
+        <Banner
+          color="bg-tool-primary"
+          shapes={[
+            { shape: "tulip", className: "-right-10 -bottom-14 h-52 w-52 sm:h-72 sm:w-72", color: "text-brand-sage", opacity: 0.12 },
+            { shape: "circle", className: "-top-10 -left-10 h-28 w-28 sm:h-36 sm:w-36", color: "text-brand-sage", opacity: 0.1 },
+          ]}
+          className="[&_.animate-shape-float]:animate-none"
+          contentClassName="mx-auto max-w-3xl text-center"
+        >
+          <h1 className="font-heading text-4xl leading-tight text-balance uppercase text-brand-yellow sm:text-5xl md:text-6xl">
+            {t("hero.title")}
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-pretty text-white">
+            {t("hero.description")}
           </p>
-          <Link href="/create" className="inline-block">
-            <Button
-              variant="secondary"
-              size="lg"
-              className="bg-card text-primary-color shadow-xl transition-all hover:scale-105 hover:bg-muted px-8 py-4 text-lg font-semibold"
-            >
-              <ListChecks className="mr-3 h-6 w-6" />
-              {t('cta.button')}
-            </Button>
-          </Link>
+          <Button asChild size="lg" className="mt-8 bg-white px-8 text-tool-primary hover:bg-brand-sage">
+            <Link href="/create">
+              <Plus aria-hidden="true" />
+              {t("hero.cta")}
+            </Link>
+          </Button>
+        </Banner>
+      </Container>
+
+      <Container>
+        <div className="grid gap-4 md:grid-cols-3 md:gap-6">
+          {LIST_PRESETS.map((preset) => (
+            <ExampleList key={preset} preset={preset} />
+          ))}
         </div>
-      </div>
-    </>
+      </Container>
+    </PageLayout>
+  );
+}
+
+type RowKey = "a" | "b" | "c";
+
+/** Which rows of an example are done, and who claimed them. */
+const EXAMPLE_DONE: Record<ListPreset, RowKey[]> = {
+  plain: ["a", "b"],
+  shopping: ["a"],
+  potluck: [],
+};
+const EXAMPLE_CATEGORIES = { a: "produce", b: "dairy", c: "dairy" } as const;
+
+function ExampleList({ preset }: { preset: ListPreset }) {
+  const t = useTranslations("HomePage.examples");
+  const presetT = useTranslations("CreatePage.presets");
+  const listT = useTranslations("ListPage");
+
+  return (
+    <section className="flex flex-col rounded-3xl border border-black/10 bg-card p-5 sm:p-6">
+      <h2 className="font-heading text-3xl uppercase text-tool-primary">
+        {presetT(`${preset}.title`)}
+      </h2>
+      <p className="text-sm text-muted-foreground">{presetT(`${preset}.description`)}</p>
+
+      <ul className="mt-4 mb-6 divide-y divide-black/10 border-y border-black/10">
+        {(["a", "b", "c"] as const).map((row) => {
+          const isDone = EXAMPLE_DONE[preset].includes(row);
+          return (
+            <li key={row} className="flex min-h-12 items-center gap-3 py-2 text-sm">
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "flex size-5 shrink-0 items-center justify-center rounded-[5px] border-2 border-input",
+                  isDone && "border-tool-primary bg-tool-primary text-white",
+                )}
+              >
+                {isDone && <Check className="size-3.5" />}
+              </span>
+              <span className={cn("flex-1", isDone && "text-muted-foreground line-through")}>
+                {t(`${preset}.rows.${row}`)}
+              </span>
+              {preset === "shopping" && (
+                <span className="text-xs text-muted-foreground">
+                  {listT(`categories.${EXAMPLE_CATEGORIES[row]}`)}
+                </span>
+              )}
+              {preset === "potluck" && row !== "c" && (
+                <span className="rounded-xl bg-tool-surface/50 px-2.5 py-0.5 text-xs font-medium text-tool-primary">
+                  {listT("claimedBy", { name: t(`potluck.names.${row}`) })}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+
+      <Button
+        asChild
+        variant="outline"
+        className="mt-auto h-auto min-h-(--control-height) border-tool-primary text-center whitespace-normal text-tool-primary"
+      >
+        <Link href={{ pathname: "/create", query: { type: preset } }}>{t(`${preset}.cta`)}</Link>
+      </Button>
+    </section>
   );
 }

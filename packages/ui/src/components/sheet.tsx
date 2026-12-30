@@ -48,9 +48,15 @@ function SheetContent({
   className,
   children,
   side = "right",
+  title = "Menu",
+  closeLabel = "Close",
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Content> & {
   side?: "top" | "right" | "bottom" | "left"
+  /** Name of the panel for screen readers */
+  title?: string
+  /** Accessible name of the close button, in the language of the page */
+  closeLabel?: string
 }) {
   return (
     <SheetPortal>
@@ -71,11 +77,11 @@ function SheetContent({
         )}
         {...props}
       >
-        <SheetPrimitive.Title className="sr-only">Menu</SheetPrimitive.Title>
+        <SheetPrimitive.Title className="sr-only">{title}</SheetPrimitive.Title>
         {children}
-        <SheetPrimitive.Close className="ring-offset-background focus:ring-ring absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/5 transition-colors hover:bg-black/10 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none">
+        <SheetPrimitive.Close className="focus-ring absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/5 transition-colors hover:bg-black/10 disabled:pointer-events-none">
           <XIcon className="size-4" />
-          <span className="sr-only">Close</span>
+          <span className="sr-only">{closeLabel}</span>
         </SheetPrimitive.Close>
       </SheetPrimitive.Content>
     </SheetPortal>

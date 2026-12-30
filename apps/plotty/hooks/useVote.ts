@@ -1,8 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { api } from "@/lib/trpc-client";
 import { encryptData } from "@switch-to-eu/db/crypto";
 import type { DecryptedPoll, EncryptedVoteData } from "@/lib/interfaces";
+import { createSingleFlight } from "@/lib/single-flight";
+import { isConflict } from "@/lib/trpc-errors";
 
 interface UseVoteOptions {
   pollId: string;
@@ -10,6 +13,7 @@ interface UseVoteOptions {
 }
 
 export function useVote({ pollId, encryptionKey }: UseVoteOptions) {
+  const t = useTranslations("Toasts");
   const voteMutation = api.poll.vote.useMutation();
 
   // Current user state - ID-based
@@ -17,75 +21,57 @@ export function useVote({ pollId, encryptionKey }: UseVoteOptions) {
     string | null
   >(null);
 
-  // Load saved participant ID from localStorage on mount
+  // Our last saved version. The live update that carries it arrives a moment later.
+  const savedVersion = useRef(0);
+
+  const [submitOnce] = useState(createSingleFlight);
+  const storageKey = `poll-${pollId}-participant-id`;
+
+  // Load the saved participant ID, and follow it: with the poll open in two tabs,
+  // the second tab would otherwise add the same person again.
   useEffect(() => {
-    const savedParticipantId = localStorage.getItem(
-      `poll-${pollId}-participant-id`
-    );
-    if (savedParticipantId) {
-      setCurrentParticipantId(savedParticipantId);
-    }
-  }, [pollId]);
+    const load = () =>
+      setCurrentParticipantId((id) => localStorage.getItem(storageKey) ?? id);
+    load();
+    window.addEventListener("storage", load);
+    return () => window.removeEventListener("storage", load);
+  }, [storageKey]);
 
   // Generate a cryptographically random ID for new participants
   const generateParticipantId = () => {
     return `participant_${crypto.randomUUID().replace(/-/g, "")}`;
   };
 
-  // Submit vote — encrypt only this participant's data
-  const submitVote = async (
-    poll: DecryptedPoll,
-    data: { name: string; availability: Record<string, boolean | string[]> }
-  ) => {
-    if (!poll) {
-      toast.error("Poll data not available");
-      return;
-    }
+  /** Encrypt and send only this participant's data. Throws when the vote is not saved. */
+  const submitVote = (poll: DecryptedPoll, vote: EncryptedVoteData) =>
+    submitOnce(() => saveVote(poll, vote));
+
+  const saveVote = async (poll: DecryptedPoll, vote: EncryptedVoteData) => {
+    if (!vote.name.trim()) throw new Error("A vote needs a name");
+
+    const participantId = currentParticipantId ?? generateParticipantId();
+    const existing = poll.participants.find((p) => p.id === participantId);
 
     try {
-      let participantId = currentParticipantId;
+      const encryptedVote = await encryptData(vote, encryptionKey);
 
-      if (!participantId) {
-        participantId = generateParticipantId();
-      }
-
-      // Find existing vote version for optimistic concurrency
-      const existingParticipant = poll.participants.find(
-        (p) => p.id === participantId
-      );
-
-      // Encrypt only this participant's vote data
-      const voteData: EncryptedVoteData = {
-        name: data.name,
-        availability: data.availability,
-      };
-      const encryptedVote = await encryptData(voteData, encryptionKey);
-
-      // Submit via tRPC
-      await voteMutation.mutateAsync({
+      const saved = await voteMutation.mutateAsync({
         id: pollId,
         participantId,
         encryptedVote,
-        // If we already voted, track our version for conflict detection
-        expectedVersion: existingParticipant ? undefined : undefined,
+        expectedVersion: existing
+          ? Math.max(existing.version, savedVersion.current)
+          : undefined,
       });
 
-      // Save participant ID to localStorage
+      savedVersion.current = saved.version;
       setCurrentParticipantId(participantId);
-      localStorage.setItem(`poll-${pollId}-participant-id`, participantId);
+      localStorage.setItem(storageKey, participantId);
 
-      toast.success("Availability submitted successfully!");
+      toast.success(t("voteSaved"));
     } catch (error) {
-      if (
-        error instanceof Error &&
-        error.message.includes("modified")
-      ) {
-        toast.error(
-          "Your vote was modified elsewhere. Please refresh and try again."
-        );
-      } else {
-        toast.error("Failed to submit vote");
-      }
+      toast.error(isConflict(error) ? t("voteConflict") : t("voteFailed"));
+      throw error;
     }
   };
 

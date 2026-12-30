@@ -7,27 +7,33 @@
     "./base": "./base.js",
     "./library": "./library.js",
     "./next-js": "./next.js",
-    "./react-internal": "./react-internal.js"
+    "./react-internal": "./react-internal.js",
+    "./repo": "./repo.mjs",
+    "./testing": "./testing.js",
+    "./quality": "./quality.js"
   },
   "dependencies": {
-    "@eslint/js": "^9.39.5",
-    "@next/eslint-plugin-next": "^16.4.5",
-    "@typescript-eslint/eslint-plugin": "^8.72.1",
-    "@typescript-eslint/parser": "^8.72.1",
-    "eslint": "^9.39.5",
-    "eslint-config-prettier": "^9.1.2",
-    "eslint-plugin-only-warn": "^1.2.1",
+    "@eslint-community/eslint-plugin-eslint-comments": "catalog:",
+    "@eslint/js": "catalog:",
+    "@next/eslint-plugin-next": "16.5.3",
+    "eslint": "catalog:",
     "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^5.2.0",
-    "eslint-plugin-turbo": "^2.11.10",
-    "globals": "^15.15.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-you-might-not-need-an-effect": "^1.0.2",
+    "eslint-plugin-sonarjs": "catalog:",
+    "eslint-plugin-turbo": "catalog:",
+    "globals": "catalog:",
+    "oxlint": "catalog:",
+    "oxlint-tsgolint": "catalog:",
     "typescript-eslint": "catalog:"
   },
   "devDependencies": {
-    "typescript": "^5.9.3"
+    "typescript": "6.0.3"
   },
-  "peerDependencies": {
-    "eslint": ">=9.0.0",
-    "typescript": ">=5.1.0"
+  "scripts": {
+    "lint": "node ./oxlint-run.mjs"
+  },
+  "bin": {
+    "kit-lint": "./oxlint-run.mjs"
   }
 }

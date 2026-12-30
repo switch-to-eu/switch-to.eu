@@ -1,395 +1,447 @@
 "use client";
 
-import { useState, useEffect, useCallback, useMemo } from "react";
-import { api } from "@/lib/trpc-client";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import { TRPCClientError } from "@trpc/client";
+import { customAlphabet } from "nanoid";
+import { api, type RouterOutputs } from "@/lib/trpc-client";
 import { encryptData, decryptData } from "@switch-to-eu/db/crypto";
 import { useFragment } from "@switch-to-eu/blocks/hooks/use-fragment";
-import type { DecryptedListData, DecryptedItemData, ListSettings } from "@/lib/types";
+import {
+  applyChange,
+  confirmItems,
+  mergeSnapshot,
+  removeItems as withoutItems,
+  type DecryptedItem,
+  type DecryptedList,
+  type OpenChange,
+  type SettingsUpdater,
+} from "@/lib/list-state";
+import { getListSettings } from "@/lib/categories";
+import type { DecryptedListData, DecryptedItemData } from "@/lib/types";
 
-export interface DecryptedItem {
-  id: string;
-  text: string;
-  claimedBy?: string;
-  category?: string;
-  completed: boolean;
-  version: number;
-  createdAt: string;
-  updatedAt: string;
+export type { DecryptedItem, DecryptedList };
+
+/** Why the list cannot be shown. ListView has the text for each one. */
+export type ListProblem = "missingKey" | "gone" | "decrypt" | "network";
+
+/** Somebody else has put their name on the item. */
+export class ClaimTakenError extends Error {
+  readonly claimedBy: string;
+
+  constructor(claimedBy: string) {
+    super("Item is already claimed");
+    this.claimedBy = claimedBy;
+  }
 }
 
-export interface DecryptedList {
-  id: string;
-  title: string;
-  description?: string;
-  settings?: ListSettings;
-  preset: string;
-  createdAt: string;
-  expiresAt: string;
-  version: number;
-  items: DecryptedItem[];
+/** Somebody else has changed the text that the user was editing. */
+export class EditConflictError extends Error {}
+
+export function getErrorCode(error: unknown): string | undefined {
+  if (!(error instanceof TRPCClientError)) return undefined;
+  return (error.data as { code?: string } | null | undefined)?.code;
+}
+
+// The same alphabet and length as the server uses for item ids
+const generateItemId = customAlphabet(
+  "ABCDEFGHJKMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789",
+  8,
+);
+
+const MAX_RESTORE_ITEMS = 100;
+/** A normal reconnect takes about 3 seconds. Only a longer gap is worth a message. */
+const OFFLINE_DELAY_MS = 6000;
+
+async function decryptSnapshot(
+  { list, items }: RouterOutputs["list"]["get"],
+  encryptionKey: string,
+): Promise<DecryptedList> {
+  const data = await decryptData<DecryptedListData>(list.encryptedData, encryptionKey);
+  const decryptedItems = await Promise.all(
+    items.map(async (item): Promise<DecryptedItem | null> => {
+      try {
+        const itemData = await decryptData<DecryptedItemData>(item.encryptedItem, encryptionKey);
+        return {
+          ...item,
+          text: itemData.text,
+          claimedBy: itemData.claimedBy,
+          category: itemData.category,
+        };
+      } catch {
+        // Skip items that fail to decrypt
+        return null;
+      }
+    }),
+  );
+
+  return {
+    id: list.id,
+    title: data.title,
+    description: data.description,
+    settings: data.settings,
+    preset: list.preset,
+    createdAt: list.createdAt,
+    expiresAt: list.expiresAt,
+    version: list.version,
+    items: decryptedItems.filter((item) => item !== null),
+  };
 }
 
 interface UseListOptions {
   listId: string;
-  adminToken?: string;
+  isAdmin: boolean;
 }
 
-export function useList({ listId, adminToken }: UseListOptions) {
+export function useList({ listId, isAdmin }: UseListOptions) {
   const fragment = useFragment();
-  const [decryptedList, setDecryptedList] = useState<DecryptedList | null>(null);
-  const [isDecrypting, setIsDecrypting] = useState(false);
-  const [decryptionError, setDecryptionError] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [queryError, setQueryError] = useState(false);
-
-  // Derive encryption key from fragment — supports both #rawKey (legacy) and #key=xxx
   const encryptionKey = fragment.params.key || "";
-  const missingKey = fragment.ready && !encryptionKey;
+  const adminToken = isAdmin ? fragment.params.token || "" : "";
 
-  // Use SSE subscription for real-time updates
-  const { data: subscriptionData, error: subscriptionError } =
-    api.list.subscribe.useSubscription(
-      { id: listId },
-      {
-        enabled: !!listId,
-        onError: () => {
-          setQueryError(true);
-        },
+  // The state of the server. The ref holds the same value for code that runs
+  // later than the render, such as a change that waits for an earlier one.
+  const [serverList, setServerList] = useState<DecryptedList | null>(null);
+  const serverListRef = useRef<DecryptedList | null>(null);
+  const [openChanges, setOpenChanges] = useState<OpenChange[]>([]);
+  const [failedKey, setFailedKey] = useState<string | null>(null);
+  const [isOffline, setIsOffline] = useState(false);
+  const [adminCheck, setAdminCheck] = useState<{ token: string; valid: boolean } | null>(null);
+
+  const updateServerList = useCallback((update: (current: DecryptedList | null) => DecryptedList | null) => {
+    serverListRef.current = update(serverListRef.current);
+    setServerList(serverListRef.current);
+  }, []);
+
+  // --- Live state ---
+
+  const {
+    data: snapshot,
+    error: subscriptionError,
+    status,
+    reset,
+  } = api.list.subscribe.useSubscription({ id: listId }, { enabled: !!encryptionKey });
+
+  useEffect(() => {
+    if (!snapshot || !encryptionKey) return;
+    let isCurrent = true;
+
+    decryptSnapshot(snapshot, encryptionKey).then(
+      (decrypted) => {
+        if (!isCurrent) return;
+        updateServerList((current) => mergeSnapshot(current, decrypted));
+        setFailedKey(null);
+      },
+      () => {
+        if (isCurrent) setFailedKey(encryptionKey);
       },
     );
 
-  // Handle subscription errors
-  useEffect(() => {
-    if (subscriptionError) {
-      setQueryError(true);
-      setIsLoading(false);
-    }
-  }, [subscriptionError]);
-
-  // Decrypt data when subscription data or key changes
-  useEffect(() => {
-    if (!subscriptionData || !encryptionKey) return;
-
-    const decrypt = async () => {
-      setIsDecrypting(true);
-      setDecryptionError(null);
-      setQueryError(false);
-
-      try {
-        const listData = await decryptData<DecryptedListData>(
-          subscriptionData.list.encryptedData,
-          encryptionKey,
-        );
-
-        const items: DecryptedItem[] = [];
-        for (const item of subscriptionData.items) {
-          try {
-            const itemData = await decryptData<DecryptedItemData>(
-              item.encryptedItem,
-              encryptionKey,
-            );
-            items.push({
-              id: item.id,
-              text: itemData.text,
-              claimedBy: itemData.claimedBy,
-              category: itemData.category,
-              completed: item.completed,
-              version: item.version,
-              createdAt: item.createdAt,
-              updatedAt: item.updatedAt,
-            });
-          } catch {
-            // Skip items that fail to decrypt
-          }
-        }
-
-        setDecryptedList({
-          id: subscriptionData.list.id,
-          title: listData.title,
-          description: listData.description,
-          settings: listData.settings,
-          preset: subscriptionData.list.preset,
-          createdAt: subscriptionData.list.createdAt,
-          expiresAt: subscriptionData.list.expiresAt,
-          version: subscriptionData.list.version,
-          items,
-        });
-      } catch {
-        setDecryptionError("Failed to decrypt list data. The link may be invalid.");
-      } finally {
-        setIsDecrypting(false);
-        setIsLoading(false);
-      }
+    return () => {
+      isCurrent = false;
     };
+  }, [snapshot, encryptionKey, updateServerList]);
 
-    void decrypt();
-  }, [subscriptionData, encryptionKey]);
+  const hasConnectionError = !!subscriptionError && status === "connecting";
+  useEffect(() => {
+    if (!hasConnectionError) return;
+    const timer = setTimeout(() => setIsOffline(true), OFFLINE_DELAY_MS);
+    return () => {
+      clearTimeout(timer);
+      setIsOffline(false);
+    };
+  }, [hasConnectionError]);
 
-  const addItemMutation = api.list.addItem.useMutation();
-  const toggleItemMutation = api.list.toggleItem.useMutation();
-  const removeItemMutation = api.list.removeItem.useMutation();
-  const updateItemMutation = api.list.updateItem.useMutation();
-  const updateListMutation = api.list.updateList.useMutation();
-  const deleteListMutation = api.list.delete.useMutation();
+  // --- Admin link ---
 
-  // --- Optimistic update helpers ---
-  // Pattern: update local decrypted state immediately, fire mutation in background,
-  // SSE subscription naturally replaces local state with server truth on confirmation.
-  // On error: rollback local state and re-throw so the UI can show a toast.
+  const { mutateAsync: verifyAdmin } = api.list.verifyAdmin.useMutation();
 
-  const updateItem = useCallback(
-    // eslint-disable-next-line no-unused-vars
-    (itemId: string, updater: (item: DecryptedItem) => DecryptedItem) => {
-      setDecryptedList((prev) =>
-        prev
-          ? { ...prev, items: prev.items.map((i) => (i.id === itemId ? updater(i) : i)) }
-          : null,
-      );
+  useEffect(() => {
+    if (!adminToken) return;
+    let isCurrent = true;
+    verifyAdmin({ id: listId, adminToken }).then(
+      ({ valid }) => isCurrent && setAdminCheck({ token: adminToken, valid }),
+      // The server checks the token again for each admin action
+      () => isCurrent && setAdminCheck({ token: adminToken, valid: true }),
+    );
+    return () => {
+      isCurrent = false;
+    };
+  }, [adminToken, listId, verifyAdmin]);
+
+  const isCheckingAdmin = !!adminToken && adminCheck?.token !== adminToken;
+  const canAdmin = !!adminToken && !isCheckingAdmin && adminCheck?.valid === true;
+
+  // --- Changes ---
+
+  const { mutateAsync: addItemMutation } = api.list.addItem.useMutation();
+  const { mutateAsync: toggleItemMutation } = api.list.toggleItem.useMutation();
+  const { mutateAsync: removeItemMutation } = api.list.removeItem.useMutation();
+  const { mutateAsync: clearCompletedMutation } = api.list.clearCompleted.useMutation();
+  const { mutateAsync: restoreItemsMutation } = api.list.restoreItems.useMutation();
+  const { mutateAsync: updateItemMutation } = api.list.updateItem.useMutation();
+  const { mutateAsync: updateListMutation } = api.list.updateList.useMutation();
+  const { mutateAsync: deleteListMutation } = api.list.delete.useMutation();
+  const utils = api.useUtils();
+
+  const queues = useRef(new Map<string, Promise<unknown>>());
+  const removedItems = useRef(new Map<string, DecryptedItem>());
+
+  /**
+   * Show a change at once and send it. Changes with a shared key, such as an
+   * item id, run one after the other, so that they reach the server in order.
+   */
+  const runChange = useCallback(
+    async <T,>(keys: string[], change: OpenChange, send: () => Promise<T>): Promise<T> => {
+      setOpenChanges((changes) => [...changes, change]);
+      const earlier = Promise.allSettled(keys.map((key) => queues.current.get(key) ?? Promise.resolve()));
+      const result = earlier.then(send);
+      const settled = result.catch(() => undefined);
+      for (const key of keys) queues.current.set(key, settled);
+      try {
+        return await result;
+      } finally {
+        setOpenChanges((changes) => changes.filter((c) => c !== change));
+      }
     },
+    [],
+  );
+
+  const findItem = useCallback(
+    (itemId: string) => serverListRef.current?.items.find((item) => item.id === itemId),
     [],
   );
 
   const addItem = useCallback(
     async (text: string, category?: string) => {
-      if (!encryptionKey) return;
-
-      // Optimistic: add item with temporary ID
-      const tempId = `temp-${Date.now()}`;
+      const itemId = generateItemId();
       const now = new Date().toISOString();
-      setDecryptedList((prev) =>
-        prev
-          ? {
-              ...prev,
-              items: [
-                ...prev.items,
-                { id: tempId, text, category, completed: false, version: 0, createdAt: now, updatedAt: now },
-              ],
-            }
-          : null,
-      );
+      const last = serverListRef.current?.items.at(-1)?.createdAt ?? "";
+      const itemData: DecryptedItemData = { text, category };
+      const item: DecryptedItem = {
+        ...itemData,
+        id: itemId,
+        encryptedItem: "",
+        completed: false,
+        version: 1,
+        // The clock of the user can be behind that of the server
+        createdAt: now > last ? now : last,
+        updatedAt: "",
+      };
 
-      try {
-        const itemData: DecryptedItemData = { text, category };
+      await runChange([itemId, "add"], { type: "put", items: [item] }, async () => {
         const encryptedItem = await encryptData(itemData, encryptionKey);
-        return await addItemMutation.mutateAsync({ listId, encryptedItem });
-      } catch (error) {
-        // Rollback: remove the temp item
-        setDecryptedList((prev) =>
-          prev ? { ...prev, items: prev.items.filter((i) => i.id !== tempId) } : null,
-        );
-        throw error;
-      }
+        const added = await addItemMutation({ listId, itemId, encryptedItem });
+        updateServerList((list) => list && confirmItems(list, [{ ...itemData, ...added }]));
+      });
     },
-    [encryptionKey, listId, addItemMutation],
+    [encryptionKey, listId, addItemMutation, runChange, updateServerList],
   );
 
   const toggleItem = useCallback(
-    async (itemId: string, completed: boolean) => {
-      // Optimistic: flip the checkbox immediately
-      updateItem(itemId, (i) => ({ ...i, completed }));
-
-      try {
-        return await toggleItemMutation.mutateAsync({ listId, itemId, completed });
-      } catch (error) {
-        // Rollback: flip it back
-        updateItem(itemId, (i) => ({ ...i, completed: !completed }));
-        throw error;
-      }
-    },
-    [listId, toggleItemMutation, updateItem],
+    (itemId: string, completed: boolean) =>
+      runChange([itemId], { type: "patch", itemId, patch: { completed } }, async () => {
+        const { updatedAt } = await toggleItemMutation({ listId, itemId, completed });
+        updateServerList((list) => {
+          const item = list?.items.find((i) => i.id === itemId);
+          return list && item ? confirmItems(list, [{ ...item, completed, updatedAt }]) : list;
+        });
+      }),
+    [listId, toggleItemMutation, runChange, updateServerList],
   );
 
-  const removeItem = useCallback(
-    async (itemId: string) => {
-      // Stash the item for rollback
-      const removedItem = decryptedList?.items.find((i) => i.id === itemId);
-
-      // Optimistic: remove immediately
-      setDecryptedList((prev) =>
-        prev ? { ...prev, items: prev.items.filter((i) => i.id !== itemId) } : null,
-      );
-
-      try {
-        return await removeItemMutation.mutateAsync({ listId, itemId });
-      } catch (error) {
-        // Rollback: restore the item
-        if (removedItem) {
-          setDecryptedList((prev) =>
-            prev ? { ...prev, items: [...prev.items, removedItem] } : null,
-          );
+  /**
+   * Change the encrypted part of an item. `check` gets the item as the server
+   * has it and throws when the change no longer makes sense.
+   */
+  const patchItem = useCallback(
+    (itemId: string, patch: Partial<DecryptedItemData>, check?: (item: DecryptedItem) => void) => {
+      const send = async (canRetry: boolean): Promise<void> => {
+        const item = findItem(itemId);
+        if (!item) return;
+        check?.(item);
+        const itemData: DecryptedItemData = {
+          text: item.text,
+          claimedBy: item.claimedBy,
+          category: item.category,
+          ...patch,
+        };
+        try {
+          const encryptedItem = await encryptData(itemData, encryptionKey);
+          const updated = await updateItemMutation({
+            listId,
+            itemId,
+            encryptedItem,
+            expectedVersion: item.version,
+          });
+          updateServerList((list) => list && confirmItems(list, [{ ...itemData, ...updated }]));
+        } catch (error) {
+          if (!canRetry || getErrorCode(error) !== "CONFLICT") throw error;
+          // Somebody else was first. Look at their version before we try again.
+          const latest = await utils.list.get.fetch({ id: listId }, { staleTime: 0 });
+          const decrypted = await decryptSnapshot(latest, encryptionKey);
+          updateServerList((list) => mergeSnapshot(list, decrypted));
+          return send(false);
         }
-        throw error;
-      }
+      };
+      return runChange([itemId], { type: "patch", itemId, patch }, () => send(true));
     },
-    [listId, decryptedList, removeItemMutation],
+    [encryptionKey, listId, findItem, runChange, updateItemMutation, updateServerList, utils],
   );
 
   const claimItem = useCallback(
-    async (itemId: string, claimedBy: string) => {
-      if (!encryptionKey || !decryptedList) return;
-      const item = decryptedList.items.find((i) => i.id === itemId);
-      if (!item) return;
-
-      // Optimistic: show claimed name immediately
-      const previousClaimedBy = item.claimedBy;
-      updateItem(itemId, (i) => ({ ...i, claimedBy }));
-
-      try {
-        const itemData: DecryptedItemData = { text: item.text, claimedBy, category: item.category };
-        const encryptedItem = await encryptData(itemData, encryptionKey);
-        return await updateItemMutation.mutateAsync({
-          listId,
-          itemId,
-          encryptedItem,
-          expectedVersion: item.version,
-        });
-      } catch (error) {
-        // Rollback
-        updateItem(itemId, (i) => ({ ...i, claimedBy: previousClaimedBy }));
-        throw error;
-      }
-    },
-    [encryptionKey, listId, decryptedList, updateItemMutation, updateItem],
+    (itemId: string, claimedBy: string) =>
+      patchItem(itemId, { claimedBy }, (item) => {
+        if (item.claimedBy && item.claimedBy !== claimedBy) {
+          throw new ClaimTakenError(item.claimedBy);
+        }
+      }),
+    [patchItem],
   );
 
   const unclaimItem = useCallback(
-    async (itemId: string) => {
-      if (!encryptionKey || !decryptedList) return;
-      const item = decryptedList.items.find((i) => i.id === itemId);
-      if (!item) return;
+    (itemId: string, claimedBy: string) =>
+      patchItem(itemId, { claimedBy: undefined }, (item) => {
+        if (item.claimedBy && item.claimedBy !== claimedBy) {
+          throw new ClaimTakenError(item.claimedBy);
+        }
+      }),
+    [patchItem],
+  );
 
-      // Optimistic: remove claimed name immediately
-      const previousClaimedBy = item.claimedBy;
-      updateItem(itemId, (i) => ({ ...i, claimedBy: undefined }));
-
-      try {
-        const itemData: DecryptedItemData = { text: item.text, category: item.category };
-        const encryptedItem = await encryptData(itemData, encryptionKey);
-        return await updateItemMutation.mutateAsync({
-          listId,
-          itemId,
-          encryptedItem,
-          expectedVersion: item.version,
-        });
-      } catch (error) {
-        // Rollback
-        updateItem(itemId, (i) => ({ ...i, claimedBy: previousClaimedBy }));
-        throw error;
-      }
-    },
-    [encryptionKey, listId, decryptedList, updateItemMutation, updateItem],
+  const editItemText = useCallback(
+    (itemId: string, previousText: string, text: string) =>
+      patchItem(itemId, { text }, (item) => {
+        if (item.text !== previousText) throw new EditConflictError();
+      }),
+    [patchItem],
   );
 
   const moveItemToCategory = useCallback(
-    async (itemId: string, newCategory: string) => {
-      if (!encryptionKey || !decryptedList) return;
-      const item = decryptedList.items.find((i) => i.id === itemId);
-      if (!item) return;
-      if (item.category === newCategory) return;
-
-      // Optimistic: move item to new category immediately
-      const previousCategory = item.category;
-      updateItem(itemId, (i) => ({ ...i, category: newCategory }));
-
-      try {
-        const itemData: DecryptedItemData = { text: item.text, claimedBy: item.claimedBy, category: newCategory };
-        const encryptedItem = await encryptData(itemData, encryptionKey);
-        return await updateItemMutation.mutateAsync({
-          listId,
-          itemId,
-          encryptedItem,
-          expectedVersion: item.version,
-        });
-      } catch (error) {
-        // Rollback
-        updateItem(itemId, (i) => ({ ...i, category: previousCategory }));
-        throw error;
-      }
-    },
-    [encryptionKey, listId, decryptedList, updateItemMutation, updateItem],
+    (itemId: string, category: string) => patchItem(itemId, { category }),
+    [patchItem],
   );
 
-  const updateListData = useCallback(
-    async (newListData: DecryptedListData) => {
-      if (!encryptionKey || !adminToken || !decryptedList) return;
+  const removeItem = useCallback(
+    (itemId: string) =>
+      runChange([itemId], { type: "remove", itemIds: [itemId] }, async () => {
+        const item = findItem(itemId);
+        if (item) removedItems.current.set(itemId, item);
+        try {
+          await removeItemMutation({ listId, itemId });
+        } catch (error) {
+          // Somebody else has removed it already
+          if (getErrorCode(error) !== "NOT_FOUND") throw error;
+        }
+        updateServerList((list) => list && withoutItems(list, [itemId]));
+      }),
+    [listId, findItem, removeItemMutation, runChange, updateServerList],
+  );
 
-      // Stash previous state for rollback
-      const previousTitle = decryptedList.title;
-      const previousDescription = decryptedList.description;
-      const previousSettings = decryptedList.settings;
+  const clearCompleted = useCallback(
+    (itemIds: string[]) =>
+      runChange(itemIds, { type: "remove", itemIds }, async () => {
+        for (const itemId of itemIds) {
+          const item = findItem(itemId);
+          if (item) removedItems.current.set(itemId, item);
+        }
+        const { removedIds } = await clearCompletedMutation({ listId, itemIds });
+        updateServerList((list) => list && withoutItems(list, removedIds));
+      }),
+    [listId, findItem, clearCompletedMutation, runChange, updateServerList],
+  );
 
-      // Optimistic: update local state immediately
-      setDecryptedList((prev) =>
-        prev
-          ? {
-              ...prev,
-              title: newListData.title,
-              description: newListData.description,
-              settings: newListData.settings,
-            }
-          : null,
-      );
+  /** Undo of removeItem and clearCompleted */
+  const restoreItems = useCallback(
+    (items: DecryptedItem[]) =>
+      runChange(items.map((item) => item.id), { type: "put", items }, async () => {
+        const stored = items
+          .map((item) => removedItems.current.get(item.id))
+          .filter((item) => item !== undefined);
+        for (let i = 0; i < stored.length; i += MAX_RESTORE_ITEMS) {
+          const batch = stored.slice(i, i + MAX_RESTORE_ITEMS);
+          const { items: restored } = await restoreItemsMutation({
+            listId,
+            items: batch.map(({ id, encryptedItem, completed, version, createdAt }) => ({
+              id,
+              encryptedItem,
+              completed,
+              version,
+              createdAt,
+            })),
+          });
+          const restoredById = new Map(restored.map((item) => [item.id, item]));
+          updateServerList(
+            (list) =>
+              list &&
+              confirmItems(
+                list,
+                batch
+                  .filter((item) => restoredById.has(item.id))
+                  .map((item) => ({ ...item, ...restoredById.get(item.id) })),
+              ),
+          );
+        }
+      }),
+    [listId, restoreItemsMutation, runChange, updateServerList],
+  );
 
-      try {
-        const encryptedData = await encryptData(newListData, encryptionKey);
-        return await updateListMutation.mutateAsync({
-          id: listId,
-          adminToken,
-          encryptedData,
-        });
-      } catch (error) {
-        // Rollback
-        setDecryptedList((prev) =>
-          prev
-            ? {
-                ...prev,
-                title: previousTitle,
-                description: previousDescription,
-                settings: previousSettings,
-              }
-            : null,
-        );
-        throw error;
-      }
-    },
-    [encryptionKey, adminToken, listId, decryptedList, updateListMutation],
+  const updateSettings = useCallback(
+    (update: SettingsUpdater) =>
+      runChange(["settings"], { type: "settings", update }, async () => {
+        const current = serverListRef.current;
+        if (!current) return;
+        const settings = update(getListSettings(current.preset, current.settings));
+        const listData: DecryptedListData = {
+          title: current.title,
+          description: current.description,
+          settings,
+        };
+        const encryptedData = await encryptData(listData, encryptionKey);
+        const { version } = await updateListMutation({ id: listId, adminToken, encryptedData });
+        updateServerList((list) => list && { ...list, settings, version });
+      }),
+    [encryptionKey, adminToken, listId, runChange, updateListMutation, updateServerList],
   );
 
   const deleteList = useCallback(
-    async (token: string) => {
-      return deleteListMutation.mutateAsync({ id: listId, adminToken: token });
-    },
-    [listId, deleteListMutation],
+    () => deleteListMutation({ id: listId, adminToken }),
+    [listId, adminToken, deleteListMutation],
   );
 
-  const isMutating =
-    addItemMutation.isPending ||
-    toggleItemMutation.isPending ||
-    removeItemMutation.isPending ||
-    updateItemMutation.isPending ||
-    updateListMutation.isPending ||
-    deleteListMutation.isPending;
+  // --- Result ---
 
-  const error = useMemo(() => {
-    if (queryError) return "Failed to load list.";
-    if (decryptionError) return decryptionError;
-    return null;
-  }, [queryError, decryptionError]);
+  const list = useMemo(
+    () => serverList && openChanges.reduce(applyChange, serverList),
+    [serverList, openChanges],
+  );
+
+  let problem: ListProblem | null = null;
+  const errorCode = getErrorCode(subscriptionError);
+  if (fragment.ready && !encryptionKey) problem = "missingKey";
+  // The server has no list with this id, or its date has passed
+  else if (status === "error" && (errorCode === "NOT_FOUND" || errorCode === "BAD_REQUEST")) problem = "gone";
+  else if (failedKey !== null && failedKey === encryptionKey) problem = "decrypt";
+  else if (!list && (isOffline || status === "error")) problem = "network";
 
   return {
-    list: decryptedList,
-    isLoading: isLoading || isDecrypting,
-    isMutating,
-    error,
-    missingKey,
+    list,
+    problem,
+    isLoading: !list || isCheckingAdmin,
+    /** The list is on screen, but changes by others do not come in */
+    isOffline: isOffline || status === "error",
+    retry: reset,
+    canAdmin,
     encryptionKey,
+    adminToken,
     addItem,
     toggleItem,
+    editItemText,
     removeItem,
+    clearCompleted,
+    restoreItems,
     claimItem,
     unclaimItem,
     moveItemToCategory,
-    updateListData,
+    updateSettings,
     deleteList,
   };
 }

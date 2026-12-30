@@ -1,316 +1,262 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { TimerPhase, PomodoroSettings, PHASE_EMOJIS } from '../lib/types';
-import { formatTime as formatTimeUtil, getPhaseEmoji as getPhaseEmojiUtil } from '../lib/timer-utils';
-import { useNotifications } from './use-notifications';
-import type { TimerMessage, TickMessage } from './timer-worker';
+import type { PomodoroSettings, TimerPhase } from '../lib/types';
+import { playChime, showNotification, unlockSound } from '../lib/alerts';
+import {
+  DAY_COUNT_STORAGE_KEY,
+  NEW_SESSION,
+  SESSION_STORAGE_KEY,
+  countSession,
+  loadSession,
+  loadTodayCount,
+  saveSession,
+  type Session,
+} from '../lib/timer-storage';
+import { formatTime, getTimerDurations, toLocalDate } from '../lib/timer-utils';
+import type { TimerMessage } from './timer-worker';
+
+/** What just happened, shown until the next action. `completed` is null after a skip. */
+export interface TimerNotice {
+  completed: TimerPhase | null;
+  next: TimerPhase;
+}
 
 interface UsePomodoroTimerProps {
   settings: PomodoroSettings;
-  onPomodoroComplete?: () => void;
-  // eslint-disable-next-line no-unused-vars
-  onPhaseChange?: (phase: TimerPhase) => void;
+  /** The saved settings are not loaded yet */
+  isLoading?: boolean;
 }
 
-interface UsePomodoroTimerReturn {
-  // Timer state
-  phase: TimerPhase;
-  timeLeft: number;
-  isRunning: boolean;
-  completedPomodoros: number;
-  progress: number;
-
-  // Timer controls
-  start: () => Promise<void>;
-  pause: () => void;
-  reset: () => void;
-  skip: () => void;
-
-  // Utility functions
-  // eslint-disable-next-line no-unused-vars
-  formatTime: (seconds: number) => string;
-  // eslint-disable-next-line no-unused-vars
-  getPhaseEmoji: (phase: TimerPhase) => string;
-}
-
-// Phase labels are now handled by translations in components
+const secondsUntil = (timestamp: number) =>
+  Math.max(0, Math.ceil((timestamp - Date.now()) / 1000));
 
 export const usePomodoroTimer = ({
   settings,
-  onPomodoroComplete,
-  onPhaseChange,
-}: UsePomodoroTimerProps): UsePomodoroTimerReturn => {
-  const [phase, setPhase] = useState<TimerPhase>('work');
-  const [timeLeft, setTimeLeft] = useState(settings.workDuration * 60);
-  const [isRunning, setIsRunning] = useState(false);
-  const [completedPomodoros, setCompletedPomodoros] = useState(0);
-  const [shouldCompletePhase, setShouldCompletePhase] = useState(false);
-
-  // Worker-based timer management instead of setInterval
+  isLoading = false,
+}: UsePomodoroTimerProps) => {
+  const t = useTranslations();
+  const [session, setSession] = useState<Session>(NEW_SESSION);
+  const [secondsLeft, setSecondsLeft] = useState(0);
+  const [completedToday, setCompletedToday] = useState(0);
+  const [notice, setNotice] = useState<TimerNotice | null>(null);
   const workerRef = useRef<Worker | null>(null);
-  const originalTitle = useRef<string>('');
-  const { showNotification, playNotificationSound, requestPermission } = useNotifications();
-  const t = useTranslations('pomodoro.notifications');
+  // Several ticks can arrive before the next render, so they read the ref
+  const sessionRef = useRef(session);
 
-  // Calculate timer durations from settings (memoized to prevent unnecessary effect reruns)
-  const TIMER_DURATIONS = useMemo(() => ({
-    work: settings.workDuration * 60,
-    shortBreak: settings.shortBreakDuration * 60,
-    longBreak: settings.longBreakDuration * 60,
-  }), [settings.workDuration, settings.shortBreakDuration, settings.longBreakDuration]);
+  const durations = getTimerDurations(settings);
+  const { phase } = session;
+  const isRunning = session.endsAt !== null;
+  const isStarted = isRunning || session.remaining !== null;
+  const timeLeft = isRunning
+    ? secondsLeft
+    : (session.remaining ?? durations[phase]);
 
-  // Store original page title
-  useEffect(() => {
-    originalTitle.current = document.title;
-    return () => {
-      document.title = originalTitle.current;
-    };
+  const showSession = useCallback((next: Session) => {
+    sessionRef.current = next;
+    setSession(next);
+    if (next.endsAt !== null) setSecondsLeft(secondsUntil(next.endsAt));
   }, []);
 
-  // Wrap imported utility in useCallback for stable reference
-  const formatTime = useCallback((seconds: number): string => {
-    return formatTimeUtil(seconds);
-  }, []);
+  const changeSession = (next: Session, nextNotice: TimerNotice | null = null) => {
+    showSession(next);
+    saveSession(next);
+    setNotice(nextNotice);
+  };
 
-  // Update page title when timer is running
-  useEffect(() => {
-    if (isRunning && timeLeft > 0) {
-      const formattedTime = formatTime(timeLeft);
-      const emoji = PHASE_EMOJIS[phase];
-      // Simple phase labels for title (not translated)
-      const simpleLabels = { work: 'Focus', shortBreak: 'Break', longBreak: 'Long Break' };
-      const label = simpleLabels[phase];
-      document.title = `${emoji} ${formattedTime} - ${label}`;
-    } else {
-      document.title = originalTitle.current;
+  const goToPhase = (
+    next: TimerPhase,
+    completed: TimerPhase | null,
+    canAutoStart: boolean
+  ) => {
+    const autoStart =
+      next === 'work' ? settings.autoStartWork : settings.autoStartBreaks;
+    changeSession(
+      {
+        phase: next,
+        endsAt:
+          canAutoStart && autoStart
+            ? Date.now() + durations[next] * 1000
+            : null,
+        remaining: null,
+      },
+      { completed, next }
+    );
+  };
+
+  const completePhase = (endsAt: number, { isRestored }: { isRestored: boolean }) => {
+    const completed = sessionRef.current.phase;
+    let next: TimerPhase = 'work';
+
+    if (completed === 'work') {
+      const count = countSession(endsAt);
+      setCompletedToday(count);
+      next =
+        count > 0 && count % settings.longBreakInterval === 0
+          ? 'longBreak'
+          : 'shortBreak';
     }
-  }, [isRunning, timeLeft, phase, formatTime]);
 
-  // We'll initialize the worker after handlePhaseComplete is defined
+    goToPhase(next, completed, !isRestored);
+    if (isRestored) return;
 
-  const handlePhaseComplete = useCallback(() => {
-    setIsRunning(false);
-
-    // Play sound notification if enabled
-    if (settings.soundEnabled) {
-      playNotificationSound();
-    }
-
-    if (phase === 'work') {
-      // Work session completed
-      const newCompletedPomodoros = completedPomodoros + 1;
-      setCompletedPomodoros(newCompletedPomodoros);
-
-      // Call completion callback
-      if (onPomodoroComplete) {
-        onPomodoroComplete();
-      }
-
-      // Determine next phase (short break or long break)
-      const isLongBreak = newCompletedPomodoros % settings.longBreakInterval === 0;
-      const nextPhase: TimerPhase = isLongBreak ? 'longBreak' : 'shortBreak';
-
-      setPhase(nextPhase);
-      setTimeLeft(TIMER_DURATIONS[nextPhase]);
-
-      // Notify about phase change
-      if (onPhaseChange) {
-        onPhaseChange(nextPhase);
-      }
-
-      // Show notification
-      if (settings.desktopNotifications) {
-        showNotification({
-          title: t('workCompleteTitle'),
-          body: isLongBreak ? t('longBreakStart') : t('shortBreakStart'),
-          tag: 'pomodoro-complete',
-        });
-      }
-
-      // Auto-start break if enabled
-      if (settings.autoStartBreaks) {
-        setTimeout(() => setIsRunning(true), 1000);
-      }
-    } else {
-      // Break completed, back to work
-      setPhase('work');
-      setTimeLeft(TIMER_DURATIONS.work);
-
-      // Notify about phase change
-      if (onPhaseChange) {
-        onPhaseChange('work');
-      }
-
-      // Show notification
-      if (settings.desktopNotifications) {
-        showNotification({
-          title: t('breakCompleteTitle'),
-          body: t('breakComplete'),
-          tag: 'break-complete',
-        });
-      }
-
-      // Auto-start work if enabled
-      if (settings.autoStartWork) {
-        setTimeout(() => setIsRunning(true), 1000);
-      }
-    }
-  }, [
-    phase,
-    completedPomodoros,
-    settings,
-    onPomodoroComplete,
-    onPhaseChange,
-    playNotificationSound,
-    showNotification,
-    TIMER_DURATIONS,
-    t,
-  ]);
-
-  // Handle phase completion with current state (no stale closure issues)
-  useEffect(() => {
-    if (shouldCompletePhase) {
-      setShouldCompletePhase(false); // Reset flag first
-      handlePhaseComplete(); // Now called with current state/dependencies
-    }
-  }, [shouldCompletePhase, handlePhaseComplete]);
-
-  // Initialize worker once on mount
-  useEffect(() => {
-    // Create worker instance
-    workerRef.current = new Worker(new URL('./timer-worker.ts', import.meta.url));
-
-    // Cleanup worker on unmount
-    return () => {
-      if (workerRef.current) {
-        workerRef.current.terminate();
-        workerRef.current = null;
-      }
-    };
-  }, []); // Only create worker once on mount
-
-  // Set up stable message handler (no dependencies to avoid stale closures)
-  useEffect(() => {
-    if (!workerRef.current) return;
-
-    const handleWorkerMessage = (event: MessageEvent<TickMessage>) => {
-      const { timeLeft: newTimeLeft, isComplete } = event.data;
-
-      // Update time left directly from worker
-      setTimeLeft(newTimeLeft);
-
-      // Signal phase completion via state (avoids stale closure issues)
-      if (isComplete) {
-        setShouldCompletePhase(true);
-      }
-    };
-
-    // Set the message handler once - no dependencies means no stale closures
-    workerRef.current.onmessage = handleWorkerMessage;
-  }, []); // Intentionally empty - handler is pure and uses only setState
-
-  // Reset worker timer when phase changes (only when not running)
-  useEffect(() => {
-    if (!workerRef.current || isRunning) return;
-
-    // Reset the timer with new phase duration (only when not running)
-    const message: TimerMessage = {
-      type: 'reset',
-      duration: TIMER_DURATIONS[phase],
-    };
-    workerRef.current.postMessage(message);
-    setTimeLeft(TIMER_DURATIONS[phase]);
-    // isRunning intentionally omitted — we only want to reset on phase change
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase, TIMER_DURATIONS]);
-
-  const start = useCallback(async () => {
+    if (settings.soundEnabled) void playChime();
     if (settings.desktopNotifications) {
-      await requestPermission();
+      showNotification(
+        t(`pomodoro.notifications.completed.${completed}`),
+        t(`pomodoro.notifications.next.${next}`)
+      );
     }
+  };
 
-    // First set the worker's duration to current timeLeft (for resume scenarios)
-    if (workerRef.current) {
-      const resetMessage: TimerMessage = {
-        type: 'reset',
-        duration: timeLeft,
-      };
-      workerRef.current.postMessage(resetMessage);
+  const handleTick = () => {
+    const { endsAt } = sessionRef.current;
+    if (endsAt === null) return;
 
-      // Small delay to ensure reset is processed before start
-      setTimeout(() => {
-        if (workerRef.current) {
-          const startMessage: TimerMessage = { type: 'start' };
-          workerRef.current.postMessage(startMessage);
-        }
-      }, 10);
+    if (endsAt <= Date.now()) {
+      completePhase(endsAt, { isRestored: false });
+    } else {
+      setSecondsLeft(secondsUntil(endsAt));
     }
+  };
 
-    setIsRunning(true);
-  }, [settings.desktopNotifications, requestPermission, timeLeft]);
+  const restore = () => {
+    const saved = loadSession();
+    setCompletedToday(loadTodayCount());
+    showSession(saved);
 
-  const pause = useCallback(() => {
-    // Send pause message to worker
-    if (workerRef.current) {
-      const message: TimerMessage = { type: 'pause' };
-      workerRef.current.postMessage(message);
+    if (saved.endsAt === null || saved.endsAt > Date.now()) return;
+    if (toLocalDate(saved.endsAt) === toLocalDate(Date.now())) {
+      completePhase(saved.endsAt, { isRestored: true });
+    } else {
+      changeSession(NEW_SESSION);
     }
+  };
 
-    setIsRunning(false);
+  // Gives the effects below the functions of the last render
+  const latest = useRef({ handleTick, restore });
+  useEffect(() => {
+    latest.current = { handleTick, restore };
+  });
+
+  useEffect(() => {
+    const worker = new Worker(new URL('./timer-worker.ts', import.meta.url));
+    worker.onmessage = () => latest.current.handleTick();
+    workerRef.current = worker;
+
+    return () => {
+      worker.terminate();
+      workerRef.current = null;
+    };
   }, []);
 
-  const reset = useCallback(() => {
-    // Send reset message to worker with current phase duration
-    if (workerRef.current) {
-      const message: TimerMessage = {
-        type: 'reset',
-        duration: TIMER_DURATIONS[phase],
-      };
-      workerRef.current.postMessage(message);
-    }
+  useEffect(() => {
+    if (!isLoading) latest.current.restore();
+  }, [isLoading]);
 
-    setIsRunning(false);
-    setTimeLeft(TIMER_DURATIONS[phase]);
-  }, [TIMER_DURATIONS, phase]);
+  useEffect(() => {
+    const message: TimerMessage = isRunning ? 'start' : 'stop';
+    workerRef.current?.postMessage(message);
+  }, [isRunning]);
 
-  const skip = useCallback(() => {
-    // Send skip message to worker to force completion
-    if (workerRef.current) {
-      const message: TimerMessage = { type: 'skip' };
-      workerRef.current.postMessage(message);
-    }
+  // Follow the timer in another tab
+  useEffect(() => {
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === SESSION_STORAGE_KEY) {
+        const previous = sessionRef.current;
+        const next = loadSession();
+        showSession(next);
+        // The other tab can be the first to see the end of a session. This tab
+        // then shows the same text, because the visitor can be looking at either.
+        const hasEnded =
+          previous.endsAt !== null &&
+          previous.endsAt <= Date.now() &&
+          previous.phase !== next.phase;
+        const isSame =
+          previous.phase === next.phase &&
+          next.remaining === null &&
+          (previous.endsAt === null) === (next.endsAt === null);
+        if (hasEnded) setNotice({ completed: previous.phase, next: next.phase });
+        else if (!isSame) setNotice(null);
+      }
+      if (event.key === DAY_COUNT_STORAGE_KEY) setCompletedToday(loadTodayCount());
+    };
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
+  }, [showSession]);
 
-    setIsRunning(false);
-    // The worker will send a completion tick, triggering handlePhaseComplete
+  // A page that stays open starts at zero again after midnight
+  useEffect(() => {
+    const refresh = () => setCompletedToday(loadTodayCount());
+    const intervalId = setInterval(refresh, 30_000);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', refresh);
+    };
   }, []);
 
-  // getPhaseLabel removed - now handled by translations in components
+  // After a reload nobody has pressed Start, so the first click or key unlocks the sound
+  useEffect(() => {
+    if (!isRunning || !settings.soundEnabled) return;
+    document.addEventListener('click', unlockSound, { once: true });
+    document.addEventListener('keydown', unlockSound, { once: true });
+    return () => {
+      document.removeEventListener('click', unlockSound);
+      document.removeEventListener('keydown', unlockSound);
+    };
+  }, [isRunning, settings.soundEnabled]);
 
-  const getPhaseEmoji = useCallback((currentPhase: TimerPhase): string => {
-    return getPhaseEmojiUtil(currentPhase);
-  }, []);
+  const title = isRunning
+    ? `${formatTime(timeLeft)} ${t(`pomodoro.timer.phases.${phase}`)} | KeepFocus`
+    : t('layout.metadata.title');
+  useEffect(() => {
+    document.title = title;
+  }, [title]);
 
-  // Calculate progress percentage
-  const progress = ((TIMER_DURATIONS[phase] - timeLeft) / TIMER_DURATIONS[phase]) * 100;
+  const start = () => {
+    if (settings.soundEnabled) unlockSound();
+    changeSession({
+      phase,
+      endsAt: Date.now() + timeLeft * 1000,
+      remaining: null,
+    });
+  };
+
+  const pause = () => {
+    const { endsAt } = sessionRef.current;
+    if (endsAt === null) return;
+    // Pressed in the last moment, before the tick that completes the phase
+    if (endsAt <= Date.now()) {
+      handleTick();
+      return;
+    }
+    changeSession({ phase, endsAt: null, remaining: secondsUntil(endsAt) });
+  };
+
+  const reset = () => {
+    changeSession({ phase, endsAt: null, remaining: null });
+  };
+
+  /** Goes to the next phase. A skipped work session does not count. */
+  const skip = () => {
+    goToPhase(phase === 'work' ? 'shortBreak' : 'work', null, true);
+  };
 
   return {
-    // Timer state
+    session,
     phase,
     timeLeft,
     isRunning,
-    completedPomodoros,
-    progress,
-
-    // Timer controls
+    isStarted,
+    completedToday,
+    notice,
     start,
     pause,
     reset,
     skip,
-
-    // Utility functions
-    formatTime,
-    getPhaseEmoji,
+    /** Puts back a session that was reset or skipped */
+    undo: (previous: Session) => changeSession(previous),
   };
 };

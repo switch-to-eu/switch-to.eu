@@ -24,3 +24,16 @@ export const publicProcedure = t.procedure
       maxRequests: 20,
     }),
   );
+
+/** Reading also has a limit per note, against password guesses from many addresses. */
+export const readProcedure = publicProcedure.concat(
+  createRateLimitProcedure({
+    prefix: "privnote:read",
+    windowMs: 60_000,
+    maxRequests: 10,
+    key: ({ rawInput }) => {
+      const id = (rawInput as { id?: unknown } | undefined)?.id;
+      return typeof id === "string" ? id : undefined;
+    },
+  }),
+);
