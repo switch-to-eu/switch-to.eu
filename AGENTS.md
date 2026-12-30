@@ -101,13 +101,13 @@ pnpm --filter website test:e2e:ui   # Open Playwright UI for debugging
 
 A test file is in the `test/` folder of its app or package. Its name says what it needs: `<subject>.<kind>.test.ts(x)`. The kit guard refuses other names. `@switch-to-eu/test-kit/config` (`defineTestConfig`) selects the files by kind, removes shell variables and blocks calls to real services. Only the `live` config does not use it.
 
-| Kind | Needs | Command |
-|------|-------|---------|
-| `unit` | Node only | `pnpm test` |
-| `dom` | jsdom (keepfocus, website) | `pnpm test` |
-| `db` | Docker: a real Redis container (listy, privnote) | `pnpm test:redis` |
-| `live` | Real DNS, WHOIS and HTTP servers (website-tool) | `pnpm --filter @switch-to-eu/website-tool test:live` |
-| `e2e` | A browser and a production build | `pnpm --filter <app> test:e2e` |
+| Kind   | Needs                                            | Command                                              |
+| ------ | ------------------------------------------------ | ---------------------------------------------------- |
+| `unit` | Node only                                        | `pnpm test`                                          |
+| `dom`  | jsdom (keepfocus, website)                       | `pnpm test`                                          |
+| `db`   | Docker: a real Redis container (listy, privnote) | `pnpm test:redis`                                    |
+| `live` | Real DNS, WHOIS and HTTP servers (website-tool)  | `pnpm --filter @switch-to-eu/website-tool test:live` |
+| `e2e`  | A browser and a production build                 | `pnpm --filter <app> test:e2e`                       |
 
 A test does not read `process.env`. Set a value with `vi.stubEnv`.
 
@@ -117,16 +117,18 @@ They verify that all pages render without errors in a production build. Each app
 
 **Pattern:** a helper `expectPageOk(page, urlPath)` checks status 200, no error overlay and a visible body. A loop over the locales tests each page in each locale.
 
-### tRPC router tests (`unit`)
+### Router tests (`unit`)
 
-The tRPC apps use a shared in-memory Redis mock at `@switch-to-eu/db/mock-redis`. Pattern:
+The tools use a shared in-memory Redis mock at `@switch-to-eu/db/mock-redis`. Pattern:
 
 1. Import `MockRedis` from `@switch-to-eu/db/mock-redis`
 2. Mock the redis module: `vi.mock("@switch-to-eu/db/redis", () => ({ getRedis: async () => mockRedis, getRedisSubscriber: async () => mockRedis }))`
 3. Import the app's `createCaller` **after** mocks are set up (top-level await)
-4. Create a caller with `createCaller({ redis: mockRedis as never, headers: new Headers() })`
+4. Create a caller with `createCaller({ redis: mockRedis as never, headers: new Headers() })`. It runs the access guard, and also the rate limits when `NODE_ENV` is `production`
 5. Use `mockRedis._clear()` in `beforeEach` to reset state between tests
 6. Seed data directly via `mockRedis.hSet()` / `mockRedis.sAdd()` for read/update/delete tests
+
+A wrong input gives the code `FORM_VALIDATION`, not `BAD_REQUEST`.
 
 ### Redis container tests (`db`)
 
@@ -149,16 +151,17 @@ With Colima, set `DOCKER_HOST` to its socket and `TESTCONTAINERS_DOCKER_SOCKET_O
 apps/
   website/        # Main switch-to.eu site (Next.js 16, App Router)
   keepfocus/      # Pomodoro timer app (Next.js 16, App Router)
-  plotty/         # Poll/voting app (Next.js 16, App Router, tRPC + Redis)
-  listy/          # Shared lists app (Next.js 16, App Router, tRPC + Redis)
-  privnote/       # Self-destructing notes app (Next.js 16, App Router, tRPC + Redis, E2E encryption)
+  plotty/         # Poll/voting app (Next.js 16, App Router, oRPC + Redis)
+  listy/          # Shared lists app (Next.js 16, App Router, oRPC + Redis)
+  privnote/       # Self-destructing notes app (Next.js 16, App Router, oRPC + Redis, E2E encryption)
 packages/
   ui/             # Atomic UI components (shadcn/ui new-york style, Radix primitives)
   i18n/           # Shared i18n layer (next-intl v4)
   blocks/         # Page-level shared components (Header, Footer, LanguageSelector)
   knowledge/      # Knowledge graph index script (pnpm knowledge:index)
   db/             # Shared database utilities (Redis client, crypto, admin tokens, expiration, mock-redis for tests, test-redis for the Redis container tests)
-  trpc/           # Shared tRPC v11 infrastructure (used by plotty, listy, privnote — NOT by website or keepfocus)
+  rpc/            # Our oRPC base: public access, rate limits, `/rpc` route, server caller, browser client, live streams
+  orpc/, auth-guard/, observability/, forms/, data-live/, client-state/ # oRPC access guard, error log and data hooks (the kit owns them, except `auth-guard/src/adapter.ts` and `data-live/src/cache-tags.ts`)
   env/            # Checked environment variables (the kit owns it)
   security-headers/ # Security headers and nonce policy (the kit owns it, except `next-app.ts` and `e2e.ts`)
   eslint-config/  # Shared lint presets (the kit owns most files)
@@ -169,11 +172,12 @@ packages/
 All internal packages use the `@switch-to-eu/` scope. Shared dependency versions are pinned via pnpm catalog in `pnpm-workspace.yaml`.
 
 **pnpm 12 rules:** All pnpm settings are in `pnpm-workspace.yaml`. pnpm ignores the `pnpm` field in `package.json`, and an unknown setting stops the install.
+
 - A dependency with a build script must be in `allowBuilds` (`true` or `false`), or the install fails.
 - pnpm checks each lockfile entry against `minimumReleaseAge` (default: one day). When you add a newer version, pnpm writes it to `minimumReleaseAgeExclude`. Commit that change together with the lockfile, or `--frozen-lockfile` fails until the version is one day old.
 - To change the pnpm version, run `pnpm self-update <version>` and commit `package.json` and `pnpm-lock.yaml` together. The lockfile has two YAML documents: the first is for pnpm, the last is for the project.
 
-**Dependency hierarchy:** `blocks` depends on `ui` + `i18n`. All apps depend on `ui`, `i18n`, and `blocks`. The website does NOT use tRPC — it uses direct API routes. Plotty, Listy, and Privnote use `@switch-to-eu/trpc` + `@switch-to-eu/db` with Redis as their data store.
+**Dependency hierarchy:** `blocks` depends on `ui` + `i18n`. All apps depend on `ui`, `i18n`, and `blocks`. PrivNote, Listy, Plotty, Quiz and EU-Scan use `@switch-to-eu/rpc` + `@switch-to-eu/db` with Redis as their data store. The website uses `@switch-to-eu/rpc` only for its search, without a limit and without Redis. Its forms use API routes. KeepFocus has no RPC and no Redis, only the API route of its feedback form.
 
 ## Key Non-Obvious Details
 
@@ -222,6 +226,7 @@ The site uses custom Claude Code skills that read and write the markdown files i
 ```
 
 For guides:
+
 ```
 /write guide "Gmail" to "ProtonMail" → Creates migration guide from research
 /humanize guide "gmail-to-protonmail"
@@ -250,24 +255,24 @@ Services and Guides have a `contentPipelineStatus` frontmatter field tracking pr
 
 ### Skills (`.claude/skills/`)
 
-| Skill | Type | Purpose |
-|-------|------|---------|
-| `informational-copy` | Auto-invoked | Copy patterns per page type. The voice itself is in `.claude/skills/_shared/voice.md` |
-| `research` | `/research` | Vendor site + Reddit sentiment + recent news → research fields in the service's en.md |
-| `write` | `/write` | Content generation from research data |
-| `humanize` | `/humanize` | Strip AI writing patterns |
-| `seo-check` | `/seo-check` | Pre-publish 12-point QA checklist (scored 0-100) |
-| `seo-audit` | `/seo-audit` | Post-publish performance analysis — GSC + Jina SERP + live page → `docs/seo/audits/` |
-| `opportunity-finder` | `/opportunity-finder` | Mine GSC + Reddit + Jina SERP for content backlog → `docs/seo/opportunities/` |
-| `translate` | `/translate` | Localization to other EU languages |
-| `bulk-research` | `/bulk-research` | Parallel research via subagents |
-| `bulk-write` | `/bulk-write` | Parallel content writing via subagents |
-| `bulk-humanize` | `/bulk-humanize` | Parallel humanization via subagents |
-| `bulk-seo-check` | `/bulk-seo-check` | Parallel SEO audits via subagents |
-| `bulk-translate` | `/bulk-translate` | Parallel translation via subagents |
-| `pipeline` | `/pipeline` | Combined write→humanize→seo-check (sequential per item, parallel across items) |
-| `content-link-edit` | `/content-link-edit` | Swap a URL across all content files (both locales) |
-| `claims-audit` | `/claims-audit` | Re-check each claim on published listings and guides against the vendors' current pages (current / changed / unverifiable / overclaimed) → `docs/claims-audits/`. `--fix` rewrites them |
+| Skill                | Type                  | Purpose                                                                                                                                                                                 |
+| -------------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `informational-copy` | Auto-invoked          | Copy patterns per page type. The voice itself is in `.claude/skills/_shared/voice.md`                                                                                                   |
+| `research`           | `/research`           | Vendor site + Reddit sentiment + recent news → research fields in the service's en.md                                                                                                   |
+| `write`              | `/write`              | Content generation from research data                                                                                                                                                   |
+| `humanize`           | `/humanize`           | Strip AI writing patterns                                                                                                                                                               |
+| `seo-check`          | `/seo-check`          | Pre-publish 12-point QA checklist (scored 0-100)                                                                                                                                        |
+| `seo-audit`          | `/seo-audit`          | Post-publish performance analysis — GSC + Jina SERP + live page → `docs/seo/audits/`                                                                                                    |
+| `opportunity-finder` | `/opportunity-finder` | Mine GSC + Reddit + Jina SERP for content backlog → `docs/seo/opportunities/`                                                                                                           |
+| `translate`          | `/translate`          | Localization to other EU languages                                                                                                                                                      |
+| `bulk-research`      | `/bulk-research`      | Parallel research via subagents                                                                                                                                                         |
+| `bulk-write`         | `/bulk-write`         | Parallel content writing via subagents                                                                                                                                                  |
+| `bulk-humanize`      | `/bulk-humanize`      | Parallel humanization via subagents                                                                                                                                                     |
+| `bulk-seo-check`     | `/bulk-seo-check`     | Parallel SEO audits via subagents                                                                                                                                                       |
+| `bulk-translate`     | `/bulk-translate`     | Parallel translation via subagents                                                                                                                                                      |
+| `pipeline`           | `/pipeline`           | Combined write→humanize→seo-check (sequential per item, parallel across items)                                                                                                          |
+| `content-link-edit`  | `/content-link-edit`  | Swap a URL across all content files (both locales)                                                                                                                                      |
+| `claims-audit`       | `/claims-audit`       | Re-check each claim on published listings and guides against the vendors' current pages (current / changed / unverifiable / overclaimed) → `docs/claims-audits/`. `--fix` rewrites them |
 
 **`seo-check` vs `seo-audit`** — they coexist and address different points in the content lifecycle. `seo-check` is the pre-publish QA gate (12-point checklist, no live data). `seo-audit` is the post-publish performance analysis (GSC, live page, real rankings → rewrite plan in `docs/seo/audits/<collection>-<slug>.md`).
 
@@ -311,11 +316,25 @@ The same command builds a local search store, `knowledge/.cache/knowledge.db` (g
 
 `draft: true` in an item's `en.md` frontmatter hides it from production builds (it still shows in `pnpm dev`; `SHOW_DRAFTS=1` forces it on). New items from AI skills are written with `draft: true`. Edits to existing items go live when merged, so review happens in the PR. To publish a new item, delete the `draft` line.
 
-## tRPC + Redis Apps (Plotty, Listy, Privnote)
+## oRPC + Redis Apps (PrivNote, Listy, Plotty, Quiz, EU-Scan)
 
-All three apps follow the same architecture: tRPC v11 + Redis, E2E encryption (key in URL fragment, never sent to server), shared rate-limiting middleware.
+These apps have the same architecture: oRPC + Redis, with rate limits from `@switch-to-eu/rpc`. All except EU-Scan have E2E encryption (key in URL fragment, never sent to server).
 
-**Plotty** (poll/voting): Routes `/create`, `/poll/[id]`, `/poll/[id]/admin`. Server code in `server/api/routers/poll.ts`. Admin tokens (SHA-256 hashed), real-time updates via Redis Pub/Sub → tRPC subscriptions (SSE).
+| File                           | Contents                                                                                                             |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| `server/api/contract.ts`       | Each procedure: who may call it, its limit, its input schema and its output type                                     |
+| `server/api/rpc.ts`            | The numbers of the limits that the contract names                                                                    |
+| `server/api/routers/*.ts`      | The handlers                                                                                                         |
+| `server/api/root.ts`           | `appRouter`, and `createCaller` for the server, the MCP route and the tests                                          |
+| `app/rpc/[[...rest]]/route.ts` | The route. It also checks the access and the `x-csrf-token` header                                                   |
+| `lib/rpc-client.ts`            | `orpc` (options for `useQuery` and `useMutation`) and `rpc` (direct calls). It imports only the type of the contract |
+
+- Each procedure has `publicAccess.read` or `publicAccess.write` with a reason and the name of a limit. The build stops when the limit is not in `rpc.ts`.
+- A query is also a POST, so an id is not in the URL. Only `health` is a GET.
+- Do not put an admin token or a session id in a GET.
+- A live procedure returns `followChannel(...)` on the server. The page follows it with `useLive(...)`, which connects again by itself.
+
+**Plotty** (poll/voting): Routes `/create`, `/poll/[id]`, `/poll/[id]/admin`. Server code in `server/api/routers/poll.ts`. Admin tokens (SHA-256 hashed), real-time updates via Redis Pub/Sub → `followChannel` (SSE).
 
 **Listy** (shared lists): Routes `/create`, `/list/[id]`, `/list/[id]/admin`. Server code in `server/api/routers/list.ts`. Three presets: plain, shopping, potluck (with claim/unclaim). Admin tokens, real-time SSE subscriptions.
 
@@ -323,12 +342,12 @@ All three apps follow the same architecture: tRPC v11 + Redis, E2E encryption (k
 
 **Shared `@switch-to-eu/db` package** exports: `redis` (client singleton), `crypto` (AES-GCM encrypt/decrypt), `admin` (token generate/hash/verify, server only), `admin-url` (admin link, for browser code), `env` (the Redis and GitHub keys), `expiration` (TTL calculation), `mock-redis` (in-memory mock for tests), `test-redis` and `test-redis-setup` (Redis container for `db` tests).
 
-Rate limiting via Redis sliding window middleware in `@switch-to-eu/trpc/middleware` with per-app `prefix` parameter.
+Rate limits are counters in Redis for a fixed window (`packages/rpc/src/rate-limit.ts`). Each limit has its own `prefix`.
 
 **Optimistic updates** — for instant-feeling UI on item-level mutations (toggle, add, remove, claim). Pattern:
 
 1. Update local decrypted state via `setState` immediately
-2. Fire the tRPC mutation in the background (encrypt → send)
+2. Send the mutation in the background (encrypt → send)
 3. SSE subscription naturally replaces local state with server truth on confirmation
 4. On mutation error: rollback local state to previous value and re-throw for toast
 
@@ -336,7 +355,7 @@ This applies to frequent, lightweight interactions (checkboxes, add/remove items
 
 ## Code Style
 
-- **Brand & Design**: For any design-related work (colors, typography, layout, components), read `DESIGN.md` first: the website's visual system ("The Warm Broadsheet"), with tokens in its frontmatter and a sidecar at `.impeccable/design.json`. `docs/brand.md` holds the code-level details: tool color schemes, the shape library, and the older look the tool apps still use. For the *why* behind design choices (audiences, tone, anti-references, accessibility bar), see the Design Context section below (full version in `PRODUCT.md`).
+- **Brand & Design**: For any design-related work (colors, typography, layout, components), read `DESIGN.md` first: the website's visual system ("The Warm Broadsheet"), with tokens in its frontmatter and a sidecar at `.impeccable/design.json`. `docs/brand.md` holds the code-level details: tool color schemes, the shape library, and the older look the tool apps still use. For the _why_ behind design choices (audiences, tone, anti-references, accessibility bar), see the Design Context section below (full version in `PRODUCT.md`).
 - TypeScript strict mode, functional React components
 - Tailwind CSS for all styling
 - **No dark mode.** The platform is light-only. Do not add `dark:` classes in app or blocks code.
@@ -366,7 +385,7 @@ Hierarchy and progressive disclosure let each group find their layer without con
 - **Warm** — a knowledgeable friend, not a regulator or an activist. Explain without patronising; disagree without sneering.
 - **Specific** — every claim backed by a number, feature, or concrete trade-off. Vague reassurance is worse than honest weakness.
 
-Emotional arc: *uncertain → informed → quietly capable.* Never: hyped, shamed, or overwhelmed. See `.claude/skills/_shared/voice.md` for written tone rules.
+Emotional arc: _uncertain → informed → quietly capable._ Never: hyped, shamed, or overwhelmed. See `.claude/skills/_shared/voice.md` for written tone rules.
 
 ### Aesthetic Direction
 
@@ -412,6 +431,7 @@ Trustworthy and editorial, with character. Light mode only. Settled on 2026-11-0
 5. **Three audiences, one page.** Hierarchy does the work, not separate sections addressed at each audience.
 
 <!-- skilld -->
+
 Before modifying code, evaluate each installed skill against the current task.
 For each skill, determine YES/NO relevance and invoke all YES skills before proceeding.
 <!-- /skilld -->

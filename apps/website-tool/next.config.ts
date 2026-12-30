@@ -8,14 +8,18 @@ const withNextIntl = createNextIntlPlugin();
 
 // The proxy also runs for the result pages, which have a dot in the domain.
 const PATHS_WITHOUT_PROXY =
-  "/:path((?!domain/|[^/]+/domain/)(?:(?:api|trpc|_next|_vercel).*|.*\\..*))";
+  "/:path((?!domain/|[^/]+/domain/)(?:(?:api|rpc|_next|_vercel).*|.*\\..*))";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   output: "standalone",
   transpilePackages: [
     "@switch-to-eu/ui",
-    "@switch-to-eu/trpc",
+    "@switch-to-eu/auth-guard",
+    "@switch-to-eu/data-live",
+    "@switch-to-eu/forms",
+    "@switch-to-eu/observability",
+    "@switch-to-eu/orpc",
     "@switch-to-eu/db",
     "@switch-to-eu/i18n",
     "@switch-to-eu/blocks",

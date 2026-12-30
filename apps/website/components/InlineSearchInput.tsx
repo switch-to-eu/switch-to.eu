@@ -3,11 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Search } from "lucide-react";
 import { SearchResult } from "@/lib/types";
-import {
-  Popover,
-  PopoverAnchor,
-  PopoverContent,
-} from "@switch-to-eu/ui/components/popover";
+import { Popover, PopoverAnchor, PopoverContent } from "@switch-to-eu/ui/components/popover";
 import { RegionBadge } from "@/components/ui/RegionBadge";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@switch-to-eu/i18n/navigation";
@@ -41,21 +37,15 @@ export function InlineSearchInput({
   const locale = useLocale();
 
   const defaultPlaceholder = t("searchDefaultText");
-  const [currentPlaceholder, setCurrentPlaceholder] = useState(
-    placeholder || defaultPlaceholder
-  );
+  const [currentPlaceholder, setCurrentPlaceholder] = useState(placeholder || defaultPlaceholder);
 
   // Animation for placeholder text
   useEffect(() => {
     if (!animatePlaceholder || query) return;
 
-    const examples = [
-      "whatsapp",
-      "gmail",
-      "instagram",
-      "gdrive",
-      "dropbox",
-    ].map((example) => t(`searchAnimationExamples.${example as "whatsapp"}`));
+    const examples = ["whatsapp", "gmail", "instagram", "gdrive", "dropbox"].map((example) =>
+      t(`searchAnimationExamples.${example as "whatsapp"}`),
+    );
 
     const defaultText = placeholder || t("searchDefaultText");
     let currentIndex = 0;
@@ -69,7 +59,10 @@ export function InlineSearchInput({
     let cancelled = false;
 
     const schedule = (fn: () => void, delay: number) => {
-      if (!cancelled) setTimeout(() => { if (!cancelled) fn(); }, delay);
+      if (!cancelled)
+        setTimeout(() => {
+          if (!cancelled) fn();
+        }, delay);
     };
 
     const animatePlaceholderText = () => {
@@ -163,21 +156,15 @@ export function InlineSearchInput({
     }
 
     try {
-      // Add region filter to the API call if provided
-      let url = `/api/search?q=${encodeURIComponent(searchQuery)}`;
-      if (filterRegion) {
-        url += `&region=${filterRegion}`;
-      }
-      if (showOnlyServices) {
-        url += `&types=service`;
-      }
-      if (locale) {
-        url += `&locale=${locale}`;
-      }
-
-      const response = await fetch(url);
-      const data = (await response.json()) as { results?: SearchResult[] };
-      setResults(data.results ?? []);
+      const { rpc } = await import("@/lib/rpc-client");
+      setResults(
+        await rpc.search({
+          query: searchQuery,
+          locale,
+          region: filterRegion,
+          types: showOnlyServices ? ["service"] : undefined,
+        }),
+      );
       setShowDropdown(true);
     } catch (error) {
       console.error("Error fetching search results:", error);
@@ -240,9 +227,7 @@ export function InlineSearchInput({
     // Arrow down
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      setFocusedIndex((prev) =>
-        prev < results.length - 1 ? prev + 1 : prev
-      );
+      setFocusedIndex((prev) => (prev < results.length - 1 ? prev + 1 : prev));
     }
     // Arrow up
     else if (e.key === "ArrowUp") {
@@ -333,59 +318,52 @@ export function InlineSearchInput({
         }}
         className="bg-white rounded-2xl shadow-lg border border-brand-green/10 max-h-[350px] overflow-y-auto p-0"
       >
-          <div className="py-0">
-            <div className="px-4 py-2 border-b border-brand-green/10">
-              <h3 className="text-xs font-heading tracking-wider text-brand-green/80">
-                {t("dropdownSearchResults")}
-              </h3>
-            </div>
+        <div className="py-0">
+          <div className="px-4 py-2 border-b border-brand-green/10">
+            <h3 className="text-xs font-heading tracking-wider text-brand-green/80">
+              {t("dropdownSearchResults")}
+            </h3>
+          </div>
 
-            {isLoading ? (
-              <div className="px-4 py-3 space-y-3">
-                {[1, 2, 3].map((i) => (
-                  <div key={i} className="animate-pulse flex items-center gap-3">
-                    <div className="flex-1 space-y-2">
-                      <div className="h-4 bg-brand-green/10 rounded w-1/3" />
-                      <div className="h-3 bg-brand-green/10 rounded w-2/3" />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ) : results.length > 0 ? (
-              results.map((result, index) => (
-                <div
-                  key={result.id}
-                  className={`px-4 py-2.5 cursor-pointer transition-colors ${focusedIndex === index ? "bg-brand-sky/30" : "hover:bg-brand-sky/20"
-                    }`}
-                  onClick={() => handleSelect(result)}
-                  onMouseEnter={() => setFocusedIndex(index)}
-                >
-                  <div className="flex justify-between items-center gap-3">
-                    <div className="min-w-0">
-                      <div className="font-semibold text-brand-green truncate">{result.title}</div>
-                      <div className="text-sm text-brand-green/80 truncate">
-                        {result.description}
-                      </div>
-                    </div>
-                    {result.type === "service" && "region" in result && result.region && (
-                      <RegionBadge
-                        region={result.region}
-                      />
-                    )}
+          {isLoading ? (
+            <div className="px-4 py-3 space-y-3">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="animate-pulse flex items-center gap-3">
+                  <div className="flex-1 space-y-2">
+                    <div className="h-4 bg-brand-green/10 rounded w-1/3" />
+                    <div className="h-3 bg-brand-green/10 rounded w-2/3" />
                   </div>
                 </div>
-              ))
-            ) : (
-              <div className="px-4 py-6 text-center">
-                <p className="text-brand-green/80 font-medium">
-                  {t("noResultsMessage", { query })}
-                </p>
-                <p className="text-sm text-brand-green/80 mt-1">
-                  {t("tryDifferentSearch")}
-                </p>
+              ))}
+            </div>
+          ) : results.length > 0 ? (
+            results.map((result, index) => (
+              <div
+                key={result.id}
+                className={`px-4 py-2.5 cursor-pointer transition-colors ${
+                  focusedIndex === index ? "bg-brand-sky/30" : "hover:bg-brand-sky/20"
+                }`}
+                onClick={() => handleSelect(result)}
+                onMouseEnter={() => setFocusedIndex(index)}
+              >
+                <div className="flex justify-between items-center gap-3">
+                  <div className="min-w-0">
+                    <div className="font-semibold text-brand-green truncate">{result.title}</div>
+                    <div className="text-sm text-brand-green/80 truncate">{result.description}</div>
+                  </div>
+                  {result.type === "service" && "region" in result && result.region && (
+                    <RegionBadge region={result.region} />
+                  )}
+                </div>
               </div>
-            )}
-          </div>
+            ))
+          ) : (
+            <div className="px-4 py-6 text-center">
+              <p className="text-brand-green/80 font-medium">{t("noResultsMessage", { query })}</p>
+              <p className="text-sm text-brand-green/80 mt-1">{t("tryDifferentSearch")}</p>
+            </div>
+          )}
+        </div>
       </PopoverContent>
     </Popover>
   );

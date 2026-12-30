@@ -4,16 +4,14 @@ import { getPollError } from "@/lib/poll-error";
 const open = {
   hasPoll: true,
   hasBadKey: false,
-  status: "pending",
+  status: "open",
   isOffline: false,
 } as const;
 
 describe("getPollError", () => {
   it("keeps the poll on screen while the live updates reconnect", () => {
     expect(getPollError({ ...open, status: "connecting" })).toBeNull();
-    expect(
-      getPollError({ ...open, status: "connecting", isOffline: true }),
-    ).toBeNull();
+    expect(getPollError({ ...open, status: "connecting", isOffline: true })).toBeNull();
     expect(getPollError({ ...open, status: "error" })).toBeNull();
   });
 
@@ -26,15 +24,11 @@ describe("getPollError", () => {
 
   it("replaces an open poll that is deleted or expired", () => {
     for (const errorCode of ["NOT_FOUND", "BAD_REQUEST"]) {
-      expect(getPollError({ ...open, status: "error", errorCode })).toBe(
-        "notFound",
-      );
+      expect(getPollError({ ...open, status: "error", errorCode })).toBe("notFound");
     }
   });
 
   it("reports a missing or wrong key", () => {
-    expect(getPollError({ ...open, hasPoll: false, hasBadKey: true })).toBe(
-      "incompleteLink",
-    );
+    expect(getPollError({ ...open, hasPoll: false, hasBadKey: true })).toBe("incompleteLink");
   });
 });

@@ -1,9 +1,10 @@
 "use client";
 
+import { useMutation } from "@tanstack/react-query";
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
-import { TRPCClientError } from "@trpc/client";
+import { getErrorCode, useLive } from "@switch-to-eu/rpc/client";
 import { customAlphabet } from "nanoid";
-import { api, type RouterOutputs } from "@/lib/trpc-client";
+import { orpc, rpc, type RouterOutputs } from "@/lib/rpc-client";
 import { encryptData, decryptData } from "@switch-to-eu/db/crypto";
 import { useFragment } from "@switch-to-eu/blocks/hooks/use-fragment";
 import {
@@ -37,16 +38,8 @@ export class ClaimTakenError extends Error {
 /** Somebody else has changed the text that the user was editing. */
 export class EditConflictError extends Error {}
 
-export function getErrorCode(error: unknown): string | undefined {
-  if (!(error instanceof TRPCClientError)) return undefined;
-  return (error.data as { code?: string } | null | undefined)?.code;
-}
-
 // The same alphabet and length as the server uses for item ids
-const generateItemId = customAlphabet(
-  "ABCDEFGHJKMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789",
-  8,
-);
+const generateItemId = customAlphabet("ABCDEFGHJKMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789", 8);
 
 const MAX_RESTORE_ITEMS = 100;
 /** A normal reconnect takes about 3 seconds. Only a longer gap is worth a message. */
@@ -106,10 +99,13 @@ export function useList({ listId, isAdmin }: UseListOptions) {
   const [isOffline, setIsOffline] = useState(false);
   const [adminCheck, setAdminCheck] = useState<{ token: string; valid: boolean } | null>(null);
 
-  const updateServerList = useCallback((update: (current: DecryptedList | null) => DecryptedList | null) => {
-    serverListRef.current = update(serverListRef.current);
-    setServerList(serverListRef.current);
-  }, []);
+  const updateServerList = useCallback(
+    (update: (current: DecryptedList | null) => DecryptedList | null) => {
+      serverListRef.current = update(serverListRef.current);
+      setServerList(serverListRef.current);
+    },
+    [],
+  );
 
   // --- Live state ---
 
@@ -118,7 +114,11 @@ export function useList({ listId, isAdmin }: UseListOptions) {
     error: subscriptionError,
     status,
     reset,
-  } = api.list.subscribe.useSubscription({ id: listId }, { enabled: !!encryptionKey });
+  } = useLive({
+    key: listId,
+    enabled: !!encryptionKey,
+    open: (options) => rpc.list.subscribe({ id: listId }, options),
+  });
 
   useEffect(() => {
     if (!snapshot || !encryptionKey) return;
@@ -152,7 +152,7 @@ export function useList({ listId, isAdmin }: UseListOptions) {
 
   // --- Admin link ---
 
-  const { mutateAsync: verifyAdmin } = api.list.verifyAdmin.useMutation();
+  const { mutateAsync: verifyAdmin } = useMutation(orpc.list.verifyAdmin.mutationOptions());
 
   useEffect(() => {
     if (!adminToken) return;
@@ -172,15 +172,18 @@ export function useList({ listId, isAdmin }: UseListOptions) {
 
   // --- Changes ---
 
-  const { mutateAsync: addItemMutation } = api.list.addItem.useMutation();
-  const { mutateAsync: toggleItemMutation } = api.list.toggleItem.useMutation();
-  const { mutateAsync: removeItemMutation } = api.list.removeItem.useMutation();
-  const { mutateAsync: clearCompletedMutation } = api.list.clearCompleted.useMutation();
-  const { mutateAsync: restoreItemsMutation } = api.list.restoreItems.useMutation();
-  const { mutateAsync: updateItemMutation } = api.list.updateItem.useMutation();
-  const { mutateAsync: updateListMutation } = api.list.updateList.useMutation();
-  const { mutateAsync: deleteListMutation } = api.list.delete.useMutation();
-  const utils = api.useUtils();
+  const { mutateAsync: addItemMutation } = useMutation(orpc.list.addItem.mutationOptions());
+  const { mutateAsync: toggleItemMutation } = useMutation(orpc.list.toggleItem.mutationOptions());
+  const { mutateAsync: removeItemMutation } = useMutation(orpc.list.removeItem.mutationOptions());
+  const { mutateAsync: clearCompletedMutation } = useMutation(
+    orpc.list.clearCompleted.mutationOptions(),
+  );
+  const { mutateAsync: restoreItemsMutation } = useMutation(
+    orpc.list.restoreItems.mutationOptions(),
+  );
+  const { mutateAsync: updateItemMutation } = useMutation(orpc.list.updateItem.mutationOptions());
+  const { mutateAsync: updateListMutation } = useMutation(orpc.list.updateList.mutationOptions());
+  const { mutateAsync: deleteListMutation } = useMutation(orpc.list.delete.mutationOptions());
 
   const queues = useRef(new Map<string, Promise<unknown>>());
   const removedItems = useRef(new Map<string, DecryptedItem>());
@@ -190,9 +193,11 @@ export function useList({ listId, isAdmin }: UseListOptions) {
    * item id, run one after the other, so that they reach the server in order.
    */
   const runChange = useCallback(
-    async <T,>(keys: string[], change: OpenChange, send: () => Promise<T>): Promise<T> => {
+    async <T>(keys: string[], change: OpenChange, send: () => Promise<T>): Promise<T> => {
       setOpenChanges((changes) => [...changes, change]);
-      const earlier = Promise.allSettled(keys.map((key) => queues.current.get(key) ?? Promise.resolve()));
+      const earlier = Promise.allSettled(
+        keys.map((key) => queues.current.get(key) ?? Promise.resolve()),
+      );
       const result = earlier.then(send);
       const settled = result.catch(() => undefined);
       for (const key of keys) queues.current.set(key, settled);
@@ -276,7 +281,7 @@ export function useList({ listId, isAdmin }: UseListOptions) {
         } catch (error) {
           if (!canRetry || getErrorCode(error) !== "CONFLICT") throw error;
           // Somebody else was first. Look at their version before we try again.
-          const latest = await utils.list.get.fetch({ id: listId }, { staleTime: 0 });
+          const latest = await rpc.list.get({ id: listId });
           const decrypted = await decryptSnapshot(latest, encryptionKey);
           updateServerList((list) => mergeSnapshot(list, decrypted));
           return send(false);
@@ -284,7 +289,7 @@ export function useList({ listId, isAdmin }: UseListOptions) {
       };
       return runChange([itemId], { type: "patch", itemId, patch }, () => send(true));
     },
-    [encryptionKey, listId, findItem, runChange, updateItemMutation, updateServerList, utils],
+    [encryptionKey, listId, findItem, runChange, updateItemMutation, updateServerList],
   );
 
   const claimItem = useCallback(
@@ -352,35 +357,39 @@ export function useList({ listId, isAdmin }: UseListOptions) {
   /** Undo of removeItem and clearCompleted */
   const restoreItems = useCallback(
     (items: DecryptedItem[]) =>
-      runChange(items.map((item) => item.id), { type: "put", items }, async () => {
-        const stored = items
-          .map((item) => removedItems.current.get(item.id))
-          .filter((item) => item !== undefined);
-        for (let i = 0; i < stored.length; i += MAX_RESTORE_ITEMS) {
-          const batch = stored.slice(i, i + MAX_RESTORE_ITEMS);
-          const { items: restored } = await restoreItemsMutation({
-            listId,
-            items: batch.map(({ id, encryptedItem, completed, version, createdAt }) => ({
-              id,
-              encryptedItem,
-              completed,
-              version,
-              createdAt,
-            })),
-          });
-          const restoredById = new Map(restored.map((item) => [item.id, item]));
-          updateServerList(
-            (list) =>
-              list &&
-              confirmItems(
-                list,
-                batch
-                  .filter((item) => restoredById.has(item.id))
-                  .map((item) => ({ ...item, ...restoredById.get(item.id) })),
-              ),
-          );
-        }
-      }),
+      runChange(
+        items.map((item) => item.id),
+        { type: "put", items },
+        async () => {
+          const stored = items
+            .map((item) => removedItems.current.get(item.id))
+            .filter((item) => item !== undefined);
+          for (let i = 0; i < stored.length; i += MAX_RESTORE_ITEMS) {
+            const batch = stored.slice(i, i + MAX_RESTORE_ITEMS);
+            const { items: restored } = await restoreItemsMutation({
+              listId,
+              items: batch.map(({ id, encryptedItem, completed, version, createdAt }) => ({
+                id,
+                encryptedItem,
+                completed,
+                version,
+                createdAt,
+              })),
+            });
+            const restoredById = new Map(restored.map((item) => [item.id, item]));
+            updateServerList(
+              (list) =>
+                list &&
+                confirmItems(
+                  list,
+                  batch
+                    .filter((item) => restoredById.has(item.id))
+                    .map((item) => ({ ...item, ...restoredById.get(item.id) })),
+                ),
+            );
+          }
+        },
+      ),
     [listId, restoreItemsMutation, runChange, updateServerList],
   );
 
@@ -418,7 +427,12 @@ export function useList({ listId, isAdmin }: UseListOptions) {
   const errorCode = getErrorCode(subscriptionError);
   if (fragment.ready && !encryptionKey) problem = "missingKey";
   // The server has no list with this id, or its date has passed
-  else if (status === "error" && (errorCode === "NOT_FOUND" || errorCode === "BAD_REQUEST")) problem = "gone";
+  // BAD_REQUEST: expired. FORM_VALIDATION: an id that cannot exist.
+  else if (
+    status === "error" &&
+    ["NOT_FOUND", "BAD_REQUEST", "FORM_VALIDATION"].includes(errorCode ?? "")
+  )
+    problem = "gone";
   else if (failedKey !== null && failedKey === encryptionKey) problem = "decrypt";
   else if (!list && (isOffline || status === "error")) problem = "network";
 

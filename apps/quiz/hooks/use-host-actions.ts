@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { getErrorCode } from "@/lib/trpc-client";
+import { getErrorCode } from "@switch-to-eu/rpc/client";
 
 export type HostError = "rateLimit" | "failed";
 

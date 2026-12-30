@@ -1,0 +1,40 @@
+{
+  "name": "@switch-to-eu/client-state",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Typed URL params, the return path check, versioned browser storage and the proxy matcher test helper.",
+  "type": "module",
+  "exports": {
+    "./search-params": "./src/search-params.ts",
+    "./fields": "./src/fields.ts",
+    "./return-path": "./src/return-path.ts",
+    "./stored-value": "./src/stored-value.ts",
+    "./use-stored-value": "./src/use-stored-value.ts",
+    "./zustand-persist": "./src/zustand-persist.ts",
+    "./proxy-matcher": "./src/proxy-matcher.test-helper.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@switch-to-eu/typescript-config": "workspace:*",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "react": "catalog:",
+    "typescript": "catalog:",
+    "zod": "catalog:"
+  },
+  "peerDependencies": {
+    "next": ">=16",
+    "react": ">=19",
+    "zod": ">=4"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    }
+  },
+  "kit": {
+    "kind": "tooling"
+  }
+}

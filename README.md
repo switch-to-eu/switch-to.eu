@@ -20,8 +20,8 @@ This is a **pnpm workspace** monorepo orchestrated by **Turborepo**.
 apps/
   website/          # Main switch-to.eu site
   keepfocus/        # Pomodoro timer app
-  plotty/           # Privacy-focused poll/voting app (tRPC + Redis)
-  listy/            # Collaborative list/ranking tool (tRPC + Redis)
+  plotty/           # Privacy-focused poll/voting app (oRPC + Redis)
+  listy/            # Collaborative list/ranking tool (oRPC + Redis)
   website-tool/     # Website analyzer tool
 
 packages/
@@ -29,7 +29,7 @@ packages/
   i18n/             # Shared i18n (next-intl v4, locales: en, nl)
   blocks/           # Page-level shared components (Header, Footer)
   content/          # Content system (Markdown, Zod schemas, Fuse.js search)
-  trpc/             # Shared tRPC v11 infrastructure
+  rpc/              # Shared oRPC base: access, rate limits, route and browser client
   db/               # Shared database utilities (Redis)
   eslint-config/    # Shared lint presets
   typescript-config/ # Shared tsconfig bases
@@ -43,7 +43,7 @@ All internal packages use the `@switch-to-eu/` scope.
 - **Language**: TypeScript (strict mode)
 - **Styling**: Tailwind CSS
 - **Components**: shadcn/ui + Radix UI primitives
-- **API**: tRPC v11 (plotty, listy)
+- **API**: oRPC (all tools with a server, and the search of the website)
 - **Data**: Redis (via Upstash)
 - **i18n**: next-intl v4 (en, nl)
 - **Content**: Markdown with frontmatter (git submodule)

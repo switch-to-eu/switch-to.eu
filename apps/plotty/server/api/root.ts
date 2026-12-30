@@ -1,23 +1,9 @@
+import { createServerCaller, type RpcContext } from "@switch-to-eu/rpc/server";
+
 import { pollRouter } from "@/server/api/routers/poll";
-import { createCallerFactory, createTRPCRouter } from "@/server/api/trpc";
+import { os } from "@/server/api/rpc";
 
-/**
- * This is the primary router for your server.
- *
- * All routers added in /api/routers should be manually added here.
- */
-export const appRouter = createTRPCRouter({
-  poll: pollRouter,
-});
+export const appRouter = os.router({ poll: pollRouter });
 
-// export type definition of API
-export type AppRouter = typeof appRouter;
-
-/**
- * Create a server-side caller for the tRPC API.
- * @example
- * const trpc = createCaller(createContext);
- * const res = await trpc.post.all();
- *       ^? Post[]
- */
-export const createCaller = createCallerFactory(appRouter);
+/** Calls the procedures on the server, without HTTP. */
+export const createCaller = (context: RpcContext) => createServerCaller(appRouter, context);

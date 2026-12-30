@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef, useState, type Dispatch, type FormEvent } from "react";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { getErrorCode } from "@switch-to-eu/rpc/client";
 import { useTranslations } from "next-intl";
 import { CalendarClock, Eye, Flame } from "lucide-react";
 import { Link } from "@switch-to-eu/i18n/navigation";
@@ -9,7 +11,7 @@ import { Input } from "@switch-to-eu/ui/components/input";
 import { decryptData } from "@switch-to-eu/db/crypto";
 import { CopyButton } from "@components/copy-button";
 import { NoteCard, NoteScreen, Notice } from "@components/note-screen";
-import { api, type RouterOutputs } from "@/lib/trpc-client";
+import { orpc, type RouterOutputs } from "@/lib/rpc-client";
 import { deriveKeyCheck, hashPassword, hashPasswordV1 } from "@/lib/crypto";
 import { useFormatExpiry } from "@/lib/use-format-expiry";
 import { useLeaveWarning } from "@/lib/use-leave-warning";
@@ -50,38 +52,24 @@ function WriteNoteLink() {
 
 export function IncompleteLink() {
   const t = useTranslations("ViewNote");
-  return (
-    <NoteScreen
-      focusTitle
-      title={t("incompleteTitle")}
-      description={t("incompleteText")}
-    />
-  );
+  return <NoteScreen focusTitle title={t("incompleteTitle")} description={t("incompleteText")} />;
 }
 
-export function NoteView({
-  noteId,
-  encryptionKey,
-}: {
-  noteId: string;
-  encryptionKey: string;
-}) {
+export function NoteView({ noteId, encryptionKey }: { noteId: string; encryptionKey: string }) {
   const t = useTranslations("ViewNote");
-  const [note, setNote] = useState(() =>
-    openNote?.id === noteId ? openNote : null,
-  );
+  const [note, setNote] = useState(() => (openNote?.id === noteId ? openNote : null));
   const [outcome, setOutcome] = useState<Outcome | null>(null);
 
-  const existsQuery = api.note.exists.useQuery(
-    { id: noteId },
-    {
+  const existsQuery = useQuery(
+    orpc.note.exists.queryOptions({
+      input: { id: noteId },
       retry: false,
       refetchOnWindowFocus: false,
       refetchOnReconnect: false,
       // Without this, a call without a connection waits and shows no error.
       networkMode: "always",
       enabled: !note && !outcome,
-    },
+    }),
   );
 
   const showNote = (opened: OpenNote) => {
@@ -96,23 +84,17 @@ export function NoteView({
       <NoteScreen
         focusTitle
         title={t("wrongKeyTitle")}
-        description={
-          outcome === "wrong_key" ? t("wrongKeyText") : t("wrongKeyDeletedText")
-        }
+        description={outcome === "wrong_key" ? t("wrongKeyText") : t("wrongKeyDeletedText")}
       />
     );
   }
 
   // The server refuses an id that is too long: a mistake in the address.
-  const isInvalidId = existsQuery.error?.data?.code === "BAD_REQUEST";
+  const isInvalidId = getErrorCode(existsQuery.error) === "FORM_VALIDATION";
 
   if (outcome === "gone" || existsQuery.data?.exists === false || isInvalidId) {
     return (
-      <NoteScreen
-        focusTitle
-        title={t("goneTitle")}
-        description={t("goneText")}
-      >
+      <NoteScreen focusTitle title={t("goneTitle")} description={t("goneText")}>
         <WriteNoteLink />
       </NoteScreen>
     );
@@ -136,7 +118,7 @@ export function NoteView({
         focusTitle
         title={t("noConnectionTitle")}
         description={
-          existsQuery.error.data?.code === "TOO_MANY_REQUESTS"
+          getErrorCode(existsQuery.error) === "TOO_MANY_REQUESTS"
             ? t("tooMany")
             : t("noConnectionText")
         }
@@ -172,7 +154,7 @@ function LockedNote({
   // the first one deleted would hide it.
   const busy = useRef(false);
 
-  const readNote = api.note.read.useMutation({ networkMode: "always" });
+  const readNote = useMutation(orpc.note.read.mutationOptions({ networkMode: "always" }));
 
   const handleReveal = async (event: FormEvent) => {
     event.preventDefault();
@@ -197,10 +179,7 @@ function LockedNote({
       try {
         onOpen({
           id: noteId,
-          content: await decryptData<string>(
-            data.encryptedContent,
-            encryptionKey,
-          ),
+          content: await decryptData<string>(data.encryptedContent, encryptionKey),
           destroyed: data.destroyed,
           expiresAt: data.expiresAt,
         });
@@ -209,7 +188,7 @@ function LockedNote({
         onFail(data.destroyed ? "wrong_key_deleted" : "wrong_key");
       }
     } catch (cause) {
-      const code = (cause as { data?: { code?: string } | null }).data?.code;
+      const code = getErrorCode(cause);
       if (code === "NOT_FOUND") onFail("gone");
       else if (code === "FORBIDDEN") onFail("wrong_key");
       else if (code === "UNAUTHORIZED") {
@@ -239,10 +218,7 @@ function LockedNote({
 
           {info.hasPassword && (
             <div className="space-y-2">
-              <label
-                htmlFor="note-password"
-                className="block text-sm font-medium"
-              >
+              <label htmlFor="note-password" className="block text-sm font-medium">
                 {t("passwordLabel")}
               </label>
               <Input
@@ -263,18 +239,11 @@ function LockedNote({
                 }
               />
               {error === "password" && (
-                <p
-                  id="note-password-error"
-                  role="alert"
-                  className="text-sm text-destructive"
-                >
+                <p id="note-password-error" role="alert" className="text-sm text-destructive">
                   {t("wrongPassword")}
                 </p>
               )}
-              <p
-                id="note-password-hint"
-                className="text-sm text-muted-foreground"
-              >
+              <p id="note-password-hint" className="text-sm text-muted-foreground">
                 {t("passwordHint")}
               </p>
             </div>

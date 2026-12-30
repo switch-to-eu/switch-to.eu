@@ -1,3 +1,5 @@
+import type { LiveStatus } from "@switch-to-eu/rpc/client";
+
 /**
  * - incompleteLink: the key is missing or wrong
  * - notFound: the poll is deleted, expired or never existed
@@ -8,8 +10,7 @@ export type PollError = "incompleteLink" | "notFound" | "failed";
 interface PollState {
   hasPoll: boolean;
   hasBadKey: boolean;
-  /** Status of the live updates. "connecting" also covers a reconnect. */
-  status: "idle" | "connecting" | "pending" | "error";
+  status: LiveStatus;
   /** Error code from our server. Undefined when the connection broke. */
   errorCode?: string;
   /** No connection for longer than a normal reconnect takes */
@@ -29,7 +30,8 @@ export function getPollError({
 }: PollState): PollError | null {
   if (
     status === "error" &&
-    (errorCode === "NOT_FOUND" || errorCode === "BAD_REQUEST")
+    // FORM_VALIDATION: an id that cannot exist
+    ["NOT_FOUND", "BAD_REQUEST", "FORM_VALIDATION"].includes(errorCode ?? "")
   ) {
     return "notFound";
   }

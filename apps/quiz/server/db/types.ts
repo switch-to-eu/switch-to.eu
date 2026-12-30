@@ -1,46 +1,46 @@
 /** Redis hash for quiz:{id} */
 export interface RedisQuizHash {
-  encryptedData: string;       // Encrypted JSON: { title, description }
-  adminToken: string;          // SHA-256 hash
-  state: QuizState;            // draft | lobby | active | results | finished
-  currentQuestion: string;     // 0-based index as string
-  questionStartedAt: string;   // ISO 8601 (empty when not active)
-  timerSeconds: string;        // Default timer per question
-  questionCount: string;       // Number of questions
-  scoringEnabled: string;      // "1" or "0"
-  leaderboardEnabled: string;  // "1" or "0"
-  version: string;             // Monotonic counter
-  createdAt: string;           // ISO 8601
-  expiresAt: string;           // ISO 8601
+  encryptedData: string; // Encrypted JSON: { title, description }
+  adminToken: string; // SHA-256 hash
+  state: QuizState; // draft | lobby | active | results | finished
+  currentQuestion: string; // 0-based index as string
+  questionStartedAt: string; // ISO 8601 (empty when not active)
+  timerSeconds: string; // Default timer per question
+  questionCount: string; // Number of questions
+  scoringEnabled: string; // "1" or "0"
+  leaderboardEnabled: string; // "1" or "0"
+  version: string; // Monotonic counter
+  createdAt: string; // ISO 8601
+  expiresAt: string; // ISO 8601
 }
 
 /** Redis hash for quiz:{id}:q:{index} */
 export interface RedisQuestionHash {
-  encryptedQuestion: string;   // Encrypted JSON: { text, options }
+  encryptedQuestion: string; // Encrypted JSON: { text, options }
   /**
    * Encrypted JSON: { correctIndex }. Players get it with the results only.
    * Empty in quizzes from before this field: there, encryptedQuestion also has correctIndex.
    */
   encryptedAnswerKey: string;
-  timerOverride: string;       // Optional per-question timer (empty string if not set)
+  timerOverride: string; // Optional per-question timer (empty string if not set)
 }
 
 /** Redis hash for quiz:{id}:p:{sessionId} */
 export interface RedisParticipantHash {
-  nickname: string;            // Plaintext display name
-  joinedAt: string;            // ISO 8601
+  nickname: string; // Plaintext display name
+  joinedAt: string; // ISO 8601
 }
 
 /** Redis hash for quiz:{id}:a:{index}:{sessionId} */
 export interface RedisAnswerHash {
-  encryptedAnswer: string;     // Encrypted JSON: { selectedIndex: number }
-  answeredAt: string;          // ISO 8601
+  encryptedAnswer: string; // Encrypted JSON: { selectedIndex: number }
+  answeredAt: string; // ISO 8601
 }
 
 /** Quiz states */
 export type QuizState = "draft" | "lobby" | "active" | "results" | "finished";
 
-/** tRPC response types */
+/** Output types of the procedures */
 export interface QuizResponse {
   id: string;
   state: QuizState;

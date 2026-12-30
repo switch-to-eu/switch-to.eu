@@ -19,7 +19,7 @@ import type { MainNavItem } from "@switch-to-eu/blocks/components/nav-types";
 import { HeaderFeedback } from "@switch-to-eu/blocks/components/header-feedback";
 import { getAllToolsSorted } from "@switch-to-eu/blocks/data/tools";
 import { mainSiteUrl } from "@switch-to-eu/blocks/data/main-site";
-import { TRPCReactProvider } from "@/lib/trpc-client";
+import { RpcProvider } from "@switch-to-eu/rpc/client";
 import { env } from "../../src/env";
 
 export async function generateMetadata({
@@ -95,75 +95,73 @@ export default async function LocaleLayout({
 
   return (
     <PlausibleProvider src="https://plausible.io/js/pa-sqalhzlYPOApv7CvaJ1VA.js">
-    <NextIntlClientProvider>
-      <TRPCReactProvider>
-        <div className="flex min-h-screen flex-col bg-background">
-          <HtmlLang />
-          <SkipLink />
-          <Header
-            logo={
-              <Link href="/">
-                <div className="flex items-start gap-2 transition-opacity hover:opacity-80">
-                  <div className="flex items-center justify-center mt-1">
-                    <Globe className="h-4 w-4 text-tool-primary" />
+      <NextIntlClientProvider>
+        <RpcProvider>
+          <div className="flex min-h-screen flex-col bg-background">
+            <HtmlLang />
+            <SkipLink />
+            <Header
+              logo={
+                <Link href="/">
+                  <div className="flex items-start gap-2 transition-opacity hover:opacity-80">
+                    <div className="flex items-center justify-center mt-1">
+                      <Globe className="h-4 w-4 text-tool-primary" />
+                    </div>
+                    <div className="flex flex-col">
+                      <span className="text-lg font-black text-tool-primary tracking-wide uppercase sm:text-xl leading-none">
+                        EU-Scan
+                      </span>
+                      <BrandIndicator
+                        locale={locale}
+                        variant="compact"
+                        className="-mt-0.5"
+                        asSpan
+                      />
+                    </div>
                   </div>
-                  <div className="flex flex-col">
-                    <span className="text-lg font-black text-tool-primary tracking-wide uppercase sm:text-xl leading-none">
-                      EU-Scan
-                    </span>
-                    <BrandIndicator
-                      locale={locale}
-                      variant="compact"
-                      className="-mt-0.5"
-                      asSpan
-                    />
-                  </div>
+                </Link>
+              }
+              navigation={
+                <>
+                  <NavMenu navItems={navItems} />
+                  <NavLanguageSelector locale={locale as Locale} />
+                </>
+              }
+              mobileNavigation={<MobileNav navItems={navItems} locale={locale as Locale} />}
+            />
+            <div id="main" tabIndex={-1} className="flex-1 outline-none">
+              {children}
+            </div>
+            <HeaderFeedback toolId="eu-scan" />
+            <Footer
+              currentToolId="eu-scan"
+              feedbackToolId="eu-scan"
+              toolsSectionTitle={toolsT("sectionTitle")}
+              linksSectionTitle={toolsT("linksTitle")}
+              links={[
+                {
+                  label: footerT("privacy"),
+                  href: mainSiteUrl(locale, "/privacy"),
+                  external: true,
+                },
+                {
+                  label: footerT("terms"),
+                  href: mainSiteUrl(locale, "/terms"),
+                  external: true,
+                },
+              ]}
+              branding={
+                <div className="flex flex-col gap-1">
+                  <span className="text-lg font-black tracking-wide uppercase text-white">
+                    EU-Scan
+                  </span>
+                  <BrandIndicator locale={locale} />
                 </div>
-              </Link>
-            }
-            navigation={
-              <>
-                <NavMenu navItems={navItems} />
-                <NavLanguageSelector locale={locale as Locale} />
-              </>
-            }
-            mobileNavigation={
-              <MobileNav navItems={navItems} locale={locale as Locale} />
-            }
-          />
-          <div id="main" tabIndex={-1} className="flex-1 outline-none">
-            {children}
+              }
+            />
           </div>
-          <HeaderFeedback toolId="eu-scan" />
-          <Footer
-            currentToolId="eu-scan"
-            feedbackToolId="eu-scan"
-            toolsSectionTitle={toolsT("sectionTitle")}
-            linksSectionTitle={toolsT("linksTitle")}
-            links={[
-              {
-                label: footerT("privacy"),
-                href: mainSiteUrl(locale, "/privacy"),
-                external: true,
-              },
-              {
-                label: footerT("terms"),
-                href: mainSiteUrl(locale, "/terms"),
-                external: true,
-              },
-            ]}
-            branding={
-              <div className="flex flex-col gap-1">
-                <span className="text-lg font-black tracking-wide uppercase text-white">
-                  EU-Scan
-                </span>
-                <BrandIndicator locale={locale} />
-              </div>
-            }
-          />
-        </div>
-      </TRPCReactProvider>
-    </NextIntlClientProvider>
+        </RpcProvider>
+      </NextIntlClientProvider>
     </PlausibleProvider>
   );
 }

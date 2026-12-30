@@ -1,10 +1,9 @@
+import { createServerCaller, type RpcContext } from "@switch-to-eu/rpc/server";
+
 import { listRouter } from "@/server/api/routers/list";
-import { createCallerFactory, createTRPCRouter } from "@/server/api/trpc";
+import { os } from "@/server/api/rpc";
 
-export const appRouter = createTRPCRouter({
-  list: listRouter,
-});
+export const appRouter = os.router({ list: listRouter });
 
-export type AppRouter = typeof appRouter;
-
-export const createCaller = createCallerFactory(appRouter);
+/** Calls the procedures on the server, without HTTP. */
+export const createCaller = (context: RpcContext) => createServerCaller(appRouter, context);

@@ -35,9 +35,8 @@ interface SearchInputProps {
 function isTextField(target: EventTarget | null): boolean {
   return (
     target instanceof Element &&
-    target.closest(
-      'input, textarea, select, [contenteditable]:not([contenteditable="false"])'
-    ) !== null
+    target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])') !==
+      null
   );
 }
 
@@ -70,21 +69,15 @@ export function SearchInput({
     setIsLoading(true);
 
     try {
-      // Add region filter to the API call if provided
-      let url = `/api/search?q=${encodeURIComponent(searchQuery)}`;
-      if (filterRegion) {
-        url += `&region=${filterRegion}`;
-      }
-      if (showOnlyServices) {
-        url += `&types=service`;
-      }
-      if (locale) {
-        url += `&locale=${locale}`;
-      }
-
-      const response = await fetch(url);
-      const data = await response.json() as { results?: SearchResult[] };
-      setResults(data.results ?? []);
+      const { rpc } = await import("@/lib/rpc-client");
+      setResults(
+        await rpc.search({
+          query: searchQuery,
+          locale,
+          region: filterRegion,
+          types: showOnlyServices ? ["service"] : undefined,
+        }),
+      );
     } catch (error) {
       console.error("Error fetching search results:", error);
       setResults([]);
@@ -143,16 +136,15 @@ export function SearchInput({
 
   // Filtered results by type
   const serviceResults = results.filter((result) => result.type === "service");
-  const guideResults = !filterRegion
-    ? results.filter((result) => result.type === "guide")
-    : [];
+  const guideResults = !filterRegion ? results.filter((result) => result.type === "guide") : [];
   const categoryResults = !filterRegion
     ? results.filter((result) => result.type === "category")
     : [];
 
   // Debug information (only in development and when explicitly enabled)
-  const debugStateInfo = `Dialog: ${open ? "open" : "closed"
-    }, Query: "${query}", Loading: ${isLoading}, Results: ${results.length}`;
+  const debugStateInfo = `Dialog: ${
+    open ? "open" : "closed"
+  }, Query: "${query}", Loading: ${isLoading}, Results: ${results.length}`;
 
   return (
     <>
@@ -210,19 +202,11 @@ export function SearchInput({
                   {serviceResults.length > 0 && (
                     <div className="mb-2">
                       <div className="px-4 py-1.5 text-xs font-medium text-muted-foreground">
-                        {filterRegion === "non-eu"
-                          ? t("nonEuServicesLabel")
-                          : t("servicesLabel")}
+                        {filterRegion === "non-eu" ? t("nonEuServicesLabel") : t("servicesLabel")}
                       </div>
-                      {serviceResults
-                        .slice(0, filterRegion ? 6 : 3)
-                        .map((result) => (
-                          <SearchResultItem
-                            key={result.id}
-                            result={result}
-                            onSelect={handleSelect}
-                          />
-                        ))}
+                      {serviceResults.slice(0, filterRegion ? 6 : 3).map((result) => (
+                        <SearchResultItem key={result.id} result={result} onSelect={handleSelect} />
+                      ))}
                     </div>
                   )}
 
@@ -233,11 +217,7 @@ export function SearchInput({
                         {t("guidesLabel")}
                       </div>
                       {guideResults.slice(0, 3).map((result) => (
-                        <SearchResultItem
-                          key={result.id}
-                          result={result}
-                          onSelect={handleSelect}
-                        />
+                        <SearchResultItem key={result.id} result={result} onSelect={handleSelect} />
                       ))}
                     </div>
                   )}
@@ -249,11 +229,7 @@ export function SearchInput({
                         {t("categoriesLabel")}
                       </div>
                       {categoryResults.slice(0, 2).map((result) => (
-                        <SearchResultItem
-                          key={result.id}
-                          result={result}
-                          onSelect={handleSelect}
-                        />
+                        <SearchResultItem key={result.id} result={result} onSelect={handleSelect} />
                       ))}
                     </div>
                   )}
@@ -284,11 +260,7 @@ function SearchResultItem({
         <div className="flex justify-between items-center">
           <span className="font-medium">{result.title}</span>
           {result.type === "service" && "region" in result && result.region && (
-            <RegionBadge
-              region={result.region}
-              showTooltip={true}
-              className="text-xs py-0 h-5 "
-            />
+            <RegionBadge region={result.region} showTooltip={true} className="text-xs py-0 h-5 " />
           )}
         </div>
         <span className="text-sm mt-1.5 text-muted-foreground">

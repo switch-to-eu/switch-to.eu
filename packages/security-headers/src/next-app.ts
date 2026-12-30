@@ -1,8 +1,4 @@
-import {
-  securityHeaders,
-  type SecurityHeaderOptions,
-  type SecurityHeaderRule,
-} from "./headers";
+import { securityHeaders, type SecurityHeaderOptions, type SecurityHeaderRule } from "./headers";
 
 /** The part of the app environment that decides the headers of a run. */
 interface HeaderEnv {
@@ -33,9 +29,8 @@ export function runHeaderOptions(
   };
 }
 
-/** The paths that the proxy matcher of the tools skips: API, build files and files with a dot. */
-export const PATHS_WITHOUT_PROXY =
-  "/:path((?:api|trpc|_next|_vercel).*|.*\\..*)";
+/** The paths that the proxy matcher of the tools skips: API, RPC, build files and files with a dot. */
+export const PATHS_WITHOUT_PROXY = "/:path((?:api|rpc|_next|_vercel).*|.*\\..*)";
 
 /**
  * The headers for the paths that the proxy skips. Such a response has no nonce,

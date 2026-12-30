@@ -45,6 +45,10 @@ export const GUARDS = [
     argv: ["node", "packages/eslint-config/check-dependencies.mjs"],
   },
   {
+    module: "observability",
+    argv: ["node", "scripts/observability/check-tracker.mjs"],
+  },
+  {
     module: "security-headers",
     argv: ["node", "packages/eslint-config/check-security-headers.mjs"],
   },

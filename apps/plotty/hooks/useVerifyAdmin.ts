@@ -1,6 +1,7 @@
+import { useMutation } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { api } from "@/lib/trpc-client";
-import { getErrorCode } from "@/lib/trpc-errors";
+import { orpc } from "@/lib/rpc-client";
+import { getErrorCode } from "@switch-to-eu/rpc/client";
 
 /**
  * Whether the server accepts this admin token. Only a clear refusal counts as
@@ -8,7 +9,7 @@ import { getErrorCode } from "@/lib/trpc-errors";
  * the token again on every change.
  */
 export function useVerifyAdmin(pollId: string, adminToken: string) {
-  const { mutate } = api.poll.verifyAdmin.useMutation();
+  const { mutate } = useMutation(orpc.poll.verifyAdmin.mutationOptions());
   const [refusedToken, setRefusedToken] = useState<string | null>(null);
   const [checkedToken, setCheckedToken] = useState<string | null>(null);
 

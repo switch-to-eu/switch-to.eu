@@ -1,12 +1,13 @@
 "use client";
 
+import { useMutation } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Trash2 } from "lucide-react";
 import { useRouter } from "@switch-to-eu/i18n/navigation";
 
-import { api } from "@/lib/trpc-client";
+import { orpc } from "@/lib/rpc-client";
 import { decryptQuestion } from "@/lib/question-crypto";
 import { useFragment } from "@switch-to-eu/blocks/hooks/use-fragment";
 import { buildKeyLink } from "@switch-to-eu/blocks/lib/fragment";
@@ -34,15 +35,15 @@ function Host({ quizId, encryptionKey, adminToken }: HostProps) {
   const { run, error, isDenied, deny, isBusy } = useHostActions(live?.quiz.version);
   const [isDeleted, setIsDeleted] = useState(false);
 
-  const openLobby = api.quiz.openLobby.useMutation();
-  const closeLobby = api.quiz.closeLobby.useMutation();
-  const startQuiz = api.quiz.startQuiz.useMutation();
-  const showResults = api.quiz.showResults.useMutation();
-  const nextQuestion = api.quiz.nextQuestion.useMutation();
-  const finishQuiz = api.quiz.finishQuiz.useMutation();
-  const deleteQuiz = api.quiz.delete.useMutation();
-  const resetQuiz = api.quiz.resetQuiz.useMutation();
-  const getQuestions = api.quiz.getQuestions.useMutation();
+  const openLobby = useMutation(orpc.quiz.openLobby.mutationOptions());
+  const closeLobby = useMutation(orpc.quiz.closeLobby.mutationOptions());
+  const startQuiz = useMutation(orpc.quiz.startQuiz.mutationOptions());
+  const showResults = useMutation(orpc.quiz.showResults.mutationOptions());
+  const nextQuestion = useMutation(orpc.quiz.nextQuestion.mutationOptions());
+  const finishQuiz = useMutation(orpc.quiz.finishQuiz.mutationOptions());
+  const deleteQuiz = useMutation(orpc.quiz.delete.mutationOptions());
+  const resetQuiz = useMutation(orpc.quiz.resetQuiz.mutationOptions());
+  const getQuestions = useMutation(orpc.quiz.getQuestions.mutationOptions());
 
   const title = live?.title;
   useEffect(() => {
@@ -83,7 +84,8 @@ function Host({ quizId, encryptionKey, adminToken }: HostProps) {
       </>
     );
   }
-  if (!live) return <ErrorMessage reason={result.status === "decryption" ? "decryption" : "notFound"} />;
+  if (!live)
+    return <ErrorMessage reason={result.status === "decryption" ? "decryption" : "notFound"} />;
 
   const { state, version, currentQuestion } = live.quiz;
   const errorText = error && t(`error.${error}`);

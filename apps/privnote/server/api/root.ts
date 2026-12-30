@@ -1,10 +1,9 @@
+import { createServerCaller, type RpcContext } from "@switch-to-eu/rpc/server";
+
 import { noteRouter } from "@/server/api/routers/note";
-import { createCallerFactory, createTRPCRouter } from "@/server/api/trpc";
+import { os } from "@/server/api/rpc";
 
-export const appRouter = createTRPCRouter({
-  note: noteRouter,
-});
+export const appRouter = os.router({ note: noteRouter });
 
-export type AppRouter = typeof appRouter;
-
-export const createCaller = createCallerFactory(appRouter);
+/** Calls the procedures on the server, for example from the MCP route and the tests. */
+export const createCaller = (context: RpcContext) => createServerCaller(appRouter, context);

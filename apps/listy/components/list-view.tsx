@@ -5,13 +5,13 @@ import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { ListX, Pencil, Settings, Share2, Trash2, TriangleAlert, WifiOff } from "lucide-react";
 
+import { getErrorCode } from "@switch-to-eu/rpc/client";
 import { Link, useRouter } from "@switch-to-eu/i18n/navigation";
 import { Button } from "@switch-to-eu/ui/components/button";
 import { Skeleton } from "@switch-to-eu/ui/components/skeleton";
 
 import {
   useList,
-  getErrorCode,
   ClaimTakenError,
   EditConflictError,
   type DecryptedItem,
@@ -82,9 +82,7 @@ function ListContent({
   const { canAdmin } = state;
 
   // A new list opens with its links, because the address bar holds the owner link
-  const [panel, setPanel] = useState<Panel>(
-    canAdmin && list.items.length === 0 ? "share" : null,
-  );
+  const [panel, setPanel] = useState<Panel>(canAdmin && list.items.length === 0 ? "share" : null);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [claimToRemove, setClaimToRemove] = useState<DecryptedItem | null>(null);
   const claimNameKey = `list-${list.id}-claim-name`;
@@ -98,16 +96,14 @@ function ListContent({
   const listType = getListType(settings);
   const categoryLabels = useMemo(
     () =>
-      Object.fromEntries(
-        SHOPPING_CATEGORIES.map((id) => [id, t(`categories.${id}`)]),
-      ) as Record<ShoppingCategory, string>,
+      Object.fromEntries(SHOPPING_CATEGORIES.map((id) => [id, t(`categories.${id}`)])) as Record<
+        ShoppingCategory,
+        string
+      >,
     [t],
   );
-  const categories = settings.enableCategories
-    ? resolveCategories(settings, categoryLabels)
-    : [];
-  const addCategory =
-    categories.find((c) => c.id === chosenCategory)?.id ?? categories.at(-1)?.id;
+  const categories = settings.enableCategories ? resolveCategories(settings, categoryLabels) : [];
+  const addCategory = categories.find((c) => c.id === chosenCategory)?.id ?? categories.at(-1)?.id;
 
   const completedItems = list.items.filter((item) => item.completed);
   const completedCount = completedItems.length;
@@ -181,8 +177,7 @@ function ListContent({
     onClaim: (item) => (claimName ? claim(item, claimName) : setNameDialog(item)),
     onUnclaim: (item) => void report(state.unclaimItem(item.id, item.claimedBy ?? ""), "claim"),
     onRemoveClaimOfOther: setClaimToRemove,
-    onMove: (item, category) =>
-      void report(state.moveItemToCategory(item.id, category), "update"),
+    onMove: (item, category) => void report(state.moveItemToCategory(item.id, category), "update"),
   };
 
   const handleAddTo = (categoryId: string) => {
@@ -398,9 +393,7 @@ function ListContent({
       {nameDialog && (
         <NameDialog
           currentName={claimName}
-          description={
-            nameDialog === "change" ? t("nameDialogChange") : t("nameDialogDescription")
-          }
+          description={nameDialog === "change" ? t("nameDialogChange") : t("nameDialogDescription")}
           onSubmit={handleNameSubmit}
           onClose={() => setNameDialog(null)}
         />

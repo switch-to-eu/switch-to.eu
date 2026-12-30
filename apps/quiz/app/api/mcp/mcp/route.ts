@@ -1,15 +1,10 @@
 import { createMcpHandler } from "mcp-handler";
 import { z } from "zod";
 import { headers } from "next/headers";
-import {
-  generateEncryptionKey,
-  encryptData,
-  decryptData,
-} from "@switch-to-eu/db/crypto";
+import { generateEncryptionKey, encryptData, decryptData } from "@switch-to-eu/db/crypto";
 import { buildKeyLink, parseFragment } from "@switch-to-eu/blocks/lib/fragment";
 import { createCaller } from "@/server/api/root";
-import { createTRPCContext } from "@/server/api/trpc";
-import { getMcpBaseUrl } from "@switch-to-eu/trpc/mcp-base-url";
+import { getMcpBaseUrl } from "@switch-to-eu/rpc/mcp-base-url";
 import type { DecryptedQuizData } from "@/lib/interfaces";
 import { MAX_OPTIONS, MAX_QUESTIONS, MIN_OPTIONS } from "@/lib/limits";
 import { decryptQuestion, encryptQuestion } from "@/lib/question-crypto";
@@ -39,9 +34,7 @@ function parseAdminUrl(adminUrl: string): {
 }
 
 async function getCaller() {
-  const reqHeaders = await headers();
-  const ctx = await createTRPCContext({ headers: reqHeaders });
-  return createCaller(ctx);
+  return createCaller({ headers: await headers() });
 }
 
 /** Run a tool and return its lines as text, or the error message. */
@@ -88,7 +81,9 @@ const questionFields = {
     .min(5)
     .max(120)
     .optional()
-    .describe("Optional timer for this question in seconds (5 to 120). Overrides the quiz default."),
+    .describe(
+      "Optional timer for this question in seconds (5 to 120). Overrides the quiz default.",
+    ),
 };
 
 interface QuestionInput {
@@ -126,11 +121,7 @@ const handler = createMcpHandler(
           ENCRYPTION_NOTE,
         inputSchema: z.object({
           title: z.string().min(1).max(200).describe("The quiz title."),
-          description: z
-            .string()
-            .max(500)
-            .default("")
-            .describe("Optional notes for the host."),
+          description: z.string().max(500).default("").describe("Optional notes for the host."),
           questions: z
             .array(z.object(questionFields))
             .min(1)
@@ -156,7 +147,9 @@ const handler = createMcpHandler(
           scoringEnabled: z
             .boolean()
             .default(true)
-            .describe("Whether to show scores (points per question) to participants. Default: true."),
+            .describe(
+              "Whether to show scores (points per question) to participants. Default: true.",
+            ),
           leaderboardEnabled: z
             .boolean()
             .default(true)
@@ -256,9 +249,7 @@ const handler = createMcpHandler(
             `Scoring: ${quiz.scoringEnabled ? "Enabled" : "Disabled"}`,
             `Leaderboard: ${quiz.leaderboardEnabled ? "Enabled" : "Disabled"}`,
             `Participants: ${participants.length}`,
-            participants.length > 0
-              ? `  ${participants.map((p) => p.nickname).join(", ")}`
-              : null,
+            participants.length > 0 ? `  ${participants.map((p) => p.nickname).join(", ")}` : null,
             `Expires: ${quiz.expiresAt || "Never"}`,
             ``,
             `Questions (${questions.length}):`,

@@ -1,5 +1,6 @@
 "use client";
 
+import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
@@ -11,13 +12,13 @@ import { PollPage } from "@components/poll-page";
 import { pickExpiryDays } from "@/lib/expiry";
 import { toPollStructure } from "@/lib/poll-structure";
 import type { PollFormData } from "@/lib/schemas";
-import { api } from "@/lib/trpc-client";
+import { orpc } from "@/lib/rpc-client";
 
 export default function CreatePoll() {
   const router = useRouter();
   const t = useTranslations("CreatePage");
   const [isLoading, setIsLoading] = useState(false);
-  const createPollMutation = api.poll.create.useMutation();
+  const createPollMutation = useMutation(orpc.poll.create.mutationOptions());
 
   const handlePollSubmit = async (formData: PollFormData) => {
     setIsLoading(true);
@@ -25,10 +26,7 @@ export default function CreatePoll() {
     try {
       const encryptionKey = await generateEncryptionKey();
       const { poll, adminToken } = await createPollMutation.mutateAsync({
-        encryptedData: await encryptData(
-          toPollStructure(formData),
-          encryptionKey,
-        ),
+        encryptedData: await encryptData(toPollStructure(formData), encryptionKey),
         expiryDays: pickExpiryDays(new Date(), formData.selectedDates),
       });
 
