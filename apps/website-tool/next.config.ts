@@ -8,7 +8,7 @@ const withNextIntl = createNextIntlPlugin();
 
 // The proxy also runs for the result pages, which have a dot in the domain.
 const PATHS_WITHOUT_PROXY =
-  "/:path((?!domain/|[^/]+/domain/)(?:(?:api|rpc|_next|_vercel).*|.*\\..*))";
+  "/:path((?!domain/|(?:en|nl|pt)/domain/)(?:(?:api|rpc|_next|_vercel).*|.*\\..*))";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,

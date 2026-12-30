@@ -70,3 +70,15 @@ test("nl: a result address with a dot keeps the language", async ({ page }) => {
   expect(response?.status()).toBe(404);
   await expect(page.locator("html")).toHaveAttribute("lang", "nl");
 });
+
+// The path /rpc/domain/… looks like a result page with the locale "rpc". The
+// proxy then sent each scan to /en/rpc/domain/…, and no scan finished.
+test("the proxy does not redirect the calls of a scan", async ({ request }) => {
+  const response = await request.post("/rpc/domain/getCached", {
+    headers: { "x-csrf-token": "orpc" },
+    data: { json: { domain: "example.com" } },
+    maxRedirects: 0,
+  });
+  expect(response.status()).toBe(200);
+  expect(response.headers()["x-frame-options"]).toBe("DENY");
+});
