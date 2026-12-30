@@ -2,6 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { STORE_DIR, STORE_FILE } from "./store";
+import { readEnv } from "@switch-to-eu/env";
+import { type KnowledgeEnv, knowledgeEnv } from "./env";
 
 /**
  * Optional embeddings for the knowledge store, so search also finds passages
@@ -25,7 +27,7 @@ export interface EmbedConfig {
   key?: string;
 }
 
-const PROVIDERS: Record<string, { url: string; model: string; keyEnv?: string }> = {
+const PROVIDERS: Record<string, { url: string; model: string; keyEnv?: keyof KnowledgeEnv }> = {
   mistral: { url: "https://api.mistral.ai/v1/embeddings", model: "mistral-embed", keyEnv: "MISTRAL_API_KEY" },
   openai: { url: "https://api.openai.com/v1/embeddings", model: "text-embedding-3-small", keyEnv: "OPENAI_API_KEY" },
   lmstudio: { url: "http://localhost:1234/v1/embeddings", model: "text-embedding-nomic-embed-text-v1.5" },
@@ -38,13 +40,10 @@ const BATCH = 32;
 export function loadDotEnv(root: string): void {
   const file = path.join(root, ".env");
   if (!fs.existsSync(file)) return;
-  for (const m of fs.readFileSync(file, "utf8").matchAll(/^\s*(?:export\s+)?([A-Z0-9_]+)\s*=\s*(.*?)\s*$/gm)) {
-    const value = m[2]!.replace(/^(['"])(.*)\1$/, "$2");
-    if (process.env[m[1]!] === undefined) process.env[m[1]!] = value;
-  }
+  process.loadEnvFile(file);
 }
 
-export function embedConfig(env: NodeJS.ProcessEnv = process.env): EmbedConfig | null {
+export function embedConfig(env: KnowledgeEnv = readEnv(knowledgeEnv)): EmbedConfig | null {
   const choice = (env.KNOWLEDGE_EMBED ?? "auto").toLowerCase();
   if (choice === "off") return null;
   const provider =

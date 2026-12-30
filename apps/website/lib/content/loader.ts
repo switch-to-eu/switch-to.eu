@@ -15,6 +15,8 @@ import type {
 } from "./types";
 import { countryName } from "@/lib/country";
 import { slugify } from "@/lib/markdown";
+import { env } from "@/src/env";
+import { env as serverEnv } from "@/src/env.server";
 
 /**
  * Markdown content loader.
@@ -61,10 +63,10 @@ interface Store {
   pages: Map<string, Page>;
 }
 
-const isDev = process.env.NODE_ENV === "development";
+const isDev = env.NODE_ENV === "development";
 
 /** Drafts are visible in `next dev` and hidden from production builds. */
-const includeDrafts = process.env.NODE_ENV !== "production" || process.env.SHOW_DRAFTS === "1";
+const includeDrafts = env.NODE_ENV !== "production" || serverEnv.SHOW_DRAFTS === "1";
 
 /**
  * `/content` at the repo root. Next runs from `apps/website` in dev, build and

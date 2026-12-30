@@ -10,6 +10,7 @@
         "test:watch": "vitest"
     },
     "dependencies": {
+        "@switch-to-eu/env": "workspace:*",
         "octokit": "catalog:",
         "redis": "catalog:",
         "uuid": "catalog:",
@@ -36,10 +37,12 @@
         "./redis": "./src/redis.ts",
         "./crypto": "./src/crypto.ts",
         "./admin": "./src/admin.ts",
+        "./admin-url": "./src/admin-url.ts",
         "./expiration": "./src/expiration.ts",
         "./mock-redis": "./src/mock-redis.ts",
         "./test-redis": "./src/test-redis.ts",
         "./test-redis-setup": "./src/test-redis-setup.ts",
-        "./github": "./src/github.ts"
+        "./github": "./src/github.ts",
+        "./env": "./src/env.ts"
     }
 }

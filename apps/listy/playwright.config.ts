@@ -11,7 +11,8 @@ export default defineConfig({
   },
   projects: [{ name: "chromium", use: { browserName: "chromium" } }],
   webServer: {
-    command: "pnpm build && pnpm start -p 5014",
+    command:
+      "export REDIS_URL=${REDIS_URL:-redis://localhost:6379}; pnpm build && pnpm start -p 5014",
     url: "http://localhost:5014",
     reuseExistingServer: true,
     timeout: 120_000,

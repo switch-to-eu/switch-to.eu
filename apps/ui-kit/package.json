@@ -13,7 +13,9 @@
     },
     "dependencies": {
         "@switch-to-eu/blocks": "workspace:*",
+        "@switch-to-eu/env": "workspace:*",
         "@switch-to-eu/i18n": "workspace:*",
+        "@switch-to-eu/security-headers": "workspace:*",
         "@switch-to-eu/ui": "workspace:*",
         "class-variance-authority": "catalog:",
         "clsx": "catalog:",
@@ -22,7 +24,8 @@
         "next-intl": "catalog:",
         "react": "catalog:",
         "react-dom": "catalog:",
-        "tailwind-merge": "catalog:"
+        "tailwind-merge": "catalog:",
+        "zod": "catalog:"
     },
     "devDependencies": {
         "@switch-to-eu/eslint-config": "workspace:*",

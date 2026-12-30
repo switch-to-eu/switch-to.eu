@@ -1,0 +1,27 @@
+{
+  "name": "@switch-to-eu/security-headers",
+  "version": "0.0.0",
+  "description": "Shared security headers for Next apps and preview paths.",
+  "private": true,
+  "type": "module",
+  "kit": {
+    "kind": "platform"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./docs": "./src/docs.ts",
+    "./nonce": "./src/nonce.ts",
+    "./report": "./src/report.ts",
+    "./next-app": "./src/next-app.ts",
+    "./e2e": "./src/e2e.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "catalog:",
+    "@switch-to-eu/typescript-config": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}

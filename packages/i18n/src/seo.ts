@@ -1,4 +1,6 @@
 import type { Metadata, MetadataRoute, ResolvingMetadata } from "next";
+import { readEnv } from "@switch-to-eu/env";
+import { i18nEnv } from "./env";
 import { defaultLocale, routing, type Locale } from "./routing";
 import { generateLanguageAlternates } from "./utils";
 
@@ -76,7 +78,7 @@ export function createRobots(
   baseUrl: string,
   disallow: string[] = [],
 ): MetadataRoute.Robots {
-  const env = process.env.VERCEL_ENV;
+  const env = readEnv(i18nEnv).VERCEL_ENV;
   if (env === "preview" || env === "development") {
     return { rules: { userAgent: "*", disallow: "/" } };
   }

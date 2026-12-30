@@ -1,15 +1,21 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
+import { securityHeaders } from "@switch-to-eu/security-headers";
+
+import { headerOptions } from "./config/security-headers";
 import { isNonProductionDeploy } from "./lib/indexing";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   // Each locale has its own root layout, so paths outside a locale need this.
   experimental: { globalNotFound: true },
   transpilePackages: [
     "@switch-to-eu/ui",
     "@switch-to-eu/i18n",
     "@switch-to-eu/blocks",
+    "@switch-to-eu/env",
+    "@switch-to-eu/security-headers",
   ],
   // Content lives in /content at the repo root (markdown words + data.yml
   // facts) and is read with fs at runtime by the search, sitemap and llm
@@ -165,6 +171,7 @@ const nextConfig: NextConfig = {
   },
   headers() {
     return [
+      ...securityHeaders(headerOptions),
       {
         source: "/_next/static/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex" }],

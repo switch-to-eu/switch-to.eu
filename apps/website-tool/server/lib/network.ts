@@ -2,6 +2,8 @@ import { isIP } from "node:net";
 import { whoisIp } from "whoiser";
 
 import { isPrivateAddress } from "@/server/lib/public-fetch";
+import { readEnv } from "@switch-to-eu/env";
+import { networkEnv } from "../../src/env-network";
 
 export type Network = {
   /** Who runs the network, from IPinfo */
@@ -63,7 +65,7 @@ async function lookupOwner(ip: string) {
 async function lookupOperator(
   ip: string,
 ): Promise<Pick<Network, "operator" | "serverCountry">> {
-  const token = process.env.IP_INFO_TOKEN;
+  const { IP_INFO_TOKEN: token } = readEnv(networkEnv);
   if (!token) return {};
   const response = await fetch(
     `https://api.ipinfo.io/lite/${ip}?token=${token}`,

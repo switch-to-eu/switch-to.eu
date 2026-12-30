@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "headers": [
+    {
+      "name": "Content-Security-Policy",
+      "value": "default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data: blob:; worker-src 'self'; frame-src 'self'; frame-ancestors 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests",
+      "business": "The browser limits page content and use inside other pages to the sources we approve."
+    },
+    {
+      "name": "Cross-Origin-Opener-Policy",
+      "value": "same-origin",
+      "business": "Other websites cannot control our page through a separate browser window."
+    },
+    {
+      "name": "Cross-Origin-Resource-Policy",
+      "value": "same-site",
+      "business": "Only pages of our own website and its subdomains can load our files, such as images and scripts."
+    },
+    {
+      "name": "Permissions-Policy",
+      "business": "The browser limits access to device features to the permissions we set.",
+      "value": "camera=(), microphone=(), geolocation=()"
+    },
+    {
+      "name": "Referrer-Policy",
+      "value": "strict-origin-when-cross-origin",
+      "business": "Links to other websites do not send the full address of our page."
+    },
+    {
+      "name": "Strict-Transport-Security",
+      "business": "The browser must use a secure connection to our website and its subdomains.",
+      "value": "max-age=63072000; includeSubDomains; preload"
+    },
+    {
+      "name": "X-Content-Type-Options",
+      "value": "nosniff",
+      "business": "The browser uses the stated file type so that it does not mistake a file for a program."
+    },
+    {
+      "name": "X-Frame-Options",
+      "value": "DENY",
+      "business": "Other websites cannot show our pages inside their own page."
+    },
+    {
+      "name": "X-Permitted-Cross-Domain-Policies",
+      "value": "none",
+      "business": "Old document plugins, such as PDF readers, cannot read data from our website for another website."
+    }
+  ]
+}

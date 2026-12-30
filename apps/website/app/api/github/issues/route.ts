@@ -8,6 +8,8 @@ import {
   getClientIp,
 } from "@switch-to-eu/db/github";
 import { setInRedis } from "@/lib/redis";
+// The build fails here when a required server key is missing.
+import "../../../../src/env.server";
 
 const TOOL_ID = "website";
 

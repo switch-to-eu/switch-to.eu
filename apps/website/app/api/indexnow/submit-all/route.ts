@@ -2,6 +2,8 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { NextRequest } from "next/server";
 import { collectAllSiteUrls } from "@/lib/site-urls";
 import { submitToIndexNow } from "@/lib/indexnow";
+import { env } from "@/src/env";
+import { env as serverEnv } from "@/src/env.server";
 
 const BATCH_SIZE = 1000;
 
@@ -16,7 +18,7 @@ function sameValue(a: string, b: string) {
 }
 
 function requireSecret(request: NextRequest) {
-  const secret = process.env.INDEXNOW_SUBMIT_SECRET;
+  const secret = serverEnv.INDEXNOW_SUBMIT_SECRET;
   const header = request.headers.get("authorization");
   if (!secret || !header || !sameValue(header, `Bearer ${secret}`)) {
     return new Response("Unauthorized", { status: 401 });
@@ -36,7 +38,7 @@ export async function POST(request: NextRequest) {
   const authError = requireSecret(request);
   if (authError) return authError;
 
-  if (process.env.VERCEL_ENV !== "production") {
+  if (env.VERCEL_ENV !== "production") {
     return Response.json(
       { submitted: 0, skipped: "not-production" },
       { status: 200 }

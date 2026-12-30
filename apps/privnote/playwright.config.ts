@@ -16,7 +16,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "pnpm build && pnpm start -p 5016",
+    command:
+      "export REDIS_URL=${REDIS_URL:-redis://localhost:6379}; pnpm build && pnpm start -p 5016",
     url: "http://localhost:5016",
     reuseExistingServer: true,
     timeout: 120_000,

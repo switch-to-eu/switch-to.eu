@@ -7,8 +7,12 @@ test("a click on Move down moves the task that is in edit mode", async ({ page }
   await page.goto("/en");
   const add = page.getByPlaceholder(/task/i).first();
   for (const task of ["First task", "Second task"]) {
-    await add.fill(task);
-    await add.press("Enter");
+    // Before the page is ready, it ignores the Enter key. Try again until the task is there.
+    await expect(async () => {
+      await add.fill(task);
+      await add.press("Enter");
+      await expect(page.getByRole("checkbox", { name: task })).toHaveCount(1, { timeout: 500 });
+    }).toPass();
   }
   const tasks = page.getByRole("checkbox", { name: /First task|Second task/ });
   await expect(tasks).toHaveCount(2);

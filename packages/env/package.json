@@ -1,0 +1,27 @@
+{
+  "name": "@switch-to-eu/env",
+  "version": "0.0.0",
+  "description": "The env schema helpers: defineEnv and readEnv.",
+  "private": true,
+  "type": "module",
+  "kit": {
+    "kind": "platform"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@standard-schema/spec": "^1.0.0",
+    "@t3-oss/env-core": "^0.13.0",
+    "server-only": "0.0.1",
+    "zod": "catalog:"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@switch-to-eu/typescript-config": "workspace:*",
+    "typescript": "catalog:"
+  }
+}

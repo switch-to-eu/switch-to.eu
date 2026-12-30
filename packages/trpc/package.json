@@ -8,11 +8,12 @@
         "typecheck": "tsc --noEmit"
     },
     "dependencies": {
-        "next": "catalog:",
+        "@switch-to-eu/env": "workspace:*",
         "@tanstack/react-query": "catalog:",
         "@trpc/client": "catalog:",
         "@trpc/react-query": "catalog:",
         "@trpc/server": "catalog:",
+        "next": "catalog:",
         "react": "catalog:",
         "server-only": "catalog:",
         "superjson": "catalog:",

@@ -1,4 +1,6 @@
 import { createClient, type RedisClientType } from "redis";
+import { readEnv } from "@switch-to-eu/env";
+import { redisEnv } from "./env";
 
 const globalForRedis = globalThis as unknown as {
   redis: RedisClientType | undefined;
@@ -19,10 +21,7 @@ export async function getRedis(url?: string): Promise<RedisClientType> {
     return globalForRedis.redis;
   }
 
-  const redisUrl = url ?? process.env.REDIS_URL;
-  if (!redisUrl) {
-    throw new Error("REDIS_URL environment variable is required");
-  }
+  const redisUrl = url ?? readEnv(redisEnv).REDIS_URL;
 
   const client = await createRedisClient(redisUrl);
   globalForRedis.redis = client;
@@ -40,10 +39,7 @@ export async function getRedisSubscriber(url?: string): Promise<RedisClientType>
     return globalForRedis.redisSubscriber;
   }
 
-  const redisUrl = url ?? process.env.REDIS_URL;
-  if (!redisUrl) {
-    throw new Error("REDIS_URL environment variable is required");
-  }
+  const redisUrl = url ?? readEnv(redisEnv).REDIS_URL;
 
   const client = await createRedisClient(redisUrl);
   globalForRedis.redisSubscriber = client;

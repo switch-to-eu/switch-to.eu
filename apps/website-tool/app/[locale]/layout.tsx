@@ -20,6 +20,7 @@ import { HeaderFeedback } from "@switch-to-eu/blocks/components/header-feedback"
 import { getAllToolsSorted } from "@switch-to-eu/blocks/data/tools";
 import { mainSiteUrl } from "@switch-to-eu/blocks/data/main-site";
 import { TRPCReactProvider } from "@/lib/trpc-client";
+import { env } from "../../src/env";
 
 export async function generateMetadata({
   params,
@@ -30,7 +31,7 @@ export async function generateMetadata({
   if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: "layout.metadata" });
 
-  const baseUrl = process.env.NEXT_PUBLIC_URL || "https://scan.switch-to.eu";
+  const baseUrl = env.NEXT_PUBLIC_URL;
 
   return {
     metadataBase: new URL(baseUrl),

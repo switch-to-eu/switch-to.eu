@@ -13,6 +13,7 @@ import SuperJSON from "superjson";
 
 import { createTRPCReact, getBaseUrl, getQueryClient } from "@switch-to-eu/trpc/react";
 import { AppRouter } from "@/server/api/root";
+import { env } from "../src/env";
 
 export const api = createTRPCReact<AppRouter>();
 
@@ -37,7 +38,7 @@ export function TRPCReactProvider(props: { children: React.ReactNode }) {
     api.createClient({
       links: [
         loggerLink({
-          enabled: () => process.env.NODE_ENV === "development",
+          enabled: () => env.NODE_ENV === "development",
         }),
         splitLink({
           condition: (op) => op.type === 'subscription',

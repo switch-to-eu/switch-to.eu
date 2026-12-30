@@ -20,6 +20,7 @@ import {
 import { RegionBadge } from "@/components/ui/RegionBadge";
 import { useRouter } from "@switch-to-eu/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { env } from "@/src/env";
 
 interface SearchInputProps {
   className?: string;
@@ -183,7 +184,7 @@ export function SearchInput({
             />
             <CommandList className="max-h-[350px] overflow-y-auto">
               {/* Debug information - only in development and when explicitly enabled */}
-              {process.env.NODE_ENV === "development" && showDebug && (
+              {env.NODE_ENV === "development" && showDebug && (
                 <div className="px-4 py-1 text-xs text-muted-foreground border-b">
                   {debugStateInfo}
                 </div>

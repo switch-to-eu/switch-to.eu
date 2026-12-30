@@ -14,6 +14,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { hasLocale, NextIntlClientProvider, type Locale } from "next-intl";
 import { generateLanguageAlternates } from "@switch-to-eu/i18n/utils";
+import { env } from "@/src/env";
 
 
 export async function generateMetadata({
@@ -28,8 +29,7 @@ export async function generateMetadata({
   const title = t("title");
   const description = t("description");
 
-  // Default to localhost if NEXT_PUBLIC_URL is not defined
-  const baseUrl = process.env.NEXT_PUBLIC_URL || "http://localhost:5010";
+  const baseUrl = env.NEXT_PUBLIC_URL;
 
   return {
     metadataBase: new URL(baseUrl),
@@ -88,7 +88,7 @@ export default async function LocaleLayout({
 
   const skipLabel = (await getTranslations("common"))("skipToContent");
 
-  const siteUrl = process.env.NEXT_PUBLIC_URL || "https://www.switch-to.eu";
+  const siteUrl = env.NEXT_PUBLIC_URL;
 
   const organizationJsonLd = {
     "@context": "https://schema.org",

@@ -1,4 +1,6 @@
-const siteUrl = process.env.NEXT_PUBLIC_URL || "https://www.switch-to.eu";
+import { env } from "@/src/env";
+
+const siteUrl = env.NEXT_PUBLIC_URL;
 
 /** Absolute URL for a path after the locale, such as `services/email`. */
 function pageUrl(locale: string, path: string): string {

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { env as serverEnv } from "@/src/env.server";
 
 const subscriberSchema = z.object({
   email: z.string().min(1),
@@ -23,9 +24,9 @@ export async function POST(request: Request) {
     const { email, first_name, language } = parsed.data;
 
     // Get environment variables
-    const MAIL_COACH_API_KEY = process.env.MAIL_COACH_API_KEY;
-    const MAIL_COACH_DOMAIN = process.env.MAIL_COACH_DOMAIN;
-    const EMAIL_LIST_UUID = process.env.MAIL_COACH_LIST_ID;
+    const MAIL_COACH_API_KEY = serverEnv.MAIL_COACH_API_KEY;
+    const MAIL_COACH_DOMAIN = serverEnv.MAIL_COACH_DOMAIN;
+    const EMAIL_LIST_UUID = serverEnv.MAIL_COACH_LIST_ID;
 
     if (!MAIL_COACH_API_KEY || !MAIL_COACH_DOMAIN || !EMAIL_LIST_UUID) {
       console.error("Mailcoach API key or domain not configured");
